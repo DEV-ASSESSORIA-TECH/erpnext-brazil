@@ -16,9 +16,6 @@ SEPARATORS = re.compile(r"[\s./-]")
 CPF_PATTERN = re.compile(r"\d{11}")
 CNPJ_PATTERN = re.compile(r"[0-9A-Z]{12}\d{2}")
 
-# DocType -> field holding the country that makes the tax ID Brazilian, or None when there is none.
-COUNTRY_FIELDS = {"Company": "country", "Supplier": "country", "Customer": None}
-
 
 def normalize(value: str) -> str:
 	"""Remove separators and uppercase letters: `12.abc.345/01de-35` -> `12ABC34501DE35`."""
@@ -59,25 +56,29 @@ def format_tax_id(value: str) -> str:
 	return value
 
 
-def looks_brazilian(value: str) -> bool:
-	"""Whether a tax ID has the shape of a CPF or CNPJ, valid or not."""
-	normalized = normalize(value)
-	return bool(CPF_PATTERN.fullmatch(normalized) or CNPJ_PATTERN.fullmatch(normalized))
+def get_country(doc) -> str | None:
+	"""Country that decides whether the tax ID is Brazilian.
+
+	Company and Supplier have a `country` field. Customer has none, so its primary address decides.
+	A new Customer created with an address in quick entry has no primary address yet:
+	ERPNext creates it after saving, from the `address_line1`, `country` and other values sent with the form.
+	"""
+	if doc.doctype != "Customer":
+		return doc.get("country")
+	if doc.get("customer_primary_address"):
+		return frappe.db.get_value("Address", doc.customer_primary_address, "country")
+	if doc.get("address_line1"):
+		return doc.get("country")
+	return None
 
 
 def validate_tax_id(doc, method=None):
 	"""`validate` hook for Company, Customer and Supplier.
 
-	A Brazilian record (country Brazil) must have a valid CPF or CNPJ, when it has a tax ID.
-	A record without a country field is checked when its tax ID has the shape of a CPF or CNPJ.
+	A Brazilian record (see `get_country`) must have a valid CPF or CNPJ, when it has a tax ID.
 	Valid values are stored formatted.
 	"""
-	if not doc.get("tax_id"):
-		return
-
-	country_field = COUNTRY_FIELDS.get(doc.doctype)
-	is_brazilian = doc.get(country_field) == "Brazil" if country_field else looks_brazilian(doc.tax_id)
-	if not is_brazilian:
+	if not doc.get("tax_id") or get_country(doc) != "Brazil":
 		return
 
 	if not (is_valid_cpf(doc.tax_id) or is_valid_cnpj(doc.tax_id)):

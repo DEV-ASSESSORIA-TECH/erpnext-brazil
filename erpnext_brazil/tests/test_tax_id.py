@@ -4,7 +4,6 @@ from erpnext_brazil.validators.tax_id import (
 	format_tax_id,
 	is_valid_cnpj,
 	is_valid_cpf,
-	looks_brazilian,
 	normalize,
 )
 
@@ -45,9 +44,3 @@ class TestTaxId(UnitTestCase):
 		self.assertEqual(format_tax_id("11222333000181"), VALID_CNPJ)
 		self.assertEqual(format_tax_id("12abc34501de35"), VALID_ALPHANUMERIC_CNPJ)
 		self.assertEqual(format_tax_id("DE123456789"), "DE123456789")
-
-	def test_looks_brazilian(self):
-		self.assertTrue(looks_brazilian("529.982.247-24"))
-		self.assertTrue(looks_brazilian("12.ABC.345/01DE-36"))
-		self.assertFalse(looks_brazilian("GB123456789"))
-		self.assertFalse(looks_brazilian("12-3456789"))
