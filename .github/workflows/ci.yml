@@ -56,7 +56,6 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: DEV-ASSESSORIA-TECH/frappe-provisioning
-          token: ${{ secrets.PROVISIONING_REPO_TOKEN }}
           path: frappe-provisioning
 
       - name: Setup Python
