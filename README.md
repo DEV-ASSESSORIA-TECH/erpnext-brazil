@@ -6,7 +6,11 @@ O app não emite documentos fiscais. Funciona igual com qualquer provedor fiscal
 
 ## Status
 
-Nenhuma funcionalidade implementada. O app instala no site e não faz mais nada. O planejado está em [docs/roadmap.md](docs/roadmap.md).
+- Campos para NFS-e no Simples Nacional em Company, Address e Item: [docs/custom-fields.md](docs/custom-fields.md).
+- Validação e formatação de CPF e CNPJ, incluindo o CNPJ alfanumérico: [docs/tax-id.md](docs/tax-id.md).
+- Tradução pt-BR dos textos do app.
+
+O planejado está em [docs/roadmap.md](docs/roadmap.md).
 
 ## Escopo
 
@@ -22,11 +26,13 @@ Nenhuma funcionalidade implementada. O app instala no site e não faz mais nada.
 
 - Frappe v16
 - ERPNext v16
+- [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning)
 - Python 3.14
 
 ## Instalação
 
 ```bash
+bench get-app https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning
 bench get-app https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
 bench --site <site> install-app erpnext_brazil
 ```
@@ -35,6 +41,8 @@ bench --site <site> install-app erpnext_brazil
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): ambiente de desenvolvimento e convenções
 - [docs/glossary.md](docs/glossary.md): termos e identificadores
+- [docs/custom-fields.md](docs/custom-fields.md): campos criados e como aplicá-los
+- [docs/tax-id.md](docs/tax-id.md): validação de CPF e CNPJ
 - [docs/roadmap.md](docs/roadmap.md): funcionalidades planejadas
 - [SECURITY.md](SECURITY.md): como reportar vulnerabilidades
 

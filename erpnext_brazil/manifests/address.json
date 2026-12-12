@@ -1,0 +1,39 @@
+{
+	"policy": "managed",
+	"resources": [
+		{
+			"type": "custom_field",
+			"spec": {
+				"dt": "Address",
+				"fieldname": "br_address_number",
+				"fieldtype": "Data",
+				"label": "Number",
+				"insert_after": "address_line1",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"spec": {
+				"dt": "Address",
+				"fieldname": "br_neighborhood",
+				"fieldtype": "Data",
+				"label": "Neighborhood",
+				"insert_after": "br_address_number",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"spec": {
+				"dt": "Address",
+				"fieldname": "br_ibge_municipality_code",
+				"fieldtype": "Data",
+				"label": "IBGE Municipality Code",
+				"length": 7,
+				"insert_after": "city",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		}
+	]
+}

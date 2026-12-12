@@ -1,0 +1,52 @@
+{
+	"policy": "managed",
+	"resources": [
+		{
+			"type": "custom_field",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_municipal_registration",
+				"fieldtype": "Data",
+				"label": "Municipal Registration",
+				"insert_after": "tax_id",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_crt",
+				"fieldtype": "Select",
+				"label": "CRT",
+				"options": "\n1 - Simples Nacional\n2 - Simples Nacional - excesso de sublimite de receita bruta\n3 - Regime Normal\n4 - Simples Nacional - Microempreendedor Individual (MEI)",
+				"insert_after": "br_municipal_registration",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_tax_regime",
+				"fieldtype": "Select",
+				"label": "Tax Regime",
+				"options": "\nSimples Nacional\nLucro Presumido\nLucro Real",
+				"insert_after": "br_crt",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_ibge_municipality_code",
+				"fieldtype": "Data",
+				"label": "IBGE Municipality Code",
+				"length": 7,
+				"insert_after": "br_tax_regime",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		}
+	]
+}
