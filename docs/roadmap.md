@@ -41,4 +41,4 @@ O estado muda no mesmo commit que implementa ou altera a funcionalidade.
 |---|---|---|
 | Tradução pt-BR dos textos e rótulos do app | Em revisão | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Campos aplicados pelo frappe_provisioning na instalação | Em revisão | [custom-fields.md](custom-fields.md) |
-| CI: linters, instalação em site v16 e testes | Parcial: falta o secret `PROVISIONING_REPO_TOKEN` | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| CI: linters, instalação em site v16 e testes | Em revisão | [CONTRIBUTING.md](../CONTRIBUTING.md) |

@@ -60,8 +60,6 @@ bench --site <site> set-config allow_tests true
 bench --site <site> run-tests --app erpnext_brazil
 ```
 
-- O CI baixa o frappe-provisioning, que é privado, com o secret `PROVISIONING_REPO_TOKEN`: um token com leitura nesse repositório.
-
 ## Git
 
 - Os commits vão direto para a `main`.
