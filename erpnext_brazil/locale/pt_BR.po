@@ -1,0 +1,51 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. Label of a custom field in Company
+msgid "Municipal Registration"
+msgstr "Inscrição Municipal"
+
+#. Label of a custom field in Company
+msgid "CRT"
+msgstr "CRT"
+
+#. Label of a custom field in Company
+msgid "Tax Regime"
+msgstr "Regime Tributário"
+
+#. Label of a custom field in Company and Address
+msgid "IBGE Municipality Code"
+msgstr "Código IBGE do Município"
+
+#. Label of a custom field in Address
+msgid "Number"
+msgstr "Número"
+
+#. Label of a custom field in Address
+msgid "Neighborhood"
+msgstr "Bairro"
+
+#. Label of a custom field in Item
+msgid "Brazil"
+msgstr "Brasil"
+
+#. Label of a custom field in Item
+msgid "Service Code (LC 116)"
+msgstr "Código de Serviço (LC 116)"
+
+#. Label of a custom field in Item
+msgid "Municipal Tax Code"
+msgstr "Código de Tributação Municipal"
+
+#: erpnext_brazil/validators/tax_id.py
+msgid "{0} is not a valid CPF or CNPJ"
+msgstr "{0} não é um CPF ou CNPJ válido"
+
+#: erpnext_brazil/validators/tax_id.py
+msgid "Invalid Tax ID"
+msgstr "CPF ou CNPJ inválido"

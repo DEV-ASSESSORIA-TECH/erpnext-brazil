@@ -48,6 +48,16 @@ jobs:
     steps:
       - name: Clone
         uses: actions/checkout@v6
+        with:
+          path: erpnext-brazil
+
+      # frappe-provisioning is private: the secret holds a token with read access to it.
+      - name: Clone frappe-provisioning
+        uses: actions/checkout@v6
+        with:
+          repository: DEV-ASSESSORIA-TECH/frappe-provisioning
+          token: ${{ secrets.PROVISIONING_REPO_TOKEN }}
+          path: frappe-provisioning
 
       - name: Setup Python
         uses: actions/setup-python@v6
@@ -72,8 +82,9 @@ jobs:
       - name: Install app
         working-directory: /home/runner/frappe-bench
         run: |
-          bench get-app erpnext --branch version-16
-          bench get-app erpnext_brazil $GITHUB_WORKSPACE
+          bench get-app --skip-assets https://github.com/frappe/erpnext --branch version-16
+          bench get-app --skip-assets frappe_provisioning $GITHUB_WORKSPACE/frappe-provisioning
+          bench get-app --skip-assets erpnext_brazil $GITHUB_WORKSPACE/erpnext-brazil
           bench setup requirements --dev
           bench new-site --db-root-password root --admin-password admin test_site
           bench --site test_site install-app erpnext_brazil

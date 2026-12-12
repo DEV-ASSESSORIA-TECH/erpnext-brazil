@@ -5,7 +5,8 @@ Este arquivo é a fonte única das convenções do projeto.
 ## Ambiente de desenvolvimento
 
 ```bash
-bench get-app erpnext --branch version-16
+bench get-app https://github.com/frappe/erpnext --branch version-16
+bench get-app https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning
 bench get-app https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
 bench --site <site> install-app erpnext_brazil
 cd apps/erpnext_brazil
@@ -17,6 +18,8 @@ pre-commit install
 - Localização brasileira do ERPNext, independente de emissão fiscal. O que pertence e o que não pertence ao app está no [README.md](README.md#escopo).
 - Antes de criar algo, procure no Frappe e no ERPNext. Use e estenda o nativo; não reimplemente.
 - Antes de criar um campo, procure um campo nativo equivalente (`tax_id`, `pincode`, ...).
+- Campos customizados são declarados em `erpnext_brazil/manifests/` e aplicados pelo frappe-provisioning. Nunca por fixtures, patches ou `create_custom_fields`.
+- Todo texto de interface e rótulo de campo novo ganha tradução em `erpnext_brazil/locale/pt_BR.po`.
 
 ## Idioma
 
@@ -56,6 +59,8 @@ Garantido pelo pre-commit:
 bench --site <site> set-config allow_tests true
 bench --site <site> run-tests --app erpnext_brazil
 ```
+
+- O CI baixa o frappe-provisioning, que é privado, com o secret `PROVISIONING_REPO_TOKEN`: um token com leitura nesse repositório.
 
 ## Git
 

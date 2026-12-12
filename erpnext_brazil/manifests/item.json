@@ -1,0 +1,35 @@
+{
+	"policy": "managed",
+	"resources": [
+		{
+			"type": "custom_field",
+			"spec": {
+				"dt": "Item",
+				"fieldname": "br_section",
+				"fieldtype": "Section Break",
+				"label": "Brazil",
+				"insert_after": "taxes"
+			}
+		},
+		{
+			"type": "custom_field",
+			"spec": {
+				"dt": "Item",
+				"fieldname": "br_service_code",
+				"fieldtype": "Data",
+				"label": "Service Code (LC 116)",
+				"insert_after": "br_section"
+			}
+		},
+		{
+			"type": "custom_field",
+			"spec": {
+				"dt": "Item",
+				"fieldname": "br_municipal_tax_code",
+				"fieldtype": "Data",
+				"label": "Municipal Tax Code",
+				"insert_after": "br_service_code"
+			}
+		}
+	]
+}
