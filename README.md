@@ -8,6 +8,7 @@ O app não emite documentos fiscais. Funciona igual com qualquer provedor fiscal
 
 - Campos para NFS-e no Simples Nacional em Company, Address e Item: [docs/custom-fields.md](docs/custom-fields.md).
 - Validação e formatação de CPF e CNPJ, incluindo o CNPJ alfanumérico: [docs/tax-id.md](docs/tax-id.md).
+- Regras do ISS e configuração com os modelos de impostos nativos: [docs/iss.md](docs/iss.md).
 - Tradução pt-BR dos textos do app.
 
 O planejado está em [docs/roadmap.md](docs/roadmap.md).
@@ -43,6 +44,7 @@ bench --site <site> install-app erpnext_brazil
 - [docs/glossary.md](docs/glossary.md): termos e identificadores
 - [docs/custom-fields.md](docs/custom-fields.md): campos criados e como aplicá-los
 - [docs/tax-id.md](docs/tax-id.md): validação de CPF e CNPJ
+- [docs/iss.md](docs/iss.md): regras do ISS e configuração no ERPNext
 - [docs/roadmap.md](docs/roadmap.md): funcionalidades planejadas
 - [SECURITY.md](SECURITY.md): como reportar vulnerabilidades
 
