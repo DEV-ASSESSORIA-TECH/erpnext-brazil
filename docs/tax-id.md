@@ -8,9 +8,9 @@ Validação e formatação do campo nativo `tax_id` em Company, Customer e Suppl
 |---|---|
 | Company | `country` é Brazil |
 | Supplier | `country` é Brazil |
-| Customer | o `tax_id` tem o formato de CPF (11 dígitos) ou CNPJ (12 caracteres alfanuméricos e 2 dígitos), ignorando `.`, `/`, `-` e espaços. Customer não tem campo de país. |
+| Customer | o `country` do endereço principal (`customer_primary_address`) é Brazil. Num Customer novo criado com endereço pelo cadastro rápido, vale o país digitado no mesmo formulário. Sem endereço principal, não valida. |
 
-Um `tax_id` vazio nunca é validado.
+Um `tax_id` vazio nunca é validado. A validação roda ao salvar o Company, Customer ou Supplier: mudar o país do endereço não revalida o Customer.
 
 ## Regras
 

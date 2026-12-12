@@ -5,15 +5,25 @@ from erpnext_brazil.tests.test_tax_id import VALID_ALPHANUMERIC_CNPJ, VALID_CNPJ
 from erpnext_brazil.validators.tax_id import validate_tax_id
 
 
-def new_customer(tax_id):
-	return frappe.get_doc(
-		{
-			"doctype": "Customer",
-			"customer_name": "Brazil Test Customer",
-			"customer_type": "Company",
-			"tax_id": tax_id,
-		}
-	)
+def new_customer(tax_id, country="Brazil"):
+	"""A saved Customer, unvalidated `tax_id` set, with a primary address in `country` or no address if None."""
+	customer = frappe.get_doc(
+		{"doctype": "Customer", "customer_name": "Brazil Test Customer", "customer_type": "Company"}
+	).insert()
+	if country:
+		address = frappe.get_doc(
+			{
+				"doctype": "Address",
+				"address_title": "Brazil Test Address",
+				"address_line1": "Rua Teste",
+				"city": "Test City",
+				"country": country,
+				"links": [{"link_doctype": "Customer", "link_name": customer.name}],
+			}
+		).insert()
+		customer.customer_primary_address = address.name
+	customer.tax_id = tax_id
+	return customer
 
 
 def new_supplier(tax_id, country):
@@ -23,6 +33,18 @@ def new_supplier(tax_id, country):
 
 
 class TestTaxIdValidation(IntegrationTestCase):
+	def setUp(self):
+		# Saving an Address renders it, which needs a default Address Template.
+		if not frappe.db.exists("Address Template", {"is_default": 1}):
+			frappe.get_doc(
+				{
+					"doctype": "Address Template",
+					"country": "Brazil",
+					"is_default": 1,
+					"template": "{{ city }}",
+				}
+			).insert()
+
 	def test_customer_tax_id_is_formatted(self):
 		for typed, stored in (
 			("52998224725", VALID_CPF),
@@ -37,10 +59,20 @@ class TestTaxIdValidation(IntegrationTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			new_customer("529.982.247-24").run_method("validate")
 
-	def test_customer_with_foreign_tax_id(self):
-		customer = new_customer("DE123456789")
-		customer.run_method("validate")
-		self.assertEqual(customer.tax_id, "DE123456789")
+	def test_customer_follows_primary_address_country(self):
+		# 11 digits, the shape of a CPF, but a foreign customer: not validated.
+		for country in ("Italy", None):
+			customer = new_customer("12345678901", country)
+			customer.run_method("validate")
+			self.assertEqual(customer.tax_id, "12345678901")
+
+	def test_new_customer_with_quick_entry_address(self):
+		customer = frappe.get_doc(
+			{"doctype": "Customer", "customer_name": "Brazil Test Customer", "tax_id": "123"}
+		)
+		customer.update({"address_line1": "Rua Teste", "city": "Test City", "country": "Brazil"})
+		with self.assertRaises(frappe.ValidationError):
+			customer.run_method("validate")
 
 	def test_supplier_follows_country(self):
 		with self.assertRaises(frappe.ValidationError):
