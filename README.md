@@ -11,7 +11,7 @@ O app não emite documentos fiscais. Funciona igual com qualquer provedor fiscal
 - Regras do ISS e configuração com os modelos de impostos nativos: [docs/iss.md](docs/iss.md).
 - Tradução pt-BR dos textos do app.
 
-O planejado está em [docs/roadmap.md](docs/roadmap.md).
+As funcionalidades e o estado de cada uma estão em [docs/roadmap.md](docs/roadmap.md).
 
 ## Escopo
 
@@ -45,7 +45,7 @@ bench --site <site> install-app erpnext_brazil
 - [docs/custom-fields.md](docs/custom-fields.md): campos criados e como aplicá-los
 - [docs/tax-id.md](docs/tax-id.md): validação de CPF e CNPJ
 - [docs/iss.md](docs/iss.md): regras do ISS e configuração no ERPNext
-- [docs/roadmap.md](docs/roadmap.md): funcionalidades planejadas
+- [docs/roadmap.md](docs/roadmap.md): funcionalidades e estado
 - [SECURITY.md](SECURITY.md): como reportar vulnerabilidades
 
 ## Licença

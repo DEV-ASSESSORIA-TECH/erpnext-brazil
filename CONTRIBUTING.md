@@ -75,7 +75,7 @@ A documentação descreve o projeto como ele é agora.
 
 - Tempo presente. Sem datas, sem histórico, sem planos: nada de "hoje", "adicionamos", "novo", "agora", "antes", "vamos".
 - O histórico fica só no `git log`.
-- Funcionalidade que não existe aparece apenas em [docs/roadmap.md](docs/roadmap.md). Ela sai do roadmap no mesmo commit que a implementa e documenta.
+- Funcionalidade que não existe aparece apenas em [docs/roadmap.md](docs/roadmap.md). O roadmap lista todas as funcionalidades com seu estado, atualizado no mesmo commit que implementa ou altera cada uma. Uma funcionalidade só fica Completo depois da confirmação do mantenedor.
 - A documentação muda no mesmo commit que o comportamento que ela descreve. O que deixou de ser verdade é apagado, não marcado como obsoleto.
 - Cada informação fica em um lugar só. Nos outros, um link.
 - Texto curto: listas, tabelas e exemplos no lugar de parágrafos.

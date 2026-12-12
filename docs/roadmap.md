@@ -1,14 +1,44 @@
 # Roadmap
 
-Funcionalidades planejadas. Nada listado aqui existe. Uma funcionalidade sai deste arquivo no mesmo commit que a implementa e documenta.
+Funcionalidades do app e o estado de cada uma. Funcionalidade que ainda não existe aparece apenas aqui.
 
-## Depois da primeira versão
+| Estado | Significado |
+|---|---|
+| Pendente | Não implementada. |
+| Parcial | Parte implementada ou bloqueada; a observação diz o que falta. |
+| Em revisão | Implementada e documentada, aguardando confirmação. |
+| Completo | Confirmada. Só muda para este estado após a confirmação. |
 
-- Inscrição estadual.
-- Produtos: NCM, CEST, origem e unidades tributáveis.
-- Serviços: NBS.
-- Tabelas de referência: municípios IBGE, LC 116.
-- Consultas cadastrais: CNPJ, CEP e municípios.
-- Extensões ao plano de contas nativo do ERPNext.
-- IBS e CBS.
-- Tributação complexa por API externa (avaliar Avalara AvaTax).
+O estado muda no mesmo commit que implementa ou altera a funcionalidade.
+
+## Cadastro
+
+| Funcionalidade | Estado | Documentação |
+|---|---|---|
+| Company: inscrição municipal, CRT, regime tributário e código IBGE do município | Em revisão | [custom-fields.md](custom-fields.md) |
+| Address: número, bairro e código IBGE do município | Em revisão | [custom-fields.md](custom-fields.md) |
+| Item: código de serviço (LC 116) e código de tributação municipal | Em revisão | [custom-fields.md](custom-fields.md) |
+| Validação e formatação de CPF e CNPJ, incluindo o CNPJ alfanumérico | Em revisão | [tax-id.md](tax-id.md) |
+| Customer validado pelo país do endereço principal | Em revisão | [tax-id.md](tax-id.md) |
+| Inscrição estadual | Pendente | |
+| Produtos: NCM, CEST, origem e unidades tributáveis | Pendente | |
+| Serviços: NBS | Pendente | |
+| Tabelas de referência: municípios IBGE, LC 116 | Pendente | |
+| Consultas cadastrais: CNPJ, CEP e municípios | Pendente | |
+
+## Tributação
+
+| Funcionalidade | Estado | Documentação |
+|---|---|---|
+| Regras do ISS e configuração com os modelos de impostos nativos | Em revisão | [iss.md](iss.md) |
+| Extensões ao plano de contas nativo do ERPNext | Pendente | |
+| IBS e CBS | Pendente | |
+| Tributação complexa por API externa (avaliar Avalara AvaTax) | Pendente | |
+
+## Plataforma
+
+| Funcionalidade | Estado | Documentação |
+|---|---|---|
+| Tradução pt-BR dos textos e rótulos do app | Em revisão | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| Campos aplicados pelo frappe_provisioning na instalação | Em revisão | [custom-fields.md](custom-fields.md) |
+| CI: linters, instalação em site v16 e testes | Parcial: falta o secret `PROVISIONING_REPO_TOKEN` | [CONTRIBUTING.md](../CONTRIBUTING.md) |

@@ -18,7 +18,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/custom-fields.md`: custom fields created by the manifests.
 - `docs/tax-id.md`: CPF and CNPJ validation rules.
 - `docs/iss.md`: ISS rules and how to configure them with native tax templates.
-- `docs/roadmap.md`: planned features; the only place where unimplemented features appear.
+- `docs/roadmap.md`: every feature and its status; the only place where unimplemented features appear. Never set a feature to Completo: only the maintainer confirms it.
 - `.github/workflows/ci.yml`: linters, install on a Frappe and ERPNext v16 site with frappe_provisioning, server tests. Needs the `PROVISIONING_REPO_TOKEN` secret.
 
 ## Rules
