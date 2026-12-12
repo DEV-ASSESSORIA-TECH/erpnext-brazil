@@ -2,10 +2,6 @@
 
 Funcionalidades planejadas. Nada listado aqui existe. Uma funcionalidade sai deste arquivo no mesmo commit que a implementa e documenta.
 
-## Tributação
-
-- Documentação de como configurar o ISS com os modelos nativos (Item Tax Template e Sales Taxes and Charges Template).
-
 ## Depois da primeira versão
 
 - Inscrição estadual.
