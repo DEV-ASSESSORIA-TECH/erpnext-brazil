@@ -1,48 +1,85 @@
 # Roadmap
 
-Funcionalidades do app e o estado de cada uma. Funcionalidade que ainda não existe aparece apenas aqui.
+Funcionalidades do app, o estado de cada uma, do que dependem e o critério de aceite. Funcionalidade que ainda não existe aparece apenas aqui.
 
-| Estado     | Significado                                                    |
-| ---------- | -------------------------------------------------------------- |
-| Pendente   | Não implementada.                                              |
-| Parcial    | Parte implementada ou bloqueada; a observação diz o que falta. |
-| Em revisão | Implementada e documentada, aguardando confirmação.            |
-| Completo   | Confirmada. Só muda para este estado após a confirmação.       |
+| Estado     | Significado                                                        |
+| ---------- | ------------------------------------------------------------------ |
+| Pendente   | Não implementada.                                                  |
+| Parcial    | Parte implementada ou aguardando a verificação descrita no aceite. |
+| Em revisão | Implementada e documentada, aguardando confirmação.                |
+| Completo   | Confirmada. Só muda para este estado após a confirmação.           |
 
-O estado muda no mesmo commit que implementa ou altera a funcionalidade.
+A coluna Dependências cita outras funcionalidades deste roadmap ou de outro projeto. O aceite descreve o comportamento verificável que encerra a funcionalidade. O estado muda no mesmo commit que implementa ou altera a funcionalidade.
 
 ## Cadastro
 
-| Funcionalidade                                                                  | Estado     | Documentação                            |
-| ------------------------------------------------------------------------------- | ---------- | --------------------------------------- |
-| Company: inscrição municipal, CRT, regime tributário e código IBGE do município | Em revisão | [Campos customizados](custom-fields.md) |
-| Address: número, bairro e código IBGE do município                              | Em revisão | [Campos customizados](custom-fields.md) |
-| Item: código de serviço (LC 116) e código de tributação municipal               | Em revisão | [Campos customizados](custom-fields.md) |
-| Validação e formatação de CPF e CNPJ, incluindo o CNPJ alfanumérico             | Em revisão | [CPF e CNPJ](tax-id.md)                 |
-| Customer validado pelo país do endereço principal                               | Em revisão | [CPF e CNPJ](tax-id.md)                 |
-| Inscrição estadual                                                              | Pendente   |                                         |
-| Produtos: NCM, CEST, origem e unidades tributáveis                              | Pendente   |                                         |
-| Serviços: NBS                                                                   | Pendente   |                                         |
-| Tabelas de referência: municípios IBGE, LC 116                                  | Pendente   |                                         |
-| Consultas cadastrais: CNPJ, CEP e municípios                                    | Pendente   |                                         |
+| Funcionalidade                                                                  | Estado     | Dependências                        | Aceite                                                                                                                                                                            |
+| ------------------------------------------------------------------------------- | ---------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Company: inscrição municipal, CRT, regime tributário e código IBGE do município | Em revisão | —                                   | Campos criados na instalação e mantidos pelo `bench migrate`; visíveis só quando o país é Brazil. Veja [campos customizados](custom-fields.md).                                   |
+| Address: número, bairro e código IBGE do município                              | Em revisão | —                                   | Campos criados na instalação e mantidos pelo `bench migrate`; visíveis só quando o país é Brazil. Veja [campos customizados](custom-fields.md).                                   |
+| Item: código de serviço (LC 116) e código de tributação municipal               | Em revisão | —                                   | Campos criados na aba Tax do Item e mantidos pelo `bench migrate`. Veja [campos customizados](custom-fields.md).                                                                  |
+| Validação e formatação de CPF e CNPJ, incluindo o CNPJ alfanumérico             | Em revisão | —                                   | Ao salvar, também pela API e pela importação de dados, um `tax_id` com dígitos verificadores inválidos é rejeitado e um válido é gravado formatado. Veja [CPF e CNPJ](tax-id.md). |
+| Customer validado pelo país do endereço principal                               | Em revisão | Validação de CPF e CNPJ             | Customer com endereço principal no Brasil exige CPF ou CNPJ válido; com endereço principal no exterior ou sem endereço principal, não valida. Veja [CPF e CNPJ](tax-id.md).       |
+| Company: situação no Simples Nacional e forma de apuração                       | Pendente   | Company: CRT                        | Para cada CRT, a Company informa se é não optante, MEI ou ME/EPP e se ISS e tributos federais são apurados no Simples ou fora dele, sem campo redundante a preencher.             |
+| Company: regime especial de tributação municipal                                | Pendente   | —                                   | A Company registra nenhum, cooperativa, estimativa, microempresa municipal, notário ou registrador, profissional autônomo ou sociedade de profissionais.                          |
+| Company: data de início de atividade                                            | Pendente   | —                                   | A data fica na Company e identifica o mês de início e o seguinte, em que a retenção de ISS no Simples Nacional usa 2%.                                                            |
+| Company: CNAE principal e secundários                                           | Pendente   | Tabela de CNAE                      | A Company aceita um CNAE principal e vários secundários, só códigos existentes na tabela.                                                                                         |
+| Customer e Supplier: inscrição municipal e e-mail para documentos fiscais       | Pendente   | —                                   | Customer e Supplier com país Brazil registram a inscrição municipal e o e-mail que recebe os documentos fiscais.                                                                  |
+| Supplier: optante pelo Simples Nacional e MEI                                   | Pendente   | —                                   | O Supplier informa se é optante pelo Simples Nacional ou MEI, dado usado nas retenções do tomador.                                                                                |
+| Tomador estrangeiro                                                             | Pendente   | Tabela de países                    | Customer no exterior registra o identificador fiscal do país de origem ou o motivo de não tê-lo, e o país do endereço vem da tabela de países.                                    |
+| Item: código de tributação nacional da NFS-e                                    | Pendente   | Lista nacional de serviços da NFS-e | O Item aceita só códigos de 6 dígitos existentes na lista nacional, coerentes com o item da LC 116 informado.                                                                     |
+| Item: NBS                                                                       | Pendente   | Tabela da NBS                       | O Item de serviço aceita só códigos existentes na NBS.                                                                                                                            |
+| Item: anexo do Simples Nacional e Fator R                                       | Pendente   | Tabelas do Simples Nacional         | O Item de serviço informa o anexo (III, IV ou V) e se está sujeito ao Fator R.                                                                                                    |
+| Address: UF, CEP e município                                                    | Pendente   | Tabela de municípios IBGE           | Endereço com país Brazil aceita só UF válida e CEP de 8 dígitos, grava o CEP formatado e confere o código IBGE com a cidade e a UF.                                               |
+| Modelo de endereço do Brasil                                                    | Pendente   | —                                   | Endereço com país Brazil é exibido e impresso como logradouro, número, complemento, bairro, cidade/UF e CEP; o modelo é mantido pelo provisionamento.                             |
+| Inscrição estadual e indicador de contribuinte                                  | Pendente   | —                                   | Company, Customer e Supplier registram a inscrição estadual validada por UF e o indicador de contribuinte, isento ou não contribuinte.                                            |
+| Produtos: NCM, CEST, origem e unidades tributáveis                              | Pendente   | Tabelas de NCM e CEST               | O Item de produto aceita só NCM e CEST existentes e registra a origem e a unidade tributável.                                                                                     |
+| Consultas cadastrais: CNPJ, CEP e municípios                                    | Pendente   | Address: UF, CEP e município        | Informado o CNPJ ou o CEP, o formulário preenche razão social, endereço e código IBGE, e uma falha da consulta não impede salvar.                                                 |
+
+## Tabelas de referência
+
+| Funcionalidade                           | Estado   | Dependências                | Aceite                                                                                                                                           |
+| ---------------------------------------- | -------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Municípios IBGE                          | Pendente | —                           | Todos os municípios com código IBGE, nome e UF, carregados na instalação e atualizados pelo `bench migrate`.                                     |
+| Lista de serviços da LC 116              | Pendente | —                           | Todos os itens e subitens, com a indicação dos serviços em que o ISS é devido no local da prestação (art. 3º).                                   |
+| Lista nacional de serviços da NFS-e      | Pendente | Lista de serviços da LC 116 | Todos os códigos de tributação nacional, ligados ao item da LC 116.                                                                              |
+| NBS                                      | Pendente | —                           | Todos os códigos da Nomenclatura Brasileira de Serviços.                                                                                         |
+| Países                                   | Pendente | —                           | Países com os códigos usados nos documentos fiscais, ligados ao Country nativo.                                                                  |
+| CNAE                                     | Pendente | —                           | Todas as subclasses do CNAE.                                                                                                                     |
+| Tabelas do Simples Nacional              | Pendente | —                           | Anexos, faixas, alíquotas nominais, parcelas a deduzir e repartição dos tributos, com vigência, incluindo as tabelas que valem a partir de 2027. |
+| Classificação tributária do IBS e da CBS | Pendente | —                           | Códigos de classificação tributária e CST do IBS e da CBS, com vigência.                                                                         |
+| Tabelas de NCM e CEST                    | Pendente | —                           | Todos os códigos NCM e CEST vigentes, com o vínculo entre eles.                                                                                  |
+
+## Simples Nacional
+
+| Funcionalidade                     | Estado   | Dependências                                                                                    | Aceite                                                                                                                              |
+| ---------------------------------- | -------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Receita bruta acumulada (RBT12)    | Pendente | —                                                                                               | Relatório da receita bruta dos 12 meses anteriores a cada mês, a partir dos lançamentos nativos, conferido com exemplos de cálculo. |
+| Alíquota efetiva por anexo e faixa | Pendente | Receita bruta acumulada, tabelas do Simples Nacional, Item: anexo do Simples Nacional e Fator R | Para um mês e um anexo, calcula a alíquota efetiva, aplicando o Fator R, igual aos exemplos da legislação.                          |
+| Percentual efetivo de ISS          | Pendente | Alíquota efetiva por anexo e faixa, Company: data de início de atividade                        | Calcula a alíquota de ISS a informar para retenção, limitada a 5%, e usa 2% no mês de início de atividade e no seguinte.            |
+| Alertas de sublimite e de limite   | Pendente | Receita bruta acumulada                                                                         | Avisa quando a receita acumulada no ano ultrapassa o sublimite ou o limite do Simples Nacional.                                     |
+| Receita segregada para o PGDAS-D   | Pendente | Alíquota efetiva por anexo e faixa                                                              | Relatório mensal da receita por anexo, separada em com e sem retenção de ISS e por município.                                       |
 
 ## Tributação
 
-| Funcionalidade                                                  | Estado     | Documentação  |
-| --------------------------------------------------------------- | ---------- | ------------- |
-| Regras do ISS e configuração com os modelos de impostos nativos | Em revisão | [ISS](iss.md) |
-| Extensões ao plano de contas nativo do ERPNext                  | Pendente   |               |
-| IBS e CBS                                                       | Pendente   |               |
-| Tributação complexa por API externa (avaliar Avalara AvaTax)    | Pendente   |               |
+| Funcionalidade                                                  | Estado     | Dependências                                                                                       | Aceite                                                                                                                                                                                 |
+| --------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Regras do ISS e configuração com os modelos de impostos nativos | Em revisão | —                                                                                                  | Documenta o ISS por regime e a configuração com modelos de impostos nativos para cada situação de retenção. Veja [ISS](iss.md).                                                        |
+| Alíquota de ISS por município e serviço                         | Pendente   | Municípios IBGE, lista de serviços da LC 116                                                       | No regime normal, a alíquota vem do município e do serviço; sem cadastro, a fatura não é aceita para serviço tributável.                                                               |
+| Município de prestação do serviço                               | Pendente   | Municípios IBGE, lista de serviços da LC 116                                                       | A fatura de serviço registra o município de prestação, com padrão pelo endereço do cliente, e indica se o ISS é devido nele.                                                           |
+| Exigibilidade do ISS                                            | Pendente   | —                                                                                                  | O Item informa se o serviço é tributável, imune, exportação, não incidência ou com exigibilidade suspensa, e a fatura pode alterar a situação.                                         |
+| Retenções federais em serviços                                  | Pendente   | Supplier: optante pelo Simples Nacional e MEI                                                      | IRRF, PIS, COFINS, CSLL e INSS configurados com as categorias nativas de retenção, sem retenção indevida de optantes do Simples Nacional.                                              |
+| Total aproximado de tributos (Lei 12.741/2012)                  | Pendente   | Percentual efetivo de ISS                                                                          | A fatura informa o valor e o percentual aproximado de tributos; no Simples Nacional, pela alíquota efetiva.                                                                            |
+| Substituição dos impostos padrão do setup wizard                | Pendente   | frappe-provisioning: referências a valores                                                         | Os modelos de impostos criados pelo setup wizard para o Brasil deixam de ser padrão e não são usados nas transações; o estado é mantido pelo provisionamento com a política `managed`. |
+| IBS e CBS                                                       | Pendente   | Classificação tributária do IBS e da CBS                                                           | Item e fatura registram classificação, CST e alíquotas do IBS e da CBS conforme a fase da transição.                                                                                   |
+| ICMS, ICMS-ST e DIFAL                                           | Pendente   | Inscrição estadual e indicador de contribuinte, produtos: NCM, CEST, origem e unidades tributáveis | Parâmetros de alíquota por UF e operação configurados com os modelos de impostos nativos.                                                                                              |
 
-## Plataforma
+## Plano de contas
 
-| Funcionalidade                                                                                                                                   | Estado     | Documentação                                                                       |
-| ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ---------------------------------------------------------------------------------- |
-| Tradução pt-BR dos textos e rótulos do app                                                                                                       | Em revisão | [Solução de problemas](troubleshooting.md#rotulos-e-mensagens-em-ingles)           |
-| Campos aplicados pelo frappe-provisioning embutido na instalação e em todo `bench migrate`, compatível com o app coordenador                     | Em revisão | [Provisionamento](provisioning.md)                                                 |
-| CI: linters, testes dos scripts, pacote, instalação em site v16 com versões fixadas e testes, com e sem o frappe-provisioning instalado como app | Em revisão | [Automação](automation.md#ci)                                                      |
-| Licença Apache 2.0, código de conduta, templates de issue e PR, relato privado de vulnerabilidades                                               | Em revisão | [LICENSE](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/LICENSE) |
-| Releases com release-please: versão, changelog, tag e release no GitHub, sem PyPI                                                                | Em revisão | [Automação](automation.md#releases)                                                |
-| Atualização automática de dependências e actions (Dependabot)                                                                                    | Em revisão | [Automação](automation.md#ci)                                                      |
-| Site de documentação no GitHub Pages, com verificação de links e das páginas publicadas                                                          | Em revisão | [Automação](automation.md#documentacao)                                            |
+| Funcionalidade                              | Estado   | Dependências                                                  | Aceite                                                                                                                                                   |
+| ------------------------------------------- | -------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plano de contas para prestadoras de serviço | Pendente | —                                                             | Plano baseado no plano brasileiro nativo do ERPNext, selecionável na criação da Company, com receitas e deduções de serviços, custos e despesas típicos. |
+| Contas de tributos sobre serviços           | Pendente | Plano de contas para prestadoras de serviço                   | Contas de ISS sobre serviços, ISS a recolher, ISS retido de terceiros e tributos federais retidos, a recolher e a compensar.                             |
+| Contas do Simples Nacional                  | Pendente | Plano de contas para prestadoras de serviço                   | Contas de DAS a recolher e de dedução da receita pelo Simples Nacional.                                                                                  |
+| Contas do IBS e da CBS                      | Pendente | Plano de contas para prestadoras de serviço, IBS e CBS        | Contas de IBS e CBS a recolher e a recuperar.                                                                                                            |
+| Contas padrão da Company                    | Pendente | Contas de tributos sobre serviços, contas do Simples Nacional | A Company criada com o plano já tem as contas padrão de receita, impostos e retenções configuradas.                                                      |
