@@ -25,8 +25,14 @@ jobs:
       - uses: pre-commit/action@v3.0.1
 
   server:
-    name: Server
+    name: Server / ${{ matrix.mode }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # embedded: frappe_provisioning only as a Python dependency.
+        # app: frappe_provisioning also installed as the coordinating app, at a version in the pyproject range.
+        mode: [embedded, app]
 
     services:
       redis-cache:
@@ -45,18 +51,13 @@ jobs:
           - 3306:3306
         options: --health-cmd="mariadb-admin ping" --health-interval=5s --health-timeout=2s --health-retries=3
 
-    steps:
-      - name: Clone
-        uses: actions/checkout@v6
-        with:
-          path: erpnext-brazil
+    env:
+      CI: 'Yes'
+      TYPE: server
+      PROVISIONING_APP_REF: v0.6.0
 
-      # frappe-provisioning is private: the secret holds a token with read access to it.
-      - name: Clone frappe-provisioning
-        uses: actions/checkout@v6
-        with:
-          repository: DEV-ASSESSORIA-TECH/frappe-provisioning
-          path: frappe-provisioning
+    steps:
+      - uses: actions/checkout@v6
 
       - name: Setup Python
         uses: actions/setup-python@v6
@@ -78,22 +79,38 @@ jobs:
           pip install frappe-bench
           bench init --skip-redis-config-generation --skip-assets --frappe-branch version-16 --python "$(which python)" ~/frappe-bench
 
-      - name: Install app
+      - name: Install apps
         working-directory: /home/runner/frappe-bench
         run: |
           bench get-app --skip-assets https://github.com/frappe/erpnext --branch version-16
-          bench get-app --skip-assets frappe_provisioning $GITHUB_WORKSPACE/frappe-provisioning
-          bench get-app --skip-assets erpnext_brazil $GITHUB_WORKSPACE/erpnext-brazil
+          if [ "${{ matrix.mode }}" = app ]; then
+            bench get-app --skip-assets --branch "$PROVISIONING_APP_REF" https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning
+          fi
+          bench get-app --skip-assets erpnext_brazil "$GITHUB_WORKSPACE"
           bench setup requirements --dev
           bench new-site --db-root-password root --admin-password admin test_site
+          if [ "${{ matrix.mode }}" = app ]; then
+            bench --site test_site install-app frappe_provisioning
+          fi
           bench --site test_site install-app erpnext_brazil
-        env:
-          CI: 'Yes'
+          bench --site test_site migrate
+
+      - name: Check the provisioning mode
+        working-directory: /home/runner/frappe-bench
+        run: |
+          installed=$(bench --site test_site list-apps)
+          echo "$installed"
+          if [ "${{ matrix.mode }}" = embedded ]; then
+            ! grep -q frappe_provisioning <<< "$installed"
+          else
+            grep -q frappe_provisioning <<< "$installed"
+            # The coordinating app sees this app's manifests and finds the site converged.
+            bench --site test_site provisioning plan --format json > plan.json
+            python -c "import json, sys; s = json.load(open('plan.json'))['summary']; print(s); sys.exit(s['create'] + s['update'] + s['violation'])"
+          fi
 
       - name: Run tests
         working-directory: /home/runner/frappe-bench
         run: |
           bench --site test_site set-config allow_tests true
-          bench --site test_site run-tests --app erpnext_brazil
-        env:
-          TYPE: server
+          bench --site test_site run-tests --app erpnext_brazil --test-category all

@@ -56,7 +56,7 @@ Garantido pelo pre-commit:
 
 ```bash
 bench --site <site> set-config allow_tests true
-bench --site <site> run-tests --app erpnext_brazil
+bench --site <site> run-tests --app erpnext_brazil --test-category all
 ```
 
 ## Git
