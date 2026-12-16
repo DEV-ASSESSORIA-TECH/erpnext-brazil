@@ -1,0 +1,39 @@
+# Automação
+
+Verificações e publicações deste repositório, todas no GitHub Actions.
+
+## CI
+
+Roda em pull requests, em pushes na `main`, sob demanda e uma vez por semana.
+
+| Job                | O que verifica                                                                                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Linters            | `pre-commit`: ruff, ruff-format e verificações de JSON, TOML e YAML.                                             |
+| Repository scripts | Testes dos scripts em `scripts/`, sem Frappe.                                                                    |
+| Package            | Constrói o wheel e o sdist e confere versão, licença, dependências, manifestos e traduções empacotados.          |
+| Documentation      | Formatação Markdown, links e âncoras locais e o build do site com links estritos.                                |
+| Server / embedded  | Instala o app num site novo com o frappe-provisioning só como dependência Python e roda todos os testes.         |
+| Server / app       | O mesmo, com o frappe-provisioning também instalado como app; o `bench provisioning plan` não pode ter escritas. |
+| Required checks    | Exige sucesso em todos os jobs acima.                                                                            |
+
+Os jobs de servidor usam as versões de [compatibilidade](compatibility.md). A execução semanal usa a ponta das branches `version-16` do Frappe e do ERPNext. O CI também confere o relatório JUnit: erros, falhas, relatório ausente ou nenhum teste executado reprovam o job mesmo quando o comando retorna 0.
+
+As actions são fixadas por commit, e as ferramentas Python por versão em `requirements/`. O Dependabot propõe atualizações semanais de ambas.
+
+## Releases
+
+1. Mensagens em [Conventional Commits](https://www.conventionalcommits.org/) alimentam um PR de release mantido pelo release-please, com a próxima versão e o changelog.
+1. O merge desse PR dispara o CI na `main`.
+1. Com o CI aprovado, o workflow de release cria a tag e a release no GitHub.
+
+O app não é publicado no PyPI: a instalação usa a tag (`bench get-app --branch <tag>`).
+
+## Documentação
+
+O site é construído pelo job Documentation e, num push na `main`, publicado no GitHub Pages sem esperar os testes de servidor. Antes de publicar, o deploy confere que o commit ainda é a ponta da `main`: um build antigo não substitui documentação mais nova. Depois de publicar, verifica por HTTP todas as páginas e os arquivos referenciados.
+
+A publicação só roda com a variável de repositório `PAGES_ENABLED` igual a `true`.
+
+## Acompanhar
+
+Resultados e logs em [GitHub Actions](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/actions); versões em [Releases](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases).

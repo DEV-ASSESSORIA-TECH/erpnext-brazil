@@ -9,24 +9,28 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/hooks.py`: app hooks.
 - `erpnext_brazil/manifests/`: custom fields, applied by frappe_provisioning. See `docs/custom-fields.md`.
 - `erpnext_brazil/validators/tax_id.py`: CPF and CNPJ validation, hooked to Company, Customer and Supplier. See `docs/tax-id.md`.
-- `erpnext_brazil/provisioning.py`: applies this app's manifests on install and migrate. frappe_provisioning is an embedded Python dependency, not a required app; the coordinating app reads the same manifests.
+- `erpnext_brazil/provisioning.py`: applies this app's manifests on install and migrate. frappe_provisioning is an embedded Python dependency, not a required app; the coordinating app reads the same manifests. See `docs/provisioning.md`.
 - `erpnext_brazil/locale/pt_BR.po`: pt-BR translations of the app's strings and field labels.
 - `erpnext_brazil/tests/`: tests.
 - `erpnext_brazil/brazil/`: the app's single Frappe module.
 - `erpnext_brazil/patches.txt`: data migrations, run on `bench migrate`.
-- `scripts/`: CI checks for the built package and the native test report; their tests are in `tests/` and need no Frappe.
-- `requirements/`: pinned tools for CI (`ci.txt`) and the server job (`server.txt`).
+- `scripts/`: CI checks for the built package, the native test report, the documentation and the published site; their tests are in `tests/` and `tests/docs/` and need no Frappe.
+- `requirements/`: pinned tools for CI (`ci.txt`), the server job (`server.txt`) and the documentation (`docs.txt`).
+- `docs/`: documentation site in Portuguese, built with zensical (`zensical.toml`) and published to GitHub Pages. Start at `docs/index.md`.
 - `docs/glossary.md`: Brazilian terms and identifiers.
 - `docs/custom-fields.md`: custom fields created by the manifests.
+- `docs/provisioning.md`: when and how the manifests are applied, both provisioning modes and ownership adoption.
 - `docs/tax-id.md`: CPF and CNPJ validation rules.
 - `docs/iss.md`: ISS rules and how to configure them with native tax templates.
+- `docs/troubleshooting.md`: symptoms, error messages and fixes.
+- `docs/architecture.md`, `docs/compatibility.md`, `docs/automation.md`: components and principles, verified versions, CI and releases.
 - `docs/roadmap.md`: every feature and its status; the only place where unimplemented features appear. Never set a feature to Completo: only the maintainer confirms it.
-- `.github/workflows/ci.yml`: linters, script tests, package build, install on a pinned Frappe and ERPNext v16 site with embedded frappe_provisioning and again with the coordinating app installed, server tests.
+- `.github/workflows/ci.yml`: linters, script tests, package build, documentation checks and build, Pages deploy on main, install on a pinned Frappe and ERPNext v16 site with embedded frappe_provisioning and again with the coordinating app installed, server tests.
 - `.github/workflows/release.yml`: release-please PR, tag and GitHub Release after CI passes on main. No PyPI publication.
 
 ## Rules
 
-- **Scope.** No fiscal document issuance, fiscal provider integration, digital certificates, Helpdesk integration or customer specific rules. The scope table is in README.md.
+- **Scope.** No fiscal document issuance, fiscal provider integration, digital certificates, Helpdesk integration or customer specific rules. The scope table is in `docs/index.md`.
 - **Native first.** Search Frappe and ERPNext before building anything. Extend native DocTypes, fields and features; never reimplement them. Use native fields (`tax_id`, `pincode`) before adding custom ones.
 - **Custom fields come from manifests.** Add or change them in `manifests/`, never with fixtures, patches or `create_custom_fields`.
 - **Translations.** Every new user-facing string or field label gets its pt-BR entry in `locale/pt_BR.po`.

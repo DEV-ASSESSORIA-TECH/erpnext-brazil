@@ -1,0 +1,100 @@
+# Provisionamento
+
+Os [campos customizados](custom-fields.md) são declarados em JSON, em `erpnext_brazil/manifests/`, e aplicados pelo [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning). Ele é uma dependência Python do app, declarada no `pyproject.toml` (modo embutido): não é preciso instalá-lo como app.
+
+<div class="admonition tip" markdown>
+<p class="admonition-title">Em resumo</p>
+
+A instalação e todo `bench migrate` aplicam os manifestos deste app. Não há comando extra para rodar depois de atualizar o app.
+
+</div>
+
+## Quando os manifestos são aplicados
+
+| Momento                                          | Hook            | O que acontece                                                                                                                                                           |
+| ------------------------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `bench --site <site> install-app erpnext_brazil` | `after_install` | Cria os campos.                                                                                                                                                          |
+| `bench --site <site> migrate`                    | `after_migrate` | Cria os campos que faltam e devolve ao valor do manifesto os atributos declarados que mudaram no registro Custom Field. Num site igual aos manifestos, não escreve nada. |
+
+Cada aplicação:
+
+- lê só os manifestos do `erpnext_brazil`; manifestos de outros apps não são tocados;
+- usa o lock de execução do frappe-provisioning e espera até 60 segundos por outra execução no mesmo site;
+- faz commit no fim e rollback em caso de erro;
+- imprime o plano aplicado (`Plan: 0 to create, 0 to update, 10 unchanged, 0 violations.`).
+
+<div class="admonition warning" markdown>
+<p class="admonition-title">Falhas interrompem a instalação ou a migração</p>
+
+Violações, um site que não converge ou um erro do Frappe interrompem o comando. O MariaDB confirma alterações de schema no momento em que as executa, então o rollback não desfaz campos já criados. Veja [solução de problemas](troubleshooting.md#bench-migrate-falha-no-erpnext_brazil).
+
+</div>
+
+## Comandos
+
+| Ação                                                         | Comando                                                         |
+| ------------------------------------------------------------ | --------------------------------------------------------------- |
+| Ver as diferenças entre os manifestos e o site, sem escrever | `bench --site <site> execute erpnext_brazil.provisioning.plan`  |
+| Aplicar sem rodar o `migrate`                                | `bench --site <site> execute erpnext_brazil.provisioning.apply` |
+
+## Com o frappe-provisioning instalado como app
+
+O app coordenador do frappe-provisioning lê os mesmos manifestos, pelo hook `provisioning_manifests`. Os comandos `bench --site <site> provisioning plan` e `provisioning apply` incluem os campos deste app junto com os de outros apps.
+
+- O dono dos recursos é o mesmo (`erpnext_brazil`) nos dois modos, e o lock de execução serializa as duas formas de aplicar.
+- Num site igual aos manifestos, aplicar de novo não escreve nada.
+- O app instalado precisa ter uma versão dentro da faixa do `pyproject.toml` (ver [compatibilidade](compatibility.md)). Fora dela, `bench setup requirements` não falha, e a versão que fica instalada depende da ordem dos apps. Para conferir: `env/bin/pip check`.
+
+## Registro de dono
+
+Com o registro de dono ativo (`provisioning_state_backend` igual a `frappe`, que exige o app coordenador instalado), cada campo criado fica registrado com o dono `erpnext_brazil`.
+
+Campos que já existiam sem dono registrado bloqueiam a aplicação, e o `bench migrate` falha sem alterar nada. Para adotá-los, sem mudar os valores:
+
+```bash
+bench --site <site> provisioning adopt --app erpnext_brazil --pending
+bench --site <site> provisioning adopt --app erpnext_brazil --pending --apply
+bench --site <site> migrate
+```
+
+O primeiro comando só mostra o que será adotado. Veja [adoção explícita](https://dev-assessoria-tech.github.io/frappe-provisioning/recipes/#adopt-an-existing-resource).
+
+## Manifestos
+
+Cada campo é um recurso `custom_field` com política `managed`, um `id` no formato `<doctype>.<fieldname>` e `depends_on` quando o campo é posicionado após outro campo do app.
+
+```json title="erpnext_brazil/manifests/address.json"
+{
+	"$schema": "https://raw.githubusercontent.com/DEV-ASSESSORIA-TECH/frappe-provisioning/v0.6.0/frappe_provisioning/schemas/manifest-v1.schema.json",
+	"policy": "managed",
+	"resources": [
+		{
+			"type": "custom_field",
+			"id": "address.br_address_number",
+			"spec": {
+				"dt": "Address",
+				"fieldname": "br_address_number",
+				"fieldtype": "Data",
+				"label": "Number",
+				"insert_after": "address_line1",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "address.br_neighborhood",
+			"depends_on": ["address.br_address_number"],
+			"spec": {
+				"dt": "Address",
+				"fieldname": "br_neighborhood",
+				"fieldtype": "Data",
+				"label": "Neighborhood",
+				"insert_after": "br_address_number",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		}
+	]
+}
+```
+
+O `depends_on` do recurso define a ordem de aplicação; o `depends_on` dentro de `spec` é o atributo do Frappe que controla quando o campo aparece. O formato completo está no [formato de manifesto](https://dev-assessoria-tech.github.io/frappe-provisioning/manifest-format/) do frappe-provisioning.

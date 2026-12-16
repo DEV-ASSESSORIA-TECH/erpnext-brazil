@@ -4,10 +4,10 @@ Validação e formatação do campo nativo `tax_id` em Company, Customer e Suppl
 
 ## Quando valida
 
-| DocType | Condição |
-|---|---|
-| Company | `country` é Brazil |
-| Supplier | `country` é Brazil |
+| DocType  | Condição                                                                                                                                                                                                           |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Company  | `country` é Brazil                                                                                                                                                                                                 |
+| Supplier | `country` é Brazil                                                                                                                                                                                                 |
 | Customer | o `country` do endereço principal (`customer_primary_address`) é Brazil. Num Customer novo criado com endereço pelo cadastro rápido, vale o país digitado no mesmo formulário. Sem endereço principal, não valida. |
 
 Um `tax_id` vazio nunca é validado. A validação roda ao salvar o Company, Customer ou Supplier: mudar o país do endereço não revalida o Customer.
@@ -19,8 +19,8 @@ Um `tax_id` vazio nunca é validado. A validação roda ao salvar o Company, Cus
 - Valor inválido: erro "{valor} não é um CPF ou CNPJ válido".
 - Valor válido: gravado formatado, `000.000.000-00` ou `00.000.000/0000-00`.
 
-| Digitado | Gravado |
-|---|---|
-| `52998224725` | `529.982.247-25` |
+| Digitado         | Gravado              |
+| ---------------- | -------------------- |
+| `52998224725`    | `529.982.247-25`     |
 | `11222333000181` | `11.222.333/0001-81` |
 | `12abc34501de35` | `12.ABC.345/01DE-35` |

@@ -1,0 +1,71 @@
+# Primeiros passos
+
+Este guia cadastra uma empresa, um cliente e um serviço com os campos e as validações do app. Use um site de teste com o ERPNext configurado.
+
+Os nomes de telas e campos nativos aparecem como no Frappe em inglês. Os campos do app aparecem em português quando o idioma do usuário é `pt-BR`; veja [rótulos e mensagens em inglês](troubleshooting.md#rotulos-e-mensagens-em-ingles).
+
+## 1. Instale o app
+
+```bash
+bench get-app --branch <tag> https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
+bench --site <site> install-app erpnext_brazil
+```
+
+A saída termina com o plano aplicado:
+
+```text
+Plan: 10 to create, 0 to update, 0 unchanged, 0 violations.
+```
+
+## 2. Cadastre a empresa
+
+Abra a Company e defina **Country** como `Brazil`. Os campos do app aparecem após **Tax ID**.
+
+| Campo                    | Exemplo                |
+| ------------------------ | ---------------------- |
+| Tax ID                   | `11222333000181`       |
+| Inscrição Municipal      | `1234567`              |
+| CRT                      | `1 - Simples Nacional` |
+| Regime Tributário        | `Simples Nacional`     |
+| Código IBGE do Município | `3550308`              |
+
+Ao salvar, o CNPJ é gravado formatado: `11.222.333/0001-81`. Um CNPJ com dígito verificador errado impede o salvamento com a mensagem "`<valor>` não é um CPF ou CNPJ válido". As regras estão em [CPF e CNPJ](tax-id.md).
+
+## 3. Cadastre um cliente
+
+1. Crie o Customer `Cliente Teste` e salve.
+1. Na aba **Address & Contact**, crie um Address com **Country** `Brazil`. Os campos **Número**, **Bairro** e **Código IBGE do Município** aparecem no endereço.
+1. De volta ao Customer, selecione esse endereço em **Customer Primary Address**.
+1. Na aba **Tax**, preencha **Tax ID** com `52998224725` e salve.
+
+O CPF é gravado como `529.982.247-25`. O Customer é validado pelo país do endereço principal: com um endereço principal fora do Brasil, ou sem endereço principal, o `tax_id` não é validado. Um Customer criado pelo cadastro rápido com endereço já tem endereço principal.
+
+## 4. Cadastre um serviço
+
+Abra um Item de serviço. Na aba **Tax**, a seção **Brasil** tem:
+
+| Campo                          | Exemplo  |
+| ------------------------------ | -------- |
+| Código de Serviço (LC 116)     | `1.07`   |
+| Código de Tributação Municipal | `010701` |
+
+O código de tributação municipal é definido por cada município. O app grava os dois códigos; não valida nem calcula impostos.
+
+## 5. Confira o site
+
+```bash
+bench --site <site> execute erpnext_brazil.provisioning.plan
+```
+
+```text
+Plan: 0 to create, 0 to update, 10 unchanged, 0 violations.
+```
+
+Um site igual aos manifestos não tem nada a criar nem atualizar. Atualizações do app aplicam os campos no `bench migrate`; veja [provisionamento](provisioning.md).
+
+<div class="admonition tip" markdown>
+<p class="admonition-title">Continue daqui</p>
+
+Configure os modelos de impostos para o [ISS](iss.md) conforme o regime da empresa.
+
+</div>

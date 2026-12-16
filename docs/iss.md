@@ -18,12 +18,12 @@ Lei Complementar 116/2003:
 
 O regime da empresa está no campo CRT (`br_crt`) da Company.
 
-| CRT | Como o ISS é pago |
-|---|---|
-| 1 - Simples Nacional | Dentro do DAS, como parte da alíquota efetiva dos Anexos III, IV ou V. O percentual efetivo do ISS é limitado a 5%; o excedente vai para os tributos federais e o IBS (Resolução CGSN 140, art. 25, III). Não há guia de ISS por nota. |
-| 2 - Simples Nacional - excesso de sublimite | Acima de R$ 3.600.000,00 de receita bruta acumulada no ano, o ISS, o ICMS e o IBS saem do Simples e seguem as normas gerais, como no regime normal (Resolução CGSN 140, arts. 9º e 12). |
-| 3 - Regime Normal | Alíquota do município sobre o preço do serviço, em guia própria do município. |
-| 4 - MEI | Valor fixo mensal no DAS, conforme o Anexo XIII da Resolução CGSN 140 (art. 101). A nota de serviço é a NFS-e de padrão nacional (art. 106-A). |
+| CRT                                         | Como o ISS é pago                                                                                                                                                                                                                      |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 - Simples Nacional                        | Dentro do DAS, como parte da alíquota efetiva dos Anexos III, IV ou V. O percentual efetivo do ISS é limitado a 5%; o excedente vai para os tributos federais e o IBS (Resolução CGSN 140, art. 25, III). Não há guia de ISS por nota. |
+| 2 - Simples Nacional - excesso de sublimite | Acima de R$ 3.600.000,00 de receita bruta acumulada no ano, o ISS, o ICMS e o IBS saem do Simples e seguem as normas gerais, como no regime normal (Resolução CGSN 140, arts. 9º e 12).                                                |
+| 3 - Regime Normal                           | Alíquota do município sobre o preço do serviço, em guia própria do município.                                                                                                                                                          |
+| 4 - MEI                                     | Valor fixo mensal no DAS, conforme o Anexo XIII da Resolução CGSN 140 (art. 101). A nota de serviço é a NFS-e de padrão nacional (art. 106-A).                                                                                         |
 
 ## Retenção no Simples Nacional
 
@@ -41,22 +41,22 @@ Resolução CGSN 140, art. 27:
 
 O ISS é representado com Sales Taxes and Charges Template, Purchase Taxes and Charges Template e Item Tax Template. Os nomes e a posição das contas no plano de contas são decisão da contabilidade. Os exemplos usam três contas:
 
-| Conta | Natureza |
-|---|---|
-| ISS sobre serviços | Dedução da receita bruta |
-| ISS a recolher | Passivo |
-| ISS retido de terceiros a recolher | Passivo |
+| Conta                              | Natureza                 |
+| ---------------------------------- | ------------------------ |
+| ISS sobre serviços                 | Dedução da receita bruta |
+| ISS a recolher                     | Passivo                  |
+| ISS retido de terceiros a recolher | Passivo                  |
 
 ### Vendas
 
 Linhas de imposto com tipo `On Net Total`. O ERPNext aceita taxa negativa em vendas: a linha diminui o total da fatura e lança a débito na conta da linha.
 
-| Situação | Linhas do Sales Taxes and Charges Template | Total da fatura |
-|---|---|---|
-| Simples Nacional, sem retenção | Nenhuma. O ISS está no DAS, apurado no PGDAS-D e lançado fora da fatura. | Preço do serviço |
-| Simples Nacional, com retenção | ISS sobre serviços, taxa negativa igual à alíquota efetiva | Valor líquido |
-| Regime normal, sem retenção | ISS a recolher, taxa igual à alíquota do município; ISS sobre serviços, a mesma taxa negativa | Preço do serviço |
-| Regime normal, com retenção | ISS sobre serviços, taxa negativa igual à alíquota do município | Valor líquido |
+| Situação                       | Linhas do Sales Taxes and Charges Template                                                    | Total da fatura  |
+| ------------------------------ | --------------------------------------------------------------------------------------------- | ---------------- |
+| Simples Nacional, sem retenção | Nenhuma. O ISS está no DAS, apurado no PGDAS-D e lançado fora da fatura.                      | Preço do serviço |
+| Simples Nacional, com retenção | ISS sobre serviços, taxa negativa igual à alíquota efetiva                                    | Valor líquido    |
+| Regime normal, sem retenção    | ISS a recolher, taxa igual à alíquota do município; ISS sobre serviços, a mesma taxa negativa | Preço do serviço |
+| Regime normal, com retenção    | ISS sobre serviços, taxa negativa igual à alíquota do município                               | Valor líquido    |
 
 Com retenção, o cliente fica devendo o valor líquido e a receita fica com o preço cheio. No regime normal sem retenção, as duas linhas se anulam no total e registram a dedução e a obrigação de recolher.
 
