@@ -1,8 +1,9 @@
 <h1 align="center">
-  <img src="docs/assets/brand/wordmark.svg" alt="ERPNext Brazil — Localização brasileira para o ERPNext" width="760">
+  <img src="docs/assets/brand/wordmark.svg" alt="ERPNext Brazil — Localização brasileira para o ERPNext" width="560">
 </h1>
 
 <p align="center">
+  <a href="https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases"><img src="https://img.shields.io/github/v/release/DEV-ASSESSORIA-TECH/erpnext-brazil?label=release&color=10B981" alt="Última release"></a>
   <a href="https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/actions/workflows/ci.yml"><img src="https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI da branch main"></a>
   <img src="https://img.shields.io/badge/ERPNext-v16-3B82F6" alt="ERPNext v16">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-10B981" alt="Licença Apache 2.0"></a>
