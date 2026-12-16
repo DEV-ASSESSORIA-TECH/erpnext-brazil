@@ -6,7 +6,6 @@ Este arquivo é a fonte única das convenções do projeto.
 
 ```bash
 bench get-app https://github.com/frappe/erpnext --branch version-16
-bench get-app https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning
 bench get-app https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
 bench --site <site> install-app erpnext_brazil
 cd apps/erpnext_brazil

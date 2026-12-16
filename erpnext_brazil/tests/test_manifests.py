@@ -1,6 +1,7 @@
 import frappe
 from frappe.tests import IntegrationTestCase
-from frappe_provisioning import engine
+
+from erpnext_brazil import provisioning
 
 FIELDS = {
 	"Company": ["br_municipal_registration", "br_crt", "br_tax_regime", "br_ibge_municipality_code"],
@@ -17,6 +18,27 @@ class TestManifests(IntegrationTestCase):
 				self.assertTrue(meta.has_field(fieldname), f"{doctype}.{fieldname}")
 
 	def test_manifests_match_the_site(self):
-		plan = engine.plan()
+		plan = provisioning.provisioner().plan()
 		self.assertEqual(plan.writes, [])
 		self.assertEqual(plan.violations, [])
+
+	def test_provisioner_reads_only_this_app(self):
+		apps = {source.app for source in provisioning.provisioner().manifests}
+		self.assertEqual(apps, {"erpnext_brazil"})
+
+	def test_hooks_apply_on_install_and_migrate(self):
+		for hook in ("after_install", "after_migrate"):
+			self.assertIn(
+				"erpnext_brazil.provisioning.apply", frappe.get_hooks(hook, app_name="erpnext_brazil")
+			)
+
+	def test_apply_restores_drift(self):
+		# `apply` commits, so the test leaves the site as the manifests declare it.
+		name = "Company-br_municipal_registration"
+		frappe.db.set_value("Custom Field", name, "label", "Changed")
+		self.assertEqual(len(provisioning.provisioner().plan().writes), 1)
+
+		provisioning.apply()
+
+		self.assertEqual(frappe.db.get_value("Custom Field", name, "label"), "Municipal Registration")
+		self.assertEqual(provisioning.provisioner().plan().writes, [])

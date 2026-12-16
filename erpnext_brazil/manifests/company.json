@@ -1,8 +1,10 @@
 {
+	"$schema": "https://raw.githubusercontent.com/DEV-ASSESSORIA-TECH/frappe-provisioning/v0.6.0/frappe_provisioning/schemas/manifest-v1.schema.json",
 	"policy": "managed",
 	"resources": [
 		{
 			"type": "custom_field",
+			"id": "company.br_municipal_registration",
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_municipal_registration",
@@ -14,6 +16,8 @@
 		},
 		{
 			"type": "custom_field",
+			"id": "company.br_crt",
+			"depends_on": ["company.br_municipal_registration"],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_crt",
@@ -26,6 +30,8 @@
 		},
 		{
 			"type": "custom_field",
+			"id": "company.br_tax_regime",
+			"depends_on": ["company.br_crt"],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_tax_regime",
@@ -38,6 +44,8 @@
 		},
 		{
 			"type": "custom_field",
+			"id": "company.br_ibge_municipality_code",
+			"depends_on": ["company.br_tax_regime"],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_ibge_municipality_code",
