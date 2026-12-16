@@ -14,12 +14,15 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/tests/`: tests.
 - `erpnext_brazil/brazil/`: the app's single Frappe module.
 - `erpnext_brazil/patches.txt`: data migrations, run on `bench migrate`.
+- `scripts/`: CI checks for the built package and the native test report; their tests are in `tests/` and need no Frappe.
+- `requirements/`: pinned tools for CI (`ci.txt`) and the server job (`server.txt`).
 - `docs/glossary.md`: Brazilian terms and identifiers.
 - `docs/custom-fields.md`: custom fields created by the manifests.
 - `docs/tax-id.md`: CPF and CNPJ validation rules.
 - `docs/iss.md`: ISS rules and how to configure them with native tax templates.
 - `docs/roadmap.md`: every feature and its status; the only place where unimplemented features appear. Never set a feature to Completo: only the maintainer confirms it.
-- `.github/workflows/ci.yml`: linters, install on a Frappe and ERPNext v16 site with embedded frappe_provisioning, server tests, then the same with the coordinating app installed.
+- `.github/workflows/ci.yml`: linters, script tests, package build, install on a pinned Frappe and ERPNext v16 site with embedded frappe_provisioning and again with the coordinating app installed, server tests.
+- `.github/workflows/release.yml`: release-please PR, tag and GitHub Release after CI passes on main. No PyPI publication.
 
 ## Rules
 
@@ -31,4 +34,5 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - **Language.** Code, file names and commits in English. Documentation in Portuguese. Comments in either.
 - **Server first.** Validations run in Python. The REST API, data import and background jobs bypass JS.
 - **Use the framework.** Use Frappe and ERPNext APIs and hooks. Do not monkey-patch them.
+- **Branch names.** When creating a working branch, follow `type/short-english-description` with one slash and a lowercase English kebab-case description. Allowed prefixes are `feat/`, `fix/`, `docs/`, `refactor/`, `perf/`, `test/`, `ci/` and `chore/`; use `fix/` for urgent fixes. Never use AI, model, assistant, IDE or agent names as prefixes: `codex/`, `claude/`, `cursor/` and similar names are explicitly prohibited, including when suggested by a tool default. See [branch names](CONTRIBUTING.md#nomes-de-branch).
 - **Documentation is current truth.** Update it in the same change as the behaviour. See the documentation rules in CONTRIBUTING.md.

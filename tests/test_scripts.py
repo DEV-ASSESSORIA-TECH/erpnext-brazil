@@ -1,0 +1,102 @@
+"""Tests for the repository scripts. They need neither Frappe nor a site: `python -m unittest discover -s tests`."""
+
+import importlib.util
+import subprocess
+import sys
+import tomllib
+from email.message import Message
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+
+from scripts import check_package
+from scripts.check_test_results import check as check_test_results
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class TestCheckTestResults(TestCase):
+	def test_missing_empty_failed_and_all_skipped_reports_fail(self):
+		with TemporaryDirectory() as directory:
+			path = Path(directory) / "results.xml"
+			with self.assertRaises(FileNotFoundError):
+				check_test_results(path)
+			for text in (
+				"<testsuites/>",
+				'<testsuite tests="1"><testcase><error>native error</error></testcase></testsuite>',
+				"<testsuite><testcase><failure/></testcase></testsuite>",
+				'<testsuite failures="1"><testcase/></testsuite>',
+				"<testsuite><testcase><skipped/></testcase></testsuite>",
+			):
+				path.write_text(text)
+				with self.subTest(text=text), self.assertRaises(ValueError):
+					check_test_results(path)
+
+	def test_concatenated_unit_and_integration_reports(self):
+		with TemporaryDirectory() as directory:
+			path = Path(directory) / "results.xml"
+			ok = '<?xml version="1.0"?><testsuites><testsuite><testcase/></testsuite></testsuites>'
+			path.write_text(ok + ok)
+			check_test_results(path)
+			path.write_text(
+				ok + '<?xml version="1.0"?><testsuite><testcase><failure/></testcase></testsuite>'
+			)
+			with self.assertRaises(ValueError):
+				check_test_results(path)
+
+
+class TestCheckPackage(TestCase):
+	def project(self):
+		return tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+
+	def metadata(self, **changes):
+		project = self.project()
+		values = {
+			"Name": "erpnext_brazil",
+			"Version": "1.2.3",
+			"License-Expression": project["license"],
+			"Requires-Dist": list(project["dependencies"]),
+			**changes,
+		}
+		metadata = Message()
+		for key, value in values.items():
+			for item in value if isinstance(value, list) else [value]:
+				metadata[key] = item
+		return metadata
+
+	def test_metadata(self):
+		project = self.project()
+		check_package.check_metadata(self.metadata(), "1.2.3", project)
+		for changes in (
+			{"Version": "1.2.4"},
+			{"License-Expression": "MIT"},
+			{"Requires-Dist": []},
+			{"Requires-Dist": ["frappe_provisioning>=0.5"]},
+		):
+			with self.subTest(changes=changes), self.assertRaises(ValueError):
+				check_package.check_metadata(self.metadata(**changes), "1.2.3", project)
+
+	def test_required_files_include_every_manifest(self):
+		required = check_package.required_files(ROOT)
+		for manifest in (ROOT / "erpnext_brazil/manifests").glob("*.json"):
+			self.assertIn(f"erpnext_brazil/manifests/{manifest.name}", required)
+		self.assertIn("erpnext_brazil/locale/pt_BR.po", required)
+
+	def test_built_distributions(self):
+		if importlib.util.find_spec("build") is None:
+			self.skipTest("build is not installed")
+		with TemporaryDirectory() as directory:
+			subprocess.run(
+				[sys.executable, "-m", "build", "--outdir", directory, str(ROOT)],
+				check=True,
+				capture_output=True,
+			)
+			check_package.check(Path(directory))
+			version = check_package.source_version((ROOT / "erpnext_brazil/__init__.py").read_text())
+			check_package.check(Path(directory), tag=f"v{version}")
+			with self.assertRaises(ValueError):
+				check_package.check(Path(directory), tag="v0.0.0-wrong")
+			for wheel in Path(directory).glob("*.whl"):
+				wheel.unlink()
+			with self.assertRaises(ValueError):
+				check_package.check(Path(directory))

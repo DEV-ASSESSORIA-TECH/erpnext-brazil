@@ -41,4 +41,8 @@ O estado muda no mesmo commit que implementa ou altera a funcionalidade.
 |---|---|---|
 | Tradução pt-BR dos textos e rótulos do app | Em revisão | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Campos aplicados pelo frappe-provisioning embutido na instalação e em todo `bench migrate`, compatível com o app coordenador | Em revisão | [custom-fields.md](custom-fields.md#aplicação) |
-| CI: linters, instalação em site v16 e testes, com e sem o frappe-provisioning instalado como app | Em revisão | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| CI: linters, testes dos scripts, pacote, instalação em site v16 com versões fixadas e testes, com e sem o frappe-provisioning instalado como app | Em revisão | [CONTRIBUTING.md](../CONTRIBUTING.md#verificações) |
+| Licença Apache 2.0, código de conduta, templates de issue e PR, relato privado de vulnerabilidades | Em revisão | [README.md](../README.md#licença) |
+| Releases com release-please: versão, changelog, tag e release no GitHub, sem PyPI | Em revisão | [CONTRIBUTING.md](../CONTRIBUTING.md#releases) |
+| Atualização automática de dependências e actions (Dependabot) | Em revisão | |
+| Site de documentação publicado | Pendente | |
