@@ -1,0 +1,2 @@
+build==1.6.1
+pre-commit==4.7.0

@@ -2,10 +2,25 @@
 
 Este arquivo é a fonte única das convenções do projeto.
 
+## Relatar um problema ou sugerir uma melhoria
+
+Use o [seletor de issues](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/issues/new/choose) para relatos de erro e sugestões. Procure antes na documentação e nas issues existentes. Dúvidas gerais podem usar uma issue em branco.
+
+Num relato de erro, inclua as versões e uma reprodução mínima. Remova credenciais, dados pessoais (CPF, CNPJ, endereços reais) e informações privadas do site dos logs e exemplos. Vulnerabilidades seguem o [SECURITY.md](SECURITY.md), nunca uma issue pública.
+
+## Enviar um pull request
+
+1. Faça um fork do repositório e crie uma branch a partir da `main` atual, seguindo os [nomes de branch](#nomes-de-branch).
+1. Faça a mudança, com testes e com a documentação, o roadmap e as traduções pt-BR atualizados.
+1. Rode as [verificações](#verificações) relevantes e registre os resultados.
+1. Abra o PR contra a `main` com um título em Conventional Commits. Preencha o template e vincule a issue relacionada, se houver.
+
+Correções pequenas podem ir direto para um PR. Para mudanças maiores de comportamento, abra antes uma issue para discutir o escopo.
+
 ## Ambiente de desenvolvimento
 
 ```bash
-bench get-app https://github.com/frappe/erpnext --branch version-16
+bench get-app --branch version-16 https://github.com/frappe/erpnext
 bench get-app https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
 bench --site <site> install-app erpnext_brazil
 cd apps/erpnext_brazil
@@ -50,7 +65,8 @@ Garantido pelo pre-commit:
 
 ## Testes
 
-- Testes de servidor estendem `frappe.tests.IntegrationTestCase`.
+- Testes que usam o banco estendem `frappe.tests.IntegrationTestCase`; lógica pura usa `frappe.tests.UnitTestCase`.
+- Os scripts do repositório (`scripts/`) têm testes em `tests/`, com `unittest` e sem Frappe.
 - Toda mudança de comportamento em Python vem com teste.
 - Para rodar:
 
@@ -61,10 +77,36 @@ bench --site <site> run-tests --app erpnext_brazil --test-category all
 
 ## Git
 
-- Os commits vão direto para a `main`.
+- Os commits do mantenedor vão direto para a `main`.
+- Contribuições externas chegam por pull request contra a `main`.
 - Mensagens seguem [Conventional Commits](https://www.conventionalcommits.org/), em inglês: `type(scope): description`.
-  - Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
-  - Escopo: a área alterada (`validators`, `manifests`, `docs`, ...). Opcional.
+  - Tipos: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `chore`, `ci`.
+  - Escopo: a área alterada (`validators`, `manifests`, `provisioning`, `docs`, ...). Opcional.
+
+### Nomes de branch
+
+Branches de trabalho usam `tipo/descricao-curta-em-ingles`: uma barra, palavras em inglês, minúsculas e separadas por hífen, descrevendo a mudança.
+
+| Prefixo | Uso | Exemplo |
+|---|---|---|
+| `feat/` | Funcionalidade | `feat/state-registration` |
+| `fix/` | Correção, inclusive urgente | `fix/cnpj-check-digit` |
+| `docs/` | Documentação | `docs/iss-examples` |
+| `refactor/` | Reestruturação de código | `refactor/tax-id-country` |
+| `perf/` | Desempenho | `perf/address-country-lookup` |
+| `test/` | Testes | `test/supplier-tax-id` |
+| `ci/` | Automação | `ci/pin-erpnext-patch` |
+| `chore/` | Manutenção | `chore/update-dependencies` |
+
+Use `fix/` para correções urgentes; não existe fluxo separado de `hotfix/`. O prefixo identifica o tipo da mudança, nunca o autor ou a ferramenta. Prefixos de IA, assistentes e IDEs, como `codex/`, `claude/` e `cursor/`, são proibidos.
+
+A convenção vale para branches de trabalho. A `main` e as branches de release geradas pelo release-please mantêm seus nomes.
+
+### Releases
+
+O release-please mantém um PR de release com a próxima versão e o changelog, a partir das mensagens de commit. Ao fazer o merge desse PR, e depois do CI passar na `main`, o workflow de release cria a tag e a release no GitHub. O app não é publicado no PyPI: a instalação usa a tag (`bench get-app --branch <tag>`).
+
+O workflow usa um GitHub App configurado em `RELEASE_APP_ID` (variável) e `RELEASE_APP_PRIVATE_KEY` (secret), para que o PR de release dispare o CI.
 
 ## Documentação
 
@@ -76,3 +118,19 @@ A documentação descreve o projeto como ele é agora.
 - A documentação muda no mesmo commit que o comportamento que ela descreve. O que deixou de ser verdade é apagado, não marcado como obsoleto.
 - Cada informação fica em um lugar só. Nos outros, um link.
 - Texto curto: listas, tabelas e exemplos no lugar de parágrafos.
+
+## Verificações
+
+Sem Frappe, na raiz do repositório:
+
+```bash
+python -m pip install -r requirements/ci.txt
+pre-commit run --all-files
+python -m unittest discover -s tests
+python -m build
+python scripts/check_package.py
+```
+
+Num site descartável com o app instalado, os testes da seção [Testes](#testes). Os testes de integração aplicam os manifestos e fazem commit; nunca rode em um site em uso.
+
+O CI roda a instalação e os testes duas vezes: com o frappe-provisioning só como dependência Python e com ele também instalado como app. Em agendamento semanal, usa a ponta das branches `version-16` do Frappe e do ERPNext no lugar das versões fixadas.

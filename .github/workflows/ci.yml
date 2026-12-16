@@ -2,115 +2,183 @@ name: CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  workflow_dispatch:
+  schedule:
+    # Weekly run against the heads of the version-16 branches instead of the pinned patches.
+    - cron: '41 7 * * 1'
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   linters:
     name: Linters
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - uses: pre-commit/action@v3.0.1
+      - run: python -m pip install -r requirements/ci.txt
+      - run: pre-commit run --all-files --show-diff-on-failure
+
+  scripts:
+    name: Repository scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements/ci.txt
+      - run: python -m unittest discover -s tests
+
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements/ci.txt
+      - run: python -m build
+      - run: python scripts/check_package.py
 
   server:
     name: Server / ${{ matrix.mode }}
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
         # embedded: frappe_provisioning only as a Python dependency.
         # app: frappe_provisioning also installed as the coordinating app, at a version in the pyproject range.
         mode: [embedded, app]
-
     services:
       redis-cache:
-        image: redis:alpine
-        ports:
-          - 13000:6379
+        image: redis:7.4-alpine
+        ports: ['13000:6379']
       redis-queue:
-        image: redis:alpine
-        ports:
-          - 11000:6379
+        image: redis:7.4-alpine
+        ports: ['11000:6379']
       mariadb:
         image: mariadb:11.8
         env:
           MYSQL_ROOT_PASSWORD: root
-        ports:
-          - 3306:3306
-        options: --health-cmd="mariadb-admin ping" --health-interval=5s --health-timeout=2s --health-retries=3
-
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mariadb-admin ping"
+          --health-interval=5s --health-timeout=2s --health-retries=12
     env:
       CI: 'Yes'
       TYPE: server
+      MODE: ${{ matrix.mode }}
+      FRAPPE_REF: ${{ github.event_name == 'schedule' && 'version-16' || 'v16.66.0' }}
+      ERPNEXT_REF: ${{ github.event_name == 'schedule' && 'version-16' || 'v16.63.0' }}
       PROVISIONING_APP_REF: v0.6.0
-
     steps:
-      - uses: actions/checkout@v6
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-
-      - name: Setup Node
-        uses: actions/setup-node@v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
-
-      - name: Install MariaDB Client
+          node-version: '24'
+      - name: Install system tools
         run: |
-          sudo apt update
-          sudo apt-get install mariadb-client
-
-      - name: Setup bench
+          sudo apt-get update
+          sudo apt-get install -y mariadb-client libmariadb-dev pkg-config cron
+          npm install --global yarn@1.22.22
+          python -m pip install -r requirements/server.txt
+      - name: Configure disposable database client
         run: |
-          pip install frappe-bench
-          bench init --skip-redis-config-generation --skip-assets --frappe-branch version-16 --python "$(which python)" ~/frappe-bench
-
-      - name: Install apps
+          cat > "$HOME/.my.cnf" <<'EOF'
+          [client]
+          skip-ssl
+          EOF
+      - name: Initialize disposable bench
+        run: |
+          bench init --skip-redis-config-generation --skip-assets --frappe-branch "$FRAPPE_REF" --python "$(which python)" ~/frappe-bench
+          git -C ~/frappe-bench/apps/frappe rev-parse HEAD
+      - name: Install apps on a disposable site
         working-directory: /home/runner/frappe-bench
         run: |
-          bench get-app --skip-assets https://github.com/frappe/erpnext --branch version-16
-          if [ "${{ matrix.mode }}" = app ]; then
+          bench get-app --skip-assets --branch "$ERPNEXT_REF" https://github.com/frappe/erpnext
+          if [ "$MODE" = app ]; then
             bench get-app --skip-assets --branch "$PROVISIONING_APP_REF" https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning
           fi
           bench get-app --skip-assets erpnext_brazil "$GITHUB_WORKSPACE"
           bench setup requirements --dev
+          env/bin/pip check
           bench new-site --db-root-password root --admin-password admin test_site
-          if [ "${{ matrix.mode }}" = app ]; then
+          bench --site test_site install-app erpnext
+          if [ "$MODE" = app ]; then
             bench --site test_site install-app frappe_provisioning
           fi
           bench --site test_site install-app erpnext_brazil
           bench --site test_site migrate
-
       - name: Check the provisioning mode
         working-directory: /home/runner/frappe-bench
         run: |
           installed=$(bench --site test_site list-apps)
           echo "$installed"
-          if [ "${{ matrix.mode }}" = embedded ]; then
+          if [ "$MODE" = embedded ]; then
             ! grep -q frappe_provisioning <<< "$installed"
           else
             grep -q frappe_provisioning <<< "$installed"
-            # The coordinating app sees this app's manifests and finds the site converged.
-            bench --site test_site provisioning plan --format json > plan.json
-            python -c "import json, sys; s = json.load(open('plan.json'))['summary']; print(s); sys.exit(s['create'] + s['update'] + s['violation'])"
+            # The coordinating app reads this app's manifests and finds the site converged.
+            bench --site test_site provisioning plan --format json > "$RUNNER_TEMP/plan.json"
+            python -c "import json, sys; s = json.load(open(sys.argv[1]))['summary']; print(s); sys.exit(s['create'] + s['update'] + s['violation'])" "$RUNNER_TEMP/plan.json"
           fi
-
       - name: Run tests
         working-directory: /home/runner/frappe-bench
         run: |
           bench --site test_site set-config allow_tests true
-          bench --site test_site run-tests --app erpnext_brazil --test-category all
+          bench --site test_site run-tests --app erpnext_brazil --test-category all --junit-xml-output "$PWD/logs/erpnext-brazil-tests.xml"
+          python "$GITHUB_WORKSPACE/scripts/check_test_results.py" "$PWD/logs/erpnext-brazil-tests.xml"
+      - name: Preserve failure logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: server-logs-${{ matrix.mode }}
+          overwrite: true
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            /home/runner/frappe-bench/logs/
+            /home/runner/frappe-bench/sites/test_site/logs/
+
+  required:
+    name: Required checks
+    if: always()
+    needs: [linters, scripts, package, server]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'EOF'
+          import json, os, sys
+          results = {job: value["result"] for job, value in json.loads(os.environ["RESULTS"]).items()}
+          print(results)
+          sys.exit(any(result != "success" for result in results.values()))
+          EOF
