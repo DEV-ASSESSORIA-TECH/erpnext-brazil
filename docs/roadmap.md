@@ -41,4 +41,4 @@ O estado muda no mesmo commit que implementa ou altera a funcionalidade.
 |---|---|---|
 | Tradução pt-BR dos textos e rótulos do app | Em revisão | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Campos aplicados pelo frappe-provisioning embutido na instalação e em todo `bench migrate`, compatível com o app coordenador | Em revisão | [custom-fields.md](custom-fields.md#aplicação) |
-| CI: linters, instalação em site v16 e testes | Em revisão | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| CI: linters, instalação em site v16 e testes, com e sem o frappe-provisioning instalado como app | Em revisão | [CONTRIBUTING.md](../CONTRIBUTING.md) |
