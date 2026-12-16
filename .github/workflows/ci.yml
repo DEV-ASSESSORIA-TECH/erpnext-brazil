@@ -135,15 +135,16 @@ jobs:
         # embedded: frappe_provisioning only as a Python dependency.
         # app: frappe_provisioning also installed as the coordinating app, at a version in the pyproject range.
         mode: [embedded, app]
+    # Official Docker images through the AWS Public ECR mirror: Docker Hub limits anonymous pulls from runners.
     services:
       redis-cache:
-        image: redis:7.4-alpine
+        image: public.ecr.aws/docker/library/redis:7.4-alpine
         ports: ['13000:6379']
       redis-queue:
-        image: redis:7.4-alpine
+        image: public.ecr.aws/docker/library/redis:7.4-alpine
         ports: ['11000:6379']
       mariadb:
-        image: mariadb:11.8
+        image: public.ecr.aws/docker/library/mariadb:11.8
         env:
           MYSQL_ROOT_PASSWORD: root
         ports: ['3306:3306']
