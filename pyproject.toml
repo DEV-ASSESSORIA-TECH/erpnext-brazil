@@ -3,10 +3,12 @@ name = "erpnext_brazil"
 authors = [
     { name = "ASSESSORIA TECNOLOGIA E GESTÃO", email = "contato@assessoriatech.com" }
 ]
+maintainers = [{ name = "Guilherme Garcia" }]
+keywords = ["frappe", "erpnext", "brazil", "localization", "cpf", "cnpj"]
 description = "Brazilian localization for ERPNext"
 requires-python = ">=3.14"
 readme = "README.md"
-license = "LicenseRef-Proprietary"
+license = "Apache-2.0"
 dynamic = ["version"]
 dependencies = [
     # "frappe~=16.0.0" # Installed and managed by bench.
@@ -64,6 +66,11 @@ indent-style = "tab"
 docstring-code-format = true
 
 [project.urls]
-Homepage = "https://assessoriatech.com"
+Homepage = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil"
+Documentation = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/tree/main/docs"
+Changelog = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases"
 Repository = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil"
 "Bug Reports" = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/issues"
+
+[tool.flit.sdist]
+include = ["LICENSE"]

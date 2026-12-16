@@ -4,14 +4,16 @@
 
 Apenas o último commit da `main` recebe correções de segurança.
 
-## Como reportar uma vulnerabilidade
+## Como relatar uma vulnerabilidade
 
-Não abra uma issue.
+Não abra uma issue pública.
 
-Envie o relato para **contato@assessoriatech.com**, com:
+Relate a vulnerabilidade de forma privada pelo GitHub: abra a aba **Security** do repositório e selecione **Report a vulnerability**.
+
+Inclua:
 
 - versão ou commit afetado
 - passos para reproduzir
 - impacto
 
-O relato é tratado de forma confidencial até a correção estar disponível.
+O relato é confirmado e tratado de forma privada até a correção estar disponível.

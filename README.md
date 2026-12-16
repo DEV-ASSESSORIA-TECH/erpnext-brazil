@@ -1,5 +1,12 @@
 # ERPNext Brazil
 
+<p>
+  <a href="https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases"><img src="https://img.shields.io/github/v/release/DEV-ASSESSORIA-TECH/erpnext-brazil" alt="Release"></a>
+  <a href="https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/actions/workflows/ci.yml"><img src="https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/ERPNext-v16-3B82F6" alt="ERPNext v16">
+  <a href="https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-10B981" alt="Licença Apache 2.0"></a>
+</p>
+
 Localização brasileira para o ERPNext: cadastros, validações e parâmetros que fazem o ERPNext entender o contexto brasileiro.
 
 O app não emite documentos fiscais. Funciona igual com qualquer provedor fiscal, ou sem nenhum.
@@ -35,13 +42,16 @@ O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioni
 ## Instalação
 
 ```bash
-bench get-app https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
+bench get-app --branch <tag> https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
 bench --site <site> install-app erpnext_brazil
 ```
 
+Use a tag de uma [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) (`v0.1.0`, ...). A `main` contém as mudanças ainda não lançadas. As notas de cada versão estão na própria release.
+
 ## Documentação
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): ambiente de desenvolvimento e convenções
+- [CONTRIBUTING.md](CONTRIBUTING.md): como contribuir, ambiente de desenvolvimento e convenções
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): código de conduta
 - [docs/glossary.md](docs/glossary.md): termos e identificadores
 - [docs/custom-fields.md](docs/custom-fields.md): campos criados e como aplicá-los
 - [docs/tax-id.md](docs/tax-id.md): validação de CPF e CNPJ
@@ -51,4 +61,4 @@ bench --site <site> install-app erpnext_brazil
 
 ## Licença
 
-Software proprietário. Todos os direitos reservados a ASSESSORIA TECNOLOGIA E GESTÃO.
+[Apache 2.0](LICENSE). Copyright ASSESSORIA TECNOLOGIA E GESTÃO.
