@@ -14,7 +14,7 @@ bench --site <site> install-app erpnext_brazil
 A saída termina com o plano aplicado:
 
 ```text
-Plan: 10 to create, 0 to update, 0 unchanged, 0 violations.
+Plan: 17 to create, 0 to update, 0 unchanged, 0 violations.
 ```
 
 ## 2. Cadastre a empresa
@@ -26,17 +26,16 @@ Abra a Company e defina **Country** como `Brazil`. Os campos do app aparecem ap�
 | Tax ID                   | `11222333000181`       |
 | Inscrição Municipal      | `1234567`              |
 | CRT                      | `1 - Simples Nacional` |
-| Regime Tributário        | `Simples Nacional`     |
 | Código IBGE do Município | `3550308`              |
 
-Ao salvar, o CNPJ é gravado formatado: `11.222.333/0001-81`. Um CNPJ com dígito verificador errado impede o salvamento com a mensagem "`<valor>` não é um CPF ou CNPJ válido". As regras estão em [CPF e CNPJ](tax-id.md).
+Ao salvar, o CNPJ é gravado formatado (`11.222.333/0001-81`) e o **Regime Tributário** é preenchido com `Simples Nacional`, conforme o CRT; veja [regime tributário](tax-regime.md). Um CNPJ com dígito verificador errado impede o salvamento com a mensagem "`<valor>` não é um CPF ou CNPJ válido". As regras estão em [CPF e CNPJ](tax-id.md).
 
 ## 3. Cadastre um cliente
 
 1. Crie o Customer `Cliente Teste` e salve.
-1. Na aba **Address & Contact**, crie um Address com **Country** `Brazil`. Os campos **Número**, **Bairro** e **Código IBGE do Município** aparecem no endereço.
+1. Na aba **Address & Contact**, crie um Address com **Country** `Brazil`, **State** `sp` e **Postal Code** `01310100`. Os campos **Número**, **Bairro** e **Código IBGE do Município** aparecem no endereço. Ao salvar, a UF é gravada como `SP` e o CEP como `01310-100`; veja [endereços](address.md).
 1. De volta ao Customer, selecione esse endereço em **Customer Primary Address**.
-1. Na aba **Tax**, preencha **Tax ID** com `52998224725` e salve.
+1. Na aba **Tax**, preencha **Tax ID** com `52998224725`. **Inscrição Municipal** e **E-mail para Documentos Fiscais** ficam logo abaixo. Salve.
 
 O CPF é gravado como `529.982.247-25`. O Customer é validado pelo país do endereço principal: com um endereço principal fora do Brasil, ou sem endereço principal, o `tax_id` não é validado. Um Customer criado pelo cadastro rápido com endereço já tem endereço principal.
 
@@ -58,7 +57,7 @@ bench --site <site> execute erpnext_brazil.provisioning.plan
 ```
 
 ```text
-Plan: 0 to create, 0 to update, 10 unchanged, 0 violations.
+Plan: 0 to create, 0 to update, 17 unchanged, 0 violations.
 ```
 
 Um site igual aos manifestos não tem nada a criar nem atualizar. Atualizações do app aplicam os campos no `bench migrate`; veja [provisionamento](provisioning.md).

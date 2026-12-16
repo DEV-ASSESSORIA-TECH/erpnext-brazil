@@ -1,23 +1,33 @@
 # Campos customizados
 
-Campos criados pelos manifestos em `erpnext_brazil/manifests/`. A instalação e todo `bench migrate` os aplicam com a política `managed`; veja [provisionamento](provisioning.md).
+Campos criados pelos manifestos em `erpnext_brazil/manifests/`. Os manifestos também criam o [modelo de endereço](address.md#modelo-de-endereco) `Brazil`. A instalação e todo `bench migrate` os aplicam com a política `managed`; veja [provisionamento](provisioning.md).
 
-| DocType | Campo                       | Tipo          | Rótulo                         | Posição                          |
-| ------- | --------------------------- | ------------- | ------------------------------ | -------------------------------- |
-| Company | `br_municipal_registration` | Data          | Inscrição Municipal            | após `tax_id`                    |
-| Company | `br_crt`                    | Select        | CRT                            | após `br_municipal_registration` |
-| Company | `br_tax_regime`             | Select        | Regime Tributário              | após `br_crt`                    |
-| Company | `br_ibge_municipality_code` | Data (7)      | Código IBGE do Município       | após `br_tax_regime`             |
-| Address | `br_address_number`         | Data          | Número                         | após `address_line1`             |
-| Address | `br_neighborhood`           | Data          | Bairro                         | após `br_address_number`         |
-| Address | `br_ibge_municipality_code` | Data (7)      | Código IBGE do Município       | após `city`                      |
-| Item    | `br_section`                | Section Break | Brasil                         | aba Tax, após `taxes`            |
-| Item    | `br_service_code`           | Data          | Código de Serviço (LC 116)     | após `br_section`                |
-| Item    | `br_municipal_tax_code`     | Data          | Código de Tributação Municipal | após `br_service_code`           |
+| DocType  | Campo                        | Tipo          | Rótulo                         | Posição                          |
+| -------- | ---------------------------- | ------------- | ------------------------------ | -------------------------------- |
+| Company  | `br_municipal_registration`  | Data          | Inscrição Municipal            | após `tax_id`                    |
+| Company  | `br_crt`                     | Select        | CRT                            | após `br_municipal_registration` |
+| Company  | `br_tax_regime`              | Select        | Regime Tributário              | após `br_crt`                    |
+| Company  | `br_ibge_municipality_code`  | Data (7)      | Código IBGE do Município       | após `br_tax_regime`             |
+| Company  | `br_special_tax_regime`      | Select        | Regime Especial de Tributação  | após `br_ibge_municipality_code` |
+| Address  | `br_address_number`          | Data          | Número                         | após `address_line1`             |
+| Address  | `br_neighborhood`            | Data          | Bairro                         | após `br_address_number`         |
+| Address  | `br_ibge_municipality_code`  | Data (7)      | Código IBGE do Município       | após `city`                      |
+| Item     | `br_section`                 | Section Break | Brasil                         | aba Tax, após `taxes`            |
+| Item     | `br_service_code`            | Data          | Código de Serviço (LC 116)     | após `br_section`                |
+| Item     | `br_municipal_tax_code`      | Data          | Código de Tributação Municipal | após `br_service_code`           |
+| Customer | `br_municipal_registration`  | Data          | Inscrição Municipal            | após `tax_id`                    |
+| Customer | `br_fiscal_email`            | Data (Email)  | E-mail para Documentos Fiscais | após `br_municipal_registration` |
+| Supplier | `br_municipal_registration`  | Data          | Inscrição Municipal            | após `tax_id`                    |
+| Supplier | `br_fiscal_email`            | Data (Email)  | E-mail para Documentos Fiscais | após `br_municipal_registration` |
+| Supplier | `br_simples_nacional_option` | Select        | Opção pelo Simples Nacional    | após `br_fiscal_email`           |
 
-- Em Company e Address, os campos aparecem só quando o país é Brazil.
+- Em Company, Address e Supplier, os campos aparecem só quando o país é Brazil. O Customer não tem país próprio: seus campos aparecem sempre.
 - Opções de CRT: 1 - Simples Nacional; 2 - Simples Nacional - excesso de sublimite de receita bruta; 3 - Regime Normal; 4 - Simples Nacional - Microempreendedor Individual (MEI).
-- Opções de regime tributário: Simples Nacional, Lucro Presumido, Lucro Real.
+- Opções de regime tributário: Simples Nacional, Lucro Presumido, Lucro Real. O regime é preenchido pelo CRT nos casos do Simples Nacional e obrigatório com o CRT 3; veja [regime tributário](tax-regime.md).
+- Opções de regime especial de tributação: Cooperativa, Estimativa, Microempresa Municipal, Notário ou Registrador, Profissional Autônomo, Sociedade de Profissionais.
+- Opções de opção pelo Simples Nacional: Não optante, ME/EPP, MEI.
+- O e-mail para documentos fiscais é validado como endereço de e-mail.
+- UF, CEP e código IBGE do endereço são validados; veja [endereços](address.md). A data de início de atividade usa o campo nativo `date_of_establishment` da Company.
 - CPF, CNPJ e CEP usam os campos nativos `tax_id` e `pincode`.
 
 ## Alterações pela interface

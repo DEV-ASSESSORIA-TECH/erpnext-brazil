@@ -4,9 +4,17 @@ from frappe.tests import IntegrationTestCase
 from erpnext_brazil import provisioning
 
 FIELDS = {
-	"Company": ["br_municipal_registration", "br_crt", "br_tax_regime", "br_ibge_municipality_code"],
+	"Company": [
+		"br_municipal_registration",
+		"br_crt",
+		"br_tax_regime",
+		"br_ibge_municipality_code",
+		"br_special_tax_regime",
+	],
 	"Address": ["br_address_number", "br_neighborhood", "br_ibge_municipality_code"],
 	"Item": ["br_section", "br_service_code", "br_municipal_tax_code"],
+	"Customer": ["br_municipal_registration", "br_fiscal_email"],
+	"Supplier": ["br_municipal_registration", "br_fiscal_email", "br_simples_nacional_option"],
 }
 
 
@@ -16,6 +24,10 @@ class TestManifests(IntegrationTestCase):
 			meta = frappe.get_meta(doctype)
 			for fieldname in fieldnames:
 				self.assertTrue(meta.has_field(fieldname), f"{doctype}.{fieldname}")
+
+	def test_brazilian_address_template_exists(self):
+		template = frappe.db.get_value("Address Template", "Brazil", "template")
+		self.assertIn("br_neighborhood", template)
 
 	def test_manifests_match_the_site(self):
 		plan = provisioning.provisioner().plan()
