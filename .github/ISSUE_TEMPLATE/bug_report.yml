@@ -1,0 +1,54 @@
+name: Relato de erro
+description: Relate um problema reproduzível no app, na documentação ou nas ferramentas.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Procure antes na [documentação](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/tree/main/docs) e nas issues existentes.
+        Remova credenciais, dados pessoais (CPF, CNPJ, endereços reais) e informações privadas do site dos exemplos e logs.
+        Relate vulnerabilidades pelo [relato privado de segurança](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/security/advisories/new), não por uma issue pública.
+  - type: input
+    id: versions
+    attributes:
+      label: Versões
+      description: Versões ou commits do ERPNext Brazil, do ERPNext, do Frappe e do frappe-provisioning.
+      placeholder: 'ERPNext Brazil: ...; ERPNext: ...; Frappe: ...; frappe-provisioning: ...'
+    validations:
+      required: true
+  - type: dropdown
+    id: provisioning_mode
+    attributes:
+      label: Modo do frappe-provisioning
+      options:
+        - Só como dependência Python (embutido)
+        - Também instalado como app
+        - Não sei
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para reproduzir
+      description: A menor reprodução possível, com o DocType, os valores usados e o comando ou a tela. Reproduza mudanças de schema só em um site descartável.
+    validations:
+      required: true
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: Comportamento atual
+      description: O que aconteceu, com a mensagem de erro, se houver.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Comportamento esperado
+      description: O que deveria acontecer com a mesma entrada. Cite a norma ou a regra fiscal, se for o caso.
+    validations:
+      required: true
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Logs e contexto adicional
+      description: Logs sem dados sensíveis, capturas de tela ou detalhes do ambiente, como Python e MariaDB.

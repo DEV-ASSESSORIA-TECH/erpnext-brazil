@@ -1,0 +1,28 @@
+name: Sugestão de funcionalidade
+description: Proponha uma melhoria na localização brasileira do ERPNext.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Confira antes o [roadmap](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/docs/roadmap.md), o [escopo](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil#escopo) e as issues existentes.
+        Emissão de documentos fiscais e regras específicas de um cliente estão fora do escopo deste app.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema ou caso de uso
+      description: O que é difícil ou impossível com o comportamento atual e quem se beneficia.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_behavior
+    attributes:
+      label: Comportamento proposto
+      description: O resultado desejado. Cite a legislação ou a norma técnica que se aplica, se houver.
+    validations:
+      required: true
+  - type: textarea
+    id: native_alternatives
+    attributes:
+      label: Recursos nativos avaliados
+      description: Campos, DocTypes ou funcionalidades do Frappe e do ERPNext que você já avaliou para isso.
