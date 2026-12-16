@@ -100,3 +100,47 @@ class TestCheckPackage(TestCase):
 				wheel.unlink()
 			with self.assertRaises(ValueError):
 				check_package.check(Path(directory))
+
+
+class TestCheckSite(TestCase):
+	def serve(self, files):
+		import functools
+		import threading
+		from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+		directory = Path(self.enterContext(TemporaryDirectory()))
+		for name, content in files.items():
+			(directory / name).parent.mkdir(parents=True, exist_ok=True)
+			(directory / name).write_text(content)
+
+		class Quiet(SimpleHTTPRequestHandler):
+			def log_message(self, *args):
+				pass
+
+		server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=directory))
+		threading.Thread(target=server.serve_forever, daemon=True).start()
+		self.addCleanup(server.server_close)
+		self.addCleanup(server.shutdown)
+		return f"http://127.0.0.1:{server.server_port}/"
+
+	def test_pages_and_assets_are_followed(self):
+		from scripts.check_site import check_site
+
+		base = self.serve(
+			{
+				"index.html": '<a href="guide/">Guia</a><link href="style.css"><a href="https://example.invalid/">x</a>',
+				"guide/index.html": '<img src="../logo.svg">',
+				"style.css": "body { background: url('logo.svg'); }",
+				"logo.svg": "<svg/>",
+			}
+		)
+		check_site(base)
+
+	def test_missing_page_fails(self):
+		import urllib.error
+
+		from scripts.check_site import check_site
+
+		base = self.serve({"index.html": '<a href="missing/">Missing</a>'})
+		with self.assertRaises(urllib.error.HTTPError):
+			check_site(base)

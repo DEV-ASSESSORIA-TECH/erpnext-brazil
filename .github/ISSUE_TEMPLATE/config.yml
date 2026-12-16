@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: Documentação
-    url: https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/tree/main/docs
+    url: https://dev-assessoria-tech.github.io/erpnext-brazil/
     about: Leia a documentação antes de abrir uma dúvida ou relato.
   - name: Relatar uma vulnerabilidade de forma privada
     url: https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/security/advisories/new

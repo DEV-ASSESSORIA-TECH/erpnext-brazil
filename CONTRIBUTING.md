@@ -12,7 +12,7 @@ Num relato de erro, inclua as versões e uma reprodução mínima. Remova creden
 
 1. Faça um fork do repositório e crie uma branch a partir da `main` atual, seguindo os [nomes de branch](#nomes-de-branch).
 1. Faça a mudança, com testes e com a documentação, o roadmap e as traduções pt-BR atualizados.
-1. Rode as [verificações](#verificações) relevantes e registre os resultados.
+1. Rode as [verificações](#verifica%C3%A7%C3%B5es) relevantes e registre os resultados.
 1. Abra o PR contra a `main` com um título em Conventional Commits. Preencha o template e vincule a issue relacionada, se houver.
 
 Correções pequenas podem ir direto para um PR. Para mudanças maiores de comportamento, abra antes uma issue para discutir o escopo.
@@ -29,7 +29,7 @@ pre-commit install
 
 ## Escopo
 
-- Localização brasileira do ERPNext, independente de emissão fiscal. O que pertence e o que não pertence ao app está no [README.md](README.md#escopo).
+- Localização brasileira do ERPNext, independente de emissão fiscal. O que pertence e o que não pertence ao app está no [escopo](https://dev-assessoria-tech.github.io/erpnext-brazil/#escopo).
 - Antes de criar algo, procure no Frappe e no ERPNext. Use e estenda o nativo; não reimplemente.
 - Antes de criar um campo, procure um campo nativo equivalente (`tax_id`, `pincode`, ...).
 - Campos customizados são declarados em `erpnext_brazil/manifests/` e aplicados pelo frappe-provisioning. Nunca por fixtures, patches ou `create_custom_fields`.
@@ -37,12 +37,12 @@ pre-commit install
 
 ## Idioma
 
-| O quê | Idioma |
-|---|---|
-| Código, docstrings, nomes de arquivos e diretórios, commits, `AGENTS.md` | Inglês |
-| Comentários | Português ou inglês |
-| Documentação (`README.md`, `CONTRIBUTING.md`, `docs/`) | Português |
-| Textos de interface | Inglês dentro de `_()`, com tradução pt-BR em `locale/` |
+| O quê                                                                    | Idioma                                                  |
+| ------------------------------------------------------------------------ | ------------------------------------------------------- |
+| Código, docstrings, nomes de arquivos e diretórios, commits, `AGENTS.md` | Inglês                                                  |
+| Comentários                                                              | Português ou inglês                                     |
+| Documentação (`README.md`, `CONTRIBUTING.md`, `docs/`)                   | Português                                               |
+| Textos de interface                                                      | Inglês dentro de `_()`, com tradução pt-BR em `locale/` |
 
 Termos brasileiros sem equivalente claro em inglês mantêm a forma original em minúsculas (`cnpj`, `crt`, `iss`). Todo termo brasileiro usado no código está em [docs/glossary.md](docs/glossary.md).
 
@@ -87,16 +87,16 @@ bench --site <site> run-tests --app erpnext_brazil --test-category all
 
 Branches de trabalho usam `tipo/descricao-curta-em-ingles`: uma barra, palavras em inglês, minúsculas e separadas por hífen, descrevendo a mudança.
 
-| Prefixo | Uso | Exemplo |
-|---|---|---|
-| `feat/` | Funcionalidade | `feat/state-registration` |
-| `fix/` | Correção, inclusive urgente | `fix/cnpj-check-digit` |
-| `docs/` | Documentação | `docs/iss-examples` |
-| `refactor/` | Reestruturação de código | `refactor/tax-id-country` |
-| `perf/` | Desempenho | `perf/address-country-lookup` |
-| `test/` | Testes | `test/supplier-tax-id` |
-| `ci/` | Automação | `ci/pin-erpnext-patch` |
-| `chore/` | Manutenção | `chore/update-dependencies` |
+| Prefixo     | Uso                         | Exemplo                       |
+| ----------- | --------------------------- | ----------------------------- |
+| `feat/`     | Funcionalidade              | `feat/state-registration`     |
+| `fix/`      | Correção, inclusive urgente | `fix/cnpj-check-digit`        |
+| `docs/`     | Documentação                | `docs/iss-examples`           |
+| `refactor/` | Reestruturação de código    | `refactor/tax-id-country`     |
+| `perf/`     | Desempenho                  | `perf/address-country-lookup` |
+| `test/`     | Testes                      | `test/supplier-tax-id`        |
+| `ci/`       | Automação                   | `ci/pin-erpnext-patch`        |
+| `chore/`    | Manutenção                  | `chore/update-dependencies`   |
 
 Use `fix/` para correções urgentes; não existe fluxo separado de `hotfix/`. O prefixo identifica o tipo da mudança, nunca o autor ou a ferramenta. Prefixos de IA, assistentes e IDEs, como `codex/`, `claude/` e `cursor/`, são proibidos.
 
@@ -118,6 +118,10 @@ A documentação descreve o projeto como ele é agora.
 - A documentação muda no mesmo commit que o comportamento que ela descreve. O que deixou de ser verdade é apagado, não marcado como obsoleto.
 - Cada informação fica em um lugar só. Nos outros, um link.
 - Texto curto: listas, tabelas e exemplos no lugar de parágrafos.
+- As páginas ficam em `docs/` e formam o [site de documentação](https://dev-assessoria-tech.github.io/erpnext-brazil/). Página nova entra no `nav` do `zensical.toml`.
+- Links entre páginas de `docs/` usam caminhos relativos e âncoras sem acento, como o site gera (`troubleshooting.md#rotulos-e-mensagens-em-ingles`). Links para fora de `docs/` usam a URL completa do GitHub.
+- Os arquivos da raiz (`README.md`, `CONTRIBUTING.md`, ...) são lidos no GitHub: âncoras com acento, como o GitHub gera (`#verificações`), e links para o site no lugar de `docs/`.
+- O Markdown é formatado com `mdformat`; o CI recusa arquivos fora do formato.
 
 ## Verificações
 
@@ -130,6 +134,19 @@ python -m unittest discover -s tests
 python -m build
 python scripts/check_package.py
 ```
+
+Documentação:
+
+```bash
+python -m pip install -r requirements/docs.txt
+python -m mdformat $(git ls-files --cached --others --exclude-standard '*.md' ':!CHANGELOG.md')
+python -m unittest discover -s tests/docs
+python -m scripts.check_docs
+zensical build --clean --strict
+zensical serve
+```
+
+O `mdformat` reformata os arquivos; `check_docs` confere formatação, links e âncoras locais; o build estrito recusa links e âncoras inválidos no site; `zensical serve` mostra o site em `http://localhost:8000`.
 
 Num site descartável com o app instalado, os testes da seção [Testes](#testes). Os testes de integração aplicam os manifestos e fazem commit; nunca rode em um site em uso.
 

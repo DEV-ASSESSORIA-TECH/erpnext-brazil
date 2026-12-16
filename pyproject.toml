@@ -66,8 +66,8 @@ indent-style = "tab"
 docstring-code-format = true
 
 [project.urls]
-Homepage = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil"
-Documentation = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/tree/main/docs"
+Homepage = "https://dev-assessoria-tech.github.io/erpnext-brazil/"
+Documentation = "https://dev-assessoria-tech.github.io/erpnext-brazil/"
 Changelog = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases"
 Repository = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil"
 "Bug Reports" = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/issues"

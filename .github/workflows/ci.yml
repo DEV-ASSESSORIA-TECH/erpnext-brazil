@@ -60,6 +60,71 @@ jobs:
       - run: python -m build
       - run: python scripts/check_package.py
 
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements/docs.txt
+      - run: python -m unittest discover -s tests/docs
+      - run: python -m scripts.check_docs
+      - run: zensical build --clean --strict
+      - name: Upload the site for publication
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: site
+
+  publish_docs:
+    name: Publish documentation
+    # Independent of the server tests: documentation reaches the site as soon as it is valid.
+    needs: docs
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.PAGES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Skip superseded documentation
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::main moved to $head; its own run publishes newer documentation"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.current.outputs.publish == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        if: steps.current.outputs.publish == 'true'
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        if: steps.current.outputs.publish == 'true'
+        id: deploy
+      - name: Verify published pages and assets
+        if: steps.current.outputs.publish == 'true'
+        env:
+          SITE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: python3 scripts/check_site.py "$SITE_URL" --retry 6
+
   server:
     name: Server / ${{ matrix.mode }}
     runs-on: ubuntu-latest
@@ -169,7 +234,7 @@ jobs:
   required:
     name: Required checks
     if: always()
-    needs: [linters, scripts, package, server]
+    needs: [linters, scripts, package, docs, server]
     runs-on: ubuntu-latest
     steps:
       - name: Require every job to succeed
