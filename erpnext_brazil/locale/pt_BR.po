@@ -6,7 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#. Label of a custom field in Company
+#. Label of a custom field in Company, Customer and Supplier
 msgid "Municipal Registration"
 msgstr "Inscrição Municipal"
 
@@ -49,3 +49,51 @@ msgstr "{0} não é um CPF ou CNPJ válido"
 #: erpnext_brazil/validators/tax_id.py
 msgid "Invalid Tax ID"
 msgstr "CPF ou CNPJ inválido"
+
+#. Label of a custom field in Company
+msgid "Special Tax Regime"
+msgstr "Regime Especial de Tributação"
+
+#. Label of a custom field in Customer and Supplier
+msgid "Fiscal Documents Email"
+msgstr "E-mail para Documentos Fiscais"
+
+#. Label of a custom field in Supplier
+msgid "Simples Nacional Option"
+msgstr "Opção pelo Simples Nacional"
+
+#: erpnext_brazil/validators/company.py
+msgid "With CRT {0}, the tax regime must be Lucro Presumido or Lucro Real"
+msgstr "Com o CRT {0}, o regime tributário deve ser Lucro Presumido ou Lucro Real"
+
+#: erpnext_brazil/validators/company.py
+msgid "Invalid Tax Regime"
+msgstr "Regime tributário inválido"
+
+#: erpnext_brazil/validators/address.py
+msgid "{0} is not a valid IBGE municipality code"
+msgstr "{0} não é um código IBGE de município válido"
+
+#: erpnext_brazil/validators/address.py
+msgid "IBGE municipality code {0} belongs to {1}, not to {2}"
+msgstr "O código IBGE de município {0} pertence a {1}, não a {2}"
+
+#: erpnext_brazil/validators/address.py
+msgid "Invalid IBGE Municipality Code"
+msgstr "Código IBGE de município inválido"
+
+#: erpnext_brazil/validators/address.py
+msgid "{0} is not a Brazilian state"
+msgstr "{0} não é uma UF brasileira"
+
+#: erpnext_brazil/validators/address.py
+msgid "Invalid State"
+msgstr "UF inválida"
+
+#: erpnext_brazil/validators/address.py
+msgid "{0} is not a valid CEP: it must have 8 digits"
+msgstr "{0} não é um CEP válido: o CEP tem 8 dígitos"
+
+#: erpnext_brazil/validators/address.py
+msgid "Invalid CEP"
+msgstr "CEP inválido"

@@ -39,7 +39,9 @@
 				"label": "Tax Regime",
 				"options": "\nSimples Nacional\nLucro Presumido\nLucro Real",
 				"insert_after": "br_crt",
-				"depends_on": "eval:doc.country == 'Brazil'"
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"read_only_depends_on": "eval:doc.br_crt && !doc.br_crt.startsWith('3')",
+				"mandatory_depends_on": "eval:doc.country == 'Brazil' && doc.br_crt && doc.br_crt.startsWith('3')"
 			}
 		},
 		{
@@ -53,6 +55,20 @@
 				"label": "IBGE Municipality Code",
 				"length": 7,
 				"insert_after": "br_tax_regime",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_special_tax_regime",
+			"depends_on": ["company.br_ibge_municipality_code"],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_special_tax_regime",
+				"fieldtype": "Select",
+				"label": "Special Tax Regime",
+				"options": "\nCooperativa\nEstimativa\nMicroempresa Municipal\nNotário ou Registrador\nProfissional Autônomo\nSociedade de Profissionais",
+				"insert_after": "br_ibge_municipality_code",
 				"depends_on": "eval:doc.country == 'Brazil'"
 			}
 		}

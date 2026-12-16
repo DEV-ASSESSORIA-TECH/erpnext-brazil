@@ -1,0 +1,30 @@
+{
+	"$schema": "https://raw.githubusercontent.com/DEV-ASSESSORIA-TECH/frappe-provisioning/v0.6.0/frappe_provisioning/schemas/manifest-v1.schema.json",
+	"policy": "managed",
+	"resources": [
+		{
+			"type": "custom_field",
+			"id": "customer.br_municipal_registration",
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_municipal_registration",
+				"fieldtype": "Data",
+				"label": "Municipal Registration",
+				"insert_after": "tax_id"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_fiscal_email",
+			"depends_on": ["customer.br_municipal_registration"],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_fiscal_email",
+				"fieldtype": "Data",
+				"options": "Email",
+				"label": "Fiscal Documents Email",
+				"insert_after": "br_municipal_registration"
+			}
+		}
+	]
+}
