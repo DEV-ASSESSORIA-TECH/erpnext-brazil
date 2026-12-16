@@ -30,9 +30,9 @@ O app não é publicado no PyPI: a instalação usa a tag (`bench get-app --bran
 
 ## Documentação
 
-O site é construído pelo job Documentation e, num push na `main`, publicado no GitHub Pages sem esperar os testes de servidor. Antes de publicar, o deploy confere que o commit ainda é a ponta da `main`: um build antigo não substitui documentação mais nova. Depois de publicar, verifica por HTTP todas as páginas e os arquivos referenciados.
+O site é construído pelo job Documentation e, num push na `main` ou numa execução manual do CI na `main`, publicado no GitHub Pages sem esperar os testes de servidor. Antes de publicar, o deploy confere que o commit ainda é a ponta da `main`: um build antigo não substitui documentação mais nova. Depois de publicar, verifica por HTTP todas as páginas e os arquivos referenciados.
 
-A publicação só roda com a variável de repositório `PAGES_ENABLED` igual a `true`.
+O GitHub Pages do repositório precisa usar **GitHub Actions** como origem (Settings → Pages → Build and deployment). Sem isso, o passo de configuração do Pages falha e o site não é atualizado; depois de ajustar a origem, execute o CI manualmente na `main` para publicar.
 
 ## Acompanhar
 

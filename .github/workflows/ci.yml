@@ -76,7 +76,7 @@ jobs:
       - run: python -m scripts.check_docs
       - run: zensical build --clean --strict
       - name: Upload the site for publication
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        if: github.ref == 'refs/heads/main' && contains(fromJSON('["push", "workflow_dispatch"]'), github.event_name)
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: site
@@ -85,7 +85,7 @@ jobs:
     name: Publish documentation
     # Independent of the server tests: documentation reaches the site as soon as it is valid.
     needs: docs
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.PAGES_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && contains(fromJSON('["push", "workflow_dispatch"]'), github.event_name)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
