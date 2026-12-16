@@ -18,7 +18,7 @@ Uma execução semanal repete a verificação com a ponta das branches `version-
 
 ## Banco de dados
 
-Só MariaDB. A aplicação dos manifestos usa o lock de execução do frappe-provisioning, que depende do MariaDB; num site PostgreSQL, a instalação falha. Veja [provisionamento](provisioning.md).
+MariaDB. A aplicação dos manifestos usa o lock de execução do frappe-provisioning, que exige MariaDB. Veja [provisionamento](provisioning.md).
 
 ## frappe-provisioning
 
