@@ -1,8 +1,10 @@
 {
+	"$schema": "https://raw.githubusercontent.com/DEV-ASSESSORIA-TECH/frappe-provisioning/v0.6.0/frappe_provisioning/schemas/manifest-v1.schema.json",
 	"policy": "managed",
 	"resources": [
 		{
 			"type": "custom_field",
+			"id": "item.br_section",
 			"spec": {
 				"dt": "Item",
 				"fieldname": "br_section",
@@ -13,6 +15,8 @@
 		},
 		{
 			"type": "custom_field",
+			"id": "item.br_service_code",
+			"depends_on": ["item.br_section"],
 			"spec": {
 				"dt": "Item",
 				"fieldname": "br_service_code",
@@ -23,6 +27,8 @@
 		},
 		{
 			"type": "custom_field",
+			"id": "item.br_municipal_tax_code",
+			"depends_on": ["item.br_service_code"],
 			"spec": {
 				"dt": "Item",
 				"fieldname": "br_municipal_tax_code",

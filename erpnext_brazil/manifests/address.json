@@ -1,8 +1,10 @@
 {
+	"$schema": "https://raw.githubusercontent.com/DEV-ASSESSORIA-TECH/frappe-provisioning/v0.6.0/frappe_provisioning/schemas/manifest-v1.schema.json",
 	"policy": "managed",
 	"resources": [
 		{
 			"type": "custom_field",
+			"id": "address.br_address_number",
 			"spec": {
 				"dt": "Address",
 				"fieldname": "br_address_number",
@@ -14,6 +16,8 @@
 		},
 		{
 			"type": "custom_field",
+			"id": "address.br_neighborhood",
+			"depends_on": ["address.br_address_number"],
 			"spec": {
 				"dt": "Address",
 				"fieldname": "br_neighborhood",
@@ -25,6 +29,7 @@
 		},
 		{
 			"type": "custom_field",
+			"id": "address.br_ibge_municipality_code",
 			"spec": {
 				"dt": "Address",
 				"fieldname": "br_ibge_municipality_code",

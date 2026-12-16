@@ -27,13 +27,14 @@ As funcionalidades e o estado de cada uma estão em [docs/roadmap.md](docs/roadm
 
 - Frappe v16
 - ERPNext v16
-- [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning)
 - Python 3.14
+- MariaDB
+
+O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) é instalado como dependência Python do app. Ver [docs/custom-fields.md](docs/custom-fields.md#aplicação).
 
 ## Instalação
 
 ```bash
-bench get-app https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning
 bench get-app https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
 bench --site <site> install-app erpnext_brazil
 ```

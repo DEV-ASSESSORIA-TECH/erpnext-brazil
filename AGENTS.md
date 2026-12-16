@@ -9,7 +9,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/hooks.py`: app hooks.
 - `erpnext_brazil/manifests/`: custom fields, applied by frappe_provisioning. See `docs/custom-fields.md`.
 - `erpnext_brazil/validators/tax_id.py`: CPF and CNPJ validation, hooked to Company, Customer and Supplier. See `docs/tax-id.md`.
-- `erpnext_brazil/install.py`: applies the manifests on install.
+- `erpnext_brazil/provisioning.py`: applies this app's manifests on install and migrate. frappe_provisioning is an embedded Python dependency, not a required app; the coordinating app reads the same manifests.
 - `erpnext_brazil/locale/pt_BR.po`: pt-BR translations of the app's strings and field labels.
 - `erpnext_brazil/tests/`: tests.
 - `erpnext_brazil/brazil/`: the app's single Frappe module.

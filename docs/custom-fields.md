@@ -22,6 +22,35 @@ Campos criados pelos manifestos em `erpnext_brazil/manifests/`, aplicados pelo [
 
 ## Aplicação
 
-- Na instalação do app, os manifestos são aplicados automaticamente.
-- Depois de atualizar o app: `bench --site <site> provisioning apply`.
-- Para conferir se o site está igual aos manifestos: `bench --site <site> provisioning plan`.
+O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) é uma dependência Python do app, declarada no `pyproject.toml` (modo embutido). Não é preciso instalá-lo como app.
+
+- Os manifestos deste app são aplicados na instalação e em todo `bench migrate`, pelos hooks `after_install` e `after_migrate`.
+- Só os manifestos do `erpnext_brazil` são aplicados; manifestos de outros apps não são tocados.
+- Com a política `managed`, um atributo declarado que foi alterado pela interface volta ao valor do manifesto.
+- Uma falha interrompe a instalação ou a migração. Alterações de schema que o MariaDB já confirmou não são desfeitas.
+- Requer MariaDB: a aplicação usa o lock de execução do frappe-provisioning e espera até 60 segundos por outra execução no mesmo site.
+
+| Ação | Comando |
+|---|---|
+| Ver as diferenças entre os manifestos e o site, sem escrever | `bench --site <site> execute erpnext_brazil.provisioning.plan` |
+| Aplicar de novo | `bench --site <site> execute erpnext_brazil.provisioning.apply` |
+
+### Com o frappe-provisioning instalado como app
+
+Os comandos `bench --site <site> provisioning plan` e `provisioning apply` leem os mesmos manifestos, pelo hook `provisioning_manifests`.
+
+- O dono dos recursos é o mesmo (`erpnext_brazil`) nos dois modos, e o lock de execução serializa as duas formas de aplicar.
+- Num site igual aos manifestos, aplicar de novo não escreve nada.
+- O app instalado precisa ter uma versão dentro da faixa do `pyproject.toml`. Fora dela, `bench setup requirements` não falha, e a versão que fica instalada depende da ordem dos apps. Para conferir: `env/bin/pip check`.
+
+### Registro de dono
+
+Com o registro de dono ativo (`provisioning_state_backend` igual a `frappe`), campos que já existiam sem dono registrado bloqueiam a aplicação, e o `bench migrate` falha sem alterar nada. Para adotá-los, sem mudar os valores:
+
+```bash
+bench --site <site> provisioning adopt --app erpnext_brazil --pending
+bench --site <site> provisioning adopt --app erpnext_brazil --pending --apply
+bench --site <site> migrate
+```
+
+O primeiro comando só mostra o que será adotado. Ver [adoção explícita](https://dev-assessoria-tech.github.io/frappe-provisioning/recipes/#adopt-an-existing-resource).

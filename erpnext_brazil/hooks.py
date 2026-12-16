@@ -5,9 +5,11 @@ app_description = "Brazilian localization for ERPNext"
 app_email = "contato@assessoriatech.com"
 app_license = "Proprietary"
 
-required_apps = ["frappe/erpnext", "frappe_provisioning"]
+required_apps = ["frappe/erpnext"]
 
-after_install = "erpnext_brazil.install.after_install"
+# frappe_provisioning is a Python dependency (pyproject.toml), not a required app.
+after_install = "erpnext_brazil.provisioning.apply"
+after_migrate = "erpnext_brazil.provisioning.apply"
 
 provisioning_manifests = ["manifests"]
 
