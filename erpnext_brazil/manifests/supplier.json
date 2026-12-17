@@ -1,0 +1,46 @@
+{
+	"$schema": "https://raw.githubusercontent.com/DEV-ASSESSORIA-TECH/frappe-provisioning/v0.6.0/frappe_provisioning/schemas/manifest-v1.schema.json",
+	"policy": "managed",
+	"resources": [
+		{
+			"type": "custom_field",
+			"id": "supplier.br_municipal_registration",
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_municipal_registration",
+				"fieldtype": "Data",
+				"label": "Municipal Registration",
+				"insert_after": "tax_id",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "supplier.br_fiscal_email",
+			"depends_on": ["supplier.br_municipal_registration"],
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_fiscal_email",
+				"fieldtype": "Data",
+				"options": "Email",
+				"label": "Fiscal Documents Email",
+				"insert_after": "br_municipal_registration",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "supplier.br_simples_nacional_option",
+			"depends_on": ["supplier.br_fiscal_email"],
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_simples_nacional_option",
+				"fieldtype": "Select",
+				"label": "Simples Nacional Option",
+				"options": "\nNão optante\nME/EPP\nMEI",
+				"insert_after": "br_fiscal_email",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		}
+	]
+}

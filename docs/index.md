@@ -1,5 +1,5 @@
 <div class="br-hero">
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="200" viewBox="0 0 880 200" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="652" height="200" viewBox="25 0 652 200" role="img" aria-labelledby="title desc">
   <title id="title">ERPNext Brazil</title>
   <desc id="desc">A validation mark over a record line, in a green-to-blue transition. Localização brasileira para o ERPNext.</desc>
   <defs>
@@ -32,7 +32,7 @@ Campos, validações e parâmetros que fazem o ERPNext entender o contexto brasi
 
 **Campos customizados**
 
-Inscrição municipal, CRT, regime tributário, código IBGE, número, bairro e códigos de serviço em Company, Address e Item.
+Inscrição municipal, CRT, regime tributário, código IBGE, número, bairro e códigos de serviço em Company, Customer, Supplier, Address e Item.
 
 [Ver os campos](custom-fields.md)
 
@@ -45,6 +45,26 @@ Inscrição municipal, CRT, regime tributário, código IBGE, número, bairro e 
 Validação e formatação do campo nativo `tax_id`, incluindo o CNPJ alfanumérico.
 
 [Ver as regras](tax-id.md)
+
+</div>
+
+<div class="card" markdown>
+
+**Endereços**
+
+UF, CEP e código IBGE validados e formatados, e o modelo de endereço brasileiro.
+
+[Ver as regras](address.md)
+
+</div>
+
+<div class="card" markdown>
+
+**Regime tributário**
+
+Regime coerente com o CRT, situação no Simples Nacional e regime especial municipal.
+
+[Ver o regime](tax-regime.md)
 
 </div>
 
