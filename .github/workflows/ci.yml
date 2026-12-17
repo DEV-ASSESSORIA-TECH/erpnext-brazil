@@ -17,8 +17,35 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    name: Validation plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      linters: ${{ steps.plan.outputs.linters }}
+      scripts: ${{ steps.plan.outputs.scripts }}
+      package: ${{ steps.plan.outputs.package }}
+      docs: ${{ steps.plan.outputs.docs }}
+      server: ${{ steps.plan.outputs.server }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Select the jobs affected by the change
+        id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        run: python -m scripts.ci_plan
+
   linters:
     name: Linters
+    needs: changes
+    if: needs.changes.outputs.linters == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,6 +60,8 @@ jobs:
 
   scripts:
     name: Repository scripts
+    needs: changes
+    if: needs.changes.outputs.scripts == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -47,6 +76,8 @@ jobs:
 
   package:
     name: Package
+    needs: changes
+    if: needs.changes.outputs.package == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -62,6 +93,8 @@ jobs:
 
   docs:
     name: Documentation
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -84,6 +117,7 @@ jobs:
   publish_docs:
     name: Publish documentation
     # Independent of the server tests: documentation reaches the site as soon as it is valid.
+    # Skipped with the Documentation job when the documentation did not change.
     needs: docs
     if: github.ref == 'refs/heads/main' && contains(fromJSON('["push", "workflow_dispatch"]'), github.event_name)
     runs-on: ubuntu-latest
@@ -127,6 +161,8 @@ jobs:
 
   server:
     name: Server / ${{ matrix.mode }}
+    needs: changes
+    if: needs.changes.outputs.server == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -235,16 +271,14 @@ jobs:
   required:
     name: Required checks
     if: always()
-    needs: [linters, scripts, package, docs, server]
+    needs: [changes, linters, scripts, package, docs, server]
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Require every job to succeed
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require planned jobs to succeed and the others to be skipped
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: |
-          python - <<'EOF'
-          import json, os, sys
-          results = {job: value["result"] for job, value in json.loads(os.environ["RESULTS"]).items()}
-          print(results)
-          sys.exit(any(result != "success" for result in results.values()))
-          EOF
+        run: python3 -m scripts.ci_plan --check-results

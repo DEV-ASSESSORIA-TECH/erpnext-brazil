@@ -17,7 +17,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/tests/`: tests.
 - `erpnext_brazil/brazil/`: the app's single Frappe module.
 - `erpnext_brazil/patches.txt`: data migrations, run on `bench migrate`.
-- `scripts/`: CI checks for the built package, the native test report, the documentation and the published site; their tests are in `tests/` and `tests/docs/` and need no Frappe.
+- `scripts/`: the CI validation plan and checks for the built package, the native test report, the documentation and the published site; their tests are in `tests/` and `tests/docs/` and need no Frappe.
 - `requirements/`: pinned tools for CI (`ci.txt`), the server job (`server.txt`) and the documentation (`docs.txt`).
 - `docs/`: documentation site in Portuguese, built with zensical (`zensical.toml`) and published to GitHub Pages. Start at `docs/index.md`.
 - `docs/glossary.md`: Brazilian terms and identifiers.
@@ -30,7 +30,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/troubleshooting.md`: symptoms, error messages and fixes.
 - `docs/architecture.md`, `docs/compatibility.md`, `docs/automation.md`: components and principles, verified versions, CI and releases.
 - `docs/roadmap.md`: every feature and its status; the only place where unimplemented features appear. Never set a feature to Completo: only the maintainer confirms it.
-- `.github/workflows/ci.yml`: linters, script tests, package build, documentation checks and build, Pages deploy on main, install on a pinned Frappe and ERPNext v16 site with embedded frappe_provisioning and again with the coordinating app installed, server tests.
+- `.github/workflows/ci.yml`: a validation plan (`scripts/ci_plan.py`) that runs only the jobs affected by the changed files, linters, script tests, package build, documentation checks and build, Pages deploy on main, install on a pinned Frappe and ERPNext v16 site with embedded frappe_provisioning and again with the coordinating app installed, server tests.
 - `.github/workflows/release.yml`: release-please PR, tag and GitHub Release after CI passes on main. No PyPI publication.
 
 ## Rules

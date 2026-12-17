@@ -6,6 +6,18 @@ Verificações e publicações deste repositório, todas no GitHub Actions.
 
 Roda em pull requests, em pushes na `main`, sob demanda e uma vez por semana.
 
+O job Validation plan (`scripts/ci_plan.py`) compara o commit com a base e liga só os jobs afetados pelos arquivos alterados. A base de um pull request é o ponto em que ele saiu da branch de destino; a de um push, o commit anterior da branch.
+
+| Arquivos alterados                                                                                   | Jobs                                                    |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `docs/`, Markdown na raiz, `zensical.toml`, `requirements/docs.txt`                                  | Documentation (o `README.md` também: Package)           |
+| `erpnext_brazil/`, `pyproject.toml`                                                                  | Linters, Package e os dois jobs de servidor             |
+| `requirements/server.txt`                                                                            | Os dois jobs de servidor                                |
+| `scripts/` e `tests/`                                                                                | Linters, Repository scripts e o job que o script atende |
+| `.github/workflows/`, `scripts/ci_plan.py`, `.pre-commit-config.yaml` ou um arquivo não classificado | Todos                                                   |
+
+Execuções agendadas e manuais, um push cuja base não está no histórico (depois de um force push, por exemplo) e o primeiro push de uma branch rodam todos os jobs. O pull request do release-please que só altera a versão, o manifesto de release e o changelog não roda nenhum job: o push na `main` depois do merge valida a versão antes da publicação.
+
 | Job                | O que verifica                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | Linters            | `pre-commit`: ruff, ruff-format e verificações de JSON, TOML e YAML.                                             |
@@ -14,7 +26,7 @@ Roda em pull requests, em pushes na `main`, sob demanda e uma vez por semana.
 | Documentation      | Formatação Markdown, links e âncoras locais e o build do site com links estritos.                                |
 | Server / embedded  | Instala o app num site novo com o frappe-provisioning só como dependência Python e roda todos os testes.         |
 | Server / app       | O mesmo, com o frappe-provisioning também instalado como app; o `bench provisioning plan` não pode ter escritas. |
-| Required checks    | Exige sucesso em todos os jobs acima.                                                                            |
+| Required checks    | Exige sucesso dos jobs que o plano ligou e que os demais tenham sido pulados.                                    |
 
 Os jobs de servidor usam as versões de [compatibilidade](compatibility.md). A execução semanal usa a ponta das branches `version-16` do Frappe e do ERPNext. O CI também confere o relatório JUnit: erros, falhas, relatório ausente ou nenhum teste executado reprovam o job mesmo quando o comando retorna 0.
 
@@ -30,7 +42,7 @@ O app não é publicado no PyPI: a instalação usa a tag (`bench get-app --bran
 
 ## Documentação
 
-O site é construído pelo job Documentation e, num push na `main` ou numa execução manual do CI na `main`, publicado no GitHub Pages sem esperar os testes de servidor. Antes de publicar, o deploy confere que o commit ainda é a ponta da `main`: um build antigo não substitui documentação mais nova. Depois de publicar, verifica por HTTP todas as páginas e os arquivos referenciados.
+O site é construído pelo job Documentation, que só roda quando a documentação muda, e, num push na `main` ou numa execução manual do CI na `main`, publicado no GitHub Pages sem esperar os testes de servidor. Antes de publicar, o deploy confere que o commit ainda é a ponta da `main`: um build antigo não substitui documentação mais nova. Depois de publicar, verifica por HTTP todas as páginas e os arquivos referenciados.
 
 O GitHub Pages do repositório precisa usar **GitHub Actions** como origem (Settings → Pages → Build and deployment). Sem isso, o passo de configuração do Pages falha e o site não é atualizado; depois de ajustar a origem, execute o CI manualmente na `main` para publicar.
 
