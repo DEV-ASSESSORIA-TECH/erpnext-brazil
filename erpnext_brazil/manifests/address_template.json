@@ -1,0 +1,20 @@
+{
+	"$schema": "https://raw.githubusercontent.com/DEV-ASSESSORIA-TECH/frappe-provisioning/v0.6.0/frappe_provisioning/schemas/manifest-v1.schema.json",
+	"policy": "default",
+	"resources": [
+		{
+			"type": "document",
+			"id": "address_template.brazil",
+			"spec": {
+				"doctype": "Address Template",
+				"identity": {
+					"name": "Brazil"
+				},
+				"fields": {
+					"country": "Brazil",
+					"template": "{{ address_line1 }}{% if br_address_number %}, {{ br_address_number }}{% endif %}{% if address_line2 %} - {{ address_line2 }}{% endif %}<br>\n{% if br_neighborhood %}{{ br_neighborhood }}<br>{% endif -%}\n{{ city }}{% if state %} - {{ state }}{% endif %}<br>\n{% if pincode %}CEP {{ pincode }}<br>{% endif -%}\n<br>\n{% if phone %}{{ _(\"Phone\") }}: {{ phone }}<br>{% endif -%}\n{% if email_id %}{{ _(\"Email\") }}: {{ email_id }}<br>{% endif -%}\n"
+				}
+			}
+		}
+	]
+}

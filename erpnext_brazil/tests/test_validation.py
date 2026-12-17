@@ -5,6 +5,14 @@ from erpnext_brazil.tests.test_tax_id import VALID_ALPHANUMERIC_CNPJ, VALID_CNPJ
 from erpnext_brazil.validators.tax_id import validate_tax_id
 
 
+def ensure_default_address_template():
+	"""Saving an Address renders it; addresses outside Brazil need a default Address Template."""
+	if not frappe.db.exists("Address Template", {"is_default": 1}):
+		frappe.get_doc(
+			{"doctype": "Address Template", "country": "Italy", "is_default": 1, "template": "{{ city }}"}
+		).insert()
+
+
 def new_customer(tax_id, country="Brazil"):
 	"""A saved Customer, unvalidated `tax_id` set, with a primary address in `country` or no address if None."""
 	customer = frappe.get_doc(
@@ -34,16 +42,7 @@ def new_supplier(tax_id, country):
 
 class TestTaxIdValidation(IntegrationTestCase):
 	def setUp(self):
-		# Saving an Address renders it, which needs a default Address Template.
-		if not frappe.db.exists("Address Template", {"is_default": 1}):
-			frappe.get_doc(
-				{
-					"doctype": "Address Template",
-					"country": "Brazil",
-					"is_default": 1,
-					"template": "{{ city }}",
-				}
-			).insert()
+		ensure_default_address_template()
 
 	def test_customer_tax_id_is_formatted(self):
 		for typed, stored in (
