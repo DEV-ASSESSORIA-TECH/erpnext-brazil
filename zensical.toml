@@ -12,6 +12,7 @@ nav = [
     { "Primeiros passos" = "quick-start.md" },
     { "Campos customizados" = "custom-fields.md" },
     { "CPF e CNPJ" = "tax-id.md" },
+    { "Inscrição Estadual" = "state-registration.md" },
     { "Endereços" = "address.md" },
     { "Regime tributário" = "tax-regime.md" },
     { "ISS" = "iss.md" },

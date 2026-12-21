@@ -32,7 +32,7 @@ Campos, validações e parâmetros que fazem o ERPNext entender o contexto brasi
 
 **Campos customizados**
 
-Inscrição municipal, CRT, regime tributário, código IBGE, número, bairro e códigos de serviço em Company, Customer, Supplier, Address e Item.
+Inscrições estadual e municipal, indicador de contribuinte, CRT, regime tributário, código IBGE, número, bairro e códigos de serviço em Company, Customer, Supplier, Address e Item.
 
 [Ver os campos](custom-fields.md)
 
@@ -45,6 +45,16 @@ Inscrição municipal, CRT, regime tributário, código IBGE, número, bairro e 
 Validação e formatação do campo nativo `tax_id`, incluindo o CNPJ alfanumérico.
 
 [Ver as regras](tax-id.md)
+
+</div>
+
+<div class="card" markdown>
+
+**Inscrição Estadual**
+
+Validação por UF e formatação da inscrição estadual; indicador opcional de contribuinte do ICMS.
+
+[Ver as regras](state-registration.md)
 
 </div>
 
@@ -112,7 +122,7 @@ O guia de [primeiros passos](quick-start.md) cadastra uma empresa, um cliente e 
 
 | Pertence a este app                                                               | Não pertence a este app            |
 | --------------------------------------------------------------------------------- | ---------------------------------- |
-| CPF, CNPJ e suas validações                                                       | Emissão de documentos fiscais      |
+| CPF, CNPJ e Inscrição Estadual e suas validações                                  | Emissão de documentos fiscais      |
 | Dados cadastrais e fiscais de empresas, clientes, fornecedores, endereços e itens | Comunicação com provedores fiscais |
 | Parâmetros tributários                                                            | Certificados digitais              |
 | Extensões ao plano de contas nativo                                               | Integrações com Helpdesk           |

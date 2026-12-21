@@ -6,13 +6,14 @@ O app é desenvolvido para o Frappe e o ERPNext v16. Não há suporte a versões
 
 O CI instala o app num site novo e roda todos os testes com estas versões:
 
-| Componente          | Versão                                                       |
-| ------------------- | ------------------------------------------------------------ |
-| Frappe              | v16.66.0                                                     |
-| ERPNext             | v16.63.0                                                     |
-| Python              | 3.14                                                         |
-| MariaDB             | 11.8                                                         |
-| frappe-provisioning | `>=0.6,<0.7` (dependência Python); app coordenador em v0.6.0 |
+| Componente          | Versão                                                        |
+| ------------------- | ------------------------------------------------------------- |
+| Frappe              | v16.66.0                                                      |
+| ERPNext             | v16.63.0                                                      |
+| Python              | 3.14                                                          |
+| MariaDB             | 11.8                                                          |
+| erpbrasil.base      | `>=2.5.1,<2.6.0` (dependência Python para Inscrição Estadual) |
+| frappe-provisioning | `>=0.6,<0.7` (dependência Python); app coordenador em v0.6.0  |
 
 Uma execução semanal repete a verificação com a ponta das branches `version-16` do Frappe e do ERPNext. Os detalhes estão em [automação](automation.md).
 
