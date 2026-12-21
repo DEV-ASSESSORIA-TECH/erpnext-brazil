@@ -58,4 +58,6 @@ def validate_state_registration(doc, method=None) -> None:
 			title=_("Invalid State Registration"),
 		)
 
-	doc.br_state_registration = ie.formata(uf.lower(), registration)
+	formatted_registration = ie.formata(uf.lower(), registration)
+	if ie.validar(uf.lower(), formatted_registration):
+		doc.br_state_registration = formatted_registration

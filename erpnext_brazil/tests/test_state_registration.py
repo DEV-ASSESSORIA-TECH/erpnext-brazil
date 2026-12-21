@@ -31,7 +31,7 @@ IE_FIXTURES = {
 	"PB": ("161435947", "161435941", "16.143.594-7"),
 	"PE": ("027693368", "027693361", "0276933-68"),
 	"PI": ("169609154", "169609151", "16.960.915-4"),
-	"PR": ("4100161414", "4100161411", "410.0161-41"),
+	"PR": ("4100161414", "4100161411", "4100161414"),
 	"RJ": ("78890169", "78890161", "78.890.16-9"),
 	"RN": ("200887890", "200887891", "20.088.789-0"),
 	"RO": ("00000001656554", "00000001656551", "00000001656554"),
@@ -91,6 +91,32 @@ class TestStateRegistrationRules(UnitTestCase):
 					self.assertRaises(frappe.ValidationError),
 				):
 					validate_state_registration(record)
+
+	def test_pr_formatter_output_must_remain_valid_and_preserve_all_digits(self):
+		registration = IE_FIXTURES["PR"][0]
+		formatted_registration = ie.formata("pr", registration)
+		self.assertFalse(ie.validar("pr", formatted_registration))
+
+		record = new_record(br_state_registration=registration)
+		with (
+			patch(
+				"erpnext_brazil.validators.state_registration.get_state_registration_state",
+				return_value="PR",
+			),
+			patch(
+				"erpnext_brazil.validators.state_registration.get_country",
+				return_value="Brazil",
+			),
+		):
+			validate_state_registration(record)
+
+		saved_registration = record.br_state_registration
+		self.assertEqual(saved_registration, IE_FIXTURES["PR"][2])
+		self.assertTrue(ie.validar("pr", saved_registration))
+		self.assertEqual(
+			"".join(filter(str.isdigit, saved_registration)),
+			"".join(filter(str.isdigit, registration)),
+		)
 
 	def test_missing_or_unknown_uf_is_rejected_before_library_call(self):
 		for state in (None, "Unknown"):
