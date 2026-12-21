@@ -62,6 +62,9 @@ class TestCompanyValidation(IntegrationTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			validate_company(new_company(br_ibge_municipality_code="12345"))
 
+		with self.assertRaises(frappe.ValidationError):
+			validate_company(new_company(br_ibge_municipality_code="3599999"))
+
 	def test_foreign_company_is_not_checked(self):
 		company = new_company(country="Italy", br_crt=CRT_NORMAL, br_ibge_municipality_code="12345")
 		validate_company(company)

@@ -81,6 +81,8 @@ class TestCheckPackage(TestCase):
 		for manifest in (ROOT / "erpnext_brazil/manifests").glob("*.json"):
 			self.assertIn(f"erpnext_brazil/manifests/{manifest.name}", required)
 		self.assertIn("erpnext_brazil/locale/pt_BR.po", required)
+		self.assertIn("erpnext_brazil/data/ibge_municipalities.json", required)
+		self.assertIn("erpnext_brazil/brazil/doctype/br_municipality/br_municipality.json", required)
 
 	def test_built_distributions(self):
 		if importlib.util.find_spec("build") is None:

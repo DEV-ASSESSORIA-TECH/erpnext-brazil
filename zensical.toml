@@ -19,6 +19,7 @@ nav = [
     { "Solução de problemas" = "troubleshooting.md" },
   ] },
   { "Referência" = [
+    { "Municípios IBGE" = "municipalities.md" },
     { "Glossário" = "glossary.md" },
     { "Arquitetura" = "architecture.md" },
     { "Compatibilidade" = "compatibility.md" },

@@ -99,7 +99,7 @@ bench --site <site> install-app erpnext_brazil
 
 Use a tag de uma [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) (`v0.1.0`, ...). Requisitos em [compatibilidade](compatibility.md).
 
-A instalação cria os campos customizados. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
+A instalação cria os campos customizados e carrega o catálogo versionado de municípios IBGE. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
 
 <div class="admonition tip" markdown>
 <p class="admonition-title">Continue daqui</p>
@@ -120,4 +120,4 @@ O guia de [primeiros passos](quick-start.md) cadastra uma empresa, um cliente e 
 
 ## Referências
 
-[Glossário](glossary.md) · [Arquitetura](architecture.md) · [Compatibilidade](compatibility.md) · [Automação](automation.md) · [Roadmap](roadmap.md)
+[Municípios IBGE](municipalities.md) · [Glossário](glossary.md) · [Arquitetura](architecture.md) · [Compatibilidade](compatibility.md) · [Automação](automation.md) · [Roadmap](roadmap.md)

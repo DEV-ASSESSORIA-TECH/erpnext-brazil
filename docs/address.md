@@ -6,22 +6,22 @@ Validação e formatação dos endereços no Brasil e o modelo de endereço bras
 
 A validação roda no evento `validate` do Address quando **Country** é `Brazil`, também pela API REST e pela importação de dados. Campos vazios não são validados.
 
-| Campo                    | Identificador               | Regra                                                                                    | Digitado     | Gravado     |
-| ------------------------ | --------------------------- | ---------------------------------------------------------------------------------------- | ------------ | ----------- |
-| State                    | `state` (nativo)            | Sigla ou nome de uma das 27 UFs, com ou sem acento, em qualquer caixa. Grava a sigla.    | `são paulo`  | `SP`        |
-| Postal Code              | `pincode` (nativo)          | CEP com 8 dígitos. Pontos, hífens e espaços são ignorados. Grava `00000-000`.            | `01.310-100` | `01310-100` |
-| Código IBGE do Município | `br_ibge_municipality_code` | 7 dígitos; os 2 primeiros são o código IBGE da UF. Com a UF preenchida, o código é dela. | `355.030-8`  | `3550308`   |
+| Campo                    | Identificador               | Regra                                                                                                                                               | Digitado     | Gravado     |
+| ------------------------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- |
+| State                    | `state` (nativo)            | Sigla ou nome de uma das 27 UFs, com ou sem acento, em qualquer caixa. Grava a sigla.                                                               | `são paulo`  | `SP`        |
+| Postal Code              | `pincode` (nativo)          | CEP com 8 dígitos. Pontos, hífens e espaços são ignorados. Grava `00000-000`.                                                                       | `01.310-100` | `01310-100` |
+| Código IBGE do Município | `br_ibge_municipality_code` | Código de 7 dígitos existente no catálogo; com a UF preenchida, deve pertencer a ela. Se City também estiver preenchida, deve corresponder ao nome. | `355.030-8`  | `3550308`   |
 
-O código IBGE da Company segue a mesma regra, sem a conferência da UF: a Company não tem UF própria.
-
-O app ainda não tem a tabela de municípios do IBGE, então não confere se o código corresponde à cidade digitada. A tabela está no [roadmap](roadmap.md).
+O código IBGE da Company também precisa existir no catálogo, sem conferência de UF ou cidade: a Company não tem esses campos. Campos vazios continuam permitidos. A origem e atualização do catálogo estão em [Municípios IBGE](municipalities.md).
 
 | Mensagem                                                                | Causa                                                   |
 | ----------------------------------------------------------------------- | ------------------------------------------------------- |
 | "`<valor>` não é uma UF brasileira"                                     | Nem sigla nem nome de UF.                               |
 | "`<valor>` não é um CEP válido: o CEP tem 8 dígitos"                    | CEP com mais ou menos de 8 dígitos, ou com letras.      |
 | "`<valor>` não é um código IBGE de município válido"                    | Sem 7 dígitos, ou os 2 primeiros não são de nenhuma UF. |
+| "O código IBGE de município `<código>` não existe no catálogo"          | Código com formato válido que não consta no snapshot.   |
 | "O código IBGE de município `<código>` pertence a `<UF>`, não a `<UF>`" | O código é de outra UF.                                 |
+| "A cidade `<valor>` não corresponde ao município IBGE `<município>`"    | O nome da cidade não corresponde ao código informado.   |
 
 ## Modelo de endereço
 

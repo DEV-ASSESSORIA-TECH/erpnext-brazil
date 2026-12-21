@@ -43,6 +43,8 @@ class TestManifests(IntegrationTestCase):
 			self.assertIn(
 				"erpnext_brazil.provisioning.apply", frappe.get_hooks(hook, app_name="erpnext_brazil")
 			)
+		self.assertTrue(frappe.db.exists("DocType", "BR Municipality"))
+		self.assertEqual(frappe.db.count("BR Municipality"), 5571)
 
 	def test_apply_restores_drift(self):
 		# `apply` commits, so the test leaves the site as the manifests declare it.

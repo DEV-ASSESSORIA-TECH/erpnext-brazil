@@ -1,8 +1,4 @@
-"""Brazilian addresses: UF, CEP and IBGE municipality code.
-
-The IBGE municipality code has 7 digits; the first 2 are the IBGE code of the UF.
-Without the municipality table, the code is checked against the UF only.
-"""
+"""Brazilian addresses: UF, CEP and IBGE municipality code."""
 
 import re
 import unicodedata
@@ -82,8 +78,8 @@ def normalize_ibge_municipality_code(value: str) -> str | None:
 	return code
 
 
-def validate_ibge_municipality_code(doc, uf: str | None = None) -> None:
-	"""Normalize `br_ibge_municipality_code` and, when the UF is known, check that the code belongs to it."""
+def validate_ibge_municipality_code(doc, uf: str | None = None, city: str | None = None) -> None:
+	"""Normalize the IBGE code and check its municipality and optional state and city."""
 	if not doc.get("br_ibge_municipality_code"):
 		return
 	code = normalize_ibge_municipality_code(doc.br_ibge_municipality_code)
@@ -92,10 +88,26 @@ def validate_ibge_municipality_code(doc, uf: str | None = None) -> None:
 			_("{0} is not a valid IBGE municipality code").format(frappe.bold(doc.br_ibge_municipality_code)),
 			title=_("Invalid IBGE Municipality Code"),
 		)
-	if uf and UF_BY_IBGE_CODE[code[:2]] != uf:
+	municipality = frappe.db.get_value("BR Municipality", code, ["municipality_name", "state"], as_dict=True)
+	if not municipality:
+		frappe.throw(
+			_("IBGE municipality code {0} does not exist in the municipality catalog").format(
+				frappe.bold(code)
+			),
+			title=_("Invalid IBGE Municipality Code"),
+		)
+	if uf and municipality.state != uf:
 		frappe.throw(
 			_("IBGE municipality code {0} belongs to {1}, not to {2}").format(
-				frappe.bold(code), UF_BY_IBGE_CODE[code[:2]], uf
+				frappe.bold(code), municipality.state, uf
+			),
+			title=_("Invalid IBGE Municipality Code"),
+		)
+	normalized_city = _fold(city or "")
+	if normalized_city and normalized_city != _fold(municipality.municipality_name):
+		frappe.throw(
+			_("City {0} does not match IBGE municipality {1}").format(
+				frappe.bold(city), frappe.bold(municipality.municipality_name)
 			),
 			title=_("Invalid IBGE Municipality Code"),
 		)
@@ -124,4 +136,4 @@ def validate_address(doc, method=None):
 			)
 		doc.pincode = cep
 
-	validate_ibge_municipality_code(doc, doc.get("state"))
+	validate_ibge_municipality_code(doc, doc.get("state"), doc.get("city"))
