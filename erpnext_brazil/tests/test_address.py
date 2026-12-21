@@ -67,9 +67,19 @@ class TestAddressValidation(IntegrationTestCase):
 			{"br_ibge_municipality_code": "9900000"},
 			# The code belongs to SP.
 			{"state": "RJ", "br_ibge_municipality_code": SAO_PAULO},
+			{"br_ibge_municipality_code": "3599999"},
+			{"city": "Campinas", "br_ibge_municipality_code": SAO_PAULO},
 		):
 			with self.subTest(values=values), self.assertRaises(frappe.ValidationError):
 				new_address(**values).run_method("validate")
+
+	def test_municipality_name_ignores_accents_case_and_extra_spaces(self):
+		address = new_address(city="  sao   PAULO ", br_ibge_municipality_code=SAO_PAULO)
+		address.run_method("validate")
+		self.assertEqual(address.br_ibge_municipality_code, SAO_PAULO)
+
+	def test_empty_city_is_not_rejected(self):
+		new_address(city="   ", br_ibge_municipality_code=SAO_PAULO).run_method("validate")
 
 	def test_empty_fields_are_accepted(self):
 		new_address().run_method("validate")

@@ -23,6 +23,7 @@ Campos adicionados a DocTypes do Frappe ou do ERPNext levam o prefixo `br_` ante
 | DAS                            | `das`                            | Documento de Arrecadação do Simples Nacional                           |
 | Regime especial de tributação  | `special_tax_regime`             | Regime especial do ISS concedido pelo município                        |
 | Código IBGE do município       | `ibge_municipality_code`         | Código de 7 dígitos do município                                       |
+| Município IBGE                 | `BR Municipality`                | Registro de referência com código, nome e UF do município              |
 | Número                         | `address_number`                 | Número do endereço                                                     |
 | Bairro                         | `neighborhood`                   | Bairro do endereço                                                     |
 | Código de serviço (LC 116)     | `service_code`                   | Item da lista de serviços da Lei Complementar 116                      |

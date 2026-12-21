@@ -6,6 +6,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#. DocType label
+msgid "BR Municipality"
+msgstr "Município IBGE"
+
 #. Label of a custom field in Company, Customer and Supplier
 msgid "Municipal Registration"
 msgstr "Inscrição Municipal"
@@ -21,6 +25,22 @@ msgstr "Regime Tributário"
 #. Label of a custom field in Company and Address
 msgid "IBGE Municipality Code"
 msgstr "Código IBGE do Município"
+
+#. Label of a field in BR Municipality
+msgid "Municipality Name"
+msgstr "Nome do Município"
+
+#. Label of a field in BR Municipality
+msgid "State (UF)"
+msgstr "Unidade da Federação (UF)"
+
+#. Label of a field in BR Municipality
+msgid "Snapshot Version"
+msgstr "Versão do Snapshot"
+
+#. Label of a field in BR Municipality
+msgid "Snapshot Reference Date"
+msgstr "Data de Referência do Snapshot"
 
 #. Label of a custom field in Address
 msgid "Number"
@@ -77,6 +97,18 @@ msgstr "{0} não é um código IBGE de município válido"
 #: erpnext_brazil/validators/address.py
 msgid "IBGE municipality code {0} belongs to {1}, not to {2}"
 msgstr "O código IBGE de município {0} pertence a {1}, não a {2}"
+
+#: erpnext_brazil/validators/address.py
+msgid "IBGE municipality code {0} does not exist in the municipality catalog"
+msgstr "O código IBGE de município {0} não existe no catálogo de municípios"
+
+#: erpnext_brazil/validators/address.py
+msgid "City {0} does not match IBGE municipality {1}"
+msgstr "A cidade {0} não corresponde ao município IBGE {1}"
+
+#: erpnext_brazil/brazil/doctype/br_municipality/br_municipality.py
+msgid "IBGE municipality code {0} does not belong to state {1}"
+msgstr "O código IBGE de município {0} não pertence à UF {1}"
 
 #: erpnext_brazil/validators/address.py
 msgid "Invalid IBGE Municipality Code"

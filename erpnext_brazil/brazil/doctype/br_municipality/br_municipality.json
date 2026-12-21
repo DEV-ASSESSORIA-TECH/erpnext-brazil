@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:municipality_code",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "municipality_code",
+  "municipality_name",
+  "state",
+  "snapshot_version",
+  "reference_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "municipality_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "IBGE Municipality Code",
+   "length": 7,
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "municipality_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Municipality Name",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "State (UF)",
+   "length": 2,
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "snapshot_version",
+   "fieldtype": "Data",
+   "label": "Snapshot Version",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_date",
+   "fieldtype": "Date",
+   "label": "Snapshot Reference Date",
+   "read_only": 1,
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "module": "Brazil",
+ "name": "BR Municipality",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "All"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "municipality_name",
+ "sort_order": "ASC",
+ "states": []
+}

@@ -11,6 +11,8 @@ from frappe_provisioning.api import Provisioner, execution_lock
 from frappe_provisioning.engine.report import format_plan
 from frappe_provisioning.engine.resource import ProvisioningError
 
+from erpnext_brazil.municipalities import sync_municipalities
+
 APP = "erpnext_brazil"
 
 # Seconds to wait for another provisioning run on the same site, such as `bench provisioning apply`.
@@ -39,6 +41,7 @@ def apply():
 			result = provisioner_.apply()
 			if result.unstable:
 				raise ProvisioningError(f"{APP}: provisioning did not converge")
+			sync_municipalities()
 			frappe.db.commit()
 		except BaseException:
 			frappe.db.rollback()

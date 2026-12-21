@@ -11,15 +11,16 @@ A instalação e todo `bench migrate` aplicam os manifestos deste app. Não há 
 
 ## Quando os manifestos são aplicados
 
-| Momento                                          | Hook            | O que acontece                                                                                                                                                           |
-| ------------------------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `bench --site <site> install-app erpnext_brazil` | `after_install` | Cria os campos.                                                                                                                                                          |
-| `bench --site <site> migrate`                    | `after_migrate` | Cria os campos que faltam e devolve ao valor do manifesto os atributos declarados que mudaram no registro Custom Field. Num site igual aos manifestos, não escreve nada. |
+| Momento                                          | Hook            | O que acontece                                                                                                                                                                      |
+| ------------------------------------------------ | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bench --site <site> install-app erpnext_brazil` | `after_install` | Cria os campos e carrega o snapshot versionado de municípios IBGE.                                                                                                                  |
+| `bench --site <site> migrate`                    | `after_migrate` | Sincroniza os campos com os manifestos e converge o catálogo de municípios com o snapshot. Num site já atualizado, não grava alterações. Veja [Municípios IBGE](municipalities.md). |
 
 Cada aplicação:
 
 - lê só os manifestos do `erpnext_brazil`; manifestos de outros apps não são tocados;
 - usa o lock de execução do frappe-provisioning e espera até 60 segundos por outra execução no mesmo site;
+- sincroniza o catálogo IBGE na mesma execução;
 - faz commit no fim e rollback em caso de erro;
 - imprime o plano aplicado (`Plan: 0 to create, 0 to update, 10 unchanged, 0 violations.`).
 
