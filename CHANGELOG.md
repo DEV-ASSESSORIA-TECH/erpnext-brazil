@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.1.0...v0.2.0) (2026-12-21)
+
+
+### Features
+
+* **municipality:** add IBGE municipality catalog and address validation ([070f6ec](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/070f6ecd01ec81a8ca0434ecae60c036019de1b2))
+
+
+### Documentation
+
+* **roadmap:** confirm reviewed deliverables ([318a71c](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/318a71c2ee9ed52a1c9e718640bf1e6addfd2147))
+* **roadmap:** fix Markdown formatting ([04cd422](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/04cd4223d01faa1346eb340273451f744ae5bd17))
+
 ## [0.1.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.0.1...v0.1.0) (2026-12-17)
 
 
