@@ -2,7 +2,7 @@
 
 O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
 
-## 0.6.0 - em preparação
+## 0.6.0 - 22/12/2026
 
 Telefones brasileiros sempre no mesmo formato, sem precisar digitar o `+55`.
 
