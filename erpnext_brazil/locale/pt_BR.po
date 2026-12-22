@@ -229,3 +229,107 @@ msgstr "{0} não é um CEP válido: o CEP tem 8 dígitos"
 #: erpnext_brazil/validators/address.py
 msgid "Invalid CEP"
 msgstr "CEP inválido"
+
+#. DocType label
+msgid "BR Lookup Settings"
+msgstr "Configurações de Consultas"
+
+#. In BR Lookup Settings
+msgid "Enable Lookups"
+msgstr "Ativar Consultas"
+
+#. In BR Lookup Settings
+msgid "Users look up data by clicking a button in the form. Only the number being looked up is sent to the provider."
+msgstr "O usuário consulta os dados por um botão no formulário. Só o número consultado é enviado ao provedor."
+
+#. In BR Lookup Settings
+msgid "CEP Provider"
+msgstr "Provedor de CEP"
+
+#. In BR Lookup Settings
+msgid "CEP Fallback Provider"
+msgstr "Provedor Reserva de CEP"
+
+#. In BR Lookup Settings
+msgid "Used when the first provider fails or does not have the CEP."
+msgstr "Usado quando o primeiro provedor falha ou não tem o CEP."
+
+#: erpnext_brazil/brazil/doctype/br_lookup_settings/br_lookup_settings.py
+msgid "The fallback provider must be different from the main provider"
+msgstr "O provedor reserva deve ser diferente do principal"
+
+#. In Address
+msgid "Lookup Source"
+msgstr "Origem da Consulta"
+
+#. In Address
+msgid "Lookup Date"
+msgstr "Data da Consulta"
+
+#: erpnext_brazil/lookups/__init__.py
+msgid "Lookups are disabled in {0}"
+msgstr "As consultas estão desativadas em {0}"
+
+#: erpnext_brazil/lookups/__init__.py
+msgid "Lookup Disabled"
+msgstr "Consulta desativada"
+
+#: erpnext_brazil/lookups/__init__.py
+msgid "The lookup services are unavailable. Fill in the fields manually or try again later."
+msgstr "Os serviços de consulta estão indisponíveis. Preencha os campos manualmente ou tente mais tarde."
+
+#: erpnext_brazil/lookups/__init__.py
+msgid "Lookup Unavailable"
+msgstr "Consulta indisponível"
+
+#: erpnext_brazil/lookups/__init__.py
+msgid "{0} was not found. Check the number or fill in the fields manually."
+msgstr "{0} não foi encontrado. Confira o número ou preencha os campos manualmente."
+
+#: erpnext_brazil/lookups/__init__.py
+msgid "Not Found"
+msgstr "Não encontrado"
+
+#: erpnext_brazil/public/js/lookup.js
+msgid "The form already has the data found"
+msgstr "O formulário já tem os dados encontrados"
+
+#: erpnext_brazil/public/js/lookup.js
+msgid "Source: {0}, {1}"
+msgstr "Origem: {0}, {1}"
+
+#: erpnext_brazil/public/js/lookup.js
+msgid "Field"
+msgstr "Campo"
+
+#: erpnext_brazil/public/js/lookup.js
+msgid "Current Value"
+msgstr "Valor Atual"
+
+#: erpnext_brazil/public/js/lookup.js
+msgid "Value Found"
+msgstr "Valor Encontrado"
+
+#: erpnext_brazil/public/js/lookup.js
+msgid "Apply Selected"
+msgstr "Aplicar Selecionados"
+
+#: erpnext_brazil/public/js/address.js
+msgid "Look Up CEP"
+msgstr "Buscar CEP"
+
+#: erpnext_brazil/public/js/address.js
+msgid "Fill in the CEP in {0} first"
+msgstr "Preencha antes o CEP em {0}"
+
+#: erpnext_brazil/public/js/address.js
+msgid "Looking up CEP..."
+msgstr "Buscando CEP..."
+
+#: erpnext_brazil/public/js/address.js
+msgid "Address of CEP {0}"
+msgstr "Endereço do CEP {0}"
+
+#: erpnext_brazil/public/js/address.js
+msgid "Municipality"
+msgstr "Município"

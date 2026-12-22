@@ -23,7 +23,7 @@ def source_version(source: str) -> str:
 
 
 def required_files(root: Path) -> set[str]:
-	"""Files a site needs from the package: hooks, modules, manifests, data and translations."""
+	"""Files a site needs from the package: hooks, modules, manifests, data, form scripts and translations."""
 	package = root / PACKAGE
 	fixed = {"__init__.py", "hooks.py", "modules.txt", "patches.txt", "provisioning.py", "locale/pt_BR.po"}
 	manifests = {path.relative_to(package).as_posix() for path in (package / "manifests").glob("*.json")}
@@ -31,9 +31,9 @@ def required_files(root: Path) -> set[str]:
 		raise ValueError("no manifests found in the source tree")
 	resources = {
 		path.relative_to(package).as_posix()
-		for directory in (package / "data", package / "brazil" / "doctype")
+		for directory in (package / "data", package / "brazil" / "doctype", package / "public")
 		for path in directory.rglob("*")
-		if path.is_file() and path.suffix in {".json", ".py"}
+		if path.is_file() and path.suffix in {".js", ".json", ".py"}
 	}
 	return {f"{PACKAGE}/{name}" for name in fixed | manifests | resources}
 

@@ -2,42 +2,44 @@
 
 Campos criados pelos manifestos em `erpnext_brazil/manifests/`. Os manifestos também criam o [modelo de endereço](address.md#modelo-de-endereco) `Brazil`. A instalação e todo `bench migrate` os aplicam com a política `managed`; veja [provisionamento](provisioning.md).
 
-| DocType  | Campo                        | Tipo              | Rótulo                            | Posição                           |
-| -------- | ---------------------------- | ----------------- | --------------------------------- | --------------------------------- |
-| Company  | `br_legal_name`              | Data              | Razão Social                      | após `company_name`               |
-| Company  | `br_trade_name`              | Data              | Nome Fantasia                     | após `br_legal_name`              |
-| Company  | `br_state_registration`      | Data              | Inscrição Estadual                | após `tax_id`                     |
-| Company  | `br_taxpayer_indicator`      | Select            | Indicador de Contribuinte do ICMS | após `br_state_registration`      |
-| Company  | `br_municipal_registration`  | Data              | Inscrição Municipal               | após `br_taxpayer_indicator`      |
-| Company  | `br_crt`                     | Select            | CRT                               | após `br_municipal_registration`  |
-| Company  | `br_tax_regime`              | Select            | Regime Tributário                 | após `br_crt`                     |
-| Company  | `br_ibge_municipality_code`  | Data (7)          | Código IBGE do Município          | após `br_tax_regime`              |
-| Company  | `br_special_tax_regime`      | Select            | Regime Especial de Tributação     | após `br_ibge_municipality_code`  |
-| Company  | `br_main_cnae`               | Link (`BR CNAE`)  | CNAE Principal                    | após `br_special_tax_regime`      |
-| Company  | `br_secondary_cnaes`         | Table MultiSelect | CNAEs Secundários                 | após `br_main_cnae`               |
-| Address  | `br_address_number`          | Data              | Número                            | após `address_line1`              |
-| Address  | `br_neighborhood`            | Data              | Bairro                            | após `br_address_number`          |
-| Address  | `br_ibge_municipality_code`  | Data (7)          | Código IBGE do Município          | após `city`                       |
-| Item     | `br_section`                 | Section Break     | Brasil                            | aba Tax, após `taxes`             |
-| Item     | `br_service_code`            | Data              | Código de Serviço (LC 116)        | após `br_section`                 |
-| Item     | `br_municipal_tax_code`      | Data              | Código de Tributação Municipal    | após `br_service_code`            |
-| Customer | `br_legal_name`              | Data              | Razão Social                      | após `customer_name`              |
-| Customer | `br_trade_name`              | Data              | Nome Fantasia                     | após `br_legal_name`              |
-| Customer | `br_state_registration`      | Data              | Inscrição Estadual                | após `tax_id`                     |
-| Customer | `br_taxpayer_indicator`      | Select            | Indicador de Contribuinte do ICMS | após `br_state_registration`      |
-| Customer | `br_municipal_registration`  | Data              | Inscrição Municipal               | após `br_taxpayer_indicator`      |
-| Customer | `br_fiscal_email`            | Data (Email)      | E-mail para Documentos Fiscais    | após `br_municipal_registration`  |
-| Customer | `br_main_cnae`               | Link (`BR CNAE`)  | CNAE Principal                    | após `br_fiscal_email`            |
-| Customer | `br_secondary_cnaes`         | Table MultiSelect | CNAEs Secundários                 | após `br_main_cnae`               |
-| Supplier | `br_legal_name`              | Data              | Razão Social                      | após `supplier_name`              |
-| Supplier | `br_trade_name`              | Data              | Nome Fantasia                     | após `br_legal_name`              |
-| Supplier | `br_state_registration`      | Data              | Inscrição Estadual                | após `tax_id`                     |
-| Supplier | `br_taxpayer_indicator`      | Select            | Indicador de Contribuinte do ICMS | após `br_state_registration`      |
-| Supplier | `br_municipal_registration`  | Data              | Inscrição Municipal               | após `br_taxpayer_indicator`      |
-| Supplier | `br_fiscal_email`            | Data (Email)      | E-mail para Documentos Fiscais    | após `br_municipal_registration`  |
-| Supplier | `br_simples_nacional_option` | Select            | Opção pelo Simples Nacional       | após `br_fiscal_email`            |
-| Supplier | `br_main_cnae`               | Link (`BR CNAE`)  | CNAE Principal                    | após `br_simples_nacional_option` |
-| Supplier | `br_secondary_cnaes`         | Table MultiSelect | CNAEs Secundários                 | após `br_main_cnae`               |
+| DocType  | Campo                        | Tipo              | Rótulo                            | Posição                             |
+| -------- | ---------------------------- | ----------------- | --------------------------------- | ----------------------------------- |
+| Company  | `br_legal_name`              | Data              | Razão Social                      | após `company_name`                 |
+| Company  | `br_trade_name`              | Data              | Nome Fantasia                     | após `br_legal_name`                |
+| Company  | `br_state_registration`      | Data              | Inscrição Estadual                | após `tax_id`                       |
+| Company  | `br_taxpayer_indicator`      | Select            | Indicador de Contribuinte do ICMS | após `br_state_registration`        |
+| Company  | `br_municipal_registration`  | Data              | Inscrição Municipal               | após `br_taxpayer_indicator`        |
+| Company  | `br_crt`                     | Select            | CRT                               | após `br_municipal_registration`    |
+| Company  | `br_tax_regime`              | Select            | Regime Tributário                 | após `br_crt`                       |
+| Company  | `br_ibge_municipality_code`  | Data (7)          | Código IBGE do Município          | após `br_tax_regime`                |
+| Company  | `br_special_tax_regime`      | Select            | Regime Especial de Tributação     | após `br_ibge_municipality_code`    |
+| Company  | `br_main_cnae`               | Link (`BR CNAE`)  | CNAE Principal                    | após `br_special_tax_regime`        |
+| Company  | `br_secondary_cnaes`         | Table MultiSelect | CNAEs Secundários                 | após `br_main_cnae`                 |
+| Address  | `br_address_number`          | Data              | Número                            | após `address_line1`                |
+| Address  | `br_neighborhood`            | Data              | Bairro                            | após `br_address_number`            |
+| Address  | `br_ibge_municipality_code`  | Data (7)          | Código IBGE do Município          | após `city`                         |
+| Address  | `br_lookup_source`           | Data              | Origem da Consulta                | após `pincode`; só leitura          |
+| Address  | `br_lookup_date`             | Datetime          | Data da Consulta                  | após `br_lookup_source`; só leitura |
+| Item     | `br_section`                 | Section Break     | Brasil                            | aba Tax, após `taxes`               |
+| Item     | `br_service_code`            | Data              | Código de Serviço (LC 116)        | após `br_section`                   |
+| Item     | `br_municipal_tax_code`      | Data              | Código de Tributação Municipal    | após `br_service_code`              |
+| Customer | `br_legal_name`              | Data              | Razão Social                      | após `customer_name`                |
+| Customer | `br_trade_name`              | Data              | Nome Fantasia                     | após `br_legal_name`                |
+| Customer | `br_state_registration`      | Data              | Inscrição Estadual                | após `tax_id`                       |
+| Customer | `br_taxpayer_indicator`      | Select            | Indicador de Contribuinte do ICMS | após `br_state_registration`        |
+| Customer | `br_municipal_registration`  | Data              | Inscrição Municipal               | após `br_taxpayer_indicator`        |
+| Customer | `br_fiscal_email`            | Data (Email)      | E-mail para Documentos Fiscais    | após `br_municipal_registration`    |
+| Customer | `br_main_cnae`               | Link (`BR CNAE`)  | CNAE Principal                    | após `br_fiscal_email`              |
+| Customer | `br_secondary_cnaes`         | Table MultiSelect | CNAEs Secundários                 | após `br_main_cnae`                 |
+| Supplier | `br_legal_name`              | Data              | Razão Social                      | após `supplier_name`                |
+| Supplier | `br_trade_name`              | Data              | Nome Fantasia                     | após `br_legal_name`                |
+| Supplier | `br_state_registration`      | Data              | Inscrição Estadual                | após `tax_id`                       |
+| Supplier | `br_taxpayer_indicator`      | Select            | Indicador de Contribuinte do ICMS | após `br_state_registration`        |
+| Supplier | `br_municipal_registration`  | Data              | Inscrição Municipal               | após `br_taxpayer_indicator`        |
+| Supplier | `br_fiscal_email`            | Data (Email)      | E-mail para Documentos Fiscais    | após `br_municipal_registration`    |
+| Supplier | `br_simples_nacional_option` | Select            | Opção pelo Simples Nacional       | após `br_fiscal_email`              |
+| Supplier | `br_main_cnae`               | Link (`BR CNAE`)  | CNAE Principal                    | após `br_simples_nacional_option`   |
+| Supplier | `br_secondary_cnaes`         | Table MultiSelect | CNAEs Secundários                 | após `br_main_cnae`                 |
 
 - Em Company, Address e Supplier, os campos aparecem só quando o país é Brazil. O Customer não tem país próprio: seus campos não dependem do país.
 - Em Customer e Supplier, o nome fantasia não aparece quando o tipo é Individual; veja [nomes](names.md).

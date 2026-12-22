@@ -23,6 +23,8 @@ O código IBGE da Company também precisa existir no catálogo, sem conferência
 | "O código IBGE de município `<código>` pertence a `<UF>`, não a `<UF>`" | O código é de outra UF.                                 |
 | "A cidade `<valor>` não corresponde ao município IBGE `<município>`"    | O nome da cidade não corresponde ao código informado.   |
 
+O botão **Buscar CEP** preenche o endereço a partir do CEP; veja [consultas cadastrais](lookups.md).
+
 ## Modelo de endereço
 
 A instalação cria o Address Template `Brazil`, usado para exibir e imprimir endereços no Brasil:

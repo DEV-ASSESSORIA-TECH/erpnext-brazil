@@ -16,6 +16,7 @@ nav = [
     { "Inscrição Estadual" = "state-registration.md" },
     { "Endereços" = "address.md" },
     { "CNAE" = "cnae.md" },
+    { "Consultas cadastrais" = "lookups.md" },
     { "Regime tributário" = "tax-regime.md" },
     { "ISS" = "iss.md" },
     { "Provisionamento" = "provisioning.md" },

@@ -90,6 +90,16 @@ CNAE principal e secundários, escolhidos na tabela oficial do IBGE.
 
 <div class="card" markdown>
 
+**Consultas cadastrais**
+
+Endereço a partir do CEP, por um botão, com confirmação antes de preencher.
+
+[Ver as consultas](lookups.md)
+
+</div>
+
+<div class="card" markdown>
+
 **Regime tributário**
 
 Regime coerente com o CRT, situação no Simples Nacional e regime especial municipal.

@@ -17,7 +17,13 @@ FIELDS = {
 		"br_ibge_municipality_code",
 		"br_special_tax_regime",
 	],
-	"Address": ["br_address_number", "br_neighborhood", "br_ibge_municipality_code"],
+	"Address": [
+		"br_address_number",
+		"br_neighborhood",
+		"br_ibge_municipality_code",
+		"br_lookup_source",
+		"br_lookup_date",
+	],
 	"Item": ["br_section", "br_service_code", "br_municipal_tax_code"],
 	"Customer": [
 		"br_main_cnae",
