@@ -1,0 +1,199 @@
+from unittest.mock import patch
+
+import frappe
+import requests
+from frappe.tests import IntegrationTestCase
+
+from erpnext_brazil.lookups import SETTINGS, LookupNotFoundError, LookupUnavailableError
+from erpnext_brazil.lookups.cnpj import lookup_cnpj
+
+CNPJ = "12.ABC.345/01DE-35"
+ADDRESS = {
+	"cep": "01311902",
+	"bairro": "BELA VISTA",
+	"numero": "37",
+	"municipio": "SAO PAULO",
+	"uf": "SP",
+	"logradouro": "PAULISTA 37",
+	"complemento": "ANDAR  4",
+}
+MINHA_RECEITA = {
+	**ADDRESS,
+	"razao_social": "EMPRESA DE TESTE LTDA",
+	"nome_fantasia": "TESTE",
+	"email": None,
+	"descricao_situacao_cadastral": "ATIVA",
+	"opcao_pelo_simples": True,
+	"opcao_pelo_mei": None,
+	# Codes sent as numbers lose the leading zero.
+	"cnae_fiscal": 113000,
+	"cnaes_secundarios": [
+		{"codigo": 6920601},
+		{"codigo": 6920601},
+		{"codigo": 113000},
+		{"codigo": 8888888},
+	],
+	"descricao_tipo_de_logradouro": "AVENIDA",
+	"codigo_municipio_ibge": 3550308,
+	"qsa": [{"nome_socio": "PESSOA DE TESTE"}],
+}
+OPENCNPJ = {
+	**ADDRESS,
+	"razao_social": "EMPRESA DE TESTE LTDA",
+	"nome_fantasia": "",
+	"email": "CONTATO@EXEMPLO.COM.BR",
+	"situacao_cadastral": "Baixada",
+	"opcao_simples": "N",
+	"opcao_mei": "",
+	"cnae_principal": "0113000",
+	"cnaes_secundarios": [],
+	"tipo_logradouro": "AVENIDA",
+}
+FOUND_ADDRESS = {
+	"address_line1": "AVENIDA PAULISTA",
+	"br_address_number": "37",
+	"address_line2": "ANDAR 4",
+	"br_neighborhood": "BELA VISTA",
+	"city": "São Paulo",
+	"state": "SP",
+	"br_ibge_municipality_code": "3550308",
+	"pincode": "01311-902",
+	"country": "Brazil",
+}
+
+
+class TestCNPJLookup(IntegrationTestCase):
+	def setUp(self):
+		frappe.cache.delete_keys("br_lookup:")
+		frappe.get_doc(SETTINGS).update(
+			{"enabled": 1, "cnpj_provider": "Minha Receita", "cnpj_fallback": "OpenCNPJ"}
+		).save()
+
+	def lookup(self, *answers, cnpj=CNPJ, doctype="Customer"):
+		"""Look up with each provider request answered by the next of `answers`."""
+		with (
+			patch("erpnext_brazil.lookups.cnpj.get_json", side_effect=answers) as get_json,
+			patch("erpnext_brazil.lookups.frappe.log_error"),
+		):
+			try:
+				return lookup_cnpj(cnpj, doctype)
+			finally:
+				self.urls = [call.args[0] for call in get_json.call_args_list]
+
+	def test_main_provider(self):
+		result = self.lookup(MINHA_RECEITA)
+		self.assertEqual(
+			result["values"],
+			{
+				"br_legal_name": "EMPRESA DE TESTE LTDA",
+				"br_trade_name": "TESTE",
+				"br_main_cnae": "0113000",
+				"br_secondary_cnaes": [{"cnae": "6920601"}],
+			},
+		)
+		self.assertEqual(result["labels"]["br_secondary_cnaes"], "6920-6/01 - ATIVIDADES DE CONTABILIDADE")
+		self.assertEqual(result["address"], FOUND_ADDRESS)
+		self.assertEqual(
+			(result["source"], result["status"], result["active"], result["simples"], result["mei"]),
+			("Minha Receita", "ATIVA", True, True, None),
+		)
+		self.assertEqual(self.urls, ["https://minhareceita.org/12ABC34501DE35"])
+		self.assertNotIn("PESSOA DE TESTE", frappe.as_json(result))
+
+	def test_fallback(self):
+		for answer in (requests.Timeout(), {"unexpected": 1}, None):
+			with self.subTest(answer=answer):
+				frappe.cache.delete_keys("br_lookup:")
+				result = self.lookup(answer, OPENCNPJ, doctype="Supplier")
+				self.assertEqual(result["source"], "OpenCNPJ")
+				self.assertEqual(
+					result["values"],
+					{
+						"br_legal_name": "EMPRESA DE TESTE LTDA",
+						"br_fiscal_email": "contato@exemplo.com.br",
+						"br_main_cnae": "0113000",
+					},
+				)
+				self.assertEqual(result["address"], FOUND_ADDRESS)
+				self.assertEqual(
+					(result["status"], result["active"], result["simples"], result["mei"]),
+					("BAIXADA", False, False, None),
+				)
+
+	def test_company_fields(self):
+		values = self.lookup(None, OPENCNPJ, doctype="Company")["values"]
+		self.assertEqual(values["email"], "contato@exemplo.com.br")
+		self.assertEqual(values["br_ibge_municipality_code"], "3550308")
+		self.assertNotIn("br_fiscal_email", values)
+
+	def test_every_field_found_exists(self):
+		for doctype in ("Company", "Customer", "Supplier"):
+			frappe.cache.delete_keys("br_lookup:")
+			meta = frappe.get_meta(doctype)
+			for field in self.lookup({**MINHA_RECEITA, "email": "a@exemplo.com.br"}, doctype=doctype)[
+				"values"
+			]:
+				self.assertTrue(meta.has_field(field), f"{doctype}.{field}")
+
+	def test_street_keeps_its_type_once(self):
+		answer = {
+			**MINHA_RECEITA,
+			"logradouro": "SAUN QUADRA 5 BLOCO B",
+			"descricao_tipo_de_logradouro": "QUADRA",
+			"numero": "SN",
+		}
+		address = self.lookup(answer)["address"]
+		self.assertEqual(address["address_line1"], "SAUN QUADRA 5 BLOCO B")
+		self.assertEqual(address["br_address_number"], "SN")
+
+	def test_address_abroad_is_ignored(self):
+		result = self.lookup({**MINHA_RECEITA, "uf": "EX", "municipio": "EXTERIOR"})
+		self.assertEqual(result["address"], {})
+		self.assertEqual(result["values"]["br_legal_name"], "EMPRESA DE TESTE LTDA")
+
+	def test_only_a_valid_cnpj_is_sent(self):
+		for value in ("529.982.247-25", "12.ABC.345/01DE-36", "", "123"):
+			with self.subTest(value=value), self.assertRaisesRegex(frappe.ValidationError, "valid CNPJ"):
+				self.lookup(cnpj=value)
+			self.assertEqual(self.urls, [])
+
+	def test_not_found_and_unavailable(self):
+		with self.assertRaises(LookupNotFoundError):
+			self.lookup(None, None)
+		with self.assertRaises(LookupUnavailableError):
+			self.lookup(requests.Timeout(), None)
+
+	def test_requires_permission_on_the_doctype(self):
+		with self.set_user("Guest"), self.assertRaises(frappe.PermissionError):
+			self.lookup()
+		with self.assertRaises(frappe.ValidationError):
+			self.lookup(doctype="User")
+		self.assertEqual(self.urls, [])
+
+	def test_site_without_a_saved_cnpj_provider_uses_the_default(self):
+		frappe.db.set_single_value(SETTINGS, "cnpj_provider", None)
+		self.assertEqual(self.lookup(MINHA_RECEITA)["source"], "Minha Receita")
+
+	def test_found_data_is_accepted_by_the_forms(self):
+		result = self.lookup({**MINHA_RECEITA, "email": "a@exemplo.com.br"})
+		customer = frappe.get_doc(
+			{
+				"doctype": "Customer",
+				"customer_name": frappe.generate_hash(length=8),
+				"tax_id": CNPJ,
+				**result["values"],
+				"br_lookup_source": result["source"],
+				"br_lookup_date": result["date"],
+			}
+		).insert()
+		frappe.get_doc(
+			{
+				"doctype": "Address",
+				"address_title": customer.name,
+				"address_type": "Billing",
+				"links": [{"link_doctype": "Customer", "link_name": customer.name}],
+				**result["address"],
+			}
+		).insert()
+		customer.reload().save()
+		self.assertEqual(customer.br_lookup_source, "Minha Receita")

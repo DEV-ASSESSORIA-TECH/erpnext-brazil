@@ -5,6 +5,8 @@ from erpnext_brazil import provisioning
 
 FIELDS = {
 	"Company": [
+		"br_lookup_source",
+		"br_lookup_date",
 		"br_main_cnae",
 		"br_secondary_cnaes",
 		"br_legal_name",
@@ -26,6 +28,8 @@ FIELDS = {
 	],
 	"Item": ["br_section", "br_service_code", "br_municipal_tax_code"],
 	"Customer": [
+		"br_lookup_source",
+		"br_lookup_date",
 		"br_main_cnae",
 		"br_secondary_cnaes",
 		"br_legal_name",
@@ -36,6 +40,8 @@ FIELDS = {
 		"br_fiscal_email",
 	],
 	"Supplier": [
+		"br_lookup_source",
+		"br_lookup_date",
 		"br_main_cnae",
 		"br_secondary_cnaes",
 		"br_legal_name",

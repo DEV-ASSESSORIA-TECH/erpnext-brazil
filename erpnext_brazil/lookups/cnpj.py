@@ -1,0 +1,165 @@
+"""Registration data of a CNPJ."""
+
+import frappe
+from frappe import _
+from frappe.rate_limiter import rate_limit
+
+from erpnext_brazil.lookups import get_json, run_lookup
+from erpnext_brazil.lookups.cep import get_address
+from erpnext_brazil.validators.address import format_cep, normalize_state
+from erpnext_brazil.validators.tax_id import is_valid_cnpj, normalize
+
+# Record key: field, for the DocTypes with a lookup.
+COMMON_FIELDS = {"legal_name": "br_legal_name", "trade_name": "br_trade_name"}
+FIELDS = {
+	"Company": {**COMMON_FIELDS, "email": "email"},
+	"Customer": {**COMMON_FIELDS, "email": "br_fiscal_email"},
+	"Supplier": {**COMMON_FIELDS, "email": "br_fiscal_email"},
+}
+
+
+def fetch_minha_receita(cnpj: str) -> dict | None:
+	data = get_json(f"https://minhareceita.org/{cnpj}")
+	if not data:
+		return None
+	return get_record(
+		legal_name=data["razao_social"],
+		trade_name=data["nome_fantasia"],
+		email=data.get("email"),
+		status=data["descricao_situacao_cadastral"],
+		simples=data.get("opcao_pelo_simples"),
+		mei=data.get("opcao_pelo_mei"),
+		main_cnae=data["cnae_fiscal"],
+		secondary_cnaes=[cnae["codigo"] for cnae in data.get("cnaes_secundarios") or []],
+		street_type=data.get("descricao_tipo_de_logradouro"),
+		ibge_code=data.get("codigo_municipio_ibge"),
+		address=data,
+	)
+
+
+def fetch_opencnpj(cnpj: str) -> dict | None:
+	data = get_json(f"https://api.opencnpj.org/{cnpj}")
+	if not data:
+		return None
+	option = {"S": True, "N": False}
+	return get_record(
+		legal_name=data["razao_social"],
+		trade_name=data["nome_fantasia"],
+		email=data.get("email"),
+		status=data["situacao_cadastral"],
+		simples=option.get(data.get("opcao_simples")),
+		mei=option.get(data.get("opcao_mei")),
+		main_cnae=data["cnae_principal"],
+		secondary_cnaes=data.get("cnaes_secundarios") or [],
+		street_type=data.get("tipo_logradouro"),
+		ibge_code=None,
+		address=data,
+	)
+
+
+PROVIDERS = {"Minha Receita": fetch_minha_receita, "OpenCNPJ": fetch_opencnpj}
+
+
+def clean(value) -> str:
+	return " ".join((value or "").split())
+
+
+def get_record(
+	*,
+	legal_name,
+	trade_name,
+	email,
+	status,
+	simples,
+	mei,
+	main_cnae,
+	secondary_cnaes,
+	street_type,
+	ibge_code,
+	address,
+) -> dict:
+	"""Normalized record. Partners and phones are discarded; `simples` and `mei` are None when unknown."""
+	if not clean(legal_name):
+		raise ValueError("the provider returned no legal name")
+	return {
+		"legal_name": clean(legal_name),
+		"trade_name": clean(trade_name),
+		"email": clean(email).lower(),
+		"status": clean(status).upper(),
+		"simples": simples,
+		"mei": mei,
+		# Providers may send the code as a number, without the leading zero.
+		"main_cnae": str(main_cnae or "").zfill(7),
+		"secondary_cnaes": [str(code).zfill(7) for code in secondary_cnaes],
+		"address": get_registered_address(address, street_type, ibge_code),
+	}
+
+
+def get_registered_address(data: dict, street_type, ibge_code) -> dict:
+	"""Address fields of the registration; empty for an address abroad."""
+	if not normalize_state(data.get("uf")) or not data.get("municipio"):
+		return {}
+	street, number, street_type = clean(data.get("logradouro")), clean(data.get("numero")), clean(street_type)
+	# Some registrations repeat the number and the street type inside the street.
+	if number and street.endswith(f" {number}"):
+		street = street.removesuffix(number).rstrip(" ,")
+	if street_type and street_type not in street.split():
+		street = f"{street_type} {street}"
+	address = get_address(street, data.get("bairro"), data["municipio"], data["uf"], ibge_code)
+	extra = {
+		"br_address_number": number,
+		"address_line2": clean(data.get("complemento")),
+		"pincode": format_cep(data.get("cep")),
+	}
+	return {**address, **{field: value for field, value in extra.items() if value}, "country": "Brazil"}
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=30, seconds=60, ip_based=False, user_based=True)
+def lookup_cnpj(cnpj: str, doctype: str) -> dict:
+	"""Registration data of `cnpj` as fields of `doctype`, with its source and date.
+
+	Requires permission to create or change `doctype`. A CPF is refused and never sent to a provider.
+	"""
+	if doctype not in FIELDS:
+		frappe.throw(_("CNPJ lookup is not available for {0}").format(_(doctype)))
+	if not (frappe.has_permission(doctype, "write") or frappe.has_permission(doctype, "create")):
+		raise frappe.PermissionError
+	if not is_valid_cnpj(cnpj):
+		frappe.throw(_("{0} is not a valid CNPJ").format(frappe.bold(cnpj)), title=_("Invalid CNPJ"))
+
+	result = run_lookup("cnpj", normalize(cnpj), PROVIDERS)
+	record = result["values"]
+	values = {field: record[key] for key, field in FIELDS[doctype].items() if record[key]}
+	if doctype == "Company" and (ibge_code := record["address"].get("br_ibge_municipality_code")):
+		values["br_ibge_municipality_code"] = ibge_code
+	cnaes, labels = get_cnaes(record["main_cnae"], record["secondary_cnaes"])
+	return {
+		"values": {**values, **cnaes},
+		"labels": labels,
+		"source": result["source"],
+		"date": result["date"],
+		"status": record["status"],
+		"active": record["status"] == "ATIVA",
+		"simples": record["simples"],
+		"mei": record["mei"],
+		"address": record["address"],
+	}
+
+
+def get_cnaes(main: str, secondary: list[str]) -> tuple[dict, dict]:
+	"""CNAE fields and their labels, only with codes in BR CNAE and without repetition."""
+	titles = dict(
+		frappe.get_all(
+			"BR CNAE", filters={"name": ["in", [main, *secondary]]}, fields=["name", "title"], as_list=True
+		)
+	)
+	values, labels = {}, {}
+	if main in titles:
+		values["br_main_cnae"] = main
+		labels["br_main_cnae"] = titles[main]
+	codes = [code for code in dict.fromkeys(secondary) if code in titles and code != main]
+	if codes:
+		values["br_secondary_cnaes"] = [{"cnae": code} for code in codes]
+		labels["br_secondary_cnaes"] = "; ".join(titles[code] for code in codes)
+	return values, labels

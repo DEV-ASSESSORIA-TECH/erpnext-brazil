@@ -8,7 +8,11 @@
   "cep_section",
   "cep_provider",
   "cep_column",
-  "cep_fallback"
+  "cep_fallback",
+  "cnpj_section",
+  "cnpj_provider",
+  "cnpj_column",
+  "cnpj_fallback"
  ],
  "fields": [
   {
@@ -43,12 +47,38 @@
    "options": "\nOpenCEP\nBrasilAPI",
    "default": "BrasilAPI",
    "description": "Used when the first provider fails or does not have the CEP."
+  },
+  {
+   "fieldname": "cnpj_section",
+   "fieldtype": "Section Break",
+   "label": "CNPJ",
+   "depends_on": "enabled"
+  },
+  {
+   "fieldname": "cnpj_provider",
+   "fieldtype": "Select",
+   "label": "CNPJ Provider",
+   "options": "Minha Receita\nOpenCNPJ",
+   "default": "Minha Receita",
+   "mandatory_depends_on": "enabled"
+  },
+  {
+   "fieldname": "cnpj_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cnpj_fallback",
+   "fieldtype": "Select",
+   "label": "CNPJ Fallback Provider",
+   "options": "\nMinha Receita\nOpenCNPJ",
+   "default": "OpenCNPJ",
+   "description": "Used when the first provider fails or does not have the CNPJ."
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-22 18:00:00.000000",
+ "modified": "2026-12-22 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Brazil",
  "name": "BR Lookup Settings",

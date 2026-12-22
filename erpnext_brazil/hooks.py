@@ -21,7 +21,12 @@ jinja = {"methods": ["erpnext_brazil.legal_name.get_legal_name"]}
 
 # Forms with a lookup button, shown when lookups are enabled in BR Lookup Settings.
 extend_bootinfo = "erpnext_brazil.lookups.set_bootinfo"
-doctype_js = {"Address": ["public/js/lookup.js", "public/js/address.js"]}
+doctype_js = {
+	"Address": ["public/js/lookup.js", "public/js/address.js"],
+	"Company": ["public/js/lookup.js", "public/js/cnpj.js"],
+	"Customer": ["public/js/lookup.js", "public/js/cnpj.js"],
+	"Supplier": ["public/js/lookup.js", "public/js/cnpj.js"],
+}
 
 doc_events = {
 	"Company": {

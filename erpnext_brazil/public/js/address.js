@@ -16,19 +16,14 @@ frappe.ui.form.on("Address", {
 			frappe.msgprint(__("Fill in the CEP in {0} first", [__("Postal Code").bold()]));
 			return;
 		}
-		const { name, pincode } = frm.doc;
-		// The framework already shows the error of a failed call.
-		const response = await frappe
-			.call({
-				method: "erpnext_brazil.lookups.cep.lookup_cep",
-				args: { cep: pincode },
-				freeze: true,
-				freeze_message: __("Looking up CEP..."),
-			})
-			.catch(() => null);
-		const result = response?.message;
-		// The form may show another document or CEP by the time the answer arrives.
-		if (!result || frm.doc.name !== name || frm.doc.pincode !== pincode) return;
+		const pincode = frm.doc.pincode;
+		const result = await erpnext_brazil.run_lookup(frm, {
+			method: "erpnext_brazil.lookups.cep.lookup_cep",
+			args: { cep: pincode },
+			field: "pincode",
+			message: __("Looking up CEP..."),
+		});
+		if (!result) return;
 		erpnext_brazil.show_lookup_result(frm, {
 			title: __("Address of CEP {0}", [pincode]),
 			result,

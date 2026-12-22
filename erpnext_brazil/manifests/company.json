@@ -156,6 +156,36 @@
 				"insert_after": "br_main_cnae",
 				"depends_on": "eval:doc.country == 'Brazil'"
 			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_lookup_source",
+			"depends_on": ["company.br_secondary_cnaes"],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_lookup_source",
+				"fieldtype": "Data",
+				"label": "Lookup Source",
+				"insert_after": "br_secondary_cnaes",
+				"depends_on": "eval:doc.br_lookup_source",
+				"read_only": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_lookup_date",
+			"depends_on": ["company.br_lookup_source"],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_lookup_date",
+				"fieldtype": "Datetime",
+				"label": "Lookup Date",
+				"insert_after": "br_lookup_source",
+				"depends_on": "eval:doc.br_lookup_source",
+				"read_only": 1,
+				"no_copy": 1
+			}
 		}
 	]
 }

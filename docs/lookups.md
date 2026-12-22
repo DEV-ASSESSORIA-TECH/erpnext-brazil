@@ -1,6 +1,6 @@
 # Consultas cadastrais
 
-Um botão no Address busca o endereço de um CEP em serviços públicos gratuitos. A consulta só acontece quando o usuário clica, e nada é alterado sem confirmação.
+Botões nos formulários buscam o endereço de um CEP e os dados cadastrais de um CNPJ em serviços públicos gratuitos. A consulta só acontece quando o usuário clica, e nada é alterado sem confirmação.
 
 ## Buscar o endereço de um CEP
 
@@ -18,27 +18,57 @@ Cidade, UF e código IBGE são aplicados juntos, porque [a validação](address.
 
 Ao aplicar, **Origem da Consulta** (`br_lookup_source`) e **Data da Consulta** (`br_lookup_date`) registram o provedor e quando ele respondeu.
 
+## Buscar os dados de um CNPJ
+
+1. Em Company, Customer ou Supplier, preencha **Tax ID** com o CNPJ, numérico ou alfanumérico, e clique em **Buscar CNPJ**. Em Company e Supplier, o botão aparece quando **Country** é `Brazil`.
+1. A janela mostra a situação cadastral, em vermelho quando não é `ATIVA`, a opção pelo Simples Nacional e pelo MEI, e o valor atual e o encontrado de cada campo.
+1. Marque o que deve ser aplicado, clique em **Aplicar Selecionados** e salve.
+
+| Linha                    | Campo                                                        |
+| ------------------------ | ------------------------------------------------------------ |
+| Razão Social             | `br_legal_name`                                              |
+| Nome Fantasia            | `br_trade_name`                                              |
+| CNAE Principal           | `br_main_cnae`                                               |
+| CNAEs Secundários        | `br_secondary_cnaes`; a lista inteira é substituída          |
+| Código IBGE do Município | `br_ibge_municipality_code`, só na Company                   |
+| E-mail                   | `br_fiscal_email` em Customer e Supplier; `email` na Company |
+
+- O e-mail nunca vem marcado: no cadastro da Receita, costuma ser o do contador.
+- O nome comum (`customer_name`, `supplier_name`, `company_name`) não é alterado; veja [nomes](names.md).
+- CNAEs que não existem na [tabela](cnae.md) são ignorados.
+- Simples Nacional e MEI são só informação: a consulta não altera o CRT, o [regime tributário](tax-regime.md) nem a opção do fornecedor.
+- A Inscrição Estadual e os telefones não são consultados.
+
+**Criar Endereço** abre um Address novo, vinculado ao cadastro e preenchido com o endereço encontrado, para revisar e salvar. O botão aparece depois que o cadastro é salvo. O logradouro e o bairro vêm em maiúsculas, como na Receita.
+
+A origem e a data ficam registradas no cadastro e no endereço, como na consulta de CEP.
+
 ## Provedores
 
 **BR Lookup Settings** (Configurações de Consultas), acessível ao System Manager, ativa ou desativa as consultas e escolhe os provedores. Desativadas, o botão não aparece depois que a página é recarregada, e o servidor recusa a consulta.
 
-| Provedor                              | Padrão    | Características                                                                         |
-| ------------------------------------- | --------- | --------------------------------------------------------------------------------------- |
-| [OpenCEP](https://opencep.com)        | Principal | Base própria, com código IBGE.                                                          |
-| [BrasilAPI](https://brasilapi.com.br) | Reserva   | Consulta o OpenCEP e, se ele falhar, outras fontes, que podem não trazer o código IBGE. |
+| Consulta | Provedor                                  | Padrão    | Características                                                                         |
+| -------- | ----------------------------------------- | --------- | --------------------------------------------------------------------------------------- |
+| CEP      | [OpenCEP](https://opencep.com)            | Principal | Base própria, com código IBGE.                                                          |
+| CEP      | [BrasilAPI](https://brasilapi.com.br)     | Reserva   | Consulta o OpenCEP e, se ele falhar, outras fontes, que podem não trazer o código IBGE. |
+| CNPJ     | [Minha Receita](https://minhareceita.org) | Principal | Com código IBGE. Em geral não informa o e-mail.                                         |
+| CNPJ     | [OpenCNPJ](https://opencnpj.org)          | Reserva   | Com e-mail, sem código IBGE.                                                            |
 
-- O reserva é usado quando o principal falha ou não tem o CEP. Ele é opcional.
+- O reserva é usado quando o principal falha ou não tem o registro. Ele é opcional.
+- Os provedores de CNPJ usam a base mensal de dados abertos da Receita Federal: uma empresa recente pode não aparecer, e uma mudança recente pode não constar.
 - Sem código IBGE na resposta, o município é localizado pelo nome e pela UF.
 - Cada provedor tem 8 segundos para responder. O resultado fica em cache por 24 horas.
-- Cada usuário pode fazer até 30 consultas por minuto.
+- Cada usuário pode fazer até 30 consultas de cada tipo por minuto.
 - São serviços de terceiros, sem garantia de disponibilidade. Se nenhum responder, o cadastro manual continua funcionando, e a falha fica no Error Log.
 
 ## Privacidade
 
-O servidor do site faz a consulta e envia ao provedor só o CEP. Nome, documento e demais dados do cadastro não são enviados.
+O servidor do site faz a consulta e envia ao provedor só o CEP ou o CNPJ. Os demais dados do cadastro não são enviados. Um CPF é recusado antes de qualquer envio. Os dados de sócios que os provedores devolvem são descartados.
 
 ## API
 
 `POST /api/method/erpnext_brazil.lookups.cep.lookup_cep` com `cep` devolve `values` (os campos encontrados), `source` e `date`, sem gravar nada. Exige permissão de criar ou alterar Address.
+
+`POST /api/method/erpnext_brazil.lookups.cnpj.lookup_cnpj` com `cnpj` e `doctype` (`Company`, `Customer` ou `Supplier`) devolve também `status`, `active`, `simples` e `mei` (`null` quando não informados) e `address`, com os campos de um Address. Exige permissão de criar ou alterar o DocType.
 
 Código em `erpnext_brazil/lookups/`.
