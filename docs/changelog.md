@@ -18,7 +18,7 @@ Classifique os serviços que você vende com os códigos oficiais da NFS-e.
 - O **Código de Serviço (LC 116)** do Item passa a ser só leitura. Valores já digitados continuam até você escolher o código nacional.
 - A seção **Brasil** do Item aparece só quando **Maintain Stock** está desmarcado.
 
-## 0.6.0 - em preparação
+## 0.6.0 - 22/12/2026
 
 Telefones brasileiros sempre no mesmo formato, sem precisar digitar o `+55`.
 
