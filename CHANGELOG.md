@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.3.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.2.0...v0.3.0) (2026-12-22)
+
+
+### Features
+
+* add legal and trade names and validate customers by linked address ([180e004](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/180e004d4db8aedaf559d2ecd618089d526a4c6a))
+* add legal and trade names and validate customers by linked address ([e8bc806](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/e8bc80612f9f0dd4e5ac7b5faa05ce7dec1b815c))
+* keep the native name as nickname and add the legal name to customers and suppliers ([2bc4fba](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/2bc4fbabb7e5ff5d18172e411fe46046284f1e20))
+* **validators:** validate state registration ([d998012](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/d9980128ea5c82e7d57996a5e62c68baa55984c1))
+* **validators:** validate state registration ([9b14c32](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/9b14c32685bf02c0be67cd49cf519c317a025f7d))
+
+
+### Bug Fixes
+
+* **validators:** verify formatted state registration ([70eaaeb](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/70eaaeb3b4ba45293bcae945380efbe9bcf092fa))
+
+
+### Documentation
+
+* **roadmap:** state that prints call get_legal_name explicitly ([6659ad1](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/6659ad195cba63309bcc887d311123af0e6bd7dd))
+
 ## [0.2.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.1.0...v0.2.0) (2026-12-21)
 
 
