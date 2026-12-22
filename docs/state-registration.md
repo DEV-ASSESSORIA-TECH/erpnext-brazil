@@ -5,8 +5,8 @@ Company, Customer e Supplier podem registrar a Inscrição Estadual (`br_state_r
 ## Inscrição Estadual
 
 - O campo é opcional. Vazio ou composto apenas por espaços não chama a biblioteca de validação.
-- A validação se aplica somente a registros brasileiros: Company e Supplier usam o país do cadastro; Customer usa o país do endereço principal ou, no cadastro rápido, o país informado no formulário.
-- A UF vem do endereço padrão ligado à Company ou do endereço principal de Customer e Supplier. No cadastro rápido de Customer ou Supplier, usa os campos de endereço do formulário.
+- A validação se aplica somente a registros brasileiros: Company e Supplier usam o país do cadastro; Customer usa o país do [endereço do Customer](tax-id.md#endereco-do-customer).
+- A UF vem do endereço padrão da Company, do [endereço do Customer](tax-id.md#endereco-do-customer) ou do endereço principal do Supplier, com o endereço padrão vinculado na falta dele. No cadastro rápido do Supplier, usa os campos de endereço do formulário.
 - Uma Inscrição Estadual preenchida exige uma UF brasileira reconhecida. Sem UF ou com UF desconhecida, o salvamento falha antes de chamar a biblioteca.
 - A validação e a formatação usam `ie.validar(uf, valor)` e `ie.formata(uf, valor)` de `erpbrasil.base>=2.5.1,<2.6.0`. Um valor válido é gravado formatado conforme a UF.
 - A Inscrição Estadual não é tornada obrigatória pelo indicador de contribuinte.

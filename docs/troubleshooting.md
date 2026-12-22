@@ -46,11 +46,11 @@ As regras completas estão em [CPF e CNPJ](tax-id.md#regras).
 
 ## CPF ou CNPJ não validado
 
-| DocType           | Causa provável                                                                                                     |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Company, Supplier | **Country** diferente de `Brazil`.                                                                                 |
-| Customer          | Sem endereço principal (**Customer Primary Address**) ou com endereço principal fora do Brasil.                    |
-| Qualquer um       | **Tax ID** vazio. A validação roda ao salvar o próprio registro: mudar o país do endereço não revalida o Customer. |
+| DocType           | Causa provável                                                                                                              |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Company, Supplier | **Country** diferente de `Brazil`.                                                                                          |
+| Customer          | Sem nenhum endereço (o app avisa ao salvar) ou com o [endereço considerado](tax-id.md#endereco-do-customer) fora do Brasil. |
+| Qualquer um       | **Tax ID** vazio. A validação roda ao salvar o próprio registro: mudar o país do endereço não revalida o Customer.          |
 
 ## Endereço ou empresa recusados
 

@@ -4,6 +4,20 @@
 	"resources": [
 		{
 			"type": "custom_field",
+			"id": "customer.br_trade_name",
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_trade_name",
+				"fieldtype": "Data",
+				"label": "Trade Name",
+				"insert_after": "customer_name",
+				"depends_on": "eval:doc.customer_type != 'Individual'",
+				"in_global_search": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
 			"id": "customer.br_state_registration",
 			"spec": {
 				"dt": "Customer",

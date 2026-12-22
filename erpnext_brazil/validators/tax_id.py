@@ -9,6 +9,8 @@ import re
 import frappe
 from frappe import _
 
+from erpnext_brazil.validators.customer import get_customer_address
+
 CNPJ_WEIGHTS = (6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
 
 # Characters people type between the parts of a CPF or CNPJ.
@@ -59,17 +61,12 @@ def format_tax_id(value: str) -> str:
 def get_country(doc) -> str | None:
 	"""Country that decides whether the tax ID is Brazilian.
 
-	Company and Supplier have a `country` field. Customer has none, so its primary address decides.
-	A new Customer created with an address in quick entry has no primary address yet:
-	ERPNext creates it after saving, from the `address_line1`, `country` and other values sent with the form.
+	Company and Supplier have a `country` field. Customer has none, so its address decides.
 	"""
 	if doc.doctype != "Customer":
 		return doc.get("country")
-	if doc.get("customer_primary_address"):
-		return frappe.db.get_value("Address", doc.customer_primary_address, "country")
-	if doc.get("address_line1"):
-		return doc.get("country")
-	return None
+	address = get_customer_address(doc)
+	return address.country if address else None
 
 
 def validate_tax_id(doc, method=None):

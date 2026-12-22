@@ -10,6 +10,14 @@ msgstr ""
 msgid "BR Municipality"
 msgstr "Município IBGE"
 
+#. Label of a custom field in Company
+msgid "Legal Name"
+msgstr "Razão Social"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "Trade Name"
+msgstr "Nome Fantasia"
+
 #. Label of a custom field in Company, Customer and Supplier
 msgid "Municipal Registration"
 msgstr "Inscrição Municipal"
@@ -81,6 +89,14 @@ msgstr "{0} não é um CPF ou CNPJ válido"
 #: erpnext_brazil/validators/tax_id.py
 msgid "Invalid Tax ID"
 msgstr "CPF ou CNPJ inválido"
+
+#: erpnext_brazil/validators/customer.py
+msgid "Add an address to validate the Tax ID and the State Registration of this Customer"
+msgstr "Cadastre um endereço para validar o CPF ou CNPJ e a Inscrição Estadual deste cliente"
+
+#: erpnext_brazil/validators/customer.py
+msgid "Customer Not Validated"
+msgstr "Cliente não validado"
 
 #: erpnext_brazil/validators/state_registration.py
 msgid "Taxpayer indicator {0} is invalid; choose 1, 2, or 9"

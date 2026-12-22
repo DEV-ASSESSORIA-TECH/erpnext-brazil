@@ -9,6 +9,8 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/hooks.py`: app hooks.
 - `erpnext_brazil/manifests/`: custom fields and the Brazilian Address Template, applied by frappe_provisioning. See `docs/custom-fields.md`.
 - `erpnext_brazil/validators/tax_id.py`: CPF and CNPJ validation, hooked to Company, Customer and Supplier. See `docs/tax-id.md`.
+- `erpnext_brazil/validators/state_registration.py`: Inscrição Estadual and taxpayer indicator validation, hooked to Company, Customer and Supplier. See `docs/state-registration.md`.
+- `erpnext_brazil/validators/customer.py`: address that decides the Customer's country and state, and the warning when there is none. See `docs/tax-id.md`.
 - `erpnext_brazil/validators/address.py`: UF, CEP and IBGE municipality code validation, hooked to Address. See `docs/address.md`.
 - `erpnext_brazil/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
@@ -23,6 +25,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/glossary.md`: Brazilian terms and identifiers.
 - `docs/custom-fields.md`: custom fields created by the manifests.
 - `docs/provisioning.md`: when and how the manifests are applied, both provisioning modes and ownership adoption.
+- `docs/names.md`: where the legal name (razão social) and trade name (nome fantasia) are stored.
 - `docs/tax-id.md`: CPF and CNPJ validation rules.
 - `docs/address.md`: address validation and the Brazilian address template.
 - `docs/tax-regime.md`: CRT, tax regime, Simples Nacional situation and special tax regime.

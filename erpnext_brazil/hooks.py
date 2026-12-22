@@ -27,6 +27,7 @@ doc_events = {
 	"Address": {"validate": "erpnext_brazil.validators.address.validate_address"},
 	"Customer": {
 		"validate": [
+			"erpnext_brazil.validators.customer.warn_missing_address",
 			"erpnext_brazil.validators.tax_id.validate_tax_id",
 			"erpnext_brazil.validators.state_registration.validate_state_registration",
 		]
