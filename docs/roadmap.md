@@ -17,7 +17,6 @@ Ordem prevista das entregas. O release-please define o número da versão pelos 
 
 | Versão  | Funcionalidades                                                                                                                 |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| v0.7.0  | Serviços: listas da LC 116 e da NFS-e nacional, NBS e códigos no Item                                                           |
 | v0.8.0  | Dados do cartão CNPJ no Customer: matriz ou filial, data de abertura e situação cadastral                                       |
 | v0.9.0  | ISS: município de prestação, alíquota por município e serviço e exigibilidade                                                   |
 | v0.10.0 | Simples Nacional: tabelas, receita acumulada, alíquota efetiva, percentual de ISS, alertas de limite e relatório para o PGDAS-D |
