@@ -17,7 +17,7 @@ Guarde no cliente os dados do cartão CNPJ e saiba qual é a matriz de cada fili
 - Rode `bench --site <site> migrate` para criar os campos.
 - Clientes já cadastrados ficam com os campos vazios até uma nova consulta ou importação.
 
-## 0.7.0 - em preparação
+## 0.7.0 - 22/12/2026
 
 Classifique os serviços que você vende com os códigos oficiais da NFS-e.
 
