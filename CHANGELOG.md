@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.7.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.6.0...v0.7.0) (2026-12-22)
+
+
+### Features
+
+* **item:** classify services with the NFS-e national list and NBS ([298898e](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/298898ec02b5140ac9595c57ce2900d7c3f809fd))
+
+
+### Documentation
+
+* **roadmap:** plan the CNPJ registration data for 0.8.0 ([52d9c42](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/52d9c427d4d406b508b67ec185be740c2113d1bc))
+* **roadmap:** remove the published 0.6.0 ([6a7e4bb](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/6a7e4bbb459b8157c866b9cd8844d59a4e35a663))
+
 ## [0.6.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.5.0...v0.6.0) (2026-12-22)
 
 
