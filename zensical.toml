@@ -15,6 +15,7 @@ nav = [
     { "CPF e CNPJ" = "tax-id.md" },
     { "Inscrição Estadual" = "state-registration.md" },
     { "Endereços" = "address.md" },
+    { "Telefones" = "phone.md" },
     { "CNAE" = "cnae.md" },
     { "Consultas cadastrais" = "lookups.md" },
     { "Regime tributário" = "tax-regime.md" },

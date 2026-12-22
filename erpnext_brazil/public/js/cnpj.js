@@ -47,12 +47,13 @@ erpnext_brazil.lookup_cnpj = async function (frm) {
 			{ label: __("Main CNAE"), fields: ["br_main_cnae"] },
 			{ label: __("Secondary CNAEs"), fields: ["br_secondary_cnaes"] },
 			{ label: __("IBGE Municipality Code"), fields: ["br_ibge_municipality_code"] },
-			// Often the accountant's email, so the user decides.
+			// Often the accountant's email and phone, so the user decides.
 			{
 				label: __("Email"),
 				fields: [frm.doctype === "Company" ? "email" : "br_fiscal_email"],
 				optional: true,
 			},
+			{ label: __("Phone"), fields: ["phone_no"], optional: true },
 		],
 		validate: (values) => erpnext_brazil.check_selected_cnaes(frm, values),
 		secondary_action: has_address &&

@@ -30,6 +30,7 @@ doctype_js = {
 
 doc_events = {
 	"Company": {
+		"before_validate": "erpnext_brazil.validators.phone.validate_phones",
 		"validate": [
 			"erpnext_brazil.validators.tax_id.validate_tax_id",
 			"erpnext_brazil.validators.state_registration.validate_state_registration",
@@ -37,10 +38,16 @@ doc_events = {
 			"erpnext_brazil.validators.cnae.validate_cnaes",
 			"erpnext_brazil.lookups.cnpj.clear_outdated_lookup",
 			"erpnext_brazil.validators.company.validate_company",
-		]
+		],
 	},
-	"Address": {"validate": "erpnext_brazil.validators.address.validate_address"},
+	"Address": {
+		"before_validate": "erpnext_brazil.validators.phone.validate_phones",
+		"validate": "erpnext_brazil.validators.address.validate_address",
+	},
+	"Contact": {"before_validate": "erpnext_brazil.validators.phone.validate_contact_phones"},
+	"Lead": {"before_validate": "erpnext_brazil.validators.phone.validate_phones"},
 	"Customer": {
+		"before_validate": "erpnext_brazil.validators.phone.validate_party_phone",
 		"validate": [
 			"erpnext_brazil.validators.customer.warn_missing_address",
 			"erpnext_brazil.validators.tax_id.validate_tax_id",
@@ -48,15 +55,16 @@ doc_events = {
 			"erpnext_brazil.validators.legal_name.warn_missing_legal_name",
 			"erpnext_brazil.validators.cnae.validate_cnaes",
 			"erpnext_brazil.lookups.cnpj.clear_outdated_lookup",
-		]
+		],
 	},
 	"Supplier": {
+		"before_validate": "erpnext_brazil.validators.phone.validate_party_phone",
 		"validate": [
 			"erpnext_brazil.validators.tax_id.validate_tax_id",
 			"erpnext_brazil.validators.state_registration.validate_state_registration",
 			"erpnext_brazil.validators.legal_name.warn_missing_legal_name",
 			"erpnext_brazil.validators.cnae.validate_cnaes",
 			"erpnext_brazil.lookups.cnpj.clear_outdated_lookup",
-		]
+		],
 	},
 }

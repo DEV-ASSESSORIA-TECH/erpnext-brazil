@@ -413,3 +413,23 @@ msgstr "Nenhum"
 #: erpnext_brazil/public/js/cnpj.js
 msgid "CNAE {0} would be both main and secondary. Change the selected CNAE rows."
 msgstr "O CNAE {0} ficaria como principal e secundário. Altere as linhas de CNAE selecionadas."
+
+#: erpnext_brazil/validators/phone.py
+msgid "Ninth digit added: {0}"
+msgstr "Nono dígito adicionado: {0}"
+
+#: erpnext_brazil/validators/phone.py
+msgid "Check the phone {0}: it was kept as registered in the CNPJ"
+msgstr "Confira o telefone {0}: foi mantido como consta no CNPJ"
+
+#: erpnext_brazil/validators/phone.py
+msgid "{0} is not a valid Brazilian phone number. Enter a single number with its area code (DDD), without extension. For another country, start with + and the country code."
+msgstr "{0} não é um telefone brasileiro válido. Informe um único número com DDD, sem ramal. Para outro país, comece com + e o código do país."
+
+#: erpnext_brazil/validators/phone.py
+msgid "Invalid Phone Number"
+msgstr "Número de telefone inválido"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Phone"
+msgstr "Telefone"

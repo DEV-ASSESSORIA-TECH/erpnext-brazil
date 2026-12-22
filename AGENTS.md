@@ -12,6 +12,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/validators/state_registration.py`: Inscrição Estadual and taxpayer indicator validation, hooked to Company, Customer and Supplier. See `docs/state-registration.md`.
 - `erpnext_brazil/validators/customer.py`: address that decides the Customer's country and state, and the warning when there is none. See `docs/tax-id.md`.
 - `erpnext_brazil/validators/address.py`: UF, CEP and IBGE municipality code validation, hooked to Address. See `docs/address.md`.
+- `erpnext_brazil/validators/phone.py`: Brazilian phone numbers of Address, Company, Contact and Lead, and of the Customer and Supplier quick entry. See `docs/phone.md`.
 - `erpnext_brazil/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
 - `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
@@ -33,6 +34,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/names.md`: everyday, legal (razão social) and trade (nome fantasia) names, and the legal name in prints and integrations.
 - `docs/tax-id.md`: CPF and CNPJ validation rules.
 - `docs/address.md`: address validation and the Brazilian address template.
+- `docs/phone.md`: phone formats, rules and exceptions.
 - `docs/cnae.md`: CNAE fields, rules, table and how to update its version.
 - `docs/lookups.md`: CEP and CNPJ lookups, providers, settings and privacy.
 - `docs/tax-regime.md`: CRT, tax regime, Simples Nacional situation and special tax regime.

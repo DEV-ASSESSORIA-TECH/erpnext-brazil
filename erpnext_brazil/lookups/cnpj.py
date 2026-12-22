@@ -1,5 +1,7 @@
 """Registration data of a CNPJ."""
 
+import re
+
 import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
@@ -8,12 +10,13 @@ from frappe.utils import get_datetime
 from erpnext_brazil.lookups import get_json, run_lookup
 from erpnext_brazil.lookups.cep import get_address
 from erpnext_brazil.validators.address import format_cep, normalize_state
+from erpnext_brazil.validators.phone import accept_found_phone, format_phone
 from erpnext_brazil.validators.tax_id import is_valid_cnpj, normalize
 
 # Record key: field, for the DocTypes with a lookup.
 COMMON_FIELDS = {"legal_name": "br_legal_name", "trade_name": "br_trade_name"}
 FIELDS = {
-	"Company": {**COMMON_FIELDS, "email": "email"},
+	"Company": {**COMMON_FIELDS, "email": "email", "phone": "phone_no"},
 	"Customer": {**COMMON_FIELDS, "email": "br_fiscal_email"},
 	"Supplier": {**COMMON_FIELDS, "email": "br_fiscal_email"},
 }
@@ -27,6 +30,7 @@ def fetch_minha_receita(cnpj: str) -> dict | None:
 		legal_name=data["razao_social"],
 		trade_name=data["nome_fantasia"],
 		email=data.get("email"),
+		phone=data.get("ddd_telefone_1") or data.get("ddd_telefone_2"),
 		status=data["descricao_situacao_cadastral"],
 		simples=data.get("opcao_pelo_simples"),
 		mei=data.get("opcao_pelo_mei"),
@@ -42,11 +46,13 @@ def fetch_opencnpj(cnpj: str) -> dict | None:
 	data = get_json(f"https://api.opencnpj.org/{cnpj}")
 	if not data:
 		return None
+	phones = [phone for phone in data.get("telefones") or [] if not phone.get("is_fax")]
 	option = {"S": True, "N": False}
 	return get_record(
 		legal_name=data["razao_social"],
 		trade_name=data["nome_fantasia"],
 		email=data.get("email"),
+		phone=f"{phones[0].get('ddd') or ''}{phones[0].get('numero') or ''}" if phones else None,
 		status=data["situacao_cadastral"],
 		simples=option.get(data.get("opcao_simples")),
 		mei=option.get(data.get("opcao_mei")),
@@ -70,6 +76,7 @@ def get_record(
 	legal_name,
 	trade_name,
 	email,
+	phone,
 	status,
 	simples,
 	mei,
@@ -79,13 +86,14 @@ def get_record(
 	ibge_code,
 	address,
 ) -> dict:
-	"""Normalized record. Partners and phones are discarded; `simples` and `mei` are None when unknown."""
+	"""Normalized record. Partners are discarded; `simples` and `mei` are None when unknown."""
 	if not clean(legal_name):
 		raise ValueError("the provider returned no legal name")
 	return {
 		"legal_name": clean(legal_name),
 		"trade_name": clean(trade_name),
 		"email": clean(email).lower(),
+		"phone": get_registered_phone(phone),
 		"status": clean(status).upper(),
 		"simples": simples,
 		"mei": mei,
@@ -94,6 +102,14 @@ def get_record(
 		"secondary_cnaes": [str(code).zfill(7) for code in secondary_cnaes if int(code)],
 		"address": get_registered_address(address, street_type, ibge_code),
 	}
+
+
+def get_registered_phone(phone) -> str:
+	"""The number in the stored format, or only its digits when it is not a valid one."""
+	digits = re.sub(r"\D", "", phone or "")
+	if not digits.strip("0"):
+		return ""
+	return format_phone(digits)[0] or digits
 
 
 def get_registered_address(data: dict, street_type, ibge_code) -> dict:
@@ -130,8 +146,14 @@ def lookup_cnpj(cnpj: str, doctype: str) -> dict:
 
 	result = run_lookup("cnpj", normalize(cnpj), PROVIDERS)
 	record = result["values"]
-	values = {field: record[key] for key, field in FIELDS[doctype].items() if record[key]}
-	if doctype == "Company" and (ibge_code := record["address"].get("br_ibge_municipality_code")):
+	values = {field: record[key] for key, field in FIELDS[doctype].items() if record.get(key)}
+	address = record["address"]
+	if phone := record.get("phone"):
+		if not format_phone(phone)[0]:
+			accept_found_phone(phone)
+		if address:
+			address = {**address, "phone": phone}
+	if doctype == "Company" and (ibge_code := address.get("br_ibge_municipality_code")):
 		values["br_ibge_municipality_code"] = ibge_code
 	cnaes, labels = get_cnaes(record["main_cnae"], record["secondary_cnaes"])
 	return {
@@ -143,7 +165,7 @@ def lookup_cnpj(cnpj: str, doctype: str) -> dict:
 		"active": record["status"] == "ATIVA",
 		"simples": record["simples"],
 		"mei": record["mei"],
-		"address": record["address"],
+		"address": address,
 	}
 
 

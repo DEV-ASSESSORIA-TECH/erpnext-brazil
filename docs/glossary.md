@@ -31,6 +31,9 @@ Campos adicionados a DocTypes do Frappe ou do ERPNext levam o prefixo `br_` ante
 | Consulta cadastral             | `lookup`                                                   | Busca de dados públicos em um provedor, iniciada pelo usuário                              |
 | CEP                            | `cep`                                                      | Código de Endereçamento Postal, gravado no campo nativo `pincode`                          |
 | Número                         | `address_number`                                           | Número do endereço                                                                         |
+| Telefone                       | `phone`, `phone_no`, `mobile_no` (nativos)                 | Número com DDD, gravado com `+55`                                                          |
+| DDD                            | `area_code`                                                | Código de área do telefone, com 2 dígitos                                                  |
+| Nono dígito                    | `ninth_digit`                                              | O 9 que inicia todo celular                                                                |
 | Bairro                         | `neighborhood`                                             | Bairro do endereço                                                                         |
 | CNAE                           | `cnae`                                                     | Classificação Nacional de Atividades Econômicas; no app, a subclasse de 7 dígitos          |
 | CNAE principal                 | `main_cnae`                                                | Atividade econômica principal                                                              |
