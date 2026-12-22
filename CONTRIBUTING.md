@@ -113,7 +113,7 @@ O workflow usa um GitHub App configurado em `RELEASE_APP_ID` (variável) e `RELE
 `docs/changelog.md` é escrito à mão, em português, para quem usa o app. O `CHANGELOG.md` da raiz é gerado pelo release-please e não se edita.
 
 - Uma mudança que o usuário percebe entra no changelog no mesmo PR, na seção da próxima versão. Refatoração, testes e CI não entram.
-- A seção começa como `## 0.6.0 - em preparação` e recebe a data, `## 0.6.0 - 31/12/2026`, antes do merge do PR de release. Sem a data, o CI recusa esse PR.
+- A seção começa como `## 0.6.0 - em preparação`. Depois do merge do PR de release, o workflow troca "em preparação" pela data do merge; não a preencha à mão. Sem a seção, o CI recusa esse PR.
 - Abre com uma frase sobre o que a versão traz, seguida só das partes que tiverem conteúdo, nesta ordem: `### ✨ Novidades`, `### 🔧 Correções` e `### ⚠️ Ao atualizar`. Sem outros emojis.
 - Cada item começa pelo nome da mudança em negrito, diz o que o usuário passa a poder fazer e aponta para a página que a explica.
 - **Ao atualizar** traz comandos a rodar e comportamentos que mudam em cadastros existentes.

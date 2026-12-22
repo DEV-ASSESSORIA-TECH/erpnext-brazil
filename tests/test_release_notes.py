@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from scripts.release_notes import CHANGELOG, ROOT, get_notes, get_section
+from scripts.release_notes import CHANGELOG, ROOT, get_notes, get_section, set_date
 
 SAMPLE = """# Changelog
 
@@ -26,15 +26,26 @@ class TestReleaseNotes(TestCase):
 		self.assertTrue(section.startswith("Resumo"))
 		self.assertTrue(section.endswith("- Item."))
 
-	def test_missing_undated_and_empty_sections_fail(self):
+	def test_missing_and_empty_sections_fail(self):
 		for version, message in (
 			("0.4.0", "no section"),
 			("0.2", "no section"),
-			("0.3.0", "date"),
 			("0.1.0", "empty"),
 		):
 			with self.subTest(version=version), self.assertRaisesRegex(ValueError, message):
 				get_section(SAMPLE, version)
+
+	def test_section_does_not_need_a_date(self):
+		self.assertEqual(get_section(SAMPLE, "0.3.0"), "Texto.")
+
+	def test_date_replaces_only_the_heading_in_preparation(self):
+		dated = set_date(SAMPLE, "0.3.0", "31/12/2026")
+		self.assertEqual(dated, SAMPLE.replace("0.3.0 - em preparação", "0.3.0 - 31/12/2026"))
+		self.assertEqual(set_date(dated, "0.3.0", "01/01/2027"), dated)
+		self.assertEqual(set_date(SAMPLE, "0.2.0", "31/12/2026"), SAMPLE)
+		for version, date in (("0.4.0", "31/12/2026"), ("0.3.0", "2026-12-31")):
+			with self.subTest(version=version, date=date), self.assertRaises(ValueError):
+				set_date(SAMPLE, version, date)
 
 	def test_notes_link_to_the_site_and_the_commits(self):
 		notes = get_notes(SAMPLE, "v0.2.0")
@@ -46,5 +57,5 @@ class TestReleaseNotes(TestCase):
 
 	def test_published_versions_have_notes(self):
 		changelog = (ROOT / CHANGELOG).read_text(encoding="utf-8")
-		for version in ("0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0"):
+		for version in ("0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0"):
 			get_section(changelog, version)

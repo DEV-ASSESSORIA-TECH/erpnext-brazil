@@ -35,9 +35,10 @@ As actions são fixadas por commit, e as ferramentas Python por versão em `requ
 ## Releases
 
 1. Mensagens em [Conventional Commits](https://www.conventionalcommits.org/) alimentam um PR de release mantido pelo release-please, com a próxima versão e o `CHANGELOG.md` técnico.
-1. O job Validation plan recusa o PR enquanto o [changelog](changelog.md) não tiver a seção da versão, com data.
+1. O job Validation plan recusa o PR enquanto o [changelog](changelog.md) não tiver a seção da versão, com texto. A data não é exigida.
 1. O merge desse PR dispara o CI na `main`.
 1. Com o CI aprovado, o workflow de release cria a tag e a release no GitHub e usa a seção da versão no changelog como texto da release (`scripts/release_notes.py`).
+1. O mesmo workflow troca "em preparação" pela data do merge, no horário de Brasília, com um commit na `main`, e o site é publicado de novo.
 
 O app não é publicado no PyPI: a instalação usa a tag (`bench get-app --branch <tag>`).
 
