@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.6.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.5.0...v0.6.0) (2026-12-22)
+
+
+### Features
+
+* **phone:** validate and format Brazilian phone numbers ([bfb1e03](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/bfb1e0330f32661b64ab8ff3cadb3bfe8d561702))
+* **phone:** validate and format Brazilian phone numbers ([71a2d55](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/71a2d553f1be6cb368bc55200e5d59e01bd9b87e))
+
+
+### Documentation
+
+* **changelog:** date the 0.6.0 release ([dec287b](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/dec287bd14ed65fa36d2d3c3a33fc395a5ef761d))
+
 ## [0.5.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.4.0...v0.5.0) (2026-12-22)
 
 
