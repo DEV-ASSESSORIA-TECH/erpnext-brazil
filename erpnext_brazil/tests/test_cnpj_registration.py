@@ -73,6 +73,11 @@ class TestCNPJRegistration(IntegrationTestCase):
 		self.assertEqual(self.head_office_of(branch), head_office.name)
 		self.assertEqual(self.customer(cnpj(3), "Filial").insert().br_head_office, head_office.name)
 
+	def test_head_office_is_found_whatever_its_separators(self):
+		tax_id = cnpj(1)
+		head_office = self.customer(f"{tax_id[:4]} {tax_id[4:]}", "Matriz").insert()
+		self.assertEqual(self.customer(cnpj(2), "Filial").insert().br_head_office, head_office.name)
+
 	def test_two_possible_head_offices_are_left_to_the_user(self):
 		first = self.customer(cnpj(1), "Matriz").insert()
 		self.customer(cnpj(1), "Matriz").insert()
@@ -101,6 +106,17 @@ class TestCNPJRegistration(IntegrationTestCase):
 		self.assertFalse(self.head_office_of(branch))
 		head_office.reload().update({"br_establishment_type": "Filial"}).save()
 		self.assertEqual(head_office.br_head_office, branch.name)
+
+	def test_lookup_of_another_root_drops_the_head_office(self):
+		head_office = self.customer(cnpj(1), "Matriz").insert()
+		branch = self.customer(cnpj(2), "Filial").insert()
+		lookup = {"br_lookup_source": "Test", "br_lookup_date": "2026-12-22 10:00:00"}
+		branch.update({"tax_id": cnpj(3), **lookup}).save()
+		self.assertEqual(branch.br_head_office, head_office.name)
+		branch.update(
+			{"tax_id": cnpj(2, OTHER_ROOT), **lookup, "br_lookup_date": "2026-12-22 11:00:00"}
+		).save()
+		self.assertEqual((branch.br_establishment_type, branch.br_head_office), ("Filial", None))
 
 	def test_new_tax_id_clears_the_registration(self):
 		values = {

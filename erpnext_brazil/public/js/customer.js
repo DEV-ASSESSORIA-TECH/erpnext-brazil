@@ -7,19 +7,9 @@ frappe.ui.form.on("Customer", {
 				filters: {
 					name: ["!=", frm.doc.name],
 					br_establishment_type: "Matriz",
-					tax_id: ["like", `${root.slice(0, 2)}%${root.slice(2, 5)}%${root.slice(5)}%`],
+					tax_id: ["like", [...root, ""].join("%")],
 				},
 			};
-		});
-	},
-	// They describe the previous CNPJ. The server does the same for the API.
-	tax_id(frm) {
-		frm.set_value({
-			br_establishment_type: "",
-			br_head_office: "",
-			br_opening_date: "",
-			br_registration_status: "",
-			br_registration_status_date: "",
 		});
 	},
 });

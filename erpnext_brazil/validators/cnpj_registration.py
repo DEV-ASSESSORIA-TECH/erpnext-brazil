@@ -55,10 +55,13 @@ def validate_registration(doc, method=None):
 
 def clear_previous_registration(doc, before):
 	"""The registration describes the previous CNPJ, except what this save changes or a new lookup found."""
+	fields = FIELDS
 	if doc.get("br_lookup_date"):
-		# `clear_outdated_lookup` keeps the date only when the lookup is of the new CNPJ.
-		return
-	for field in FIELDS:
+		# `clear_outdated_lookup` keeps the date only when the lookup is of the new CNPJ. A lookup never
+		# finds the head office, so a link to one with another root is of the previous CNPJ.
+		same_root = get_root(before.tax_id) == get_root(doc.tax_id)
+		fields = () if same_root else ("br_head_office",)
+	for field in fields:
 		value, previous = doc.get(field), before.get(field)
 		if field.endswith("_date"):
 			value, previous = value and getdate(value), previous and getdate(previous)
@@ -85,9 +88,9 @@ def validate_head_office(doc):
 
 
 def get_establishments(tax_id: str, filters: dict) -> list[str]:
-	"""Customers matching `filters` with the CNPJ root of `tax_id`, which may be stored without separators."""
+	"""Customers matching `filters` with the CNPJ root of `tax_id`, whatever separators it was stored with."""
 	root = get_root(tax_id)
-	pattern = f"{root[:2]}%{root[2:5]}%{root[5:]}%"
+	pattern = "%".join([*root, ""])
 	customers = frappe.get_all(
 		"Customer", filters={**filters, "tax_id": ["like", pattern]}, fields=["name", "tax_id"]
 	)

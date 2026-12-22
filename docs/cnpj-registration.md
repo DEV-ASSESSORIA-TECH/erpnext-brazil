@@ -14,7 +14,7 @@ Dados do cartão CNPJ no Customer: matriz ou filial, data de abertura e situaç�
 
 Todos são opcionais e aparecem quando **Tax ID** tem 14 caracteres. [Buscar CNPJ](lookups.md#buscar-os-dados-de-um-cnpj) preenche todos menos a matriz; também dá para preencher à mão ou pela importação de dados.
 
-A situação é a do dia da consulta, registrado em **Data da Consulta** (`br_lookup_date`), e não é atualizada sozinha. Ela só informa: não bloqueia vendas nem desativa o cliente. Para isso, use os campos nativos **Disabled** e **Is Frozen**.
+A situação não é atualizada sozinha: vale a do último preenchimento. Ela só informa: não bloqueia vendas nem desativa o cliente. Para isso, use os campos nativos **Disabled** e **Is Frozen**.
 
 ## Regras
 
@@ -44,3 +44,5 @@ GET /api/resource/Customer?fields=["name","tax_id","br_establishment_type","br_h
 ```
 
 Para listar as filiais de uma matriz, acrescente `filters=[["br_head_office","=","<nome da matriz>"]]`. Um campo sem valor vem como `null` ou vazio.
+
+**Data da Consulta** (`br_lookup_date`) é a da última consulta aplicada ao cadastro. Ela só é a data da situação quando a linha **Situação Cadastral** foi aplicada nessa consulta e não foi alterada depois à mão.

@@ -1,6 +1,20 @@
 // CNPJ lookup of Company, Customer and Supplier. Each of these forms loads this file.
 frappe.provide("erpnext_brazil");
 
+// They describe one CNPJ and are cleared when it changes. The server does the same for the API.
+erpnext_brazil.CNPJ_FIELDS = [
+	"br_lookup_source",
+	"br_lookup_date",
+	"br_establishment_type",
+	"br_head_office",
+	"br_opening_date",
+	"br_registration_status",
+	"br_registration_status_date",
+];
+
+// As the server compares them: only the separators may differ.
+erpnext_brazil.normalize_tax_id = (value) => (value || "").replace(/[\s./-]/g, "").toUpperCase();
+
 erpnext_brazil.toggle_cnpj_lookup = function (frm) {
 	const label = __("Look Up CNPJ");
 	frm.remove_custom_button(label);
@@ -102,11 +116,17 @@ erpnext_brazil.open_found_address = async function (frm, result) {
 
 for (const doctype of ["Company", "Customer", "Supplier"]) {
 	frappe.ui.form.on(doctype, {
-		refresh: erpnext_brazil.toggle_cnpj_lookup,
+		refresh(frm) {
+			frm.br_tax_id = erpnext_brazil.normalize_tax_id(frm.doc.tax_id);
+			erpnext_brazil.toggle_cnpj_lookup(frm);
+		},
 		country: erpnext_brazil.toggle_cnpj_lookup,
 		tax_id(frm) {
-			// The source and date describe the CNPJ looked up.
-			if (frm.doc.br_lookup_source) frm.set_value({ br_lookup_source: "", br_lookup_date: "" });
+			const tax_id = erpnext_brazil.normalize_tax_id(frm.doc.tax_id);
+			if (tax_id === frm.br_tax_id) return;
+			frm.br_tax_id = tax_id;
+			const filled = erpnext_brazil.CNPJ_FIELDS.filter((field) => frm.doc[field]);
+			if (filled.length) frm.set_value(Object.fromEntries(filled.map((field) => [field, ""])));
 		},
 	});
 }
