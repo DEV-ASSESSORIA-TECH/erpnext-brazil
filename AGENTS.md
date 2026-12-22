@@ -15,6 +15,8 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
 - `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
+- `erpnext_brazil/municipalities.py`, `erpnext_brazil/cnae.py`: load the IBGE snapshots in `data/` into `BR Municipality` and `BR CNAE`, through `catalog.py`. See `docs/municipalities.md` and `docs/cnae.md`.
+- `erpnext_brazil/validators/cnae.py`: main and secondary CNAEs without repetition, hooked to Company, Customer and Supplier. See `docs/cnae.md`.
 - `erpnext_brazil/provisioning.py`: applies this app's manifests on install and migrate. frappe_provisioning is an embedded Python dependency, not a required app; the coordinating app reads the same manifests. See `docs/provisioning.md`.
 - `erpnext_brazil/locale/pt_BR.po`: pt-BR translations of the app's strings and field labels.
 - `erpnext_brazil/tests/`: tests.
@@ -29,6 +31,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/names.md`: everyday, legal (razão social) and trade (nome fantasia) names, and the legal name in prints and integrations.
 - `docs/tax-id.md`: CPF and CNPJ validation rules.
 - `docs/address.md`: address validation and the Brazilian address template.
+- `docs/cnae.md`: CNAE fields, rules, table and how to update its version.
 - `docs/tax-regime.md`: CRT, tax regime, Simples Nacional situation and special tax regime.
 - `docs/iss.md`: ISS rules and how to configure them with native tax templates.
 - `docs/troubleshooting.md`: symptoms, error messages and fixes.
