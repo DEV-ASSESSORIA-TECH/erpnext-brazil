@@ -14,7 +14,7 @@ bench --site <site> install-app erpnext_brazil
 A saída termina com o plano aplicado:
 
 ```text
-Plan: 37 to create, 0 to update, 0 unchanged, 0 violations.
+Plan: 43 to create, 0 to update, 0 unchanged, 0 violations.
 ```
 
 ## 2. Cadastre a empresa
@@ -59,7 +59,7 @@ bench --site <site> execute erpnext_brazil.provisioning.plan
 ```
 
 ```text
-Plan: 0 to create, 0 to update, 37 unchanged, 0 violations.
+Plan: 0 to create, 0 to update, 43 unchanged, 0 violations.
 ```
 
 Um site igual aos manifestos não tem nada a criar nem atualizar. Atualizações do app aplicam os campos no `bench migrate`; veja [provisionamento](provisioning.md).

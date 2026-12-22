@@ -1,4 +1,4 @@
-"""CEP lookups in public providers, always started by the user."""
+"""CEP and CNPJ lookups in public providers, always started by the user."""
 
 from collections.abc import Callable
 
@@ -53,7 +53,8 @@ def run_lookup(kind: str, key: str, providers: dict[str, Callable[[str], dict | 
 	if not settings.enabled:
 		frappe.throw(_("Lookups are disabled in {0}").format(_(SETTINGS)), title=_("Lookup Disabled"))
 
-	chosen = [name for name in (settings.get(f"{kind}_provider"), settings.get(f"{kind}_fallback")) if name]
+	main = settings.get(f"{kind}_provider") or next(iter(providers))
+	chosen = [name for name in (main, settings.get(f"{kind}_fallback")) if name]
 	unavailable = False
 	for name in chosen:
 		cache_key = f"br_lookup:{kind}:{name}:{key}"

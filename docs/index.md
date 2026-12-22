@@ -92,7 +92,7 @@ CNAE principal e secundários, escolhidos na tabela oficial do IBGE.
 
 **Consultas cadastrais**
 
-Endereço a partir do CEP, por um botão, com confirmação antes de preencher.
+Endereço a partir do CEP e dados cadastrais a partir do CNPJ, por um botão, com confirmação antes de preencher.
 
 [Ver as consultas](lookups.md)
 

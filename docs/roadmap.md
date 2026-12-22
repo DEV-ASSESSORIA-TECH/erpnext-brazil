@@ -47,7 +47,7 @@ Ordem prevista das entregas. O release-please define o número da versão pelos 
 | Inscrição estadual e indicador de contribuinte                                  | Completo   | —                                                                     | Company, Customer e Supplier registram a inscrição estadual validada e formatada por UF, e o indicador opcional aceita os códigos 1, 2 e 9. Veja [Inscrição Estadual](state-registration.md).                                                                                                                                                                         |
 | Produtos: NCM, CEST, origem e unidades tributáveis                              | Pendente   | Tabelas de NCM e CEST                                                 | O Item de produto aceita só NCM e CEST existentes e registra a origem e a unidade tributável.                                                                                                                                                                                                                                                                         |
 | Consulta cadastral: CEP                                                         | Em revisão | Address: UF, CEP e município                                          | Por ação do usuário, a consulta mostra os dados antes de preencher e só sobrescreve campos com confirmação. Registra a origem e a data, permite trocar o provedor, e uma falha não impede o cadastro manual. Veja [consultas cadastrais](lookups.md).                                                                                                                 |
-| Consulta cadastral: CNPJ                                                        | Pendente   | Consulta cadastral: CEP, tabela de CNAE, razão social e nome fantasia | Por ação do usuário, a consulta mostra os dados antes de preencher e só sobrescreve campos com confirmação. Registra a origem e a data, permite trocar o provedor, e uma falha não impede o cadastro manual.                                                                                                                                                          |
+| Consulta cadastral: CNPJ                                                        | Em revisão | Consulta cadastral: CEP, tabela de CNAE, razão social e nome fantasia | Por ação do usuário, a consulta mostra os dados antes de preencher e só sobrescreve campos com confirmação. Registra a origem e a data, permite trocar o provedor, e uma falha não impede o cadastro manual. Veja [consultas cadastrais](lookups.md#buscar-os-dados-de-um-cnpj).                                                                                      |
 | Telefones brasileiros                                                           | Pendente   | —                                                                     | Telefone brasileiro é validado e gravado num formato único, também pela API e pela importação de dados.                                                                                                                                                                                                                                                               |
 
 ## Tabelas de referência
@@ -102,14 +102,15 @@ Ordem prevista das entregas. O release-please define o número da versão pelos 
 
 Projetos avaliados para este roadmap. Destes, só o `erpbrasil.base` é dependência do app.
 
-| Projeto             | Uso                                                                                            |
-| ------------------- | ---------------------------------------------------------------------------------------------- |
-| ERPBrasil           | Validação da Inscrição Estadual (`erpbrasil.base`); candidato para outras validações genéricas |
-| BrasilAPI           | Provedor reserva da consulta de CEP, sempre opcional                                           |
-| India Compliance    | Referência de arquitetura de localização no Frappe                                             |
-| OCA/l10n-brazil     | Referência de modelagem fiscal                                                                 |
-| iDempiere LBR       | Referência de matrizes tributárias                                                             |
-| ERPNext Fiscal BR   | Referência externa, não base obrigatória                                                       |
-| nfelib              | Fora do roadmap: emissão fiscal não pertence ao app                                            |
-| BrazilFiscalReport  | Fora do roadmap: impressão de documentos fiscais não pertence ao app                           |
-| motor_tributario_py | Fora do roadmap da localização                                                                 |
+| Projeto                  | Uso                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------------------- |
+| ERPBrasil                | Validação da Inscrição Estadual (`erpbrasil.base`); candidato para outras validações genéricas |
+| BrasilAPI                | Provedor reserva da consulta de CEP, sempre opcional                                           |
+| Minha Receita e OpenCNPJ | Provedores da consulta de CNPJ, sempre opcionais                                               |
+| India Compliance         | Referência de arquitetura de localização no Frappe                                             |
+| OCA/l10n-brazil          | Referência de modelagem fiscal                                                                 |
+| iDempiere LBR            | Referência de matrizes tributárias                                                             |
+| ERPNext Fiscal BR        | Referência externa, não base obrigatória                                                       |
+| nfelib                   | Fora do roadmap: emissão fiscal não pertence ao app                                            |
+| BrazilFiscalReport       | Fora do roadmap: impressão de documentos fiscais não pertence ao app                           |
+| motor_tributario_py      | Fora do roadmap da localização                                                                 |

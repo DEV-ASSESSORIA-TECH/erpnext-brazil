@@ -333,3 +333,83 @@ msgstr "Endereço do CEP {0}"
 #: erpnext_brazil/public/js/address.js
 msgid "Municipality"
 msgstr "Município"
+
+#. In BR Lookup Settings
+msgid "CNPJ Provider"
+msgstr "Provedor de CNPJ"
+
+#. In BR Lookup Settings
+msgid "CNPJ Fallback Provider"
+msgstr "Provedor Reserva de CNPJ"
+
+#. In BR Lookup Settings
+msgid "Used when the first provider fails or does not have the CNPJ."
+msgstr "Usado quando o primeiro provedor falha ou não tem o CNPJ."
+
+#: erpnext_brazil/lookups/cnpj.py
+msgid "CNPJ lookup is not available for {0}"
+msgstr "A consulta de CNPJ não está disponível para {0}"
+
+#: erpnext_brazil/lookups/cnpj.py
+msgid "{0} is not a valid CNPJ"
+msgstr "{0} não é um CNPJ válido"
+
+#: erpnext_brazil/lookups/cnpj.py
+msgid "Invalid CNPJ"
+msgstr "CNPJ inválido"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Look Up CNPJ"
+msgstr "Buscar CNPJ"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Fill in the CNPJ in {0} first"
+msgstr "Preencha antes o CNPJ em {0}"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Looking up CNPJ..."
+msgstr "Buscando CNPJ..."
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Not informed"
+msgstr "Não informado"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Yes"
+msgstr "Sim"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "No"
+msgstr "Não"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Registration status: {0}"
+msgstr "Situação cadastral: {0}"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Simples Nacional: {0}. MEI: {1}."
+msgstr "Simples Nacional: {0}. MEI: {1}."
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Save the form to create the address found."
+msgstr "Salve o formulário para criar o endereço encontrado."
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Registration of CNPJ {0}"
+msgstr "Cadastro do CNPJ {0}"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Email"
+msgstr "E-mail"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "Create Address"
+msgstr "Criar Endereço"
+
+#: erpnext_brazil/lookups/cnpj.py
+msgid "None"
+msgstr "Nenhum"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "CNAE {0} would be both main and secondary. Change the selected CNAE rows."
+msgstr "O CNAE {0} ficaria como principal e secundário. Altere as linhas de CNAE selecionadas."
