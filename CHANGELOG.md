@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.5.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.4.0...v0.5.0) (2026-12-22)
+
+
+### Features
+
+* **lookups:** fill in an address from its CEP ([c224787](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/c22478739508d98016c900e1c4c7e26f03c9788f))
+* **lookups:** fill in an address from its CEP ([76bbb57](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/76bbb57129595443b842e1bdfa3e5f40e203882b))
+* **lookups:** fill in registration data from a CNPJ ([73064bd](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/73064bd66bd438edb38fecd2d71982f7d7e7b049))
+* **lookups:** fill in registration data from a CNPJ ([24fc685](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/24fc6854dfe2870f33bcf1af79fbc4d3eaf574f4))
+
+
+### Bug Fixes
+
+* **lookups:** handle malformed answers and stale forms ([e8d37dc](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/e8d37dc4f60f53eb36666531cfd1ae7435b6369c))
+* **lookups:** keep CNPJ lookups consistent with the record ([d6fe892](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/d6fe892eba33287dc9df3a8e181839c2fbee11e4))
+* **lookups:** show one secondary CNAE per line ([69932d0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/69932d0f8d1eecca4713f049b4f834568f694f2a))
+
+
+### Documentation
+
+* add a user changelog and a page of external sources ([c0022ff](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/c0022fff7049e672d2b9155d167dbcaa0d116649))
+* add a user changelog and a page of external sources ([8c98407](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/8c98407acf8ae9bfd93971de68ca38b9df743d04))
+
 ## [0.4.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.3.0...v0.4.0) (2026-12-22)
 
 
