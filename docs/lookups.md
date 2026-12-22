@@ -24,24 +24,24 @@ Ao aplicar, **Origem da Consulta** (`br_lookup_source`) e **Data da Consulta** (
 1. A janela mostra a situação cadastral, em vermelho quando não é `ATIVA`, a opção pelo Simples Nacional e pelo MEI, e o valor atual e o encontrado de cada campo.
 1. Marque o que deve ser aplicado, clique em **Aplicar Selecionados** e salve.
 
-| Linha                    | Campo                                                        |
-| ------------------------ | ------------------------------------------------------------ |
-| Razão Social             | `br_legal_name`                                              |
-| Nome Fantasia            | `br_trade_name`                                              |
-| CNAE Principal           | `br_main_cnae`                                               |
-| CNAEs Secundários        | `br_secondary_cnaes`; a lista inteira é substituída          |
-| Código IBGE do Município | `br_ibge_municipality_code`, só na Company                   |
-| E-mail                   | `br_fiscal_email` em Customer e Supplier; `email` na Company |
+| Linha                    | Campo                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| Razão Social             | `br_legal_name`                                                                    |
+| Nome Fantasia            | `br_trade_name`                                                                    |
+| CNAE Principal           | `br_main_cnae`                                                                     |
+| CNAEs Secundários        | `br_secondary_cnaes`; a lista inteira é substituída, ou limpa se não houver nenhum |
+| Código IBGE do Município | `br_ibge_municipality_code`, só na Company                                         |
+| E-mail                   | `br_fiscal_email` em Customer e Supplier; `email` na Company                       |
 
 - O e-mail nunca vem marcado: no cadastro da Receita, costuma ser o do contador.
 - O nome comum (`customer_name`, `supplier_name`, `company_name`) não é alterado; veja [nomes](names.md).
-- CNAEs que não existem na [tabela](cnae.md) são ignorados.
+- CNAEs que não existem na [tabela](cnae.md) são ignorados. A janela não aplica uma seleção que deixe o mesmo CNAE como principal e secundário.
 - Simples Nacional e MEI são só informação: a consulta não altera o CRT, o [regime tributário](tax-regime.md) nem a opção do fornecedor.
 - A Inscrição Estadual e os telefones não são consultados.
 
-**Criar Endereço** abre um Address novo, vinculado ao cadastro e preenchido com o endereço encontrado, para revisar e salvar. O botão aparece depois que o cadastro é salvo. O logradouro e o bairro vêm em maiúsculas, como na Receita.
+**Criar Endereço** abre um Address novo, vinculado ao cadastro e preenchido com o endereço encontrado, para revisar e salvar. A ação aparece quando há endereço encontrado, o usuário pode criar Address e o cadastro não tem alterações pendentes: depois de aplicar os dados, salve e clique de novo em **Buscar CNPJ**. O logradouro e o bairro vêm em maiúsculas, como na Receita.
 
-A origem e a data ficam registradas no cadastro e no endereço, como na consulta de CEP.
+**Aplicar Selecionados** registra a origem e a data no cadastro; **Criar Endereço**, no endereço criado. Alterar o **Tax ID** limpa a origem e a data do cadastro, porque elas se referem ao CNPJ consultado.
 
 ## Provedores
 

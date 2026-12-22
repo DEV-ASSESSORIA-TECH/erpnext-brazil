@@ -405,3 +405,11 @@ msgstr "E-mail"
 #: erpnext_brazil/public/js/cnpj.js
 msgid "Create Address"
 msgstr "Criar Endereço"
+
+#: erpnext_brazil/lookups/cnpj.py
+msgid "None"
+msgstr "Nenhum"
+
+#: erpnext_brazil/public/js/cnpj.js
+msgid "CNAE {0} would be both main and secondary. Change the selected CNAE rows."
+msgstr "O CNAE {0} ficaria como principal e secundário. Altere as linhas de CNAE selecionadas."

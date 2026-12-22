@@ -32,7 +32,9 @@ erpnext_brazil.lookup_cnpj = async function (frm) {
 		</span></p>`,
 		`<p>${__("Simples Nacional: {0}. MEI: {1}.", [option(result.simples), option(result.mei)])}</p>`,
 	];
-	if (has_address && frm.is_new()) {
+	// The address is linked to the saved record, so its CNPJ must be the one looked up.
+	const saved = !frm.is_new() && !frm.is_dirty();
+	if (has_address && !saved) {
 		intro.push(`<p class="text-muted">${__("Save the form to create the address found.")}</p>`);
 	}
 	erpnext_brazil.show_lookup_result(frm, {
@@ -52,13 +54,27 @@ erpnext_brazil.lookup_cnpj = async function (frm) {
 				optional: true,
 			},
 		],
+		validate: (values) => erpnext_brazil.check_selected_cnaes(frm, values),
 		secondary_action: has_address &&
-			!frm.is_new() &&
+			saved &&
 			frappe.model.can_create("Address") && {
 				label: __("Create Address"),
 				action: () => erpnext_brazil.open_found_address(frm, result),
 			},
 	});
+};
+
+// Applying only one of the CNAE rows may leave a code as both main and secondary, which cannot be saved.
+erpnext_brazil.check_selected_cnaes = function (frm, values) {
+	const { br_main_cnae: main, br_secondary_cnaes: secondary } = { ...frm.doc, ...values };
+	if (!("br_main_cnae" in values || "br_secondary_cnaes" in values)) return true;
+	if (!main || !(secondary || []).some((row) => row.cnae === main)) return true;
+	frappe.msgprint(
+		__("CNAE {0} would be both main and secondary. Change the selected CNAE rows.", [
+			frappe.utils.escape_html(frappe.utils.get_link_title("BR CNAE", main) || main).bold(),
+		])
+	);
+	return false;
 };
 
 // Open the found address in the full form for review; the quick entry would hide most of its fields.
@@ -81,5 +97,9 @@ for (const doctype of ["Company", "Customer", "Supplier"]) {
 	frappe.ui.form.on(doctype, {
 		refresh: erpnext_brazil.toggle_cnpj_lookup,
 		country: erpnext_brazil.toggle_cnpj_lookup,
+		tax_id(frm) {
+			// The source and date describe the CNPJ looked up.
+			if (frm.doc.br_lookup_source) frm.set_value({ br_lookup_source: "", br_lookup_date: "" });
+		},
 	});
 }

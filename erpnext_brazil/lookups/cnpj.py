@@ -3,6 +3,7 @@
 import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
+from frappe.utils import get_datetime
 
 from erpnext_brazil.lookups import get_json, run_lookup
 from erpnext_brazil.lookups.cep import get_address
@@ -90,7 +91,7 @@ def get_record(
 		"mei": mei,
 		# Providers may send the code as a number, without the leading zero.
 		"main_cnae": str(main_cnae or "").zfill(7),
-		"secondary_cnaes": [str(code).zfill(7) for code in secondary_cnaes],
+		"secondary_cnaes": [str(code).zfill(7) for code in secondary_cnaes if int(code)],
 		"address": get_registered_address(address, street_type, ibge_code),
 	}
 
@@ -100,10 +101,9 @@ def get_registered_address(data: dict, street_type, ibge_code) -> dict:
 	if not normalize_state(data.get("uf")) or not data.get("municipio"):
 		return {}
 	street, number, street_type = clean(data.get("logradouro")), clean(data.get("numero")), clean(street_type)
-	# Some registrations repeat the number and the street type inside the street.
-	if number and street.endswith(f" {number}"):
-		street = street.removesuffix(number).rstrip(" ,")
-	if street_type and street_type not in street.split():
+	# Some registrations repeat the street type inside the street. A repeated number is kept: it cannot be
+	# told from a street named with a number, such as RUA 7.
+	if street_type and f" {street_type} " not in f" {street} ":
 		street = f"{street_type} {street}"
 	address = get_address(street, data.get("bairro"), data["municipio"], data["uf"], ibge_code)
 	extra = {
@@ -159,7 +159,23 @@ def get_cnaes(main: str, secondary: list[str]) -> tuple[dict, dict]:
 		values["br_main_cnae"] = main
 		labels["br_main_cnae"] = titles[main]
 	codes = [code for code in dict.fromkeys(secondary) if code in titles and code != main]
-	if codes:
+	if not secondary:
+		# Lets the user clear an outdated list.
+		values["br_secondary_cnaes"] = []
+		labels["br_secondary_cnaes"] = _("None")
+	elif codes:
 		values["br_secondary_cnaes"] = [{"cnae": code} for code in codes]
 		labels["br_secondary_cnaes"] = "; ".join(titles[code] for code in codes)
 	return values, labels
+
+
+def clear_outdated_lookup(doc, method=None):
+	"""`validate` hook for Company, Customer and Supplier.
+
+	The source and date of a lookup describe the CNPJ looked up, so they do not survive a change of tax ID.
+	"""
+	before = doc.get_doc_before_save()
+	if not before or not doc.get("br_lookup_date") or normalize(before.tax_id) == normalize(doc.tax_id):
+		return
+	if before.br_lookup_date and get_datetime(before.br_lookup_date) == get_datetime(doc.br_lookup_date):
+		doc.br_lookup_source = doc.br_lookup_date = None

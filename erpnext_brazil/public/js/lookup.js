@@ -4,7 +4,8 @@ frappe.provide("erpnext_brazil");
 // `rows` is a list of { label, fields, optional }: the fields of a row are applied together, and
 // those the provider did not return are cleared, so that a row never mixes two records. An
 // `optional` row is never selected in advance. `intro` is HTML shown above the table.
-erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro, secondary_action }) {
+// `validate` receives the selected values and returns false to keep the dialog open.
+erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro, validate, secondary_action }) {
 	// The CNAEs are a table: compare and show their codes, whatever their order.
 	const text = (value) =>
 		Array.isArray(value)
@@ -94,6 +95,7 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 					values[field] = result.values[field] ?? "";
 				}
 			});
+			if (validate && !validate(values)) return;
 			dialog.hide();
 			if (!Object.keys(values).length) return;
 			await frm.set_value({
@@ -101,6 +103,8 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 				br_lookup_source: result.source,
 				br_lookup_date: result.date,
 			});
+			// Clearing a table does not mark the form as changed.
+			frm.dirty();
 		};
 	}
 	if (secondary_action) {

@@ -50,7 +50,7 @@ OPENCNPJ = {
 	"tipo_logradouro": "AVENIDA",
 }
 FOUND_ADDRESS = {
-	"address_line1": "AVENIDA PAULISTA",
+	"address_line1": "AVENIDA PAULISTA 37",
 	"br_address_number": "37",
 	"address_line2": "ANDAR 4",
 	"br_neighborhood": "BELA VISTA",
@@ -112,6 +112,7 @@ class TestCNPJLookup(IntegrationTestCase):
 						"br_legal_name": "EMPRESA DE TESTE LTDA",
 						"br_fiscal_email": "contato@exemplo.com.br",
 						"br_main_cnae": "0113000",
+						"br_secondary_cnaes": [],
 					},
 				)
 				self.assertEqual(result["address"], FOUND_ADDRESS)
@@ -145,6 +146,43 @@ class TestCNPJLookup(IntegrationTestCase):
 		address = self.lookup(answer)["address"]
 		self.assertEqual(address["address_line1"], "SAUN QUADRA 5 BLOCO B")
 		self.assertEqual(address["br_address_number"], "SN")
+
+	def test_compound_street_type_is_not_repeated(self):
+		answer = {
+			**MINHA_RECEITA,
+			"logradouro": "ESTRADA MUNICIPAL DO CAMPO",
+			"descricao_tipo_de_logradouro": "ESTRADA MUNICIPAL",
+		}
+		self.assertEqual(self.lookup(answer)["address"]["address_line1"], "ESTRADA MUNICIPAL DO CAMPO")
+
+	def test_secondary_cnaes_missing_from_the_table_do_not_clear_the_list(self):
+		values = self.lookup({**MINHA_RECEITA, "cnaes_secundarios": [{"codigo": 8888888}]})["values"]
+		self.assertNotIn("br_secondary_cnaes", values)
+
+	def test_zero_means_no_secondary_cnae(self):
+		values = self.lookup({**MINHA_RECEITA, "cnaes_secundarios": [{"codigo": 0}]})["values"]
+		self.assertEqual(values["br_secondary_cnaes"], [])
+
+	def test_changing_the_tax_id_clears_the_source(self):
+		customer = frappe.get_doc(
+			{
+				"doctype": "Customer",
+				"customer_name": frappe.generate_hash(length=8),
+				"tax_id": CNPJ,
+				"br_lookup_source": "Minha Receita",
+				"br_lookup_date": "2026-12-22 10:00:00",
+			}
+		).insert()
+		customer.tax_id = "12ABC34501DE35"
+		customer.save()
+		self.assertEqual(customer.br_lookup_source, "Minha Receita")
+		customer.tax_id = "19.131.243/0001-97"
+		customer.br_lookup_date = "2026-12-22 11:00:00"
+		customer.save()
+		self.assertEqual(customer.br_lookup_source, "Minha Receita")
+		customer.tax_id = CNPJ
+		customer.save()
+		self.assertFalse(customer.br_lookup_source or customer.br_lookup_date)
 
 	def test_address_abroad_is_ignored(self):
 		result = self.lookup({**MINHA_RECEITA, "uf": "EX", "municipio": "EXTERIOR"})

@@ -35,6 +35,7 @@ doc_events = {
 			"erpnext_brazil.validators.state_registration.validate_state_registration",
 			"erpnext_brazil.validators.legal_name.warn_missing_legal_name",
 			"erpnext_brazil.validators.cnae.validate_cnaes",
+			"erpnext_brazil.lookups.cnpj.clear_outdated_lookup",
 			"erpnext_brazil.validators.company.validate_company",
 		]
 	},
@@ -46,6 +47,7 @@ doc_events = {
 			"erpnext_brazil.validators.state_registration.validate_state_registration",
 			"erpnext_brazil.validators.legal_name.warn_missing_legal_name",
 			"erpnext_brazil.validators.cnae.validate_cnaes",
+			"erpnext_brazil.lookups.cnpj.clear_outdated_lookup",
 		]
 	},
 	"Supplier": {
@@ -54,6 +56,7 @@ doc_events = {
 			"erpnext_brazil.validators.state_registration.validate_state_registration",
 			"erpnext_brazil.validators.legal_name.warn_missing_legal_name",
 			"erpnext_brazil.validators.cnae.validate_cnaes",
+			"erpnext_brazil.lookups.cnpj.clear_outdated_lookup",
 		]
 	},
 }
