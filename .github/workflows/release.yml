@@ -66,6 +66,7 @@ jobs:
           python3 -m scripts.release_notes "$TAG" > "$RUNNER_TEMP/notes.md"
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/notes.md"
       # The tag stays on the merge commit; this commit on main only dates the section and republishes the site.
+      # It is a "chore" because release-please opens a new release for "docs" commits.
       - name: Date the changelog section with the day of the merge
         if: steps.release.outputs.release_created == 'true'
         env:
@@ -81,6 +82,6 @@ jobs:
           python3 -m scripts.release_notes --date "$TAG" "$date"
           if cmp -s docs/changelog.md "$RUNNER_TEMP/before.md"; then exit 0; fi
           jq -n --rawfile text docs/changelog.md --arg sha "$(jq -r .sha "$RUNNER_TEMP/file.json")" \
-            --arg message "docs(changelog): date the ${TAG#v} release" \
+            --arg message "chore(changelog): date the ${TAG#v} release" \
             '{message: $message, branch: "main", sha: $sha, content: ($text | @base64)}' |
             gh api -X PUT "$url" --input - --jq .commit.html_url
