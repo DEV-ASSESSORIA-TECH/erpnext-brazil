@@ -2,7 +2,7 @@
 
 A pull request is compared with its merge base and a push with the previous tip of the branch.
 Scheduled and manual runs, an unknown base and any file this script does not classify run every job.
-A release-please pull request that only changes the version and the changelog runs nothing:
+A release-please pull request that only changes the version and the changelog runs none of them:
 the push to main after its merge runs every affected job before the release is published.
 """
 
@@ -34,6 +34,7 @@ FILES = {
 	"scripts/check_site.py": {"linters", "scripts", "docs"},
 	"scripts/check_package.py": {"linters", "scripts", "package"},
 	"scripts/check_test_results.py": {"linters", "scripts", "server"},
+	"scripts/release_notes.py": {"linters", "scripts"},
 	"scripts/ci_plan.py": ALL,
 	".pre-commit-config.yaml": ALL,
 	"release-please-config.json": {"linters"},

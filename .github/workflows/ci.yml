@@ -41,6 +41,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
         run: python -m scripts.ci_plan
+      # Here because it is the only job that runs on the release pull request.
+      - name: Require the changelog section of the version
+        run: python -m scripts.release_notes --check
 
   linters:
     name: Linters

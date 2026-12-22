@@ -28,8 +28,10 @@ nav = [
     { "Arquitetura" = "architecture.md" },
     { "Compatibilidade" = "compatibility.md" },
     { "Automação" = "automation.md" },
+    { "Fontes externas" = "sources.md" },
   ] },
   { "Roadmap" = "roadmap.md" },
+  { "Changelog" = "changelog.md" },
 ]
 
 [project.theme]

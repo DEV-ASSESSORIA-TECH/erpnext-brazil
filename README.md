@@ -11,7 +11,7 @@
 
 O **ERPNext Brazil** é a localização brasileira para o ERPNext. Ele valida CPF e CNPJ nos cadastros nativos e acrescenta os dados municipais usados no cadastro de empresas, endereços e serviços.
 
-[Instalação](#instala%C3%A7%C3%A3o) · [Documentação](#documenta%C3%A7%C3%A3o-e-contribui%C3%A7%C3%A3o) · [Roadmap](https://dev-assessoria-tech.github.io/erpnext-brazil/roadmap/) · [Releases](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases)
+[Instalação](#instala%C3%A7%C3%A3o) · [Documentação](#documenta%C3%A7%C3%A3o-e-contribui%C3%A7%C3%A3o) · [Roadmap](https://dev-assessoria-tech.github.io/erpnext-brazil/roadmap/) · [Changelog](https://dev-assessoria-tech.github.io/erpnext-brazil/changelog/) · [Releases](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases)
 
 ## O que o app faz
 
