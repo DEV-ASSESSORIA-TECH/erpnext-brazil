@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.3.0...v0.4.0) (2026-12-22)
+
+
+### Features
+
+* **cnae:** add the IBGE CNAE table and main and secondary CNAEs ([278682b](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/278682b6956dcca1d16d225fdbd2924790315a62))
+* **cnae:** add the IBGE CNAE table and main and secondary CNAEs ([ad73e24](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/ad73e246a005ff7b8675d35a6bd75f1c93f13186))
+
 ## [0.3.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.2.0...v0.3.0) (2026-12-22)
 
 
