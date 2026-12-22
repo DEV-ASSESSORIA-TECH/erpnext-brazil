@@ -49,13 +49,25 @@ class TestServiceSnapshots(UnitTestCase):
 
 
 class TestServices(IntegrationTestCase):
+	def setUp(self):
+		# A site without the setup wizard has no Item Group and no UOM.
+		self.item_group = self.record("Item Group", item_group_name="Brazil Test Services", is_group=1)
+		self.uom = self.record("UOM", uom_name="Brazil Test Unit")
+
+	def record(self, doctype, **values):
+		"""Name of an existing record, or of a new one when the site has none."""
+		return (
+			frappe.db.get_value(doctype, {})
+			or frappe.get_doc({"doctype": doctype, **values}).insert(ignore_permissions=True).name
+		)
+
 	def item(self, **values):
 		return frappe.get_doc(
 			{
 				"doctype": "Item",
 				"item_code": f"Brazil Test Service {frappe.generate_hash(length=8)}",
-				"item_group": frappe.db.get_value("Item Group", {"is_group": 0}),
-				"stock_uom": frappe.db.get_value("UOM", {}),
+				"item_group": self.item_group,
+				"stock_uom": self.uom,
 				"is_stock_item": 0,
 				**values,
 			}
