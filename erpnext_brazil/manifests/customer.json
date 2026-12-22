@@ -4,13 +4,27 @@
 	"resources": [
 		{
 			"type": "custom_field",
+			"id": "customer.br_legal_name",
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_legal_name",
+				"fieldtype": "Data",
+				"label": "Legal Name",
+				"insert_after": "customer_name",
+				"in_global_search": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
 			"id": "customer.br_trade_name",
+			"depends_on": ["customer.br_legal_name"],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_trade_name",
 				"fieldtype": "Data",
 				"label": "Trade Name",
-				"insert_after": "customer_name",
+				"insert_after": "br_legal_name",
 				"depends_on": "eval:doc.customer_type != 'Individual'",
 				"in_global_search": 1,
 				"no_copy": 1

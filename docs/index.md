@@ -40,9 +40,9 @@ Razão social, nome fantasia, inscrições estadual e municipal, indicador de co
 
 <div class="card" markdown>
 
-**Razão social e nome fantasia**
+**Nome comum, razão social e nome fantasia**
 
-Onde cada nome fica em Company, Customer e Supplier.
+Três nomes em Company, Customer e Supplier, e a razão social disponível para impressão e integrações.
 
 [Ver os nomes](names.md)
 

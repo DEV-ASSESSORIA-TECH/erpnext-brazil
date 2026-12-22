@@ -18,6 +18,7 @@ FIELDS = {
 	"Address": ["br_address_number", "br_neighborhood", "br_ibge_municipality_code"],
 	"Item": ["br_section", "br_service_code", "br_municipal_tax_code"],
 	"Customer": [
+		"br_legal_name",
 		"br_trade_name",
 		"br_municipal_registration",
 		"br_state_registration",
@@ -25,6 +26,7 @@ FIELDS = {
 		"br_fiscal_email",
 	],
 	"Supplier": [
+		"br_legal_name",
 		"br_trade_name",
 		"br_municipal_registration",
 		"br_state_registration",

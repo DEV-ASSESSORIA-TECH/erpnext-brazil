@@ -14,7 +14,7 @@ bench --site <site> install-app erpnext_brazil
 A saída termina com o plano aplicado:
 
 ```text
-Plan: 27 to create, 0 to update, 0 unchanged, 0 violations.
+Plan: 29 to create, 0 to update, 0 unchanged, 0 violations.
 ```
 
 ## 2. Cadastre a empresa
@@ -34,7 +34,7 @@ Ao salvar, o CNPJ é gravado formatado (`11.222.333/0001-81`) e o **Regime Tribu
 
 ## 3. Cadastre um cliente
 
-1. Crie o Customer com a razão social `Cliente Teste Ltda` em **Customer Name** e, se houver, o **Nome Fantasia**. Salve. Veja [razão social e nome fantasia](names.md).
+1. Crie o Customer com o nome do dia a dia, `Cliente Teste`, em **Customer Name** e, se houver, a **Razão Social** e o **Nome Fantasia**. Salve. Veja [nomes](names.md).
 1. Na aba **Address & Contact**, crie um Address com **Country** `Brazil`, **State** `sp` e **Postal Code** `01310100`. Os campos **Número**, **Bairro** e **Código IBGE do Município** aparecem no endereço. Ao salvar, a UF é gravada como `SP` e o CEP como `01310-100`; veja [endereços](address.md).
 1. De volta ao Customer, selecione esse endereço em **Customer Primary Address**.
 1. Na aba **Tax**, preencha **Tax ID** com `52998224725`. **Inscrição Municipal** e **E-mail para Documentos Fiscais** ficam logo abaixo. Salve.
@@ -59,7 +59,7 @@ bench --site <site> execute erpnext_brazil.provisioning.plan
 ```
 
 ```text
-Plan: 0 to create, 0 to update, 27 unchanged, 0 violations.
+Plan: 0 to create, 0 to update, 29 unchanged, 0 violations.
 ```
 
 Um site igual aos manifestos não tem nada a criar nem atualizar. Atualizações do app aplicam os campos no `bench migrate`; veja [provisionamento](provisioning.md).

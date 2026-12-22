@@ -10,7 +10,7 @@ msgstr ""
 msgid "BR Municipality"
 msgstr "Município IBGE"
 
-#. Label of a custom field in Company
+#. Label of a custom field in Company, Customer and Supplier
 msgid "Legal Name"
 msgstr "Razão Social"
 
@@ -89,6 +89,14 @@ msgstr "{0} não é um CPF ou CNPJ válido"
 #: erpnext_brazil/validators/tax_id.py
 msgid "Invalid Tax ID"
 msgstr "CPF ou CNPJ inválido"
+
+#: erpnext_brazil/validators/legal_name.py
+msgid "Fill in the Legal Name: this record has a CNPJ, and {0} is used in its place while it is empty"
+msgstr "Preencha a Razão Social: este cadastro tem CNPJ, e {0} é usado no lugar dela enquanto estiver vazia"
+
+#: erpnext_brazil/validators/legal_name.py
+msgid "Missing Legal Name"
+msgstr "Razão social não preenchida"
 
 #: erpnext_brazil/validators/customer.py
 msgid "Add an address to validate the Tax ID and the State Registration of this Customer"

@@ -16,11 +16,15 @@ provisioning_manifests = ["manifests"]
 # DocTypes the manifests may create with the `document` resource type.
 provisioning_document_doctypes = ["Address Template"]
 
+# Available in print formats and other Jinja templates.
+jinja = {"methods": ["erpnext_brazil.legal_name.get_legal_name"]}
+
 doc_events = {
 	"Company": {
 		"validate": [
 			"erpnext_brazil.validators.tax_id.validate_tax_id",
 			"erpnext_brazil.validators.state_registration.validate_state_registration",
+			"erpnext_brazil.validators.legal_name.warn_missing_legal_name",
 			"erpnext_brazil.validators.company.validate_company",
 		]
 	},
@@ -30,12 +34,14 @@ doc_events = {
 			"erpnext_brazil.validators.customer.warn_missing_address",
 			"erpnext_brazil.validators.tax_id.validate_tax_id",
 			"erpnext_brazil.validators.state_registration.validate_state_registration",
+			"erpnext_brazil.validators.legal_name.warn_missing_legal_name",
 		]
 	},
 	"Supplier": {
 		"validate": [
 			"erpnext_brazil.validators.tax_id.validate_tax_id",
 			"erpnext_brazil.validators.state_registration.validate_state_registration",
+			"erpnext_brazil.validators.legal_name.warn_missing_legal_name",
 		]
 	},
 }
