@@ -2,6 +2,21 @@
 
 O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
 
+## 0.8.0 - em preparação
+
+Guarde no cliente os dados do cartão CNPJ e saiba qual é a matriz de cada filial.
+
+### ✨ Novidades
+
+- **Matriz e filial:** o Customer informa o tipo de estabelecimento, e o app liga a filial à matriz quando as duas são clientes. [Ver as regras](cnpj-registration.md#matriz-da-filial)
+- **Situação cadastral e data de abertura:** ficam gravadas no Customer e podem ser lidas pela API. A situação não bloqueia vendas. [Ver os campos](cnpj-registration.md#campos)
+- **Buscar CNPJ:** traz esses dados junto com os demais. [Como usar](lookups.md#buscar-os-dados-de-um-cnpj)
+
+### ⚠️ Ao atualizar
+
+- Rode `bench --site <site> migrate` para criar os campos.
+- Clientes já cadastrados ficam com os campos vazios até uma nova consulta ou importação.
+
 ## 0.7.0 - em preparação
 
 Classifique os serviços que você vende com os códigos oficiais da NFS-e.

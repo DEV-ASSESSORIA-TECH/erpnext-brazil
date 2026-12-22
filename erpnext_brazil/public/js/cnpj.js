@@ -44,6 +44,12 @@ erpnext_brazil.lookup_cnpj = async function (frm) {
 		rows: [
 			{ label: __("Legal Name"), fields: ["br_legal_name"] },
 			{ label: __("Trade Name"), fields: ["br_trade_name"] },
+			{ label: __("Establishment Type"), fields: ["br_establishment_type"] },
+			{ label: __("Opening Date"), fields: ["br_opening_date"] },
+			{
+				label: __("Registration Status"),
+				fields: ["br_registration_status", "br_registration_status_date"],
+			},
 			{ label: __("Main CNAE"), fields: ["br_main_cnae"] },
 			{ label: __("Secondary CNAEs"), fields: ["br_secondary_cnaes"] },
 			{ label: __("IBGE Municipality Code"), fields: ["br_ibge_municipality_code"] },

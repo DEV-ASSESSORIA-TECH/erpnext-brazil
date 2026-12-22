@@ -1,0 +1,136 @@
+"""Registration data of a Customer's CNPJ: head office or branch, opening date and registration status."""
+
+import frappe
+from frappe import _
+from frappe.utils import get_link_to_form, getdate
+
+from erpnext_brazil.validators.tax_id import is_valid_cnpj, normalize
+
+HEAD_OFFICE = "Matriz"
+BRANCH = "Filial"
+FIELDS = (
+	"br_establishment_type",
+	"br_head_office",
+	"br_opening_date",
+	"br_registration_status",
+	"br_registration_status_date",
+)
+
+
+def get_root(tax_id: str) -> str:
+	"""The part of a CNPJ shared by the head office and its branches."""
+	return normalize(tax_id)[:8]
+
+
+def validate_registration(doc, method=None):
+	"""`validate` hook for Customer. Runs after `clear_outdated_lookup`."""
+	before = doc.get_doc_before_save()
+	if before and normalize(before.tax_id) != normalize(doc.tax_id):
+		clear_previous_registration(doc, before)
+	if doc.get("br_establishment_type") != BRANCH:
+		doc.br_head_office = None
+
+	if any(doc.get(field) for field in FIELDS):
+		if not is_valid_cnpj(doc.tax_id):
+			frappe.throw(
+				_(
+					"Establishment type, opening date and registration status require a valid CNPJ in {0}"
+				).format(frappe.bold(_("Tax ID"))),
+				title=_("Invalid CNPJ"),
+			)
+		for field in ("br_opening_date", "br_registration_status_date"):
+			if doc.get(field) and getdate(doc.get(field)) > getdate():
+				frappe.throw(
+					_("{0} cannot be in the future").format(frappe.bold(_(doc.meta.get_label(field))))
+				)
+
+	if doc.get("br_establishment_type") == BRANCH:
+		if doc.br_head_office:
+			validate_head_office(doc)
+		else:
+			doc.br_head_office = find_head_office(doc)
+	if before and before.get("br_establishment_type") == HEAD_OFFICE:
+		check_linked_branches(doc, before)
+
+
+def clear_previous_registration(doc, before):
+	"""The registration describes the previous CNPJ, except what this save changes or a new lookup found."""
+	if doc.get("br_lookup_date"):
+		# `clear_outdated_lookup` keeps the date only when the lookup is of the new CNPJ.
+		return
+	for field in FIELDS:
+		value, previous = doc.get(field), before.get(field)
+		if field.endswith("_date"):
+			value, previous = value and getdate(value), previous and getdate(previous)
+		if value == previous:
+			doc.set(field, None)
+
+
+def validate_head_office(doc):
+	head_office = frappe.db.get_value(
+		"Customer", doc.br_head_office, ["tax_id", "br_establishment_type"], as_dict=True
+	)
+	# The framework reports a missing Customer.
+	if head_office and (
+		doc.br_head_office == doc.name
+		or head_office.br_establishment_type != HEAD_OFFICE
+		or get_root(head_office.tax_id) != get_root(doc.tax_id)
+	):
+		frappe.throw(
+			_(
+				"{0} is not the head office of this branch: it must be a head office with the same CNPJ root"
+			).format(get_link_to_form("Customer", doc.br_head_office)),
+			title=_("Invalid Head Office"),
+		)
+
+
+def get_establishments(tax_id: str, filters: dict) -> list[str]:
+	"""Customers matching `filters` with the CNPJ root of `tax_id`, which may be stored without separators."""
+	root = get_root(tax_id)
+	pattern = f"{root[:2]}%{root[2:5]}%{root[5:]}%"
+	customers = frappe.get_all(
+		"Customer", filters={**filters, "tax_id": ["like", pattern]}, fields=["name", "tax_id"]
+	)
+	return [customer.name for customer in customers if get_root(customer.tax_id) == root]
+
+
+def find_head_office(doc) -> str | None:
+	"""The head office of a branch, when only one Customer can be it."""
+	found = [
+		name
+		for name in get_establishments(doc.tax_id, {"br_establishment_type": HEAD_OFFICE})
+		if name != doc.name
+	]
+	return found[0] if len(found) == 1 else None
+
+
+def check_linked_branches(doc, before):
+	if doc.br_establishment_type == HEAD_OFFICE and get_root(doc.tax_id) == get_root(before.tax_id):
+		return
+	branches = frappe.get_all("Customer", filters={"br_head_office": doc.name}, pluck="name", order_by="name")
+	if branches:
+		frappe.throw(
+			_("This customer is the head office of the branches below. Change their head office first.")
+			+ "<br><br>"
+			+ "<br>".join(get_link_to_form("Customer", branch) for branch in branches),
+			title=_("Head Office in Use"),
+		)
+
+
+def link_branches(doc, method=None):
+	"""`on_update` hook for Customer: a new head office is linked to the branches that have none."""
+	if doc.get("br_establishment_type") != HEAD_OFFICE:
+		return
+	before = doc.get_doc_before_save()
+	if (
+		before
+		and before.get("br_establishment_type") == HEAD_OFFICE
+		and get_root(before.tax_id) == get_root(doc.tax_id)
+	):
+		return
+	if get_establishments(doc.tax_id, {"br_establishment_type": HEAD_OFFICE}) != [doc.name]:
+		return
+	for branch in get_establishments(
+		doc.tax_id, {"br_establishment_type": BRANCH, "br_head_office": ["is", "not set"]}
+	):
+		frappe.db.set_value("Customer", branch, "br_head_office", doc.name)

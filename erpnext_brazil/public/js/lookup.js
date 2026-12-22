@@ -14,6 +14,10 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 					.sort()
 					.join("; ")
 			: String(value ?? "").trim();
+	const display = (field, value) =>
+		value && frm.fields_dict[field]?.df.fieldtype === "Date"
+			? frappe.datetime.str_to_user(value)
+			: text(value);
 	const same = (a, b) => text(a).localeCompare(text(b), "pt-BR", { sensitivity: "base" }) === 0;
 	const escape = frappe.utils.escape_html;
 	// A list, such as the secondary CNAEs, takes one line per item.
@@ -26,7 +30,7 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 		const value = frm.doc[field];
 		const title_of = (code) => frappe.utils.get_link_title("BR CNAE", code) || code;
 		if (Array.isArray(value)) return value.map((row) => title_of(row.cnae));
-		return field === "br_main_cnae" ? text(title_of(value)) : text(value);
+		return field === "br_main_cnae" ? text(title_of(value)) : display(field, value);
 	};
 
 	const changes = rows
@@ -38,7 +42,7 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 		.map((row) => ({
 			...row,
 			current: to_html(row.fields.map(current_label)),
-			found: to_html(row.fields.map((field) => result.labels?.[field] || text(result.values[field]))),
+			found: to_html(row.fields.map((field) => result.labels?.[field] || display(field, result.values[field]))),
 			// Filled values are replaced only when the user asks for it.
 			selected:
 				!row.optional &&

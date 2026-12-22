@@ -24,7 +24,7 @@ extend_bootinfo = "erpnext_brazil.lookups.set_bootinfo"
 doctype_js = {
 	"Address": ["public/js/lookup.js", "public/js/address.js"],
 	"Company": ["public/js/lookup.js", "public/js/cnpj.js"],
-	"Customer": ["public/js/lookup.js", "public/js/cnpj.js"],
+	"Customer": ["public/js/lookup.js", "public/js/cnpj.js", "public/js/customer.js"],
 	"Item": "public/js/item.js",
 	"Supplier": ["public/js/lookup.js", "public/js/cnpj.js"],
 }
@@ -57,7 +57,9 @@ doc_events = {
 			"erpnext_brazil.validators.legal_name.warn_missing_legal_name",
 			"erpnext_brazil.validators.cnae.validate_cnaes",
 			"erpnext_brazil.lookups.cnpj.clear_outdated_lookup",
+			"erpnext_brazil.validators.cnpj_registration.validate_registration",
 		],
+		"on_update": "erpnext_brazil.validators.cnpj_registration.link_branches",
 	},
 	"Supplier": {
 		"before_validate": "erpnext_brazil.validators.phone.validate_party_phone",

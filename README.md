@@ -21,6 +21,7 @@ O **ERPNext Brazil** é a localização brasileira para o ERPNext. Ele valida CP
 - **Endereços** — acrescenta número, bairro e código IBGE do município, valida e formata UF e CEP e cria o modelo de endereço brasileiro. [Endereços](https://dev-assessoria-tech.github.io/erpnext-brazil/address/)
 - **CNAE** — registra o CNAE principal e os secundários de empresas, clientes e fornecedores, com a tabela oficial do IBGE. [CNAE](https://dev-assessoria-tech.github.io/erpnext-brazil/cnae/)
 - **Telefones** — valida os telefones brasileiros e grava todos no mesmo formato, com `+55` e nono dígito. [Telefones](https://dev-assessoria-tech.github.io/erpnext-brazil/phone/)
+- **Cartão CNPJ** — guarda no Customer se é matriz ou filial, a data de abertura e a situação cadastral. [Cartão CNPJ](https://dev-assessoria-tech.github.io/erpnext-brazil/cnpj-registration/)
 - **Serviços** — classifica o Item pelo código nacional da NFS-e, pelo item da LC 116 e pela NBS, com as tabelas oficiais. [Serviços](https://dev-assessoria-tech.github.io/erpnext-brazil/services/)
 - **Consultas de CEP e CNPJ** — buscam o endereço e os dados cadastrais em serviços públicos por um botão e mostram os dados antes de preencher. [Consultas](https://dev-assessoria-tech.github.io/erpnext-brazil/lookups/)
 - **Clientes e fornecedores** — acrescenta razão social, nome fantasia, inscrição municipal, e-mail para documentos fiscais e, no fornecedor, a opção pelo Simples Nacional. [Campos customizados](https://dev-assessoria-tech.github.io/erpnext-brazil/custom-fields/)
