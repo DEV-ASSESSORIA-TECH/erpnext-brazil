@@ -14,7 +14,7 @@ Um botão no Address busca o endereço de um CEP em serviços públicos gratuito
 | Bairro              | `br_neighborhood`                            |
 | Município           | `city`, `state`, `br_ibge_municipality_code` |
 
-Cidade, UF e código IBGE são aplicados juntos, porque [a validação](address.md) os confere entre si. O nome da cidade vem do catálogo de [municípios IBGE](municipalities.md). Um CEP que atende um município inteiro não tem rua nem bairro. O número e o complemento são sempre preenchidos à mão.
+Cidade, UF e código IBGE são aplicados juntos, porque [a validação](address.md) os confere entre si. Se o município não for encontrado no catálogo, aplicar a linha limpa o código IBGE anterior. O nome da cidade vem do catálogo de [municípios IBGE](municipalities.md). Um CEP que atende um município inteiro não tem rua nem bairro. O número e o complemento são sempre preenchidos à mão.
 
 Ao aplicar, **Origem da Consulta** (`br_lookup_source`) e **Data da Consulta** (`br_lookup_date`) registram o provedor e quando ele respondeu.
 

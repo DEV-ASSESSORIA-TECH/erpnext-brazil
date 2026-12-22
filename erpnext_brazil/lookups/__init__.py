@@ -61,7 +61,8 @@ def run_lookup(kind: str, key: str, providers: dict[str, Callable[[str], dict | 
 			return cached
 		try:
 			values = providers[name](key)
-		except (requests.RequestException, KeyError, TypeError, ValueError) as error:
+		# The last four are answers with missing fields or unexpected types.
+		except (requests.RequestException, AttributeError, KeyError, TypeError, ValueError) as error:
 			unavailable = True
 			# Deferred, so that the rollback of a failed request does not discard it.
 			frappe.log_error(

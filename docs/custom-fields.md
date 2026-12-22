@@ -41,7 +41,7 @@ Campos criados pelos manifestos em `erpnext_brazil/manifests/`. Os manifestos ta
 | Supplier | `br_main_cnae`               | Link (`BR CNAE`)  | CNAE Principal                    | após `br_simples_nacional_option`   |
 | Supplier | `br_secondary_cnaes`         | Table MultiSelect | CNAEs Secundários                 | após `br_main_cnae`                 |
 
-- Em Company, Address e Supplier, os campos aparecem só quando o país é Brazil. O Customer não tem país próprio: seus campos não dependem do país.
+- Em Company, Address e Supplier, os campos aparecem só quando o país é Brazil. A origem e a data da consulta aparecem em qualquer Address que as tenha. O Customer não tem país próprio: seus campos não dependem do país.
 - Em Customer e Supplier, o nome fantasia não aparece quando o tipo é Individual; veja [nomes](names.md).
 - Opções de CRT: 1 - Simples Nacional; 2 - Simples Nacional - excesso de sublimite de receita bruta; 3 - Regime Normal; 4 - Simples Nacional - Microempreendedor Individual (MEI).
 - Opções de regime tributário: Simples Nacional, Lucro Presumido, Lucro Real. O regime é preenchido pelo CRT nos casos do Simples Nacional e obrigatório com o CRT 3; veja [regime tributário](tax-regime.md).

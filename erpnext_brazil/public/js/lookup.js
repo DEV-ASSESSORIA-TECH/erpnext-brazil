@@ -1,15 +1,19 @@
 frappe.provide("erpnext_brazil");
 
 // Show what a lookup found next to the current values and apply only what the user selects.
-// `rows` is a list of { label, fields }: the fields of a row are applied together.
+// `rows` is a list of { label, fields }: the fields of a row are applied together, and those the
+// provider did not return are cleared, so that a row never mixes two records.
 erpnext_brazil.show_lookup_result = function (frm, { title, result, rows }) {
 	const text = (value) => String(value ?? "").trim();
 	const same = (a, b) => text(a).localeCompare(text(b), "pt-BR", { sensitivity: "base" }) === 0;
 	const join = (values) => values.map(text).filter(Boolean).join(" - ");
 
 	const changes = rows
-		.map((row) => ({ ...row, fields: row.fields.filter((field) => result.values[field]) }))
-		.filter((row) => row.fields.some((field) => text(frm.doc[field]) !== text(result.values[field])))
+		.filter((row) =>
+			row.fields.some(
+				(field) => result.values[field] && text(frm.doc[field]) !== text(result.values[field])
+			)
+		)
 		.map((row) => ({
 			...row,
 			current: join(row.fields.map((field) => frm.doc[field])),
@@ -25,13 +29,15 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows }) {
 	}
 
 	const escape = frappe.utils.escape_html;
+	// Closed dialogs stay in the page: the ids must be unique for the labels to work.
+	const id = frappe.dom.get_unique_id();
 	const body = changes
 		.map(
 			(row, index) => `<tr>
-				<td><input type="checkbox" id="br-lookup-${index}" data-index="${index}" ${
+				<td><input type="checkbox" id="${id}-${index}" data-index="${index}" ${
 					row.selected ? "checked" : ""
 				}></td>
-				<td><label for="br-lookup-${index}" class="mb-0">${escape(row.label)}</label></td>
+				<td><label for="${id}-${index}" class="mb-0">${escape(row.label)}</label></td>
 				<td class="text-muted">${escape(row.current)}</td>
 				<td>${escape(row.found)}</td>
 			</tr>`
@@ -65,7 +71,7 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows }) {
 			const values = {};
 			dialog.$wrapper.find("input[data-index]:checked").each((_, input) => {
 				for (const field of changes[input.dataset.index].fields) {
-					values[field] = result.values[field];
+					values[field] = result.values[field] ?? "";
 				}
 			});
 			dialog.hide();

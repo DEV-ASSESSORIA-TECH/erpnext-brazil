@@ -59,7 +59,14 @@ class TestCEPLookup(IntegrationTestCase):
 		self.assertEqual(self.urls, ["https://opencep.com/v1/01001000"])
 
 	def test_fallback_when_the_main_provider_fails_or_has_no_record(self):
-		for answer in (requests.ConnectionError(), requests.Timeout(), {"unexpected": 1}, None):
+		for answer in (
+			requests.ConnectionError(),
+			requests.Timeout(),
+			{"unexpected": 1},
+			{**OPENCEP, "uf": 1},
+			{**OPENCEP, "logradouro": 1},
+			None,
+		):
 			with self.subTest(answer=answer):
 				frappe.cache.delete_keys("br_lookup:")
 				result = self.lookup(answer, BRASILAPI)
@@ -86,6 +93,10 @@ class TestCEPLookup(IntegrationTestCase):
 		for answers in ((requests.Timeout(), requests.Timeout()), (requests.Timeout(), None)):
 			with self.subTest(answers=answers), self.assertRaises(LookupUnavailableError):
 				self.lookup(*answers)
+
+	def test_malformed_answer_of_the_fallback(self):
+		with self.assertRaises(LookupUnavailableError):
+			self.lookup(None, {**BRASILAPI, "ibge": "3550308"})
 
 	def test_without_fallback(self):
 		self.configure(cep_provider="BrasilAPI", cep_fallback="")
