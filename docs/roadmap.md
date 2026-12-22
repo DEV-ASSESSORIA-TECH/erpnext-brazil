@@ -15,11 +15,12 @@ A coluna Dependências cita outras funcionalidades deste roadmap ou de outro pro
 
 Ordem prevista das entregas. O release-please define o número da versão pelos commits; veja [automação](automation.md). As versões publicadas estão no [changelog](changelog.md).
 
-| Versão | Funcionalidades                                                                                                                 |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| v0.7.0 | Serviços: listas da LC 116 e da NFS-e nacional, NBS e códigos no Item                                                           |
-| v0.8.0 | ISS: município de prestação, alíquota por município e serviço e exigibilidade                                                   |
-| v0.9.0 | Simples Nacional: tabelas, receita acumulada, alíquota efetiva, percentual de ISS, alertas de limite e relatório para o PGDAS-D |
+| Versão  | Funcionalidades                                                                                                                 |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| v0.7.0  | Serviços: listas da LC 116 e da NFS-e nacional, NBS e códigos no Item                                                           |
+| v0.8.0  | Dados do cartão CNPJ no Customer: matriz ou filial, data de abertura e situação cadastral                                       |
+| v0.9.0  | ISS: município de prestação, alíquota por município e serviço e exigibilidade                                                   |
+| v0.10.0 | Simples Nacional: tabelas, receita acumulada, alíquota efetiva, percentual de ISS, alertas de limite e relatório para o PGDAS-D |
 
 ## Cadastro
 
@@ -47,6 +48,7 @@ Ordem prevista das entregas. O release-please define o número da versão pelos 
 | Produtos: NCM, CEST, origem e unidades tributáveis                              | Pendente   | Tabelas de NCM e CEST                                                 | O Item de produto aceita só NCM e CEST existentes e registra a origem e a unidade tributável.                                                                                                                                                                                                                                                                         |
 | Consulta cadastral: CEP                                                         | Completo   | Address: UF, CEP e município                                          | Por ação do usuário, a consulta mostra os dados antes de preencher e só sobrescreve campos com confirmação. Registra a origem e a data, permite trocar o provedor, e uma falha não impede o cadastro manual. Veja [consultas cadastrais](lookups.md).                                                                                                                 |
 | Consulta cadastral: CNPJ                                                        | Completo   | Consulta cadastral: CEP, tabela de CNAE, razão social e nome fantasia | Por ação do usuário, a consulta mostra os dados antes de preencher e só sobrescreve campos com confirmação. Registra a origem e a data, permite trocar o provedor, e uma falha não impede o cadastro manual. Veja [consultas cadastrais](lookups.md#buscar-os-dados-de-um-cnpj).                                                                                      |
+| Customer: dados do cartão CNPJ                                                  | Pendente   | Consulta cadastral: CNPJ                                              | O Customer com CNPJ informa se é matriz ou filial, a matriz da filial (com a mesma raiz de CNPJ), a data de abertura, a situação cadastral e a data da situação. A consulta de CNPJ traz os dados, e a situação não bloqueia vendas.                                                                                                                                  |
 | Telefones brasileiros                                                           | Em revisão | —                                                                     | Ao salvar, também pela API e pela importação de dados, um telefone brasileiro novo ou alterado em Address, Company, Contact e Lead é validado e gravado num formato único; um número inválido é recusado, exceto o encontrado na consulta de CNPJ. Veja [telefones](phone.md).                                                                                        |
 
 ## Tabelas de referência
