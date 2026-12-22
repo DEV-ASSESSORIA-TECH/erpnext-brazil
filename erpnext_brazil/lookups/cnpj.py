@@ -1,6 +1,7 @@
 """Registration data of a CNPJ."""
 
 import re
+from datetime import date
 
 import frappe
 from frappe import _
@@ -17,9 +18,18 @@ from erpnext_brazil.validators.tax_id import is_valid_cnpj, normalize
 COMMON_FIELDS = {"legal_name": "br_legal_name", "trade_name": "br_trade_name"}
 FIELDS = {
 	"Company": {**COMMON_FIELDS, "email": "email", "phone": "phone_no"},
-	"Customer": {**COMMON_FIELDS, "email": "br_fiscal_email"},
+	"Customer": {
+		**COMMON_FIELDS,
+		"email": "br_fiscal_email",
+		"establishment_type": "br_establishment_type",
+		"opening_date": "br_opening_date",
+		"registration_status": "br_registration_status",
+		"status_date": "br_registration_status_date",
+	},
 	"Supplier": {**COMMON_FIELDS, "email": "br_fiscal_email"},
 }
+ESTABLISHMENT_TYPES = ("Matriz", "Filial")
+REGISTRATION_STATUSES = ("Ativa", "Suspensa", "Inapta", "Baixada", "Nula")
 
 
 def fetch_minha_receita(cnpj: str) -> dict | None:
@@ -32,6 +42,9 @@ def fetch_minha_receita(cnpj: str) -> dict | None:
 		email=data.get("email"),
 		phone=data.get("ddd_telefone_1") or data.get("ddd_telefone_2"),
 		status=data["descricao_situacao_cadastral"],
+		status_date=data.get("data_situacao_cadastral"),
+		establishment_type=data.get("descricao_identificador_matriz_filial"),
+		opening_date=data.get("data_inicio_atividade"),
 		simples=data.get("opcao_pelo_simples"),
 		mei=data.get("opcao_pelo_mei"),
 		main_cnae=data["cnae_fiscal"],
@@ -54,6 +67,9 @@ def fetch_opencnpj(cnpj: str) -> dict | None:
 		email=data.get("email"),
 		phone=f"{phones[0].get('ddd') or ''}{phones[0].get('numero') or ''}" if phones else None,
 		status=data["situacao_cadastral"],
+		status_date=data.get("data_situacao_cadastral"),
+		establishment_type=data.get("matriz_filial"),
+		opening_date=data.get("data_inicio_atividade"),
 		simples=option.get(data.get("opcao_simples")),
 		mei=option.get(data.get("opcao_mei")),
 		main_cnae=data["cnae_principal"],
@@ -78,6 +94,9 @@ def get_record(
 	email,
 	phone,
 	status,
+	status_date,
+	establishment_type,
+	opening_date,
 	simples,
 	mei,
 	main_cnae,
@@ -95,6 +114,10 @@ def get_record(
 		"email": clean(email).lower(),
 		"phone": get_registered_phone(phone),
 		"status": clean(status).upper(),
+		"registration_status": get_option(status, REGISTRATION_STATUSES),
+		"status_date": get_date(status_date),
+		"establishment_type": get_option(establishment_type, ESTABLISHMENT_TYPES),
+		"opening_date": get_date(opening_date),
 		"simples": simples,
 		"mei": mei,
 		# Providers may send the code as a number, without the leading zero.
@@ -102,6 +125,20 @@ def get_record(
 		"secondary_cnaes": [str(code).zfill(7) for code in secondary_cnaes if int(code)],
 		"address": get_registered_address(address, street_type, ibge_code),
 	}
+
+
+def get_option(value, options: tuple[str, ...]) -> str:
+	"""`value` as one of `options`, whatever its case; empty when it is not one of them."""
+	option = clean(value).capitalize()
+	return option if option in options else ""
+
+
+def get_date(value) -> str:
+	"""An ISO date, or empty when the provider has none or sends something else."""
+	try:
+		return date.fromisoformat(value or "").isoformat()
+	except ValueError:
+		return ""
 
 
 def get_registered_phone(phone) -> str:

@@ -18,6 +18,11 @@ Campos adicionados a DocTypes do Frappe ou do ERPNext levam o prefixo `br_` ante
 | UF                             | `state` (nativo)                                           | Unidade da Federação, gravada pela sigla                                                    |
 | E-mail para documentos fiscais | `fiscal_email`                                             | E-mail que recebe os documentos fiscais                                                     |
 | Data de início de atividade    | `date_of_establishment` (nativo)                           | Data de abertura da empresa                                                                 |
+| Data de abertura (Customer)    | `opening_date`                                             | A mesma data, no cartão CNPJ do cliente                                                     |
+| Matriz                         | `head_office`                                              | Estabelecimento principal de um CNPJ                                                        |
+| Filial                         | valor de `establishment_type`                              | Outro estabelecimento com a mesma raiz de CNPJ                                              |
+| Raiz do CNPJ                   | `root`                                                     | Os 8 primeiros caracteres, comuns à matriz e às filiais                                     |
+| Situação cadastral             | `registration_status`                                      | Situação do CNPJ na Receita: Ativa, Suspensa, Inapta, Baixada ou Nula                       |
 | CRT                            | `crt`                                                      | Código de Regime Tributário                                                                 |
 | Regime tributário              | `tax_regime`                                               | Simples Nacional, Lucro Presumido, Lucro Real                                               |
 | Simples Nacional               | `simples_nacional`                                         | Regime tributário simplificado                                                              |

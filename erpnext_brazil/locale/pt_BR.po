@@ -485,3 +485,47 @@ msgstr "Sem ISS"
 #: erpnext_brazil/public/js/item.js
 msgid "Codes related to the service come first. Type to search all of them."
 msgstr "Os códigos relacionados ao serviço aparecem primeiro. Digite para buscar em todos."
+
+#: erpnext_brazil/manifests/customer.json
+msgid "Establishment Type"
+msgstr "Tipo de Estabelecimento"
+
+#: erpnext_brazil/manifests/customer.json
+msgid "Head Office"
+msgstr "Matriz"
+
+#: erpnext_brazil/manifests/customer.json
+msgid "Opening Date"
+msgstr "Data de Abertura"
+
+#: erpnext_brazil/manifests/customer.json
+msgid "Registration Status"
+msgstr "Situação Cadastral"
+
+#: erpnext_brazil/manifests/customer.json
+msgid "Registration Status Date"
+msgstr "Data da Situação Cadastral"
+
+#: erpnext_brazil/validators/cnpj_registration.py
+msgid "Establishment type, opening date and registration status require a valid CNPJ in {0}"
+msgstr "Tipo de estabelecimento, data de abertura e situação cadastral exigem um CNPJ válido em {0}"
+
+#: erpnext_brazil/validators/cnpj_registration.py
+msgid "{0} cannot be in the future"
+msgstr "{0} não pode ser uma data futura"
+
+#: erpnext_brazil/validators/cnpj_registration.py
+msgid "{0} is not the head office of this branch: it must be a head office with the same CNPJ root"
+msgstr "{0} não é a matriz desta filial: precisa ser uma matriz com a mesma raiz de CNPJ"
+
+#: erpnext_brazil/validators/cnpj_registration.py
+msgid "Invalid Head Office"
+msgstr "Matriz Inválida"
+
+#: erpnext_brazil/validators/cnpj_registration.py
+msgid "Head Office in Use"
+msgstr "Matriz em Uso"
+
+#: erpnext_brazil/validators/cnpj_registration.py
+msgid "This customer is the head office of the branches below. Change their head office first."
+msgstr "Este cliente é a matriz das filiais abaixo. Altere a matriz delas primeiro."

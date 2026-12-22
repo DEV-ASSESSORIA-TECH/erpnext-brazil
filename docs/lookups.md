@@ -28,6 +28,9 @@ Ao aplicar, **Origem da Consulta** (`br_lookup_source`) e **Data da Consulta** (
 | ------------------------ | ---------------------------------------------------------------------------------- |
 | Razão Social             | `br_legal_name`                                                                    |
 | Nome Fantasia            | `br_trade_name`                                                                    |
+| Tipo de Estabelecimento  | `br_establishment_type`, só no Customer; veja [cartão CNPJ](cnpj-registration.md)  |
+| Data de Abertura         | `br_opening_date`, só no Customer                                                  |
+| Situação Cadastral       | `br_registration_status` e `br_registration_status_date`, só no Customer           |
 | CNAE Principal           | `br_main_cnae`                                                                     |
 | CNAEs Secundários        | `br_secondary_cnaes`; a lista inteira é substituída, ou limpa se não houver nenhum |
 | Código IBGE do Município | `br_ibge_municipality_code`, só na Company                                         |
@@ -42,7 +45,7 @@ Ao aplicar, **Origem da Consulta** (`br_lookup_source`) e **Data da Consulta** (
 
 **Criar Endereço** abre um Address novo, vinculado ao cadastro e preenchido com o endereço encontrado, para revisar e salvar. A ação aparece quando há endereço encontrado, o usuário pode criar Address e o cadastro não tem alterações pendentes: depois de aplicar os dados, salve e clique de novo em **Buscar CNPJ**. O logradouro e o bairro vêm em maiúsculas, como na Receita.
 
-**Aplicar Selecionados** registra a origem e a data no cadastro; **Criar Endereço**, no endereço criado. Alterar o **Tax ID** limpa a origem e a data do cadastro, porque elas se referem ao CNPJ consultado.
+**Aplicar Selecionados** registra a origem e a data no cadastro; **Criar Endereço**, no endereço criado. Alterar o **Tax ID** limpa a origem e a data do cadastro e, no Customer, os dados do cartão CNPJ, porque eles se referem ao CNPJ anterior.
 
 ## Provedores
 

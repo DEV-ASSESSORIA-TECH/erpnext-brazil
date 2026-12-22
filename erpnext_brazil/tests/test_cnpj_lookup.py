@@ -6,6 +6,7 @@ from frappe.tests import IntegrationTestCase
 
 from erpnext_brazil.lookups import SETTINGS, LookupNotFoundError, LookupUnavailableError
 from erpnext_brazil.lookups.cnpj import lookup_cnpj
+from erpnext_brazil.validators.cnpj_registration import FIELDS as REGISTRATION_FIELDS
 
 CNPJ = "12.ABC.345/01DE-35"
 ADDRESS = {
@@ -23,6 +24,9 @@ MINHA_RECEITA = {
 	"nome_fantasia": "TESTE",
 	"email": None,
 	"descricao_situacao_cadastral": "ATIVA",
+	"data_situacao_cadastral": "2005-11-03",
+	"descricao_identificador_matriz_filial": "MATRIZ",
+	"data_inicio_atividade": "1966-08-01",
 	"opcao_pelo_simples": True,
 	"opcao_pelo_mei": None,
 	# Codes sent as numbers lose the leading zero.
@@ -45,6 +49,9 @@ OPENCNPJ = {
 	"nome_fantasia": "",
 	"email": "CONTATO@EXEMPLO.COM.BR",
 	"situacao_cadastral": "Baixada",
+	"data_situacao_cadastral": "2020-01-31",
+	"matriz_filial": "Filial",
+	"data_inicio_atividade": "",
 	"opcao_simples": "N",
 	"opcao_mei": "",
 	"cnae_principal": "0113000",
@@ -93,6 +100,10 @@ class TestCNPJLookup(IntegrationTestCase):
 			{
 				"br_legal_name": "EMPRESA DE TESTE LTDA",
 				"br_trade_name": "TESTE",
+				"br_establishment_type": "Matriz",
+				"br_opening_date": "1966-08-01",
+				"br_registration_status": "Ativa",
+				"br_registration_status_date": "2005-11-03",
 				"br_main_cnae": "0113000",
 				"br_secondary_cnaes": [{"cnae": "6920601"}],
 			},
@@ -126,6 +137,30 @@ class TestCNPJLookup(IntegrationTestCase):
 					(result["status"], result["active"], result["simples"], result["mei"]),
 					("BAIXADA", False, False, None),
 				)
+
+	def test_registration_of_a_branch(self):
+		values = self.lookup(None, OPENCNPJ)["values"]
+		self.assertEqual(
+			{field: values.get(field) for field in REGISTRATION_FIELDS},
+			{
+				"br_establishment_type": "Filial",
+				"br_head_office": None,
+				"br_opening_date": None,
+				"br_registration_status": "Baixada",
+				"br_registration_status_date": "2020-01-31",
+			},
+		)
+
+	def test_unknown_registration_values_are_ignored(self):
+		answer = {
+			**MINHA_RECEITA,
+			"descricao_situacao_cadastral": "OUTRA",
+			"data_situacao_cadastral": "0000-00-00",
+			"descricao_identificador_matriz_filial": None,
+		}
+		result = self.lookup(answer)
+		self.assertEqual(result["status"], "OUTRA")
+		self.assertEqual(set(REGISTRATION_FIELDS) & set(result["values"]), {"br_opening_date"})
 
 	def test_company_fields(self):
 		values = self.lookup(None, OPENCNPJ, doctype="Company")["values"]

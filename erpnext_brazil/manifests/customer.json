@@ -108,14 +108,89 @@
 		},
 		{
 			"type": "custom_field",
-			"id": "customer.br_lookup_source",
+			"id": "customer.br_establishment_type",
 			"depends_on": ["customer.br_secondary_cnaes"],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_establishment_type",
+				"fieldtype": "Select",
+				"label": "Establishment Type",
+				"insert_after": "br_secondary_cnaes",
+				"depends_on": "eval:(doc.tax_id || '').replace(/[^0-9A-Za-z]/g, '').length == 14",
+				"options": "\nMatriz\nFilial",
+				"in_standard_filter": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_head_office",
+			"depends_on": ["customer.br_establishment_type"],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_head_office",
+				"fieldtype": "Link",
+				"label": "Head Office",
+				"insert_after": "br_establishment_type",
+				"depends_on": "eval:doc.br_establishment_type == 'Filial'",
+				"options": "Customer",
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_opening_date",
+			"depends_on": ["customer.br_head_office"],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_opening_date",
+				"fieldtype": "Date",
+				"label": "Opening Date",
+				"insert_after": "br_head_office",
+				"depends_on": "eval:(doc.tax_id || '').replace(/[^0-9A-Za-z]/g, '').length == 14",
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_registration_status",
+			"depends_on": ["customer.br_opening_date"],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_registration_status",
+				"fieldtype": "Select",
+				"label": "Registration Status",
+				"insert_after": "br_opening_date",
+				"depends_on": "eval:(doc.tax_id || '').replace(/[^0-9A-Za-z]/g, '').length == 14",
+				"options": "\nAtiva\nSuspensa\nInapta\nBaixada\nNula",
+				"in_standard_filter": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_registration_status_date",
+			"depends_on": ["customer.br_registration_status"],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_registration_status_date",
+				"fieldtype": "Date",
+				"label": "Registration Status Date",
+				"insert_after": "br_registration_status",
+				"depends_on": "eval:(doc.tax_id || '').replace(/[^0-9A-Za-z]/g, '').length == 14",
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_lookup_source",
+			"depends_on": ["customer.br_registration_status_date"],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_lookup_source",
 				"fieldtype": "Data",
 				"label": "Lookup Source",
-				"insert_after": "br_secondary_cnaes",
+				"insert_after": "br_registration_status_date",
 				"depends_on": "eval:doc.br_lookup_source",
 				"read_only": 1,
 				"no_copy": 1

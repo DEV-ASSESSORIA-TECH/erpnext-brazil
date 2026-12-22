@@ -120,6 +120,16 @@ Regime coerente com o CRT, situação no Simples Nacional e regime especial muni
 
 <div class="card" markdown>
 
+**Cartão CNPJ**
+
+Matriz ou filial, data de abertura e situação cadastral no Customer.
+
+[Ver os dados do cartão](cnpj-registration.md)
+
+</div>
+
+<div class="card" markdown>
+
 **Serviços**
 
 Código nacional da NFS-e, item da LC 116 e NBS no Item, escolhidos nas tabelas oficiais.
