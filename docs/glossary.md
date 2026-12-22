@@ -28,6 +28,8 @@ Campos adicionados a DocTypes do Frappe ou do ERPNext levam o prefixo `br_` ante
 | Regime especial de tributação  | `special_tax_regime`                                       | Regime especial do ISS concedido pelo município                                            |
 | Código IBGE do município       | `ibge_municipality_code`                                   | Código de 7 dígitos do município                                                           |
 | Município IBGE                 | `BR Municipality`                                          | Registro de referência com código, nome e UF do município                                  |
+| Consulta cadastral             | `lookup`                                                   | Busca de dados públicos em um provedor, iniciada pelo usuário                              |
+| CEP                            | `cep`                                                      | Código de Endereçamento Postal, gravado no campo nativo `pincode`                          |
 | Número                         | `address_number`                                           | Número do endereço                                                                         |
 | Bairro                         | `neighborhood`                                             | Bairro do endereço                                                                         |
 | CNAE                           | `cnae`                                                     | Classificação Nacional de Atividades Econômicas; no app, a subclasse de 7 dígitos          |

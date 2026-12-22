@@ -45,13 +45,13 @@ CEP_PATTERN = re.compile(r"\d{8}")
 IBGE_MUNICIPALITY_PATTERN = re.compile(r"\d{7}")
 
 
-def _fold(value: str) -> str:
+def fold(value: str) -> str:
 	"""Lowercase without accents: `São Paulo` -> `sao paulo`."""
 	decomposed = unicodedata.normalize("NFKD", value.strip())
 	return " ".join("".join(c for c in decomposed if not unicodedata.combining(c)).casefold().split())
 
 
-UF_BY_NAME = {_fold(name): uf for uf, (_code, name) in STATES.items()}
+UF_BY_NAME = {fold(name): uf for uf, (_code, name) in STATES.items()}
 
 
 def normalize_state(value: str) -> str | None:
@@ -59,7 +59,7 @@ def normalize_state(value: str) -> str | None:
 	uf = (value or "").strip().upper()
 	if uf in STATES:
 		return uf
-	return UF_BY_NAME.get(_fold(value or ""))
+	return UF_BY_NAME.get(fold(value or ""))
 
 
 def format_cep(value: str) -> str | None:
@@ -103,8 +103,8 @@ def validate_ibge_municipality_code(doc, uf: str | None = None, city: str | None
 			),
 			title=_("Invalid IBGE Municipality Code"),
 		)
-	normalized_city = _fold(city or "")
-	if normalized_city and normalized_city != _fold(municipality.municipality_name):
+	normalized_city = fold(city or "")
+	if normalized_city and normalized_city != fold(municipality.municipality_name):
 		frappe.throw(
 			_("City {0} does not match IBGE municipality {1}").format(
 				frappe.bold(city), frappe.bold(municipality.municipality_name)
