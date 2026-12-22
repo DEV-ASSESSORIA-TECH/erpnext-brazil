@@ -35,6 +35,8 @@ MINHA_RECEITA = {
 	],
 	"descricao_tipo_de_logradouro": "AVENIDA",
 	"codigo_municipio_ibge": 3550308,
+	# Mobile number from before the ninth digit.
+	"ddd_telefone_1": "1198765432",
 	"qsa": [{"nome_socio": "PESSOA DE TESTE"}],
 }
 OPENCNPJ = {
@@ -48,6 +50,10 @@ OPENCNPJ = {
 	"cnae_principal": "0113000",
 	"cnaes_secundarios": [],
 	"tipo_logradouro": "AVENIDA",
+	"telefones": [
+		{"ddd": "11", "numero": "30000001", "is_fax": True},
+		{"ddd": "11", "numero": "30000000", "is_fax": False},
+	],
 }
 FOUND_ADDRESS = {
 	"address_line1": "AVENIDA PAULISTA 37",
@@ -92,7 +98,7 @@ class TestCNPJLookup(IntegrationTestCase):
 			},
 		)
 		self.assertEqual(result["labels"]["br_secondary_cnaes"], ["6920-6/01 - ATIVIDADES DE CONTABILIDADE"])
-		self.assertEqual(result["address"], FOUND_ADDRESS)
+		self.assertEqual(result["address"], {**FOUND_ADDRESS, "phone": "+55 11 99876-5432"})
 		self.assertEqual(
 			(result["source"], result["status"], result["active"], result["simples"], result["mei"]),
 			("Minha Receita", "ATIVA", True, True, None),
@@ -115,7 +121,7 @@ class TestCNPJLookup(IntegrationTestCase):
 						"br_secondary_cnaes": [],
 					},
 				)
-				self.assertEqual(result["address"], FOUND_ADDRESS)
+				self.assertEqual(result["address"], {**FOUND_ADDRESS, "phone": "+55 11 3000-0000"})
 				self.assertEqual(
 					(result["status"], result["active"], result["simples"], result["mei"]),
 					("BAIXADA", False, False, None),
@@ -124,6 +130,7 @@ class TestCNPJLookup(IntegrationTestCase):
 	def test_company_fields(self):
 		values = self.lookup(None, OPENCNPJ, doctype="Company")["values"]
 		self.assertEqual(values["email"], "contato@exemplo.com.br")
+		self.assertEqual(values["phone_no"], "+55 11 3000-0000")
 		self.assertEqual(values["br_ibge_municipality_code"], "3550308")
 		self.assertNotIn("br_fiscal_email", values)
 
@@ -183,6 +190,27 @@ class TestCNPJLookup(IntegrationTestCase):
 		customer.tax_id = CNPJ
 		customer.save()
 		self.assertFalse(customer.br_lookup_source or customer.br_lookup_date)
+
+	def test_invalid_phone_found_is_kept_when_saved(self):
+		phone = self.lookup({**MINHA_RECEITA, "ddd_telefone_1": "1100 12345"})["address"]["phone"]
+		self.assertEqual(phone, "110012345")
+		address = {
+			"doctype": "Address",
+			"address_title": frappe.generate_hash(length=8),
+			"address_type": "Billing",
+			**FOUND_ADDRESS,
+		}
+		self.assertEqual(frappe.get_doc({**address, "phone": phone}).insert().phone, phone)
+		with self.assertRaisesRegex(frappe.ValidationError, "valid Brazilian phone"):
+			frappe.get_doc({**address, "phone": "110012346"}).insert()
+
+	def test_empty_phones_are_ignored(self):
+		for phone in (None, "", "0", "00 00000000"):
+			with self.subTest(phone=phone):
+				frappe.cache.delete_keys("br_lookup:")
+				result = self.lookup({**MINHA_RECEITA, "ddd_telefone_1": phone}, doctype="Company")
+				self.assertNotIn("phone_no", result["values"])
+				self.assertNotIn("phone", result["address"])
 
 	def test_address_abroad_is_ignored(self):
 		result = self.lookup({**MINHA_RECEITA, "uf": "EX", "municipio": "EXTERIOR"})

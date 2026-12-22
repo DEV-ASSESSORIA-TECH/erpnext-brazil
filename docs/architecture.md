@@ -15,7 +15,7 @@ flowchart LR
     end
     fp["frappe-provisioning<br/>(dependência Python)"]
     site[("Site<br/>Custom Field · Address Template")]
-    docs["Company · Customer · Supplier · Address"]
+    docs["Company · Customer · Supplier · Address · Contact · Lead"]
 
     provisioning -- "manifestos do app" --> fp
     manifests --> fp
@@ -44,6 +44,7 @@ flowchart LR
 | `erpnext_brazil/validators/customer.py`           | Define o endereço que decide o país e a UF do Customer e avisa quando não há nenhum.                                              | [CPF e CNPJ](tax-id.md#endereco-do-customer)                             |
 | `erpnext_brazil/validators/state_registration.py` | Valida e formata Inscrição Estadual por UF e valida o indicador de contribuinte no `validate` de Company, Customer e Supplier.    | [Inscrição Estadual](state-registration.md)                              |
 | `erpnext_brazil/validators/address.py`            | Valida e formata UF, CEP e código IBGE no `validate` de Address.                                                                  | [Endereços](address.md)                                                  |
+| `erpnext_brazil/validators/phone.py`              | Valida e formata os telefones no `before_validate` de Address, Company, Contact, Lead, Customer e Supplier.                       | [Telefones](phone.md)                                                    |
 | `erpnext_brazil/validators/company.py`            | Mantém o regime tributário coerente com o CRT e valida a existência do código IBGE no `validate` de Company.                      | [Regime tributário](tax-regime.md)                                       |
 | `erpnext_brazil/validators/legal_name.py`         | Avisa quando Company, Customer ou Supplier tem CNPJ sem razão social.                                                             | [Nomes](names.md#razao-social)                                           |
 | `erpnext_brazil/validators/cnae.py`               | Recusa CNAE repetido em Company, Customer e Supplier.                                                                             | [CNAE](cnae.md)                                                          |

@@ -80,6 +80,16 @@ UF, CEP e código IBGE validados e formatados, e o modelo de endereço brasileir
 
 <div class="card" markdown>
 
+**Telefones**
+
+Telefones brasileiros validados e gravados num formato único, com o `+55` e o nono dígito incluídos ao salvar.
+
+[Ver as regras](phone.md)
+
+</div>
+
+<div class="card" markdown>
+
 **CNAE**
 
 CNAE principal e secundários, escolhidos na tabela oficial do IBGE.

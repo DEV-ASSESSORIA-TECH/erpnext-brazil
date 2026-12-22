@@ -9,7 +9,7 @@ Comece por `bench --site <site> execute erpnext_brazil.provisioning.plan`: ele m
 - [Rótulos e mensagens em inglês](#rotulos-e-mensagens-em-ingles)
 - [CPF ou CNPJ recusado](#cpf-ou-cnpj-recusado)
 - [CPF ou CNPJ não validado](#cpf-ou-cnpj-nao-validado)
-- [Endereço ou empresa recusados](#endereco-ou-empresa-recusados)
+- [Cadastro recusado](#cadastro-recusado)
 - [`bench migrate` falha no `erpnext_brazil`](#bench-migrate-falha-no-erpnext_brazil)
 - [Versão do frappe-provisioning](#versao-do-frappe-provisioning)
 
@@ -52,17 +52,18 @@ As regras completas estão em [CPF e CNPJ](tax-id.md#regras).
 | Customer          | Sem nenhum endereço (o app avisa ao salvar) ou com o [endereço considerado](tax-id.md#endereco-do-customer) fora do Brasil. |
 | Qualquer um       | **Tax ID** vazio. A validação roda ao salvar o próprio registro: mudar o país do endereço não revalida o Customer.          |
 
-## Endereço ou empresa recusados
+## Cadastro recusado
 
-| Mensagem                                                                    | Causa e solução                                                                              |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| "`<valor>` não é uma UF brasileira"                                         | Use a sigla (`SP`) ou o nome da UF. Veja [endereços](address.md).                            |
-| "`<valor>` não é um CEP válido: o CEP tem 8 dígitos"                        | Confira o CEP; pontos, hífens e espaços são ignorados.                                       |
-| "`<valor>` não é um código IBGE de município válido"                        | O código tem 7 dígitos e começa pelo código da UF, como `3550308`.                           |
-| "O código IBGE de município ... pertence a ..., não a ..."                  | O código é de outra UF: confira a UF ou o código.                                            |
-| "Com o CRT ..., o regime tributário deve ser Lucro Presumido ou Lucro Real" | Com o CRT 3, escolha Lucro Presumido ou Lucro Real. Veja [regime tributário](tax-regime.md). |
-| "O CNAE ... está repetido: informe-o uma vez, como principal ou secundário" | Remova a repetição na lista de secundários. Veja [CNAE](cnae.md#regras).                     |
-| Regime Tributário só leitura                                                | Com CRT do Simples Nacional, o regime vem do CRT e é gravado ao salvar.                      |
+| Mensagem                                                                    | Causa e solução                                                                                                                 |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| "`<valor>` não é uma UF brasileira"                                         | Use a sigla (`SP`) ou o nome da UF. Veja [endereços](address.md).                                                               |
+| "`<valor>` não é um CEP válido: o CEP tem 8 dígitos"                        | Confira o CEP; pontos, hífens e espaços são ignorados.                                                                          |
+| "`<valor>` não é um código IBGE de município válido"                        | O código tem 7 dígitos e começa pelo código da UF, como `3550308`.                                                              |
+| "`<valor>` não é um telefone brasileiro válido..."                          | Informe um único número com DDD, sem ramal, ou comece com `+` se for de outro país. Veja [telefones](phone.md#numero-invalido). |
+| "O código IBGE de município ... pertence a ..., não a ..."                  | O código é de outra UF: confira a UF ou o código.                                                                               |
+| "Com o CRT ..., o regime tributário deve ser Lucro Presumido ou Lucro Real" | Com o CRT 3, escolha Lucro Presumido ou Lucro Real. Veja [regime tributário](tax-regime.md).                                    |
+| "O CNAE ... está repetido: informe-o uma vez, como principal ou secundário" | Remova a repetição na lista de secundários. Veja [CNAE](cnae.md#regras).                                                        |
+| Regime Tributário só leitura                                                | Com CRT do Simples Nacional, o regime vem do CRT e é gravado ao salvar.                                                         |
 
 ## `bench migrate` falha no `erpnext_brazil`
 

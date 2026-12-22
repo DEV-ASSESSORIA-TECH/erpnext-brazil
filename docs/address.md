@@ -23,7 +23,7 @@ O código IBGE da Company também precisa existir no catálogo, sem conferência
 | "O código IBGE de município `<código>` pertence a `<UF>`, não a `<UF>`" | O código é de outra UF.                                 |
 | "A cidade `<valor>` não corresponde ao município IBGE `<município>`"    | O nome da cidade não corresponde ao código informado.   |
 
-O botão **Buscar CEP** preenche o endereço a partir do CEP; veja [consultas cadastrais](lookups.md).
+O telefone segue as regras de [telefones](phone.md). O botão **Buscar CEP** preenche o endereço a partir do CEP; veja [consultas cadastrais](lookups.md).
 
 ## Modelo de endereço
 
@@ -35,7 +35,7 @@ Bela Vista
 São Paulo - SP
 CEP 01310-100
 
-Phone: (11) 3000-0000
+Phone: +55 11 3000-0000
 Email: contato@exemplo.com.br
 ```
 

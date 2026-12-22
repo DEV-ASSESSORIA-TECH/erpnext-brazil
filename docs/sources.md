@@ -34,6 +34,7 @@ Avaliados e não usados:
 | [Lei Complementar 214/2025](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm)                                                      | IBS, CBS e Imposto Seletivo                                              |
 | [Lei 12.741/2012](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12741.htm)                                                  | Total aproximado de tributos na nota                                     |
 | [CNPJ alfanumérico](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico) | Formato e dígitos verificadores; veja [CPF e CNPJ](tax-id.md)            |
+| [Plano de Numeração Brasileiro](https://www.gov.br/anatel/pt-br/regulado/numeracao/plano-de-numeracao-brasileiro)                           | Formato dos telefones, da Anatel; veja [telefones](phone.md)             |
 | [Documentação técnica da NFS-e](https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica)                                              | Leiautes e tabelas da NFS-e de padrão nacional                           |
 
 ## Bibliotecas
@@ -42,6 +43,7 @@ Avaliados e não usados:
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) | Cria os campos customizados e o modelo de endereço; veja [provisionamento](provisioning.md) |
 | [erpbrasil.base](https://github.com/erpbrasil/erpbrasil.base)                     | Valida a [Inscrição Estadual](state-registration.md) por UF                                 |
+| [phonenumbers](https://github.com/daviddrysdale/python-phonenumbers)              | Plano de numeração dos [telefones](phone.md); acompanha o Frappe                            |
 
 Avaliada e não usada: [brazilcep](https://github.com/mstuttgart/brazilcep), porque exige uma versão de `requests` incompatível com o Frappe v16 e não devolve o código IBGE.
 

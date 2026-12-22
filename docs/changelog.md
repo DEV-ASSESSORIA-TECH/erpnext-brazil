@@ -2,6 +2,21 @@
 
 O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
 
+## 0.6.0 - em preparação
+
+Telefones brasileiros sempre no mesmo formato, sem precisar digitar o `+55`.
+
+### ✨ Novidades
+
+- **Telefones padronizados:** digite só o DDD e o número em Address, Company, Contact e Lead. O app confere o formato e grava como `+55 11 98765-4321`. [Como digitar](phone.md#como-digitar)
+- **Nono dígito:** celulares antigos, sem o 9, são completados ao salvar, com um aviso no canto da tela.
+- **Telefone no Buscar CNPJ:** o número da Receita pode ser aplicado na Company e já vem no endereço criado. [Como usar](lookups.md#buscar-os-dados-de-um-cnpj)
+
+### ⚠️ Ao atualizar
+
+- Um telefone brasileiro inválido, como um número sem DDD ou com ramal, passa a ser recusado quando for incluído ou alterado, também pela API e pela importação. [Exceções](phone.md#numero-invalido)
+- Os telefones já cadastrados não mudam até serem alterados.
+
 ## 0.5.0 - 22/12/2026
 
 Preencha cadastros a partir do CNPJ e do CEP, sem digitar tudo.
