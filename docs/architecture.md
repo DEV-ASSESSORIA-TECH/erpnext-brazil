@@ -1,13 +1,13 @@
 # Arquitetura
 
-O app estende o ERPNext com campos customizados declarados em manifestos, um DocType de referência para municípios IBGE, validações no evento `validate` e traduções. Tudo usa hooks e APIs do Frappe.
+O app estende o ERPNext com campos customizados declarados em manifestos, tabelas de referência do IBGE (municípios e CNAE), validações no evento `validate` e traduções. Tudo usa hooks e APIs do Frappe.
 
 ```mermaid
 flowchart LR
     subgraph app["erpnext_brazil"]
         hooks["hooks.py"]
         manifests["manifests/*.json"]
-        municipality["BR Municipality<br/>snapshot IBGE"]
+        catalogs["BR Municipality · BR CNAE<br/>snapshots IBGE"]
         provisioning["provisioning.py"]
         validator["validators/"]
         simples["simples_nacional.py"]
@@ -19,12 +19,12 @@ flowchart LR
 
     provisioning -- "manifestos do app" --> fp
     manifests --> fp
-    provisioning -- "sincroniza snapshot" --> municipality
-    municipality --> validator
+    provisioning -- "sincroniza snapshots" --> catalogs
+    catalogs --> validator
     fp -- "APIs nativas" --> site
     hooks -- "after_install, after_migrate" --> provisioning
     hooks -- "doc_events validate" --> validator
-    validator -- "CPF/CNPJ, IE, UF, CEP, IBGE, regime" --> docs
+    validator -- "CPF/CNPJ, IE, UF, CEP, IBGE, regime, CNAE" --> docs
     validator --> simples
     simples -. "situação no Simples" .-> integrations["Integrações"]
     locale -. "rótulos e mensagens" .-> docs
@@ -36,15 +36,17 @@ flowchart LR
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | `erpnext_brazil/hooks.py`                         | Registra os hooks de instalação e migração, os eventos de documento, `provisioning_manifests` e `provisioning_document_doctypes`. | —                                                                        |
 | `erpnext_brazil/manifests/`                       | Declara os campos customizados e o modelo de endereço em JSON.                                                                    | [Campos customizados](custom-fields.md)                                  |
-| `erpnext_brazil/brazil/doctype/`                  | Define o DocType `BR Municipality` do catálogo IBGE.                                                                              | [Municípios IBGE](municipalities.md)                                     |
-| `erpnext_brazil/data/`                            | Mantém o snapshot versionado de municípios IBGE.                                                                                  | [Municípios IBGE](municipalities.md)                                     |
-| `erpnext_brazil/provisioning.py`                  | Aplica os manifestos e sincroniza o catálogo do app, com lock, commit e rollback.                                                 | [Provisionamento](provisioning.md)                                       |
+| `erpnext_brazil/brazil/doctype/`                  | Define os DocTypes `BR Municipality`, `BR CNAE` e `BR Secondary CNAE`.                                                            | [Municípios IBGE](municipalities.md) · [CNAE](cnae.md)                   |
+| `erpnext_brazil/data/`                            | Mantém os snapshots versionados de municípios e CNAE do IBGE.                                                                     | [Municípios IBGE](municipalities.md) · [CNAE](cnae.md)                   |
+| `erpnext_brazil/provisioning.py`                  | Aplica os manifestos e sincroniza as tabelas do app, com lock, commit e rollback.                                                 | [Provisionamento](provisioning.md)                                       |
+| `erpnext_brazil/catalog.py`                       | Iguala uma tabela de referência ao seu snapshot; usado por `municipalities.py` e `cnae.py`.                                       | [Municípios IBGE](municipalities.md) · [CNAE](cnae.md)                   |
 | `erpnext_brazil/validators/tax_id.py`             | Normaliza, valida e formata CPF e CNPJ no `validate` de Company, Customer e Supplier.                                             | [CPF e CNPJ](tax-id.md)                                                  |
 | `erpnext_brazil/validators/customer.py`           | Define o endereço que decide o país e a UF do Customer e avisa quando não há nenhum.                                              | [CPF e CNPJ](tax-id.md#endereco-do-customer)                             |
 | `erpnext_brazil/validators/state_registration.py` | Valida e formata Inscrição Estadual por UF e valida o indicador de contribuinte no `validate` de Company, Customer e Supplier.    | [Inscrição Estadual](state-registration.md)                              |
 | `erpnext_brazil/validators/address.py`            | Valida e formata UF, CEP e código IBGE no `validate` de Address.                                                                  | [Endereços](address.md)                                                  |
 | `erpnext_brazil/validators/company.py`            | Mantém o regime tributário coerente com o CRT e valida a existência do código IBGE no `validate` de Company.                      | [Regime tributário](tax-regime.md)                                       |
 | `erpnext_brazil/validators/legal_name.py`         | Avisa quando Company, Customer ou Supplier tem CNPJ sem razão social.                                                             | [Nomes](names.md#razao-social)                                           |
+| `erpnext_brazil/validators/cnae.py`               | Recusa CNAE repetido em Company, Customer e Supplier.                                                                             | [CNAE](cnae.md)                                                          |
 | `erpnext_brazil/simples_nacional.py`              | Deriva a situação no Simples Nacional do CRT, para uso por integrações.                                                           | [Regime tributário](tax-regime.md#situacao-no-simples-nacional)          |
 | `erpnext_brazil/legal_name.py`                    | Obtém a razão social, com o nome nativo na falta dela, para modelos de impressão e integrações.                                   | [Nomes](names.md#faturas-impressao-e-integracoes)                        |
 | `erpnext_brazil/locale/pt_BR.po`                  | Traduz os rótulos dos campos e as mensagens do app.                                                                               | [Solução de problemas](troubleshooting.md#rotulos-e-mensagens-em-ingles) |

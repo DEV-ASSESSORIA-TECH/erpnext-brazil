@@ -98,6 +98,34 @@
 				"insert_after": "br_fiscal_email",
 				"depends_on": "eval:doc.country == 'Brazil'"
 			}
+		},
+		{
+			"type": "custom_field",
+			"id": "supplier.br_main_cnae",
+			"depends_on": ["supplier.br_simples_nacional_option"],
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_main_cnae",
+				"fieldtype": "Link",
+				"options": "BR CNAE",
+				"label": "Main CNAE",
+				"insert_after": "br_simples_nacional_option",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "supplier.br_secondary_cnaes",
+			"depends_on": ["supplier.br_main_cnae"],
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_secondary_cnaes",
+				"fieldtype": "Table MultiSelect",
+				"options": "BR Secondary CNAE",
+				"label": "Secondary CNAEs",
+				"insert_after": "br_main_cnae",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
 		}
 	]
 }

@@ -79,6 +79,32 @@
 				"label": "Fiscal Documents Email",
 				"insert_after": "br_municipal_registration"
 			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_main_cnae",
+			"depends_on": ["customer.br_fiscal_email"],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_main_cnae",
+				"fieldtype": "Link",
+				"options": "BR CNAE",
+				"label": "Main CNAE",
+				"insert_after": "br_fiscal_email"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_secondary_cnaes",
+			"depends_on": ["customer.br_main_cnae"],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_secondary_cnaes",
+				"fieldtype": "Table MultiSelect",
+				"options": "BR Secondary CNAE",
+				"label": "Secondary CNAEs",
+				"insert_after": "br_main_cnae"
+			}
 		}
 	]
 }

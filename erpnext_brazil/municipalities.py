@@ -3,8 +3,7 @@
 import json
 from pathlib import Path
 
-import frappe
-
+from erpnext_brazil.catalog import sync_records
 from erpnext_brazil.validators.address import UF_BY_IBGE_CODE, normalize_ibge_municipality_code
 
 DOCTYPE = "BR Municipality"
@@ -51,35 +50,4 @@ def sync_municipalities() -> dict[str, int]:
 		}
 		for municipality in snapshot["municipalities"]
 	}
-	existing = {
-		row.municipality_code: row
-		for row in frappe.get_all(
-			DOCTYPE,
-			fields=[
-				"name",
-				"municipality_code",
-				"municipality_name",
-				"state",
-				"snapshot_version",
-				"reference_date",
-			],
-			limit_page_length=0,
-		)
-	}
-	result = {"inserted": 0, "updated": 0, "deleted": 0, "unchanged": 0}
-
-	for code, values in expected.items():
-		current = existing.get(code)
-		if not current:
-			frappe.get_doc({"doctype": DOCTYPE, **values}).insert(ignore_permissions=True)
-			result["inserted"] += 1
-		elif any(str(current.get(field)) != str(value) for field, value in values.items()):
-			frappe.db.set_value(DOCTYPE, current.name, values, update_modified=False)
-			result["updated"] += 1
-		else:
-			result["unchanged"] += 1
-
-	for code in existing.keys() - expected.keys():
-		frappe.db.delete(DOCTYPE, {"name": existing[code].name})
-		result["deleted"] += 1
-	return result
+	return sync_records(DOCTYPE, expected)

@@ -19,6 +19,7 @@ O **ERPNext Brazil** é a localização brasileira para o ERPNext. Ele valida CP
 - **Inscrição Estadual** — valida e formata por UF e registra o indicador de contribuinte do ICMS. [Regras](https://dev-assessoria-tech.github.io/erpnext-brazil/state-registration/)
 - **Empresas** — acrescenta razão social, nome fantasia, inscrição municipal, CRT, regime tributário coerente com o CRT, regime especial de tributação e código IBGE do município. [Regime tributário](https://dev-assessoria-tech.github.io/erpnext-brazil/tax-regime/)
 - **Endereços** — acrescenta número, bairro e código IBGE do município, valida e formata UF e CEP e cria o modelo de endereço brasileiro. [Endereços](https://dev-assessoria-tech.github.io/erpnext-brazil/address/)
+- **CNAE** — registra o CNAE principal e os secundários de empresas, clientes e fornecedores, com a tabela oficial do IBGE. [CNAE](https://dev-assessoria-tech.github.io/erpnext-brazil/cnae/)
 - **Clientes e fornecedores** — acrescenta razão social, nome fantasia, inscrição municipal, e-mail para documentos fiscais e, no fornecedor, a opção pelo Simples Nacional. [Campos customizados](https://dev-assessoria-tech.github.io/erpnext-brazil/custom-fields/)
 - **Serviços** — acrescenta ao item o código de serviço da LC 116 e o código de tributação municipal. [Campos do Item](https://dev-assessoria-tech.github.io/erpnext-brazil/custom-fields/)
 - **Interface em português** — traduz os rótulos e as mensagens do app para pt-BR.

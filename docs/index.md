@@ -80,6 +80,16 @@ UF, CEP e código IBGE validados e formatados, e o modelo de endereço brasileir
 
 <div class="card" markdown>
 
+**CNAE**
+
+CNAE principal e secundários, escolhidos na tabela oficial do IBGE.
+
+[Ver o CNAE](cnae.md)
+
+</div>
+
+<div class="card" markdown>
+
 **Regime tributário**
 
 Regime coerente com o CRT, situação no Simples Nacional e regime especial municipal.
@@ -119,7 +129,7 @@ bench --site <site> install-app erpnext_brazil
 
 Use a tag de uma [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) (`v0.1.0`, ...). Requisitos em [compatibilidade](compatibility.md).
 
-A instalação cria os campos customizados e carrega o catálogo versionado de municípios IBGE. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
+A instalação cria os campos customizados e carrega as tabelas versionadas de municípios e CNAE do IBGE. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
 
 <div class="admonition tip" markdown>
 <p class="admonition-title">Continue daqui</p>

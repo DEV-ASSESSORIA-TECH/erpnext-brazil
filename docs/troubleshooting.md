@@ -61,6 +61,7 @@ As regras completas estão em [CPF e CNPJ](tax-id.md#regras).
 | "`<valor>` não é um código IBGE de município válido"                        | O código tem 7 dígitos e começa pelo código da UF, como `3550308`.                           |
 | "O código IBGE de município ... pertence a ..., não a ..."                  | O código é de outra UF: confira a UF ou o código.                                            |
 | "Com o CRT ..., o regime tributário deve ser Lucro Presumido ou Lucro Real" | Com o CRT 3, escolha Lucro Presumido ou Lucro Real. Veja [regime tributário](tax-regime.md). |
+| "O CNAE ... está repetido: informe-o uma vez, como principal ou secundário" | Remova a repetição na lista de secundários. Veja [CNAE](cnae.md#regras).                     |
 | Regime Tributário só leitura                                                | Com CRT do Simples Nacional, o regime vem do CRT e é gravado ao salvar.                      |
 
 ## `bench migrate` falha no `erpnext_brazil`

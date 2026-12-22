@@ -30,6 +30,10 @@ Campos adicionados a DocTypes do Frappe ou do ERPNext levam o prefixo `br_` ante
 | Município IBGE                 | `BR Municipality`                                          | Registro de referência com código, nome e UF do município                                  |
 | Número                         | `address_number`                                           | Número do endereço                                                                         |
 | Bairro                         | `neighborhood`                                             | Bairro do endereço                                                                         |
+| CNAE                           | `cnae`                                                     | Classificação Nacional de Atividades Econômicas; no app, a subclasse de 7 dígitos          |
+| CNAE principal                 | `main_cnae`                                                | Atividade econômica principal                                                              |
+| CNAEs secundários              | `secondary_cnaes`                                          | Demais atividades econômicas                                                               |
+| Tabela de CNAE                 | `BR CNAE`                                                  | Registro de referência com código, descrição e versão da subclasse                         |
 | Código de serviço (LC 116)     | `service_code`                                             | Item da lista de serviços da Lei Complementar 116                                          |
 | Código de tributação municipal | `municipal_tax_code`                                       | Código do serviço definido pelo município                                                  |
 | ISS                            | `iss`                                                      | Imposto Sobre Serviços                                                                     |

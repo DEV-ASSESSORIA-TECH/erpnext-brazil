@@ -126,6 +126,50 @@ msgstr "{0} não é uma Inscrição Estadual válida para {1}"
 msgid "Invalid State Registration"
 msgstr "Inscrição Estadual inválida"
 
+#. DocType label
+msgid "BR CNAE"
+msgstr "CNAE"
+
+#. DocType label
+msgid "BR Secondary CNAE"
+msgstr "CNAE Secundário"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "Main CNAE"
+msgstr "CNAE Principal"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "Secondary CNAEs"
+msgstr "CNAEs Secundários"
+
+#. Label of a field in BR Secondary CNAE
+msgid "CNAE"
+msgstr "CNAE"
+
+#. Label of a field in BR CNAE
+msgid "CNAE Code"
+msgstr "Código CNAE"
+
+#. Label of a field in BR CNAE
+msgid "CNAE Version"
+msgstr "Versão da CNAE"
+
+#: erpnext_brazil/brazil/doctype/br_cnae/br_cnae.py
+msgid "{0} is not a valid CNAE code: it must have 7 digits"
+msgstr "{0} não é um código CNAE válido: o código tem 7 dígitos"
+
+#: erpnext_brazil/brazil/doctype/br_cnae/br_cnae.py
+msgid "Invalid CNAE"
+msgstr "CNAE inválido"
+
+#: erpnext_brazil/validators/cnae.py
+msgid "CNAE {0} is repeated: inform it once, as main or secondary"
+msgstr "O CNAE {0} está repetido: informe-o uma vez, como principal ou secundário"
+
+#: erpnext_brazil/validators/cnae.py
+msgid "Repeated CNAE"
+msgstr "CNAE repetido"
+
 #. Label of a custom field in Company
 msgid "Special Tax Regime"
 msgstr "Regime Especial de Tributação"
