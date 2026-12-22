@@ -10,31 +10,68 @@
 				"fieldname": "br_section",
 				"fieldtype": "Section Break",
 				"label": "Brazil",
-				"insert_after": "taxes"
+				"insert_after": "taxes",
+				"depends_on": "eval:!doc.is_stock_item"
 			}
 		},
 		{
 			"type": "custom_field",
-			"id": "item.br_service_code",
-			"depends_on": ["item.br_section"],
+			"id": "item.br_national_service",
+			"depends_on": [
+				"item.br_section"
+			],
 			"spec": {
 				"dt": "Item",
-				"fieldname": "br_service_code",
-				"fieldtype": "Data",
-				"label": "Service Code (LC 116)",
+				"fieldname": "br_national_service",
+				"fieldtype": "Link",
+				"label": "National Tax Code",
+				"options": "BR National Service",
 				"insert_after": "br_section"
 			}
 		},
 		{
 			"type": "custom_field",
+			"id": "item.br_service_code",
+			"depends_on": [
+				"item.br_national_service"
+			],
+			"spec": {
+				"dt": "Item",
+				"fieldname": "br_service_code",
+				"fieldtype": "Data",
+				"label": "Service Code (LC 116)",
+				"read_only": 1,
+				"fetch_from": "br_national_service.service_item",
+				"insert_after": "br_national_service"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "item.br_nbs",
+			"depends_on": [
+				"item.br_service_code"
+			],
+			"spec": {
+				"dt": "Item",
+				"fieldname": "br_nbs",
+				"fieldtype": "Link",
+				"label": "NBS",
+				"options": "BR NBS",
+				"insert_after": "br_service_code"
+			}
+		},
+		{
+			"type": "custom_field",
 			"id": "item.br_municipal_tax_code",
-			"depends_on": ["item.br_service_code"],
+			"depends_on": [
+				"item.br_nbs"
+			],
 			"spec": {
 				"dt": "Item",
 				"fieldname": "br_municipal_tax_code",
 				"fieldtype": "Data",
 				"label": "Municipal Tax Code",
-				"insert_after": "br_service_code"
+				"insert_after": "br_nbs"
 			}
 		}
 	]

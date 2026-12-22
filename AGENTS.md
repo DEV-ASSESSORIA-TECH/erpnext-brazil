@@ -17,6 +17,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
 - `erpnext_brazil/municipalities.py`, `erpnext_brazil/cnae.py`: load the IBGE snapshots in `data/` into `BR Municipality` and `BR CNAE`, through `catalog.py`. See `docs/municipalities.md` and `docs/cnae.md`.
+- `erpnext_brazil/services.py`: loads the national service list of the NFS-e and the NBS into `BR National Service` and `BR NBS`, fills the LC 116 item of the Item and searches NBS. See `docs/services.md`.
 - `erpnext_brazil/validators/cnae.py`: main and secondary CNAEs without repetition, hooked to Company, Customer and Supplier. See `docs/cnae.md`.
 - `erpnext_brazil/lookups/`: user-started lookups in public providers, chosen in `BR Lookup Settings`; `cep.py` finds the address of a CEP and `cnpj.py` the registration data of a CNPJ. See `docs/lookups.md`.
 - `erpnext_brazil/public/js/`: form scripts, loaded by `doctype_js`; `lookup.js` shows what a lookup found and applies what the user selects.
@@ -38,6 +39,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/cnae.md`: CNAE fields, rules, table and how to update its version.
 - `docs/lookups.md`: CEP and CNPJ lookups, providers, settings and privacy.
 - `docs/tax-regime.md`: CRT, tax regime, Simples Nacional situation and special tax regime.
+- `docs/services.md`: service codes of the Item, tables, sources and how to update them.
 - `docs/iss.md`: ISS rules and how to configure them with native tax templates.
 - `docs/troubleshooting.md`: symptoms, error messages and fixes.
 - `docs/architecture.md`, `docs/compatibility.md`, `docs/automation.md`: components and principles, verified versions, CI and releases.

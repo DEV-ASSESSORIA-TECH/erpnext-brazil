@@ -1,0 +1,83 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:nbs_code",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nbs_code",
+  "description",
+  "title",
+  "service_items",
+  "snapshot_version",
+  "reference_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "nbs_code",
+   "fieldtype": "Data",
+   "label": "NBS Code",
+   "read_only": 1,
+   "reqd": 1,
+   "length": 9,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "read_only": 1,
+   "length": 600,
+   "hidden": 1
+  },
+  {
+   "fieldname": "service_items",
+   "fieldtype": "Small Text",
+   "label": "Related LC 116 Items",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "snapshot_version",
+   "fieldtype": "Data",
+   "label": "Snapshot Version",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_date",
+   "fieldtype": "Date",
+   "label": "Snapshot Reference Date",
+   "read_only": 1,
+   "reqd": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "module": "Brazil",
+ "name": "BR NBS",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "search_fields": "title",
+ "show_title_field_in_link": 1,
+ "sort_field": "nbs_code",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "title"
+}

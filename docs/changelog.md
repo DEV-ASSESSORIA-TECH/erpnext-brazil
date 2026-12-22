@@ -2,6 +2,22 @@
 
 O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
 
+## 0.7.0 - em preparação
+
+Classifique os serviços que você vende com os códigos oficiais da NFS-e.
+
+### ✨ Novidades
+
+- **Código de tributação nacional:** escolha o serviço na lista oficial da NFS-e e o app preenche o item da LC 116. [Como preencher](services.md#no-item)
+- **NBS:** escolha o código na tabela oficial, com os relacionados ao serviço no topo da busca. [Como preencher](services.md#no-item)
+- **Local do ISS:** a tabela de serviços informa se o imposto é devido no município do prestador, da prestação ou do tomador. [Ver a regra](services.md#local-em-que-o-iss-e-devido)
+
+### ⚠️ Ao atualizar
+
+- Rode `bench --site <site> migrate` para criar os campos e carregar as tabelas.
+- O **Código de Serviço (LC 116)** do Item passa a ser só leitura. Valores já digitados continuam até você escolher o código nacional.
+- A seção **Brasil** do Item aparece só quando **Maintain Stock** está desmarcado.
+
 ## 0.6.0 - em preparação
 
 Telefones brasileiros sempre no mesmo formato, sem precisar digitar o `+55`.

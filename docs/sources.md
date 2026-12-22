@@ -6,23 +6,25 @@ Dados, serviços, normas, bibliotecas e projetos de terceiros que o app usa ou q
 
 Usados pelo app:
 
-| Fonte                                                                               | Uso                                                                             |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [API de Localidades do IBGE](https://servicodados.ibge.gov.br/api/docs/localidades) | Tabela de [municípios](municipalities.md)                                       |
-| [API CNAE do IBGE](https://servicodados.ibge.gov.br/api/docs/CNAE)                  | Tabela de [CNAE](cnae.md#tabela-br-cnae)                                        |
-| [OpenCEP](https://github.com/SeuAliado/OpenCEP)                                     | Provedor principal da [consulta de CEP](lookups.md#provedores)                  |
-| [BrasilAPI](https://brasilapi.com.br/docs)                                          | Provedor reserva da consulta de CEP                                             |
-| [Minha Receita](https://github.com/cuducos/minha-receita)                           | Provedor principal da [consulta de CNPJ](lookups.md#buscar-os-dados-de-um-cnpj) |
-| [OpenCNPJ](https://github.com/Hitmasu/OpenCNPJ)                                     | Provedor reserva da consulta de CNPJ                                            |
+| Fonte                                                                                               | Uso                                                                             |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [API de Localidades do IBGE](https://servicodados.ibge.gov.br/api/docs/localidades)                 | Tabela de [municípios](municipalities.md)                                       |
+| [API CNAE do IBGE](https://servicodados.ibge.gov.br/api/docs/CNAE)                                  | Tabela de [CNAE](cnae.md#tabela-br-cnae)                                        |
+| [Anexos da NFS-e](https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual) | Lista nacional de [serviços](services.md), NBS e local do ISS                   |
+| [OpenCEP](https://github.com/SeuAliado/OpenCEP)                                                     | Provedor principal da [consulta de CEP](lookups.md#provedores)                  |
+| [BrasilAPI](https://brasilapi.com.br/docs)                                                          | Provedor reserva da consulta de CEP                                             |
+| [Minha Receita](https://github.com/cuducos/minha-receita)                                           | Provedor principal da [consulta de CNPJ](lookups.md#buscar-os-dados-de-um-cnpj) |
+| [OpenCNPJ](https://github.com/Hitmasu/OpenCNPJ)                                                     | Provedor reserva da consulta de CNPJ                                            |
 
 Os dois provedores de CNPJ publicam os [dados abertos do CNPJ](https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/consultas/dados-publicos-cnpj) da Receita Federal.
 
 Avaliados e não usados:
 
-| Fonte                           | Motivo                                                     |
-| ------------------------------- | ---------------------------------------------------------- |
-| [ViaCEP](https://viacep.com.br) | A BrasilAPI já cobre a falha do provedor principal         |
-| CNPJá, CNPJ.ws e ReceitaWS      | O acesso gratuito é limitado a poucas consultas por minuto |
+| Fonte                                                                                                                                                  | Motivo                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| [ViaCEP](https://viacep.com.br)                                                                                                                        | A BrasilAPI já cobre a falha do provedor principal         |
+| CNPJá, CNPJ.ws e ReceitaWS                                                                                                                             | O acesso gratuito é limitado a poucas consultas por minuto |
+| [Tabela NBS do MDIC](https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos/arquivos/nbs2-0.csv/view) | Tem códigos que a NFS-e não aceita                         |
 
 ## Normas e documentação oficial
 

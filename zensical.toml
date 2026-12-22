@@ -19,6 +19,7 @@ nav = [
     { "CNAE" = "cnae.md" },
     { "Consultas cadastrais" = "lookups.md" },
     { "Regime tributário" = "tax-regime.md" },
+    { "Serviços" = "services.md" },
     { "ISS" = "iss.md" },
     { "Provisionamento" = "provisioning.md" },
     { "Solução de problemas" = "troubleshooting.md" },

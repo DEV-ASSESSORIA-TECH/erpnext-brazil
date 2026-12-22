@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:service_code",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "service_code",
+  "description",
+  "title",
+  "service_item",
+  "service_item_description",
+  "iss_location",
+  "snapshot_version",
+  "reference_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "service_code",
+   "fieldtype": "Data",
+   "label": "National Tax Code",
+   "read_only": 1,
+   "reqd": 1,
+   "length": 6,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "read_only": 1,
+   "length": 600,
+   "hidden": 1
+  },
+  {
+   "fieldname": "service_item",
+   "fieldtype": "Data",
+   "label": "Service Code (LC 116)",
+   "read_only": 1,
+   "reqd": 1,
+   "length": 5,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "service_item_description",
+   "fieldtype": "Small Text",
+   "label": "LC 116 Item Description",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "iss_location",
+   "fieldtype": "Select",
+   "label": "ISS Due At",
+   "read_only": 1,
+   "options": "Provider Establishment\nPlace of Service\nCustomer Establishment\nNo ISS",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "snapshot_version",
+   "fieldtype": "Data",
+   "label": "Snapshot Version",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_date",
+   "fieldtype": "Date",
+   "label": "Snapshot Reference Date",
+   "read_only": 1,
+   "reqd": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "module": "Brazil",
+ "name": "BR National Service",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "search_fields": "title",
+ "show_title_field_in_link": 1,
+ "sort_field": "service_code",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "title"
+}

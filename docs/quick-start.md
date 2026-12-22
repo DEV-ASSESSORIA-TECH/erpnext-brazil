@@ -43,14 +43,16 @@ O CPF é gravado como `529.982.247-25`. O Customer é validado pelo país do seu
 
 ## 4. Cadastre um serviço
 
-Abra um Item de serviço. Na aba **Tax**, a seção **Brasil** tem:
+Abra um Item com **Maintain Stock** desmarcado. Na aba **Tax**, a seção **Brasil** tem:
 
-| Campo                          | Exemplo  |
-| ------------------------------ | -------- |
-| Código de Serviço (LC 116)     | `1.07`   |
-| Código de Tributação Municipal | `010701` |
+| Campo                          | Exemplo                                                     |
+| ------------------------------ | ----------------------------------------------------------- |
+| Código de Tributação Nacional  | busque `01.07` e escolha `01.07.01`                         |
+| Código de Serviço (LC 116)     | `01.07`, preenchido pelo app                                |
+| NBS                            | escolha uma das primeiras da lista, relacionadas ao serviço |
+| Código de Tributação Municipal | `010701`                                                    |
 
-O código de tributação municipal é definido por cada município. O app grava os dois códigos; não valida nem calcula impostos.
+O código de tributação municipal é definido por cada município. Todos os campos são opcionais, e o app não calcula impostos com eles. Veja [serviços](services.md).
 
 ## 5. Confira o site
 
@@ -59,7 +61,7 @@ bench --site <site> execute erpnext_brazil.provisioning.plan
 ```
 
 ```text
-Plan: 0 to create, 0 to update, 43 unchanged, 0 violations.
+Plan: 0 to create, 0 to update, 45 unchanged, 0 violations.
 ```
 
 Um site igual aos manifestos não tem nada a criar nem atualizar. Atualizações do app aplicam os campos no `bench migrate`; veja [provisionamento](provisioning.md).

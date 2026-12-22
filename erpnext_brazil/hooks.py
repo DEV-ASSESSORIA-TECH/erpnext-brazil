@@ -25,6 +25,7 @@ doctype_js = {
 	"Address": ["public/js/lookup.js", "public/js/address.js"],
 	"Company": ["public/js/lookup.js", "public/js/cnpj.js"],
 	"Customer": ["public/js/lookup.js", "public/js/cnpj.js"],
+	"Item": "public/js/item.js",
 	"Supplier": ["public/js/lookup.js", "public/js/cnpj.js"],
 }
 
@@ -45,6 +46,7 @@ doc_events = {
 		"validate": "erpnext_brazil.validators.address.validate_address",
 	},
 	"Contact": {"before_validate": "erpnext_brazil.validators.phone.validate_contact_phones"},
+	"Item": {"validate": "erpnext_brazil.services.set_service_item"},
 	"Lead": {"before_validate": "erpnext_brazil.validators.phone.validate_phones"},
 	"Customer": {
 		"before_validate": "erpnext_brazil.validators.phone.validate_party_phone",

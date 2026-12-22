@@ -83,6 +83,8 @@ class TestCheckPackage(TestCase):
 		self.assertIn("erpnext_brazil/locale/pt_BR.po", required)
 		self.assertIn("erpnext_brazil/data/ibge_municipalities.json", required)
 		self.assertIn("erpnext_brazil/data/cnae_subclasses.json", required)
+		self.assertIn("erpnext_brazil/data/national_services.json", required)
+		self.assertIn("erpnext_brazil/data/nbs.json", required)
 		self.assertIn("erpnext_brazil/public/js/address.js", required)
 		self.assertIn("erpnext_brazil/brazil/doctype/br_municipality/br_municipality.json", required)
 
