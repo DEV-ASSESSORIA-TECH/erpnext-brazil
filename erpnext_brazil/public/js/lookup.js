@@ -15,11 +15,17 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 					.join("; ")
 			: String(value ?? "").trim();
 	const same = (a, b) => text(a).localeCompare(text(b), "pt-BR", { sensitivity: "base" }) === 0;
-	const join = (values) => values.filter(Boolean).join(" - ");
+	const escape = frappe.utils.escape_html;
+	// A list, such as the secondary CNAEs, takes one line per item.
+	const to_html = (values) =>
+		values
+			.map((value) => (Array.isArray(value) ? value.map(escape).join("<br>") : escape(value)))
+			.filter(Boolean)
+			.join(" - ");
 	const current_label = (field) => {
 		const value = frm.doc[field];
 		const title_of = (code) => frappe.utils.get_link_title("BR CNAE", code) || code;
-		if (Array.isArray(value)) return value.map((row) => title_of(row.cnae)).join("; ");
+		if (Array.isArray(value)) return value.map((row) => title_of(row.cnae));
 		return field === "br_main_cnae" ? text(title_of(value)) : text(value);
 	};
 
@@ -31,8 +37,8 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 		)
 		.map((row) => ({
 			...row,
-			current: join(row.fields.map(current_label)),
-			found: join(row.fields.map((field) => result.labels?.[field] || text(result.values[field]))),
+			current: to_html(row.fields.map(current_label)),
+			found: to_html(row.fields.map((field) => result.labels?.[field] || text(result.values[field]))),
 			// Filled values are replaced only when the user asks for it.
 			selected:
 				!row.optional &&
@@ -46,7 +52,6 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 		return;
 	}
 
-	const escape = frappe.utils.escape_html;
 	// Closed dialogs stay in the page: the ids must be unique for the labels to work.
 	const id = frappe.dom.get_unique_id();
 	const body = changes
@@ -56,8 +61,8 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 				row.selected ? "checked" : ""
 			}></td>
 				<td><label for="${id}-${index}" class="mb-0">${escape(row.label)}</label></td>
-				<td class="text-muted">${escape(row.current)}</td>
-				<td>${escape(row.found)}</td>
+				<td class="text-muted">${row.current}</td>
+				<td>${row.found}</td>
 			</tr>`
 		)
 		.join("");
