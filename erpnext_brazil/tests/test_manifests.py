@@ -6,6 +6,8 @@ from erpnext_brazil import provisioning
 FIELDS = {
 	"Company": [
 		"br_municipal_registration",
+		"br_state_registration",
+		"br_taxpayer_indicator",
 		"br_crt",
 		"br_tax_regime",
 		"br_ibge_municipality_code",
@@ -13,8 +15,19 @@ FIELDS = {
 	],
 	"Address": ["br_address_number", "br_neighborhood", "br_ibge_municipality_code"],
 	"Item": ["br_section", "br_service_code", "br_municipal_tax_code"],
-	"Customer": ["br_municipal_registration", "br_fiscal_email"],
-	"Supplier": ["br_municipal_registration", "br_fiscal_email", "br_simples_nacional_option"],
+	"Customer": [
+		"br_municipal_registration",
+		"br_state_registration",
+		"br_taxpayer_indicator",
+		"br_fiscal_email",
+	],
+	"Supplier": [
+		"br_municipal_registration",
+		"br_state_registration",
+		"br_taxpayer_indicator",
+		"br_fiscal_email",
+		"br_simples_nacional_option",
+	],
 }
 
 

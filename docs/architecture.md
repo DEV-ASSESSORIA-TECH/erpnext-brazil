@@ -24,7 +24,7 @@ flowchart LR
     fp -- "APIs nativas" --> site
     hooks -- "after_install, after_migrate" --> provisioning
     hooks -- "doc_events validate" --> validator
-    validator -- "CPF/CNPJ, UF, CEP, IBGE, regime" --> docs
+    validator -- "CPF/CNPJ, IE, UF, CEP, IBGE, regime" --> docs
     validator --> simples
     simples -. "situação no Simples" .-> integrations["Integrações"]
     locale -. "rótulos e mensagens" .-> docs
@@ -32,20 +32,21 @@ flowchart LR
 
 ## Componentes
 
-| Arquivo                                | Responsabilidade                                                                                                                  | Documentação                                                             |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `erpnext_brazil/hooks.py`              | Registra os hooks de instalação e migração, os eventos de documento, `provisioning_manifests` e `provisioning_document_doctypes`. | —                                                                        |
-| `erpnext_brazil/manifests/`            | Declara os campos customizados e o modelo de endereço em JSON.                                                                    | [Campos customizados](custom-fields.md)                                  |
-| `erpnext_brazil/brazil/doctype/`       | Define o DocType `BR Municipality` do catálogo IBGE.                                                                              | [Municípios IBGE](municipalities.md)                                     |
-| `erpnext_brazil/data/`                 | Mantém o snapshot versionado de municípios IBGE.                                                                                  | [Municípios IBGE](municipalities.md)                                     |
-| `erpnext_brazil/provisioning.py`       | Aplica os manifestos e sincroniza o catálogo do app, com lock, commit e rollback.                                                 | [Provisionamento](provisioning.md)                                       |
-| `erpnext_brazil/validators/tax_id.py`  | Normaliza, valida e formata CPF e CNPJ no `validate` de Company, Customer e Supplier.                                             | [CPF e CNPJ](tax-id.md)                                                  |
-| `erpnext_brazil/validators/address.py` | Valida e formata UF, CEP e código IBGE no `validate` de Address.                                                                  | [Endereços](address.md)                                                  |
-| `erpnext_brazil/validators/company.py` | Mantém o regime tributário coerente com o CRT e valida a existência do código IBGE no `validate` de Company.                      | [Regime tributário](tax-regime.md)                                       |
-| `erpnext_brazil/simples_nacional.py`   | Deriva a situação no Simples Nacional do CRT, para uso por integrações.                                                           | [Regime tributário](tax-regime.md#situacao-no-simples-nacional)          |
-| `erpnext_brazil/locale/pt_BR.po`       | Traduz os rótulos dos campos e as mensagens do app.                                                                               | [Solução de problemas](troubleshooting.md#rotulos-e-mensagens-em-ingles) |
-| `erpnext_brazil/brazil/`               | Módulo Frappe do app.                                                                                                             | —                                                                        |
-| `erpnext_brazil/patches.txt`           | Migrações de dados, rodadas no `bench migrate`.                                                                                   | —                                                                        |
+| Arquivo                                           | Responsabilidade                                                                                                                  | Documentação                                                             |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `erpnext_brazil/hooks.py`                         | Registra os hooks de instalação e migração, os eventos de documento, `provisioning_manifests` e `provisioning_document_doctypes`. | —                                                                        |
+| `erpnext_brazil/manifests/`                       | Declara os campos customizados e o modelo de endereço em JSON.                                                                    | [Campos customizados](custom-fields.md)                                  |
+| `erpnext_brazil/brazil/doctype/`                  | Define o DocType `BR Municipality` do catálogo IBGE.                                                                              | [Municípios IBGE](municipalities.md)                                     |
+| `erpnext_brazil/data/`                            | Mantém o snapshot versionado de municípios IBGE.                                                                                  | [Municípios IBGE](municipalities.md)                                     |
+| `erpnext_brazil/provisioning.py`                  | Aplica os manifestos e sincroniza o catálogo do app, com lock, commit e rollback.                                                 | [Provisionamento](provisioning.md)                                       |
+| `erpnext_brazil/validators/tax_id.py`             | Normaliza, valida e formata CPF e CNPJ no `validate` de Company, Customer e Supplier.                                             | [CPF e CNPJ](tax-id.md)                                                  |
+| `erpnext_brazil/validators/state_registration.py` | Valida e formata Inscrição Estadual por UF e valida o indicador de contribuinte no `validate` de Company, Customer e Supplier.    | [Inscrição Estadual](state-registration.md)                              |
+| `erpnext_brazil/validators/address.py`            | Valida e formata UF, CEP e código IBGE no `validate` de Address.                                                                  | [Endereços](address.md)                                                  |
+| `erpnext_brazil/validators/company.py`            | Mantém o regime tributário coerente com o CRT e valida a existência do código IBGE no `validate` de Company.                      | [Regime tributário](tax-regime.md)                                       |
+| `erpnext_brazil/simples_nacional.py`              | Deriva a situação no Simples Nacional do CRT, para uso por integrações.                                                           | [Regime tributário](tax-regime.md#situacao-no-simples-nacional)          |
+| `erpnext_brazil/locale/pt_BR.po`                  | Traduz os rótulos dos campos e as mensagens do app.                                                                               | [Solução de problemas](troubleshooting.md#rotulos-e-mensagens-em-ingles) |
+| `erpnext_brazil/brazil/`                          | Módulo Frappe do app.                                                                                                             | —                                                                        |
+| `erpnext_brazil/patches.txt`                      | Migrações de dados, rodadas no `bench migrate`.                                                                                   | —                                                                        |
 
 ## Princípios
 

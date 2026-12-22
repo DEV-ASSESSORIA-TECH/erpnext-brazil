@@ -14,6 +14,7 @@ dependencies = [
     # "frappe~=16.0.0" # Installed and managed by bench.
     # Versions before 1.0 can break compatibility in a minor release: raise the bound on purpose.
     "frappe_provisioning>=0.6,<0.7",
+    "erpbrasil.base>=2.5.1,<2.6.0",
 ]
 
 [build-system]

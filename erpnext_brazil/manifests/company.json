@@ -4,13 +4,41 @@
 	"resources": [
 		{
 			"type": "custom_field",
+			"id": "company.br_state_registration",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_state_registration",
+				"fieldtype": "Data",
+				"label": "State Registration",
+				"insert_after": "tax_id",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_taxpayer_indicator",
+			"depends_on": ["company.br_state_registration"],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_taxpayer_indicator",
+				"fieldtype": "Select",
+				"label": "Taxpayer Indicator",
+				"options": "\n1\n2\n9",
+				"description": "1: ICMS taxpayer; 2: ICMS-exempt taxpayer; 9: non-taxpayer",
+				"insert_after": "br_state_registration",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
 			"id": "company.br_municipal_registration",
+			"depends_on": ["company.br_taxpayer_indicator"],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_municipal_registration",
 				"fieldtype": "Data",
 				"label": "Municipal Registration",
-				"insert_after": "tax_id",
+				"insert_after": "br_taxpayer_indicator",
 				"depends_on": "eval:doc.country == 'Brazil'"
 			}
 		},

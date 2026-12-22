@@ -14,6 +14,18 @@ msgstr "Município IBGE"
 msgid "Municipal Registration"
 msgstr "Inscrição Municipal"
 
+#. Label of a custom field in Company, Customer and Supplier
+msgid "State Registration"
+msgstr "Inscrição Estadual"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "Taxpayer Indicator"
+msgstr "Indicador de Contribuinte do ICMS"
+
+#. Description of a custom field in Company, Customer and Supplier
+msgid "1: ICMS taxpayer; 2: ICMS-exempt taxpayer; 9: non-taxpayer"
+msgstr "1: contribuinte do ICMS; 2: contribuinte isento; 9: não contribuinte"
+
 #. Label of a custom field in Company
 msgid "CRT"
 msgstr "CRT"
@@ -69,6 +81,26 @@ msgstr "{0} não é um CPF ou CNPJ válido"
 #: erpnext_brazil/validators/tax_id.py
 msgid "Invalid Tax ID"
 msgstr "CPF ou CNPJ inválido"
+
+#: erpnext_brazil/validators/state_registration.py
+msgid "Taxpayer indicator {0} is invalid; choose 1, 2, or 9"
+msgstr "O indicador de contribuinte {0} é inválido; escolha 1, 2 ou 9"
+
+#: erpnext_brazil/validators/state_registration.py
+msgid "Invalid Taxpayer Indicator"
+msgstr "Indicador de contribuinte inválido"
+
+#: erpnext_brazil/validators/state_registration.py
+msgid "A valid Brazilian state (UF) is required to validate the State Registration"
+msgstr "É necessária uma UF brasileira válida para validar a Inscrição Estadual"
+
+#: erpnext_brazil/validators/state_registration.py
+msgid "{0} is not a valid State Registration for {1}"
+msgstr "{0} não é uma Inscrição Estadual válida para {1}"
+
+#: erpnext_brazil/validators/state_registration.py
+msgid "Invalid State Registration"
+msgstr "Inscrição Estadual inválida"
 
 #. Label of a custom field in Company
 msgid "Special Tax Regime"
