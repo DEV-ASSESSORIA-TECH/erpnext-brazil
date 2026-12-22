@@ -97,9 +97,10 @@ class TestPhones(IntegrationTestCase):
 			self.address(phone="98765-4321").insert()
 
 	def test_company(self):
-		company = frappe.get_doc("Company", frappe.get_all("Company", {"country": "Brazil"}, pluck="name")[0])
-		company.phone_no = "1130000000"
-		company.save()
+		company = self.new(
+			"Company", company_name="Brazil Test Company", country="Brazil", phone_no="1130000000"
+		)
+		company.run_method("before_validate")
 		self.assertEqual(company.phone_no, LANDLINE)
 
 	def test_ninth_digit_alert(self):
