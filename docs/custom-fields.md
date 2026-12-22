@@ -4,6 +4,8 @@ Campos criados pelos manifestos em `erpnext_brazil/manifests/`. Os manifestos ta
 
 | DocType  | Campo                        | Tipo          | Rótulo                            | Posição                          |
 | -------- | ---------------------------- | ------------- | --------------------------------- | -------------------------------- |
+| Company  | `br_legal_name`              | Data          | Razão Social                      | após `company_name`              |
+| Company  | `br_trade_name`              | Data          | Nome Fantasia                     | após `br_legal_name`             |
 | Company  | `br_state_registration`      | Data          | Inscrição Estadual                | após `tax_id`                    |
 | Company  | `br_taxpayer_indicator`      | Select        | Indicador de Contribuinte do ICMS | após `br_state_registration`     |
 | Company  | `br_municipal_registration`  | Data          | Inscrição Municipal               | após `br_taxpayer_indicator`     |
@@ -17,17 +19,22 @@ Campos criados pelos manifestos em `erpnext_brazil/manifests/`. Os manifestos ta
 | Item     | `br_section`                 | Section Break | Brasil                            | aba Tax, após `taxes`            |
 | Item     | `br_service_code`            | Data          | Código de Serviço (LC 116)        | após `br_section`                |
 | Item     | `br_municipal_tax_code`      | Data          | Código de Tributação Municipal    | após `br_service_code`           |
+| Customer | `br_legal_name`              | Data          | Razão Social                      | após `customer_name`             |
+| Customer | `br_trade_name`              | Data          | Nome Fantasia                     | após `br_legal_name`             |
 | Customer | `br_state_registration`      | Data          | Inscrição Estadual                | após `tax_id`                    |
 | Customer | `br_taxpayer_indicator`      | Select        | Indicador de Contribuinte do ICMS | após `br_state_registration`     |
 | Customer | `br_municipal_registration`  | Data          | Inscrição Municipal               | após `br_taxpayer_indicator`     |
 | Customer | `br_fiscal_email`            | Data (Email)  | E-mail para Documentos Fiscais    | após `br_municipal_registration` |
+| Supplier | `br_legal_name`              | Data          | Razão Social                      | após `supplier_name`             |
+| Supplier | `br_trade_name`              | Data          | Nome Fantasia                     | após `br_legal_name`             |
 | Supplier | `br_state_registration`      | Data          | Inscrição Estadual                | após `tax_id`                    |
 | Supplier | `br_taxpayer_indicator`      | Select        | Indicador de Contribuinte do ICMS | após `br_state_registration`     |
 | Supplier | `br_municipal_registration`  | Data          | Inscrição Municipal               | após `br_taxpayer_indicator`     |
 | Supplier | `br_fiscal_email`            | Data (Email)  | E-mail para Documentos Fiscais    | após `br_municipal_registration` |
 | Supplier | `br_simples_nacional_option` | Select        | Opção pelo Simples Nacional       | após `br_fiscal_email`           |
 
-- Em Company, Address e Supplier, os campos aparecem só quando o país é Brazil. O Customer não tem país próprio: seus campos aparecem sempre.
+- Em Company, Address e Supplier, os campos aparecem só quando o país é Brazil. O Customer não tem país próprio: seus campos não dependem do país.
+- Em Customer e Supplier, o nome fantasia não aparece quando o tipo é Individual; veja [nomes](names.md).
 - Opções de CRT: 1 - Simples Nacional; 2 - Simples Nacional - excesso de sublimite de receita bruta; 3 - Regime Normal; 4 - Simples Nacional - Microempreendedor Individual (MEI).
 - Opções de regime tributário: Simples Nacional, Lucro Presumido, Lucro Real. O regime é preenchido pelo CRT nos casos do Simples Nacional e obrigatório com o CRT 3; veja [regime tributário](tax-regime.md).
 - Opções de regime especial de tributação: Cooperativa, Estimativa, Microempresa Municipal, Notário ou Registrador, Profissional Autônomo, Sociedade de Profissionais.

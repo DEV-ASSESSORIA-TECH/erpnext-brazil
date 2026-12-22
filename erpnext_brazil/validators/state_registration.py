@@ -6,6 +6,7 @@ from frappe import _
 from frappe.contacts.doctype.address.address import get_default_address
 
 from erpnext_brazil.validators.address import normalize_state
+from erpnext_brazil.validators.customer import get_customer_address
 from erpnext_brazil.validators.tax_id import get_country
 
 TAXPAYER_INDICATORS = {"1", "2", "9"}
@@ -13,7 +14,11 @@ TAXPAYER_INDICATORS = {"1", "2", "9"}
 
 def get_state_registration_state(doc) -> str | None:
 	"""Read the UF from the default linked address or the address fields in quick entry."""
-	address_name = doc.get(f"{doc.doctype.lower()}_primary_address")
+	if doc.doctype == "Customer":
+		address = get_customer_address(doc)
+		return address.state if address else None
+
+	address_name = doc.get("supplier_primary_address")
 	if doc.doctype == "Company" or (not address_name and doc.name):
 		address_name = get_default_address(doc.doctype, doc.name)
 

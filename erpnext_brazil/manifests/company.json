@@ -4,6 +4,35 @@
 	"resources": [
 		{
 			"type": "custom_field",
+			"id": "company.br_legal_name",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_legal_name",
+				"fieldtype": "Data",
+				"label": "Legal Name",
+				"insert_after": "company_name",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"in_global_search": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_trade_name",
+			"depends_on": ["company.br_legal_name"],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_trade_name",
+				"fieldtype": "Data",
+				"label": "Trade Name",
+				"insert_after": "br_legal_name",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"in_global_search": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
 			"id": "company.br_state_registration",
 			"spec": {
 				"dt": "Company",

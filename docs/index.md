@@ -32,9 +32,19 @@ Campos, validações e parâmetros que fazem o ERPNext entender o contexto brasi
 
 **Campos customizados**
 
-Inscrições estadual e municipal, indicador de contribuinte, CRT, regime tributário, código IBGE, número, bairro e códigos de serviço em Company, Customer, Supplier, Address e Item.
+Razão social, nome fantasia, inscrições estadual e municipal, indicador de contribuinte, CRT, regime tributário, código IBGE, número, bairro e códigos de serviço em Company, Customer, Supplier, Address e Item.
 
 [Ver os campos](custom-fields.md)
+
+</div>
+
+<div class="card" markdown>
+
+**Nome comum, razão social e nome fantasia**
+
+Três nomes em Company, Customer e Supplier, e a razão social disponível para impressão e integrações.
+
+[Ver os nomes](names.md)
 
 </div>
 
