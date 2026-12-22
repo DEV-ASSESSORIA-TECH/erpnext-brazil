@@ -1,0 +1,75 @@
+# Changelog
+
+O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
+
+## 0.5.0 - 22/12/2026
+
+Preencha cadastros a partir do CNPJ e do CEP, sem digitar tudo.
+
+### ✨ Novidades
+
+- **Buscar CNPJ:** traz razão social, nome fantasia, CNAEs e e-mail para Company, Customer e Supplier, e mostra a situação cadastral e a opção pelo Simples Nacional. Você compara com o que já está preenchido e escolhe o que aplicar. Também cria o endereço da empresa. [Como usar](lookups.md#buscar-os-dados-de-um-cnpj)
+- **Buscar CEP:** preenche rua, bairro e município no endereço. [Como usar](lookups.md#buscar-o-endereco-de-um-cep)
+- **Provedores configuráveis:** em **BR Lookup Settings**, escolha o serviço principal e o reserva, ou desative as consultas. [Provedores](lookups.md#provedores)
+- **Origem registrada:** o cadastro guarda de onde vieram os dados e quando.
+
+### ⚠️ Ao atualizar
+
+- Rode `bench --site <site> migrate` para criar os campos e a tela de configuração.
+- O servidor precisa acessar `opencep.com`, `brasilapi.com.br`, `minhareceita.org` e `api.opencnpj.org`. Sem acesso, o cadastro manual continua funcionando.
+
+## 0.4.0 - 22/12/2026
+
+Registre a atividade econômica de empresas, clientes e fornecedores.
+
+### ✨ Novidades
+
+- **Tabela de CNAE:** as 1.332 subclasses da CNAE 2.3, do IBGE, com busca por código ou descrição. [CNAE](cnae.md)
+- **CNAE principal e secundários:** em Company, Customer e Supplier, sem repetição e sem obrigar o preenchimento.
+
+### ⚠️ Ao atualizar
+
+- Rode `bench --site <site> migrate` para carregar a tabela e criar os campos.
+
+## 0.3.0 - 22/12/2026
+
+Nomes, Inscrição Estadual e clientes validados pelo endereço.
+
+### ✨ Novidades
+
+- **Razão social e nome fantasia:** em Company, Customer e Supplier. O nome nativo continua sendo o nome do dia a dia. Um cadastro com CNPJ e sem razão social gera um aviso, sem bloquear. [Nomes](names.md)
+- **Inscrição Estadual:** validada e formatada conforme a UF, com o indicador de contribuinte do ICMS. [Inscrição Estadual](state-registration.md)
+- **Cliente validado pelo país do endereço:** vale o endereço principal ou outro vinculado. Sem endereço, o app avisa e salva. [Endereço do Customer](tax-id.md#endereco-do-customer)
+
+### ⚠️ Ao atualizar
+
+- Rode `bench --site <site> migrate` para criar os campos.
+- Um cliente com endereço vinculado no Brasil passa a ter o CPF ou CNPJ conferido ao salvar, mesmo sem endereço principal definido.
+
+## 0.2.0 - 21/12/2026
+
+Endereços conferidos com a tabela oficial de municípios.
+
+### ✨ Novidades
+
+- **Municípios do IBGE:** os 5.571 municípios, com código e UF. [Municípios](municipalities.md)
+- **Validação de endereço:** o código IBGE precisa existir e corresponder à cidade e à UF informadas. [Endereços](address.md)
+
+### ⚠️ Ao atualizar
+
+- Rode `bench --site <site> migrate` para carregar a tabela.
+- Endereços com código IBGE incompatível com a cidade ou a UF são recusados quando forem salvos de novo.
+
+## 0.1.0 - 17/12/2026
+
+Primeira versão: a base dos cadastros brasileiros no ERPNext.
+
+### ✨ Novidades
+
+- **CPF e CNPJ:** validados e formatados ao salvar, inclusive o CNPJ alfanumérico. [CPF e CNPJ](tax-id.md)
+- **Dados fiscais da empresa:** inscrição municipal, CRT, regime tributário e regime especial de tributação. [Regime tributário](tax-regime.md)
+- **Clientes e fornecedores:** inscrição municipal, e-mail para documentos fiscais e, no fornecedor, a opção pelo Simples Nacional. [Campos customizados](custom-fields.md)
+- **Endereços:** número, bairro e código IBGE, UF e CEP validados e modelo de endereço brasileiro. [Endereços](address.md)
+- **Serviços:** código da LC 116 e código de tributação municipal no Item.
+- **ISS:** guia de configuração com os modelos de impostos nativos. [ISS](iss.md)
+- **Interface em português:** rótulos e mensagens do app em pt-BR.

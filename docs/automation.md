@@ -16,7 +16,7 @@ O job Validation plan (`scripts/ci_plan.py`) compara o commit com a base e liga 
 | `scripts/` e `tests/`                                                                                | Linters, Repository scripts e o job que o script atende |
 | `.github/workflows/`, `scripts/ci_plan.py`, `.pre-commit-config.yaml` ou um arquivo não classificado | Todos                                                   |
 
-Execuções agendadas e manuais, um push cuja base não está no histórico (depois de um force push, por exemplo) e o primeiro push de uma branch rodam todos os jobs. O pull request do release-please que só altera a versão, o manifesto de release e o changelog não roda nenhum job: o push na `main` depois do merge valida a versão antes da publicação.
+Execuções agendadas e manuais, um push cuja base não está no histórico (depois de um force push, por exemplo) e o primeiro push de uma branch rodam todos os jobs. O pull request do release-please que só altera a versão, o manifesto de release e o `CHANGELOG.md` não roda nenhum dos demais jobs: o push na `main` depois do merge valida a versão antes da publicação.
 
 | Job                | O que verifica                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------- |
@@ -34,9 +34,10 @@ As actions são fixadas por commit, e as ferramentas Python por versão em `requ
 
 ## Releases
 
-1. Mensagens em [Conventional Commits](https://www.conventionalcommits.org/) alimentam um PR de release mantido pelo release-please, com a próxima versão e o changelog.
+1. Mensagens em [Conventional Commits](https://www.conventionalcommits.org/) alimentam um PR de release mantido pelo release-please, com a próxima versão e o `CHANGELOG.md` técnico.
+1. O job Validation plan recusa o PR enquanto o [changelog](changelog.md) não tiver a seção da versão, com data.
 1. O merge desse PR dispara o CI na `main`.
-1. Com o CI aprovado, o workflow de release cria a tag e a release no GitHub.
+1. Com o CI aprovado, o workflow de release cria a tag e a release no GitHub e usa a seção da versão no changelog como texto da release (`scripts/release_notes.py`).
 
 O app não é publicado no PyPI: a instalação usa a tag (`bench get-app --branch <tag>`).
 

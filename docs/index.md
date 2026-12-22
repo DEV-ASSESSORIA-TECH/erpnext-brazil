@@ -160,4 +160,4 @@ O guia de [primeiros passos](quick-start.md) cadastra uma empresa, um cliente e 
 
 ## Referências
 
-[Municípios IBGE](municipalities.md) · [Glossário](glossary.md) · [Arquitetura](architecture.md) · [Compatibilidade](compatibility.md) · [Automação](automation.md) · [Roadmap](roadmap.md)
+[Municípios IBGE](municipalities.md) · [Glossário](glossary.md) · [Arquitetura](architecture.md) · [Compatibilidade](compatibility.md) · [Automação](automation.md) · [Fontes externas](sources.md) · [Roadmap](roadmap.md) · [Changelog](changelog.md)

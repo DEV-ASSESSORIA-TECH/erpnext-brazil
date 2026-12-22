@@ -91,7 +91,7 @@ class TestCNPJLookup(IntegrationTestCase):
 				"br_secondary_cnaes": [{"cnae": "6920601"}],
 			},
 		)
-		self.assertEqual(result["labels"]["br_secondary_cnaes"], "6920-6/01 - ATIVIDADES DE CONTABILIDADE")
+		self.assertEqual(result["labels"]["br_secondary_cnaes"], ["6920-6/01 - ATIVIDADES DE CONTABILIDADE"])
 		self.assertEqual(result["address"], FOUND_ADDRESS)
 		self.assertEqual(
 			(result["source"], result["status"], result["active"], result["simples"], result["mei"]),

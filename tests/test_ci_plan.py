@@ -18,6 +18,7 @@ class TestGroups(TestCase):
 			"erpnext_brazil/manifests/company.json": {"linters", "package", "server"},
 			"tests/test_scripts.py": {"linters", "scripts"},
 			"tests/docs/test_links.py": {"linters", "docs"},
+			"scripts/release_notes.py": {"linters", "scripts"},
 			"scripts/check_package.py": {"linters", "scripts", "package"},
 			"requirements/server.txt": {"server"},
 			".github/ISSUE_TEMPLATE/bug_report.yml": {"linters"},

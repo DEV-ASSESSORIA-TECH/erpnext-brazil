@@ -104,16 +104,26 @@ A convenção vale para branches de trabalho. A `main` e as branches de release 
 
 ### Releases
 
-O release-please mantém um PR de release com a próxima versão e o changelog, a partir das mensagens de commit. Ao fazer o merge desse PR, e depois do CI passar na `main`, o workflow de release cria a tag e a release no GitHub. O app não é publicado no PyPI: a instalação usa a tag (`bench get-app --branch <tag>`).
+O release-please mantém um PR de release com a próxima versão e o `CHANGELOG.md`, a partir das mensagens de commit. Ao fazer o merge desse PR, e depois do CI passar na `main`, o workflow de release cria a tag e a release no GitHub, com o texto da versão no [changelog](https://dev-assessoria-tech.github.io/erpnext-brazil/changelog/). O app não é publicado no PyPI: a instalação usa a tag (`bench get-app --branch <tag>`).
 
 O workflow usa um GitHub App configurado em `RELEASE_APP_ID` (variável) e `RELEASE_APP_PRIVATE_KEY` (secret), para que o PR de release dispare o CI.
+
+### Changelog
+
+`docs/changelog.md` é escrito à mão, em português, para quem usa o app. O `CHANGELOG.md` da raiz é gerado pelo release-please e não se edita.
+
+- Uma mudança que o usuário percebe entra no changelog no mesmo PR, na seção da próxima versão. Refatoração, testes e CI não entram.
+- A seção começa como `## 0.6.0 - em preparação` e recebe a data, `## 0.6.0 - 31/12/2026`, antes do merge do PR de release. Sem a data, o CI recusa esse PR.
+- Abre com uma frase sobre o que a versão traz, seguida só das partes que tiverem conteúdo, nesta ordem: `### ✨ Novidades`, `### 🔧 Correções` e `### ⚠️ Ao atualizar`. Sem outros emojis.
+- Cada item começa pelo nome da mudança em negrito, diz o que o usuário passa a poder fazer e aponta para a página que a explica.
+- **Ao atualizar** traz comandos a rodar e comportamentos que mudam em cadastros existentes.
 
 ## Documentação
 
 A documentação descreve o projeto como ele é agora.
 
 - Tempo presente. Sem datas, sem histórico, sem planos: nada de "hoje", "adicionamos", "novo", "agora", "antes", "vamos".
-- O histórico fica só no `git log`.
+- O histórico fica só no `git log` e no changelog, a única página com datas.
 - Funcionalidade que não existe aparece apenas em [docs/roadmap.md](docs/roadmap.md). O roadmap lista todas as funcionalidades com seu estado, atualizado no mesmo commit que implementa ou altera cada uma. Uma funcionalidade só fica Completo depois da confirmação do mantenedor.
 - A documentação muda no mesmo commit que o comportamento que ela descreve. O que deixou de ser verdade é apagado, não marcado como obsoleto.
 - Cada informação fica em um lugar só. Nos outros, um link.

@@ -12,4 +12,4 @@
 
 - [ ] A mudança segue as [diretrizes de contribuição](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CONTRIBUTING.md).
 - [ ] Os resultados da validação estão registrados acima.
-- [ ] A documentação, o roadmap e as traduções pt-BR estão atualizados quando aplicável.
+- [ ] A documentação, o roadmap, o changelog e as traduções pt-BR estão atualizados quando aplicável.

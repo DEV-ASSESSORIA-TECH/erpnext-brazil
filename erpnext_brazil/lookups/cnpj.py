@@ -148,7 +148,7 @@ def lookup_cnpj(cnpj: str, doctype: str) -> dict:
 
 
 def get_cnaes(main: str, secondary: list[str]) -> tuple[dict, dict]:
-	"""CNAE fields and their labels, only with codes in BR CNAE and without repetition."""
+	"""CNAE fields and their labels, a list for the secondary ones, only with codes in BR CNAE and without repetition."""
 	titles = dict(
 		frappe.get_all(
 			"BR CNAE", filters={"name": ["in", [main, *secondary]]}, fields=["name", "title"], as_list=True
@@ -165,7 +165,7 @@ def get_cnaes(main: str, secondary: list[str]) -> tuple[dict, dict]:
 		labels["br_secondary_cnaes"] = _("None")
 	elif codes:
 		values["br_secondary_cnaes"] = [{"cnae": code} for code in codes]
-		labels["br_secondary_cnaes"] = "; ".join(titles[code] for code in codes)
+		labels["br_secondary_cnaes"] = [titles[code] for code in codes]
 	return values, labels
 
 
