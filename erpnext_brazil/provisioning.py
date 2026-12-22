@@ -13,6 +13,7 @@ from frappe_provisioning.engine.resource import ProvisioningError
 
 from erpnext_brazil.cnae import sync_cnae
 from erpnext_brazil.municipalities import sync_municipalities
+from erpnext_brazil.services import sync_services
 
 APP = "erpnext_brazil"
 
@@ -44,6 +45,7 @@ def apply():
 				raise ProvisioningError(f"{APP}: provisioning did not converge")
 			sync_municipalities()
 			sync_cnae()
+			sync_services()
 			frappe.db.commit()
 		except BaseException:
 			frappe.db.rollback()

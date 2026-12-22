@@ -433,3 +433,55 @@ msgstr "Número de telefone inválido"
 #: erpnext_brazil/public/js/cnpj.js
 msgid "Phone"
 msgstr "Telefone"
+
+#: erpnext_brazil/manifests/item.json
+msgid "National Tax Code"
+msgstr "Código de Tributação Nacional"
+
+#: erpnext_brazil/manifests/item.json
+msgid "NBS"
+msgstr "NBS"
+
+#: erpnext_brazil/brazil/doctype/br_nbs/br_nbs.json
+msgid "NBS Code"
+msgstr "Código NBS"
+
+#: erpnext_brazil/brazil/doctype/br_nbs/br_nbs.json
+msgid "Related LC 116 Items"
+msgstr "Itens da LC 116 Relacionados"
+
+#: erpnext_brazil/brazil/doctype/br_nbs/br_nbs.json
+msgid "BR NBS"
+msgstr "NBS"
+
+#: erpnext_brazil/brazil/doctype/br_national_service/br_national_service.json
+msgid "BR National Service"
+msgstr "Serviço da Lista Nacional"
+
+#: erpnext_brazil/brazil/doctype/br_national_service/br_national_service.json
+msgid "LC 116 Item Description"
+msgstr "Descrição do Item da LC 116"
+
+#: erpnext_brazil/brazil/doctype/br_national_service/br_national_service.json
+msgid "ISS Due At"
+msgstr "ISS Devido no"
+
+#: erpnext_brazil/brazil/doctype/br_national_service/br_national_service.json
+msgid "Provider Establishment"
+msgstr "Estabelecimento do prestador"
+
+#: erpnext_brazil/brazil/doctype/br_national_service/br_national_service.json
+msgid "Place of Service"
+msgstr "Local da prestação"
+
+#: erpnext_brazil/brazil/doctype/br_national_service/br_national_service.json
+msgid "Customer Establishment"
+msgstr "Estabelecimento do tomador"
+
+#: erpnext_brazil/brazil/doctype/br_national_service/br_national_service.json
+msgid "No ISS"
+msgstr "Sem ISS"
+
+#: erpnext_brazil/public/js/item.js
+msgid "Codes related to the service come first. Type to search all of them."
+msgstr "Os códigos relacionados ao serviço aparecem primeiro. Digite para buscar em todos."

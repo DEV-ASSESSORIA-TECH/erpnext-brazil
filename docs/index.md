@@ -120,6 +120,16 @@ Regime coerente com o CRT, situação no Simples Nacional e regime especial muni
 
 <div class="card" markdown>
 
+**Serviços**
+
+Código nacional da NFS-e, item da LC 116 e NBS no Item, escolhidos nas tabelas oficiais.
+
+[Ver os serviços](services.md)
+
+</div>
+
+<div class="card" markdown>
+
 **ISS**
 
 Regras do ISS por regime e como representá-las com os modelos de impostos nativos.

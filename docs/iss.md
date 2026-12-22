@@ -8,10 +8,10 @@ As regras do Simples Nacional seguem a Resolução CGSN 140/2018 com a redação
 
 Lei Complementar 116/2003:
 
-- O ISS incide sobre os serviços da lista anexa à lei (art. 1º). O item da lista fica em `br_service_code` no Item.
+- O ISS incide sobre os serviços da lista anexa à lei (art. 1º). O item da lista fica em `br_service_code` no Item; veja [serviços](services.md).
 - A base de cálculo é o preço do serviço (art. 7º).
 - A alíquota é definida pelo município, entre 2% (art. 8º-A) e 5% (art. 8º, II). Os subitens 7.02, 7.05 e 16.01 podem ficar abaixo de 2%.
-- O imposto é devido no município do estabelecimento prestador, exceto nos serviços listados nos incisos do art. 3º, em que é devido no local da prestação.
+- O imposto é devido no município do estabelecimento prestador, exceto nos serviços listados nos incisos do art. 3º, em que é devido no local da prestação ou, no fornecimento de mão de obra, no do tomador. A tabela de [serviços](services.md#local-em-que-o-iss-e-devido) traz o local de cada código.
 - O município pode atribuir ao tomador a responsabilidade pelo imposto (art. 6º). O tomador retém o ISS, recolhe ao município e paga ao prestador o valor líquido.
 
 ## Por regime

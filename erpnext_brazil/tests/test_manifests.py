@@ -26,7 +26,13 @@ FIELDS = {
 		"br_lookup_source",
 		"br_lookup_date",
 	],
-	"Item": ["br_section", "br_service_code", "br_municipal_tax_code"],
+	"Item": [
+		"br_section",
+		"br_national_service",
+		"br_service_code",
+		"br_nbs",
+		"br_municipal_tax_code",
+	],
 	"Customer": [
 		"br_lookup_source",
 		"br_lookup_date",

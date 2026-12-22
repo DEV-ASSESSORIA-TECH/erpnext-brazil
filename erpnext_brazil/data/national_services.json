@@ -1,0 +1,2374 @@
+{
+  "source": "Portal da NFS-e: Anexo B e Anexo I (MUN.INCID_INFO.SERV)",
+  "source_url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
+  "snapshot_version": "Anexo B v1.01, Anexo I v1.02",
+  "reference_date": "2026-12-10",
+  "services": [
+    {
+      "code": "010101",
+      "description": "Análise e desenvolvimento de sistemas.",
+      "service_item": "01.01",
+      "service_item_description": "Análise e desenvolvimento de sistemas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "010201",
+      "description": "Programação.",
+      "service_item": "01.02",
+      "service_item_description": "Programação.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "010301",
+      "description": "Processamento de dados, textos, imagens, vídeos, páginas eletrônicas, aplicativos e sistemas de informação, entre outros formatos, e congêneres.",
+      "service_item": "01.03",
+      "service_item_description": "Processamento, armazenamento ou hospedagem de dados, textos, imagens, vídeos, páginas eletrônicas, aplicativos e sistemas de informação, entre outros formatos, e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "010302",
+      "description": "Armazenamento ou hospedagem de dados, textos, imagens, vídeos, páginas eletrônicas, aplicativos e sistemas de informação, entre outros formatos, e congêneres.",
+      "service_item": "01.03",
+      "service_item_description": "Processamento, armazenamento ou hospedagem de dados, textos, imagens, vídeos, páginas eletrônicas, aplicativos e sistemas de informação, entre outros formatos, e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "010401",
+      "description": "Elaboração de programas de computadores, inclusive de jogos eletrônicos, independentemente da arquitetura construtiva da máquina em que o programa será executado, incluindo tablets, smartphones e congêneres.",
+      "service_item": "01.04",
+      "service_item_description": "Elaboração de programas de computadores, inclusive de jogos eletrônicos, independentemente da arquitetura construtiva da máquina em que o programa será executado, incluindo tablets, smartphones e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "010501",
+      "description": "Licenciamento ou cessão de direito de uso de programas de computação.",
+      "service_item": "01.05",
+      "service_item_description": "Licenciamento ou cessão de direito de uso de programas de computação.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "010601",
+      "description": "Assessoria e consultoria em informática.",
+      "service_item": "01.06",
+      "service_item_description": "Assessoria e consultoria em informática.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "010701",
+      "description": "Suporte técnico em informática, inclusive instalação, configuração e manutenção de programas de computação e bancos de dados.",
+      "service_item": "01.07",
+      "service_item_description": "Suporte técnico em informática, inclusive instalação, configuração e manutenção de programas de computação e bancos de dados.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "010801",
+      "description": "Planejamento, confecção, manutenção e atualização de páginas eletrônicas.",
+      "service_item": "01.08",
+      "service_item_description": "Planejamento, confecção, manutenção e atualização de páginas eletrônicas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "010901",
+      "description": "Disponibilização, sem cessão definitiva, de conteúdos de áudio por meio da internet (exceto a distribuição de conteúdos pelas prestadoras de Serviço de Acesso Condicionado, de que trata a Lei nº 12.485, de 12 de setembro de 2011, sujeita ao ICMS).",
+      "service_item": "01.09",
+      "service_item_description": "Disponibilização, sem cessão definitiva, de conteúdos de áudio, vídeo, imagem e texto por meio da internet, respeitada a imunidade de livros, jornais e periódicos (exceto a distribuição de conteúdos pelas prestadoras de Serviço de Acesso Condicionado, de que trata a Lei nº 12.485, de 12 de setembro de 2011, sujeita ao ICMS).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "010902",
+      "description": "Disponibilização, sem cessão definitiva, de conteúdos de vídeo, imagem e texto por meio da internet, respeitada a imunidade de livros, jornais e periódicos (exceto a distribuição de conteúdos pelas prestadoras de Serviço de Acesso Condicionado, de que trata a Lei nº 12.485, de 12 de setembro de 2011, sujeita ao ICMS).",
+      "service_item": "01.09",
+      "service_item_description": "Disponibilização, sem cessão definitiva, de conteúdos de áudio, vídeo, imagem e texto por meio da internet, respeitada a imunidade de livros, jornais e periódicos (exceto a distribuição de conteúdos pelas prestadoras de Serviço de Acesso Condicionado, de que trata a Lei nº 12.485, de 12 de setembro de 2011, sujeita ao ICMS).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "020101",
+      "description": "Serviços de pesquisas e desenvolvimento de qualquer natureza.",
+      "service_item": "02.01",
+      "service_item_description": "Serviços de pesquisas e desenvolvimento de qualquer natureza.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "030201",
+      "description": "Cessão de direito de uso de marcas e de sinais de propaganda.",
+      "service_item": "03.02",
+      "service_item_description": "Cessão de direito de uso de marcas e de sinais de propaganda.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "030301",
+      "description": "Exploração de salões de festas, centro de convenções, stands e congêneres, para realização de eventos ou negócios de qualquer natureza.",
+      "service_item": "03.03",
+      "service_item_description": "Exploração de salões de festas, centro de convenções, escritórios virtuais, stands, quadras esportivas, estádios, ginásios, auditórios, casas de espetáculos, parques de diversões, canchas e congêneres, para realização de eventos ou negócios de qualquer natureza.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "030302",
+      "description": "Exploração de escritórios virtuais e congêneres, para realização de eventos ou negócios de qualquer natureza.",
+      "service_item": "03.03",
+      "service_item_description": "Exploração de salões de festas, centro de convenções, escritórios virtuais, stands, quadras esportivas, estádios, ginásios, auditórios, casas de espetáculos, parques de diversões, canchas e congêneres, para realização de eventos ou negócios de qualquer natureza.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "030303",
+      "description": "Exploração de quadras esportivas, estádios, ginásios, canchas e congêneres, para realização de eventos ou negócios de qualquer natureza.",
+      "service_item": "03.03",
+      "service_item_description": "Exploração de salões de festas, centro de convenções, escritórios virtuais, stands, quadras esportivas, estádios, ginásios, auditórios, casas de espetáculos, parques de diversões, canchas e congêneres, para realização de eventos ou negócios de qualquer natureza.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "030304",
+      "description": "Exploração de auditórios, casas de espetáculos e congêneres, para realização de eventos ou negócios de qualquer natureza.",
+      "service_item": "03.03",
+      "service_item_description": "Exploração de salões de festas, centro de convenções, escritórios virtuais, stands, quadras esportivas, estádios, ginásios, auditórios, casas de espetáculos, parques de diversões, canchas e congêneres, para realização de eventos ou negócios de qualquer natureza.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "030305",
+      "description": "Exploração de parques de diversões e congêneres, para realização de eventos ou negócios de qualquer natureza.",
+      "service_item": "03.03",
+      "service_item_description": "Exploração de salões de festas, centro de convenções, escritórios virtuais, stands, quadras esportivas, estádios, ginásios, auditórios, casas de espetáculos, parques de diversões, canchas e congêneres, para realização de eventos ou negócios de qualquer natureza.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "030401",
+      "description": "Locação, sublocação, arrendamento, direito de passagem ou permissão de uso, compartilhado ou não, de ferrovia.",
+      "service_item": "03.04",
+      "service_item_description": "Locação, sublocação, arrendamento, direito de passagem ou permissão de uso, compartilhado ou não, de ferrovia, rodovia, postes, cabos, dutos e condutos de qualquer natureza.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "030402",
+      "description": "Locação, sublocação, arrendamento, direito de passagem ou permissão de uso, compartilhado ou não, de rodovia.",
+      "service_item": "03.04",
+      "service_item_description": "Locação, sublocação, arrendamento, direito de passagem ou permissão de uso, compartilhado ou não, de ferrovia, rodovia, postes, cabos, dutos e condutos de qualquer natureza.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "030403",
+      "description": "Locação, sublocação, arrendamento, direito de passagem ou permissão de uso, compartilhado ou não, de postes, cabos, dutos e condutos de qualquer natureza.",
+      "service_item": "03.04",
+      "service_item_description": "Locação, sublocação, arrendamento, direito de passagem ou permissão de uso, compartilhado ou não, de ferrovia, rodovia, postes, cabos, dutos e condutos de qualquer natureza.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "030501",
+      "description": "Cessão de andaimes, palcos, coberturas e outras estruturas de uso temporário.",
+      "service_item": "03.05",
+      "service_item_description": "Cessão de andaimes, palcos, coberturas e outras estruturas de uso temporário.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "040101",
+      "description": "Medicina.",
+      "service_item": "04.01",
+      "service_item_description": "Medicina e biomedicina.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040102",
+      "description": "Biomedicina.",
+      "service_item": "04.01",
+      "service_item_description": "Medicina e biomedicina.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040201",
+      "description": "Análises clínicas e congêneres.",
+      "service_item": "04.02",
+      "service_item_description": "Análises clínicas, patologia, eletricidade médica, radioterapia, quimioterapia, ultra-sonografia, ressonância magnética, radiologia, tomografia e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040202",
+      "description": "Patologia e congêneres.",
+      "service_item": "04.02",
+      "service_item_description": "Análises clínicas, patologia, eletricidade médica, radioterapia, quimioterapia, ultra-sonografia, ressonância magnética, radiologia, tomografia e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040203",
+      "description": "Eletricidade médica (eletroestimulação de nervos e musculos, cardioversão, etc) e congêneres.",
+      "service_item": "04.02",
+      "service_item_description": "Análises clínicas, patologia, eletricidade médica, radioterapia, quimioterapia, ultra-sonografia, ressonância magnética, radiologia, tomografia e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040204",
+      "description": "Radioterapia, quimioterapia e congêneres.",
+      "service_item": "04.02",
+      "service_item_description": "Análises clínicas, patologia, eletricidade médica, radioterapia, quimioterapia, ultra-sonografia, ressonância magnética, radiologia, tomografia e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040205",
+      "description": "Ultra-sonografia, ressonância magnética, radiologia, tomografia e congêneres.",
+      "service_item": "04.02",
+      "service_item_description": "Análises clínicas, patologia, eletricidade médica, radioterapia, quimioterapia, ultra-sonografia, ressonância magnética, radiologia, tomografia e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040301",
+      "description": "Hospitais e congêneres.",
+      "service_item": "04.03",
+      "service_item_description": "Hospitais, clínicas, laboratórios, sanatórios, manicômios, casas de saúde, prontos-socorros, ambulatórios e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040302",
+      "description": "Laboratórios e congêneres.",
+      "service_item": "04.03",
+      "service_item_description": "Hospitais, clínicas, laboratórios, sanatórios, manicômios, casas de saúde, prontos-socorros, ambulatórios e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040303",
+      "description": "Clínicas, sanatórios, manicômios, casas de saúde, prontos-socorros, ambulatórios e congêneres.",
+      "service_item": "04.03",
+      "service_item_description": "Hospitais, clínicas, laboratórios, sanatórios, manicômios, casas de saúde, prontos-socorros, ambulatórios e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040401",
+      "description": "Instrumentação cirúrgica.",
+      "service_item": "04.04",
+      "service_item_description": "Instrumentação cirúrgica.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040501",
+      "description": "Acupuntura.",
+      "service_item": "04.05",
+      "service_item_description": "Acupuntura.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040601",
+      "description": "Enfermagem, inclusive serviços auxiliares.",
+      "service_item": "04.06",
+      "service_item_description": "Enfermagem, inclusive serviços auxiliares.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040701",
+      "description": "Serviços farmacêuticos.",
+      "service_item": "04.07",
+      "service_item_description": "Serviços farmacêuticos.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040801",
+      "description": "Terapia ocupacional.",
+      "service_item": "04.08",
+      "service_item_description": "Terapia ocupacional, fisioterapia e fonoaudiologia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040802",
+      "description": "Fisioterapia.",
+      "service_item": "04.08",
+      "service_item_description": "Terapia ocupacional, fisioterapia e fonoaudiologia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040803",
+      "description": "Fonoaudiologia.",
+      "service_item": "04.08",
+      "service_item_description": "Terapia ocupacional, fisioterapia e fonoaudiologia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "040901",
+      "description": "Terapias de qualquer espécie destinadas ao tratamento físico, orgânico e mental.",
+      "service_item": "04.09",
+      "service_item_description": "Terapias de qualquer espécie destinadas ao tratamento físico, orgânico e mental.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041001",
+      "description": "Nutrição.",
+      "service_item": "04.10",
+      "service_item_description": "Nutrição.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041101",
+      "description": "Obstetrícia.",
+      "service_item": "04.11",
+      "service_item_description": "Obstetrícia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041201",
+      "description": "Odontologia.",
+      "service_item": "04.12",
+      "service_item_description": "Odontologia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041301",
+      "description": "Ortóptica.",
+      "service_item": "04.13",
+      "service_item_description": "Ortóptica.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041401",
+      "description": "Próteses sob encomenda.",
+      "service_item": "04.14",
+      "service_item_description": "Próteses sob encomenda.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041501",
+      "description": "Psicanálise.",
+      "service_item": "04.15",
+      "service_item_description": "Psicanálise.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041601",
+      "description": "Psicologia.",
+      "service_item": "04.16",
+      "service_item_description": "Psicologia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041701",
+      "description": "Casas de repouso e congêneres.",
+      "service_item": "04.17",
+      "service_item_description": "Casas de repouso e de recuperação, creches, asilos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041702",
+      "description": "Casas de recuperação e congêneres.",
+      "service_item": "04.17",
+      "service_item_description": "Casas de repouso e de recuperação, creches, asilos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041703",
+      "description": "Creches e congêneres.",
+      "service_item": "04.17",
+      "service_item_description": "Casas de repouso e de recuperação, creches, asilos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041704",
+      "description": "Asilos e congêneres.",
+      "service_item": "04.17",
+      "service_item_description": "Casas de repouso e de recuperação, creches, asilos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041801",
+      "description": "Inseminação artificial, fertilização in vitro e congêneres.",
+      "service_item": "04.18",
+      "service_item_description": "Inseminação artificial, fertilização in vitro e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "041901",
+      "description": "Bancos de sangue, leite, pele, olhos, óvulos, sêmen e congêneres.",
+      "service_item": "04.19",
+      "service_item_description": "Bancos de sangue, leite, pele, olhos, óvulos, sêmen e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "042001",
+      "description": "Coleta de sangue, leite, tecidos, sêmen, órgãos e materiais biológicos de qualquer espécie.",
+      "service_item": "04.20",
+      "service_item_description": "Coleta de sangue, leite, tecidos, sêmen, órgãos e materiais biológicos de qualquer espécie.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "042101",
+      "description": "Unidade de atendimento, assistência ou tratamento móvel e congêneres.",
+      "service_item": "04.21",
+      "service_item_description": "Unidade de atendimento, assistência ou tratamento móvel e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "042201",
+      "description": "Planos de medicina de grupo ou individual e convênios para prestação de assistência médica, hospitalar, odontológica e congêneres.",
+      "service_item": "04.22",
+      "service_item_description": "Planos de medicina de grupo ou individual e convênios para prestação de assistência médica, hospitalar, odontológica e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "042301",
+      "description": "Outros planos de saúde que se cumpram através de serviços de terceiros contratados, credenciados, cooperados ou apenas pagos pelo operador do plano mediante indicação do beneficiário.",
+      "service_item": "04.23",
+      "service_item_description": "Outros planos de saúde que se cumpram através de serviços de terceiros contratados, credenciados, cooperados ou apenas pagos pelo operador do plano mediante indicação do beneficiário.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050101",
+      "description": "Medicina veterinária",
+      "service_item": "05.01",
+      "service_item_description": "Medicina veterinária e zootecnia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050102",
+      "description": "Zootecnia.",
+      "service_item": "05.01",
+      "service_item_description": "Medicina veterinária e zootecnia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050201",
+      "description": "Hospitais e congêneres, na área veterinária.",
+      "service_item": "05.02",
+      "service_item_description": "Hospitais, clínicas, ambulatórios, prontos-socorros e congêneres, na área veterinária.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050202",
+      "description": "Clínicas, ambulatórios, prontos-socorros e congêneres, na área veterinária.",
+      "service_item": "05.02",
+      "service_item_description": "Hospitais, clínicas, ambulatórios, prontos-socorros e congêneres, na área veterinária.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050301",
+      "description": "Laboratórios de análise na área veterinária.",
+      "service_item": "05.03",
+      "service_item_description": "Laboratórios de análise na área veterinária.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050401",
+      "description": "Inseminação artificial, fertilização in vitro e congêneres.",
+      "service_item": "05.04",
+      "service_item_description": "Inseminação artificial, fertilização in vitro e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050501",
+      "description": "Bancos de sangue e de órgãos e congêneres.",
+      "service_item": "05.05",
+      "service_item_description": "Bancos de sangue e de órgãos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050601",
+      "description": "Coleta de sangue, leite, tecidos, sêmen, órgãos e materiais biológicos de qualquer espécie.",
+      "service_item": "05.06",
+      "service_item_description": "Coleta de sangue, leite, tecidos, sêmen, órgãos e materiais biológicos de qualquer espécie.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050701",
+      "description": "Unidade de atendimento, assistência ou tratamento móvel e congêneres.",
+      "service_item": "05.07",
+      "service_item_description": "Unidade de atendimento, assistência ou tratamento móvel e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050801",
+      "description": "Guarda, tratamento, amestramento, embelezamento, alojamento e congêneres.",
+      "service_item": "05.08",
+      "service_item_description": "Guarda, tratamento, amestramento, embelezamento, alojamento e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "050901",
+      "description": "Planos de atendimento e assistência médico-veterinária.",
+      "service_item": "05.09",
+      "service_item_description": "Planos de atendimento e assistência médico-veterinária.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "060101",
+      "description": "Barbearia, cabeleireiros, manicuros, pedicuros e congêneres.",
+      "service_item": "06.01",
+      "service_item_description": "Barbearia, cabeleireiros, manicuros, pedicuros e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "060201",
+      "description": "Esteticistas, tratamento de pele, depilação e congêneres.",
+      "service_item": "06.02",
+      "service_item_description": "Esteticistas, tratamento de pele, depilação e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "060301",
+      "description": "Banhos, duchas, sauna, massagens e congêneres.",
+      "service_item": "06.03",
+      "service_item_description": "Banhos, duchas, sauna, massagens e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "060401",
+      "description": "Ginástica, dança, esportes, natação, artes marciais e demais atividades físicas.",
+      "service_item": "06.04",
+      "service_item_description": "Ginástica, dança, esportes, natação, artes marciais e demais atividades físicas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "060501",
+      "description": "Centros de emagrecimento, spa e congêneres.",
+      "service_item": "06.05",
+      "service_item_description": "Centros de emagrecimento, spa e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "060601",
+      "description": "Aplicação de tatuagens, piercings e congêneres.",
+      "service_item": "06.06",
+      "service_item_description": "Aplicação de tatuagens, piercings e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070101",
+      "description": "Engenharia e congêneres.",
+      "service_item": "07.01",
+      "service_item_description": "Engenharia, agronomia, agrimensura, arquitetura, geologia, urbanismo, paisagismo e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070102",
+      "description": "Agronomia e congêneres.",
+      "service_item": "07.01",
+      "service_item_description": "Engenharia, agronomia, agrimensura, arquitetura, geologia, urbanismo, paisagismo e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070103",
+      "description": "Agrimensura e congêneres.",
+      "service_item": "07.01",
+      "service_item_description": "Engenharia, agronomia, agrimensura, arquitetura, geologia, urbanismo, paisagismo e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070104",
+      "description": "Arquitetura, urbanismo e congêneres.",
+      "service_item": "07.01",
+      "service_item_description": "Engenharia, agronomia, agrimensura, arquitetura, geologia, urbanismo, paisagismo e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070105",
+      "description": "Geologia e congêneres.",
+      "service_item": "07.01",
+      "service_item_description": "Engenharia, agronomia, agrimensura, arquitetura, geologia, urbanismo, paisagismo e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070106",
+      "description": "Paisagismo e congêneres.",
+      "service_item": "07.01",
+      "service_item_description": "Engenharia, agronomia, agrimensura, arquitetura, geologia, urbanismo, paisagismo e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070201",
+      "description": "Execução, por administração, de obras de construção civil, hidráulica ou elétrica e de outras obras semelhantes, inclusive sondagem, perfuração de poços, escavação, drenagem e irrigação, terraplanagem, pavimentação, concretagem e a instalação e montagem de produtos, peças e equipamentos (exceto o fornecimento de mercadorias produzidas pelo prestador de serviços fora do local da prestação dos serviços, que fica sujeito ao ICMS).",
+      "service_item": "07.02",
+      "service_item_description": "Execução, por administração, empreitada ou subempreitada, de obras de construção civil, hidráulica ou elétrica e de outras obras semelhantes, inclusive sondagem, perfuração de poços, escavação, drenagem e irrigação, terraplanagem, pavimentação, concretagem e a instalação e montagem de produtos, peças e equipamentos (exceto o fornecimento de mercadorias produzidas pelo prestador de serviços fora do local da prestação dos serviços, que fica sujeito ao ICMS).",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "070202",
+      "description": "Execução, por empreitada ou subempreitada, de obras de construção civil, hidráulica ou elétrica e de outras obras semelhantes, inclusive sondagem, perfuração de poços, escavação, drenagem e irrigação, terraplanagem, pavimentação, concretagem e a instalação e montagem de produtos, peças e equipamentos (exceto o fornecimento de mercadorias produzidas pelo prestador de serviços fora do local da prestação dos serviços, que fica sujeito ao ICMS).",
+      "service_item": "07.02",
+      "service_item_description": "Execução, por administração, empreitada ou subempreitada, de obras de construção civil, hidráulica ou elétrica e de outras obras semelhantes, inclusive sondagem, perfuração de poços, escavação, drenagem e irrigação, terraplanagem, pavimentação, concretagem e a instalação e montagem de produtos, peças e equipamentos (exceto o fornecimento de mercadorias produzidas pelo prestador de serviços fora do local da prestação dos serviços, que fica sujeito ao ICMS).",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "070301",
+      "description": "Elaboração de planos diretores, estudos de viabilidade, estudos organizacionais e outros, relacionados com obras e serviços de engenharia.",
+      "service_item": "07.03",
+      "service_item_description": "Elaboração de planos diretores, estudos de viabilidade, estudos organizacionais e outros, relacionados com obras e serviços de engenharia; elaboração de anteprojetos, projetos básicos e projetos executivos para trabalhos de engenharia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070302",
+      "description": "Elaboração de anteprojetos, projetos básicos e projetos executivos para trabalhos de engenharia.",
+      "service_item": "07.03",
+      "service_item_description": "Elaboração de planos diretores, estudos de viabilidade, estudos organizacionais e outros, relacionados com obras e serviços de engenharia; elaboração de anteprojetos, projetos básicos e projetos executivos para trabalhos de engenharia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070401",
+      "description": "Demolição.",
+      "service_item": "07.04",
+      "service_item_description": "Demolição.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "070501",
+      "description": "Reparação, conservação e reforma de edifícios e congêneres (exceto o fornecimento de mercadorias produzidas pelo prestador dos serviços, fora do local da prestação dos serviços, que fica sujeito ao ICMS).",
+      "service_item": "07.05",
+      "service_item_description": "Reparação, conservação e reforma de edifícios, estradas, pontes, portos e congêneres (exceto o fornecimento de mercadorias produzidas pelo prestador dos serviços, fora do local da prestação dos serviços, que fica sujeito ao ICMS).",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "070502",
+      "description": "Reparação, conservação e reforma de estradas, pontes, portos e congêneres (exceto o fornecimento de mercadorias produzidas pelo prestador dos serviços, fora do local da prestação dos serviços, que fica sujeito ao ICMS).",
+      "service_item": "07.05",
+      "service_item_description": "Reparação, conservação e reforma de edifícios, estradas, pontes, portos e congêneres (exceto o fornecimento de mercadorias produzidas pelo prestador dos serviços, fora do local da prestação dos serviços, que fica sujeito ao ICMS).",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "070601",
+      "description": "Colocação e instalação de tapetes, carpetes, cortinas e congêneres, com material fornecido pelo tomador do serviço.",
+      "service_item": "07.06",
+      "service_item_description": "Colocação e instalação de tapetes, carpetes, assoalhos, cortinas, revestimentos de parede, vidros, divisórias, placas de gesso e congêneres, com material fornecido pelo tomador do serviço.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070602",
+      "description": "Colocação e instalação de assoalhos, revestimentos de parede, vidros, divisórias, placas de gesso e congêneres, com material fornecido pelo tomador do serviço.",
+      "service_item": "07.06",
+      "service_item_description": "Colocação e instalação de tapetes, carpetes, assoalhos, cortinas, revestimentos de parede, vidros, divisórias, placas de gesso e congêneres, com material fornecido pelo tomador do serviço.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070701",
+      "description": "Recuperação, raspagem, polimento e lustração de pisos e congêneres.",
+      "service_item": "07.07",
+      "service_item_description": "Recuperação, raspagem, polimento e lustração de pisos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070801",
+      "description": "Calafetação.",
+      "service_item": "07.08",
+      "service_item_description": "Calafetação.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "070901",
+      "description": "Varrição, coleta e remoção de lixo, rejeitos e outros resíduos quaisquer.",
+      "service_item": "07.09",
+      "service_item_description": "Varrição, coleta, remoção, incineração, tratamento, reciclagem, separação e destinação final de lixo, rejeitos e outros resíduos quaisquer.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "070902",
+      "description": "Incineração, tratamento, reciclagem, separação e destinação final de lixo, rejeitos e outros resíduos quaisquer.",
+      "service_item": "07.09",
+      "service_item_description": "Varrição, coleta, remoção, incineração, tratamento, reciclagem, separação e destinação final de lixo, rejeitos e outros resíduos quaisquer.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "071001",
+      "description": "Limpeza, manutenção e conservação de vias e logradouros públicos, parques, jardins e congêneres.",
+      "service_item": "07.10",
+      "service_item_description": "Limpeza, manutenção e conservação de vias e logradouros públicos, imóveis, chaminés, piscinas, parques, jardins e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "071002",
+      "description": "Limpeza, manutenção e conservação de imóveis, chaminés, piscinas e congêneres.",
+      "service_item": "07.10",
+      "service_item_description": "Limpeza, manutenção e conservação de vias e logradouros públicos, imóveis, chaminés, piscinas, parques, jardins e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "071101",
+      "description": "Decoração.",
+      "service_item": "07.11",
+      "service_item_description": "Decoração e jardinagem, inclusive corte e poda de árvores.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "071102",
+      "description": "Jardinagem, inclusive corte e poda de árvores.",
+      "service_item": "07.11",
+      "service_item_description": "Decoração e jardinagem, inclusive corte e poda de árvores.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "071201",
+      "description": "Controle e tratamento de efluentes de qualquer natureza e de agentes físicos, químicos e biológicos.",
+      "service_item": "07.12",
+      "service_item_description": "Controle e tratamento de efluentes de qualquer natureza e de agentes físicos, químicos e biológicos.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "071301",
+      "description": "Dedetização, desinfecção, desinsetização, imunização, higienização, desratização, pulverização e congêneres.",
+      "service_item": "07.13",
+      "service_item_description": "Dedetização, desinfecção, desinsetização, imunização, higienização, desratização, pulverização e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "071601",
+      "description": "Florestamento, reflorestamento, semeadura, adubação, reparação de solo, plantio, silagem, colheita, corte e descascamento de árvores, silvicultura, exploração florestal e dos serviços congêneres indissociáveis da formação, manutenção e colheita de florestas, para quaisquer fins e por quaisquer meios.",
+      "service_item": "07.16",
+      "service_item_description": "Florestamento, reflorestamento, semeadura, adubação, reparação de solo, plantio, silagem, colheita, corte e descascamento de árvores, silvicultura, exploração florestal e dos serviços congêneres indissociáveis da formação, manutenção e colheita de florestas, para quaisquer fins e por quaisquer meios.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "071701",
+      "description": "Escoramento, contenção de encostas e serviços congêneres.",
+      "service_item": "07.17",
+      "service_item_description": "Escoramento, contenção de encostas e serviços congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "071801",
+      "description": "Limpeza e dragagem de rios, portos, canais, baías, lagos, lagoas, represas, açudes e congêneres.",
+      "service_item": "07.18",
+      "service_item_description": "Limpeza e dragagem de rios, portos, canais, baías, lagos, lagoas, represas, açudes e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "071901",
+      "description": "Acompanhamento e fiscalização da execução de obras de engenharia, arquitetura e urbanismo.",
+      "service_item": "07.19",
+      "service_item_description": "Acompanhamento e fiscalização da execução de obras de engenharia, arquitetura e urbanismo.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "072001",
+      "description": "Aerofotogrametria (inclusive interpretação), cartografia, mapeamento e congêneres.",
+      "service_item": "07.20",
+      "service_item_description": "Aerofotogrametria (inclusive interpretação), cartografia, mapeamento, levantamentos topográficos, batimétricos, geográficos, geodésicos, geológicos, geofísicos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "072002",
+      "description": "Levantamentos batimétricos, geográficos, geodésicos, geológicos, geofísicos e congêneres.",
+      "service_item": "07.20",
+      "service_item_description": "Aerofotogrametria (inclusive interpretação), cartografia, mapeamento, levantamentos topográficos, batimétricos, geográficos, geodésicos, geológicos, geofísicos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "072003",
+      "description": "Levantamentos topográficos e congêneres.",
+      "service_item": "07.20",
+      "service_item_description": "Aerofotogrametria (inclusive interpretação), cartografia, mapeamento, levantamentos topográficos, batimétricos, geográficos, geodésicos, geológicos, geofísicos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "072101",
+      "description": "Pesquisa, perfuração, cimentação, mergulho, perfilagem, concretação, testemunhagem, pescaria, estimulação e outros serviços relacionados com a exploração e explotação de petróleo, gás natural e de outros recursos minerais.",
+      "service_item": "07.21",
+      "service_item_description": "Pesquisa, perfuração, cimentação, mergulho, perfilagem, concretação, testemunhagem, pescaria, estimulação e outros serviços relacionados com a exploração e explotação de petróleo, gás natural e de outros recursos minerais.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "072201",
+      "description": "Nucleação e bombardeamento de nuvens e congêneres.",
+      "service_item": "07.22",
+      "service_item_description": "Nucleação e bombardeamento de nuvens e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "080101",
+      "description": "Ensino regular pré-escolar, fundamental e médio.",
+      "service_item": "08.01",
+      "service_item_description": "Ensino regular pré-escolar, fundamental, médio e superior.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "080102",
+      "description": "Ensino regular superior.",
+      "service_item": "08.01",
+      "service_item_description": "Ensino regular pré-escolar, fundamental, médio e superior.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "080201",
+      "description": "Instrução, treinamento, orientação pedagógica e educacional, avaliação de conhecimentos de qualquer natureza.",
+      "service_item": "08.02",
+      "service_item_description": "Instrução, treinamento, orientação pedagógica e educacional, avaliação de conhecimentos de qualquer natureza.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "090101",
+      "description": "Hospedagem em hotéis, hotelaria marítima e congêneres (o valor da alimentação e gorjeta, quando incluído no preço da diária, fica sujeito ao Imposto Sobre Serviços).",
+      "service_item": "09.01",
+      "service_item_description": "Hospedagem de qualquer natureza em hotéis, apart-service condominiais, flat, apart-hotéis, hotéis residência, residence-service, suite service, hotelaria marítima, motéis, pensões e congêneres; ocupação por temporada com fornecimento de serviço (o valor da alimentação e gorjeta, quando incluído no preço da diária, fica sujeito ao Imposto Sobre Serviços).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "090102",
+      "description": "Hospedagem em pensões, albergues, pousadas, hospedarias, ocupação por temporada com fornecimento de serviços e congêneres (o valor da alimentação e gorjeta, quando incluído no preço da diária, fica sujeito ao Imposto Sobre Serviços).",
+      "service_item": "09.01",
+      "service_item_description": "Hospedagem de qualquer natureza em hotéis, apart-service condominiais, flat, apart-hotéis, hotéis residência, residence-service, suite service, hotelaria marítima, motéis, pensões e congêneres; ocupação por temporada com fornecimento de serviço (o valor da alimentação e gorjeta, quando incluído no preço da diária, fica sujeito ao Imposto Sobre Serviços).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "090103",
+      "description": "Hospedagem em motéis e congêneres (o valor da alimentação e gorjeta, quando incluído no preço da diária, fica sujeito ao Imposto Sobre Serviços).",
+      "service_item": "09.01",
+      "service_item_description": "Hospedagem de qualquer natureza em hotéis, apart-service condominiais, flat, apart-hotéis, hotéis residência, residence-service, suite service, hotelaria marítima, motéis, pensões e congêneres; ocupação por temporada com fornecimento de serviço (o valor da alimentação e gorjeta, quando incluído no preço da diária, fica sujeito ao Imposto Sobre Serviços).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "090104",
+      "description": "Hospedagem em apart-service condominiais, flat, apart-hotéis, hotéis residência, residence-service, suite service e congêneres (o valor da alimentação e gorjeta, quando incluído no preço da diária, fica sujeito ao Imposto Sobre Serviços).",
+      "service_item": "09.01",
+      "service_item_description": "Hospedagem de qualquer natureza em hotéis, apart-service condominiais, flat, apart-hotéis, hotéis residência, residence-service, suite service, hotelaria marítima, motéis, pensões e congêneres; ocupação por temporada com fornecimento de serviço (o valor da alimentação e gorjeta, quando incluído no preço da diária, fica sujeito ao Imposto Sobre Serviços).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "090201",
+      "description": "Agenciamento e intermediação de programas de turismo, passeios, viagens, excursões, hospedagens e congêneres.",
+      "service_item": "09.02",
+      "service_item_description": "Agenciamento, organização, promoção, intermediação e execução de programas de turismo, passeios, viagens, excursões, hospedagens e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "090202",
+      "description": "Organização, promoção e execução de programas de turismo, passeios, viagens, excursões, hospedagens e congêneres.",
+      "service_item": "09.02",
+      "service_item_description": "Agenciamento, organização, promoção, intermediação e execução de programas de turismo, passeios, viagens, excursões, hospedagens e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "090301",
+      "description": "Guias de turismo.",
+      "service_item": "09.03",
+      "service_item_description": "Guias de turismo.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100101",
+      "description": "Agenciamento, corretagem ou intermediação de câmbio.",
+      "service_item": "10.01",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de câmbio, de seguros, de cartões de crédito, de planos de saúde e de planos de previdência privada.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100102",
+      "description": "Agenciamento, corretagem ou intermediação de seguros.",
+      "service_item": "10.01",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de câmbio, de seguros, de cartões de crédito, de planos de saúde e de planos de previdência privada.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100103",
+      "description": "Agenciamento, corretagem ou intermediação de cartões de crédito.",
+      "service_item": "10.01",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de câmbio, de seguros, de cartões de crédito, de planos de saúde e de planos de previdência privada.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100104",
+      "description": "Agenciamento, corretagem ou intermediação de planos de saúde.",
+      "service_item": "10.01",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de câmbio, de seguros, de cartões de crédito, de planos de saúde e de planos de previdência privada.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100105",
+      "description": "Agenciamento, corretagem ou intermediação de planos de previdência privada.",
+      "service_item": "10.01",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de câmbio, de seguros, de cartões de crédito, de planos de saúde e de planos de previdência privada.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100201",
+      "description": "Agenciamento, corretagem ou intermediação de títulos em geral e valores mobiliários.",
+      "service_item": "10.02",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de títulos em geral, valores mobiliários e contratos quaisquer.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100202",
+      "description": "Agenciamento, corretagem ou intermediação de contratos quaisquer.",
+      "service_item": "10.02",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de títulos em geral, valores mobiliários e contratos quaisquer.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100301",
+      "description": "Agenciamento, corretagem ou intermediação de direitos de propriedade industrial, artística ou literária.",
+      "service_item": "10.03",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de direitos de propriedade industrial, artística ou literária.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100401",
+      "description": "Agenciamento, corretagem ou intermediação de contratos de arrendamento mercantil (leasing).",
+      "service_item": "10.04",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de contratos de arrendamento mercantil (leasing), de franquia (franchising) e de faturização (factoring).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100402",
+      "description": "Agenciamento, corretagem ou intermediação de contratos de franquia (franchising).",
+      "service_item": "10.04",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de contratos de arrendamento mercantil (leasing), de franquia (franchising) e de faturização (factoring).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100403",
+      "description": "Agenciamento, corretagem ou intermediação de faturização (factoring).",
+      "service_item": "10.04",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de contratos de arrendamento mercantil (leasing), de franquia (franchising) e de faturização (factoring).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100501",
+      "description": "Agenciamento, corretagem ou intermediação de bens móveis ou imóveis, não abrangidos em outros itens ou subitens, por quaisquer meios.",
+      "service_item": "10.05",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de bens móveis ou imóveis, não abrangidos em outros itens ou subitens, inclusive aqueles realizados no âmbito de Bolsas de Mercadorias e Futuros, por quaisquer meios.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100502",
+      "description": "Agenciamento, corretagem ou intermediação de bens móveis ou imóveis realizados no âmbito de Bolsas de Mercadorias e Futuros, por quaisquer meios.",
+      "service_item": "10.05",
+      "service_item_description": "Agenciamento, corretagem ou intermediação de bens móveis ou imóveis, não abrangidos em outros itens ou subitens, inclusive aqueles realizados no âmbito de Bolsas de Mercadorias e Futuros, por quaisquer meios.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100601",
+      "description": "Agenciamento marítimo.",
+      "service_item": "10.06",
+      "service_item_description": "Agenciamento marítimo.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100701",
+      "description": "Agenciamento de notícias.",
+      "service_item": "10.07",
+      "service_item_description": "Agenciamento de notícias.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100801",
+      "description": "Agenciamento de publicidade e propaganda, inclusive o agenciamento de veiculação por quaisquer meios.",
+      "service_item": "10.08",
+      "service_item_description": "Agenciamento de publicidade e propaganda, inclusive o agenciamento de veiculação por quaisquer meios.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "100901",
+      "description": "Representação de qualquer natureza, inclusive comercial.",
+      "service_item": "10.09",
+      "service_item_description": "Representação de qualquer natureza, inclusive comercial.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "101001",
+      "description": "Distribuição de bens de terceiros.",
+      "service_item": "10.10",
+      "service_item_description": "Distribuição de bens de terceiros.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "110101",
+      "description": "Guarda e estacionamento de veículos terrestres automotores.",
+      "service_item": "11.01",
+      "service_item_description": "Guarda e estacionamento de veículos terrestres automotores, de aeronaves e de embarcações.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "110102",
+      "description": "Guarda e estacionamento de aeronaves e de embarcações.",
+      "service_item": "11.01",
+      "service_item_description": "Guarda e estacionamento de veículos terrestres automotores, de aeronaves e de embarcações.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "110201",
+      "description": "Vigilância, segurança ou monitoramento de bens, pessoas e semoventes.",
+      "service_item": "11.02",
+      "service_item_description": "Vigilância, segurança ou monitoramento de bens, pessoas e semoventes.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "110301",
+      "description": "Escolta, inclusive de veículos e cargas.",
+      "service_item": "11.03",
+      "service_item_description": "Escolta, inclusive de veículos e cargas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "110401",
+      "description": "Armazenamento, depósito, guarda de bens de qualquer espécie.",
+      "service_item": "11.04",
+      "service_item_description": "Armazenamento, depósito, carga, descarga, arrumação e guarda de bens de qualquer espécie.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "110402",
+      "description": "Carga, descarga, arrumação de bens de qualquer espécie.",
+      "service_item": "11.04",
+      "service_item_description": "Armazenamento, depósito, carga, descarga, arrumação e guarda de bens de qualquer espécie.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "110501",
+      "description": "Serviços relacionados ao monitoramento e rastreamento a distância, em qualquer via ou local, de veículos, cargas, pessoas e semoventes em circulação ou movimento, realizados por meio de telefonia móvel, transmissão de satélites, rádio ou qualquer outro meio, inclusive pelas empresas de Tecnologia da Informação Veicular, independentemente de o prestador de serviços ser proprietário ou não da infraestrutura de telecomunicações que utiliza.",
+      "service_item": "11.05",
+      "service_item_description": "Serviços relacionados ao monitoramento e rastreamento a distância, em qualquer via ou local, de veículos, cargas, pessoas e semoventes em circulação ou movimento, realizados por meio de telefonia móvel, transmissão de satélites, rádio ou qualquer outro meio, inclusive pelas empresas de Tecnologia da Informação Veicular, independentemente de o prestador de serviços ser proprietário ou não da infraestrutura de telecomunicações que utiliza.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "120101",
+      "description": "Espetáculos teatrais.",
+      "service_item": "12.01",
+      "service_item_description": "Espetáculos teatrais.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "120201",
+      "description": "Exibições cinematográficas.",
+      "service_item": "12.02",
+      "service_item_description": "Exibições cinematográficas.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "120301",
+      "description": "Espetáculos circenses.",
+      "service_item": "12.03",
+      "service_item_description": "Espetáculos circenses.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "120401",
+      "description": "Programas de auditório.",
+      "service_item": "12.04",
+      "service_item_description": "Programas de auditório.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "120501",
+      "description": "Parques de diversões, centros de lazer e congêneres.",
+      "service_item": "12.05",
+      "service_item_description": "Parques de diversões, centros de lazer e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "120601",
+      "description": "Boates, taxi-dancing e congêneres.",
+      "service_item": "12.06",
+      "service_item_description": "Boates, taxi-dancing e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "120701",
+      "description": "Shows, ballet, danças, desfiles, bailes, óperas, concertos, recitais, festivais e congêneres.",
+      "service_item": "12.07",
+      "service_item_description": "Shows, ballet, danças, desfiles, bailes, óperas, concertos, recitais, festivais e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "120801",
+      "description": "Feiras, exposições, congressos e congêneres.",
+      "service_item": "12.08",
+      "service_item_description": "Feiras, exposições, congressos e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "120901",
+      "description": "Bilhares.",
+      "service_item": "12.09",
+      "service_item_description": "Bilhares, boliches e diversões eletrônicas ou não.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "120902",
+      "description": "Boliches.",
+      "service_item": "12.09",
+      "service_item_description": "Bilhares, boliches e diversões eletrônicas ou não.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "120903",
+      "description": "Diversões eletrônicas ou não.",
+      "service_item": "12.09",
+      "service_item_description": "Bilhares, boliches e diversões eletrônicas ou não.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "121001",
+      "description": "Corridas e competições de animais.",
+      "service_item": "12.10",
+      "service_item_description": "Corridas e competições de animais.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "121101",
+      "description": "Competições esportivas ou de destreza física ou intelectual, com ou sem a participação do espectador.",
+      "service_item": "12.11",
+      "service_item_description": "Competições esportivas ou de destreza física ou intelectual, com ou sem a participação do espectador.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "121201",
+      "description": "Execução de música.",
+      "service_item": "12.12",
+      "service_item_description": "Execução de música.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "121301",
+      "description": "Produção, mediante ou sem encomenda prévia, de eventos, espetáculos, entrevistas, shows, ballet, danças, desfiles, bailes, teatros, óperas, concertos, recitais, festivais e congêneres.",
+      "service_item": "12.13",
+      "service_item_description": "Produção, mediante ou sem encomenda prévia, de eventos, espetáculos, entrevistas, shows, ballet, danças, desfiles, bailes, teatros, óperas, concertos, recitais, festivais e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "121401",
+      "description": "Fornecimento de música para ambientes fechados ou não, mediante transmissão por qualquer processo.",
+      "service_item": "12.14",
+      "service_item_description": "Fornecimento de música para ambientes fechados ou não, mediante transmissão por qualquer processo.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "121501",
+      "description": "Desfiles de blocos carnavalescos ou folclóricos, trios elétricos e congêneres.",
+      "service_item": "12.15",
+      "service_item_description": "Desfiles de blocos carnavalescos ou folclóricos, trios elétricos e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "121601",
+      "description": "Exibição de filmes, entrevistas, musicais, espetáculos, shows, concertos, desfiles, óperas, competições esportivas, de destreza intelectual ou congêneres.",
+      "service_item": "12.16",
+      "service_item_description": "Exibição de filmes, entrevistas, musicais, espetáculos, shows, concertos, desfiles, óperas, competições esportivas, de destreza intelectual ou congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "121701",
+      "description": "Recreação e animação, inclusive em festas e eventos de qualquer natureza.",
+      "service_item": "12.17",
+      "service_item_description": "Recreação e animação, inclusive em festas e eventos de qualquer natureza.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "130201",
+      "description": "Fonografia ou gravação de sons, inclusive trucagem, dublagem, mixagem e congêneres.",
+      "service_item": "13.02",
+      "service_item_description": "Fonografia ou gravação de sons, inclusive trucagem, dublagem, mixagem e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "130301",
+      "description": "Fotografia e cinematografia, inclusive revelação, ampliação, cópia, reprodução, trucagem e congêneres.",
+      "service_item": "13.03",
+      "service_item_description": "Fotografia e cinematografia, inclusive revelação, ampliação, cópia, reprodução, trucagem e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "130401",
+      "description": "Reprografia, microfilmagem e digitalização.",
+      "service_item": "13.04",
+      "service_item_description": "Reprografia, microfilmagem e digitalização.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "130501",
+      "description": "Composição gráfica, inclusive confecção de impressos gráficos, fotocomposição, clicheria, zincografia, litografia e fotolitografia, exceto se destinados a posterior operação de comercialização ou industrialização, ainda que incorporados, de qualquer forma, a outra mercadoria que deva ser objeto de posterior circulação, tais como bulas, rótulos, etiquetas, caixas, cartuchos, embalagens e manuais técnicos e de instrução, quando ficarão sujeitos ao ICMS.",
+      "service_item": "13.05",
+      "service_item_description": "Composição gráfica, inclusive confecção de impressos gráficos, fotocomposição, clicheria, zincografia, litografia e fotolitografia, exceto se destinados a posterior operação de comercialização ou industrialização, ainda que incorporados, de qualquer forma, a outra mercadoria que deva ser objeto de posterior circulação, tais como bulas, rótulos, etiquetas, caixas, cartuchos, embalagens e manuais técnicos e de instrução, quando ficarão sujeitos ao ICMS.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "140101",
+      "description": "Lubrificação, limpeza, lustração, revisão, carga e recarga, conserto, restauração, blindagem, manutenção e conservação de máquinas, veículos, aparelhos, equipamentos, motores, elevadores ou de qualquer objeto (exceto peças e partes empregadas, que ficam sujeitas ao ICMS).",
+      "service_item": "14.01",
+      "service_item_description": "Lubrificação, limpeza, lustração, revisão, carga e recarga, conserto, restauração, blindagem, manutenção e conservação de máquinas, veículos, aparelhos, equipamentos, motores, elevadores ou de qualquer objeto (exceto peças e partes empregadas, que ficam sujeitas ao ICMS).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "140201",
+      "description": "Assistência técnica.",
+      "service_item": "14.02",
+      "service_item_description": "Assistência técnica.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "140301",
+      "description": "Recondicionamento de motores (exceto peças e partes empregadas, que ficam sujeitas ao ICMS).",
+      "service_item": "14.03",
+      "service_item_description": "Recondicionamento de motores (exceto peças e partes empregadas, que ficam sujeitas ao ICMS).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "140401",
+      "description": "Recauchutagem ou regeneração de pneus.",
+      "service_item": "14.04",
+      "service_item_description": "Recauchutagem ou regeneração de pneus.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "140501",
+      "description": "Restauração, recondicionamento, acondicionamento, pintura, beneficiamento, lavagem, secagem, tingimento, galvanoplastia, anodização, corte, recorte, plastificação, costura, acabamento, polimento e congêneres de objetos quaisquer.",
+      "service_item": "14.05",
+      "service_item_description": "Restauração, recondicionamento, acondicionamento, pintura, beneficiamento, lavagem, secagem, tingimento, galvanoplastia, anodização, corte, recorte, plastificação, costura, acabamento, polimento e congêneres de objetos quaisquer.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "140601",
+      "description": "Instalação e montagem de aparelhos, máquinas e equipamentos, inclusive montagem industrial, prestados ao usuário final, exclusivamente com material por ele fornecido.",
+      "service_item": "14.06",
+      "service_item_description": "Instalação e montagem de aparelhos, máquinas e equipamentos, inclusive montagem industrial, prestados ao usuário final, exclusivamente com material por ele fornecido.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "140701",
+      "description": "Colocação de molduras e congêneres.",
+      "service_item": "14.07",
+      "service_item_description": "Colocação de molduras e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "140801",
+      "description": "Encadernação, gravação e douração de livros, revistas e congêneres.",
+      "service_item": "14.08",
+      "service_item_description": "Encadernação, gravação e douração de livros, revistas e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "140901",
+      "description": "Alfaiataria e costura, quando o material for fornecido pelo usuário final, exceto aviamento.",
+      "service_item": "14.09",
+      "service_item_description": "Alfaiataria e costura, quando o material for fornecido pelo usuário final, exceto aviamento.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "141001",
+      "description": "Tinturaria e lavanderia.",
+      "service_item": "14.10",
+      "service_item_description": "Tinturaria e lavanderia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "141101",
+      "description": "Tapeçaria e reforma de estofamentos em geral.",
+      "service_item": "14.11",
+      "service_item_description": "Tapeçaria e reforma de estofamentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "141201",
+      "description": "Funilaria e lanternagem.",
+      "service_item": "14.12",
+      "service_item_description": "Funilaria e lanternagem.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "141301",
+      "description": "Carpintaria.",
+      "service_item": "14.13",
+      "service_item_description": "Carpintaria e serralheria.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "141302",
+      "description": "Serralheria.",
+      "service_item": "14.13",
+      "service_item_description": "Carpintaria e serralheria.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "141401",
+      "description": "Guincho intramunicipal.",
+      "service_item": "14.14",
+      "service_item_description": "Guincho intramunicipal, guindaste e içamento.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "141402",
+      "description": "Guindaste e içamento.",
+      "service_item": "14.14",
+      "service_item_description": "Guincho intramunicipal, guindaste e içamento.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "141403",
+      "description": "Guincho intramunicipal em construção civil.",
+      "service_item": "14.14",
+      "service_item_description": "Guincho intramunicipal, guindaste e içamento.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "141404",
+      "description": "Guindaste e içamento em construção civil.",
+      "service_item": "14.14",
+      "service_item_description": "Guincho intramunicipal, guindaste e içamento.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "150101",
+      "description": "Administração de fundos quaisquer e congêneres.",
+      "service_item": "15.01",
+      "service_item_description": "Administração de fundos quaisquer, de consórcio, de cartão de crédito ou débito e congêneres, de carteira de clientes, de cheques pré-datados e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150102",
+      "description": "Administração de consórcio e congêneres.",
+      "service_item": "15.01",
+      "service_item_description": "Administração de fundos quaisquer, de consórcio, de cartão de crédito ou débito e congêneres, de carteira de clientes, de cheques pré-datados e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150103",
+      "description": "Administração de cartão de crédito ou débito e congêneres.",
+      "service_item": "15.01",
+      "service_item_description": "Administração de fundos quaisquer, de consórcio, de cartão de crédito ou débito e congêneres, de carteira de clientes, de cheques pré-datados e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150104",
+      "description": "Administração de carteira de clientes e congêneres.",
+      "service_item": "15.01",
+      "service_item_description": "Administração de fundos quaisquer, de consórcio, de cartão de crédito ou débito e congêneres, de carteira de clientes, de cheques pré-datados e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150105",
+      "description": "Administração de cheques pré-datados e congêneres.",
+      "service_item": "15.01",
+      "service_item_description": "Administração de fundos quaisquer, de consórcio, de cartão de crédito ou débito e congêneres, de carteira de clientes, de cheques pré-datados e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150201",
+      "description": "Abertura de conta-corrente no País, bem como a manutenção da referida conta ativa e inativa.",
+      "service_item": "15.02",
+      "service_item_description": "Abertura de contas em geral, inclusive conta-corrente, conta de investimentos e aplicação e caderneta de poupança, no País e no exterior, bem como a manutenção das referidas contas ativas e inativas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150202",
+      "description": "Abertura de conta-corrente no exterior, bem como a manutenção da referida conta ativa e inativa.",
+      "service_item": "15.02",
+      "service_item_description": "Abertura de contas em geral, inclusive conta-corrente, conta de investimentos e aplicação e caderneta de poupança, no País e no exterior, bem como a manutenção das referidas contas ativas e inativas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150203",
+      "description": "Abertura de conta de investimentos e aplicação no País, bem como a manutenção da referida conta ativa e inativa.",
+      "service_item": "15.02",
+      "service_item_description": "Abertura de contas em geral, inclusive conta-corrente, conta de investimentos e aplicação e caderneta de poupança, no País e no exterior, bem como a manutenção das referidas contas ativas e inativas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150204",
+      "description": "Abertura de conta de investimentos e aplicação no exterior, bem como a manutenção da referida conta ativa e inativa.",
+      "service_item": "15.02",
+      "service_item_description": "Abertura de contas em geral, inclusive conta-corrente, conta de investimentos e aplicação e caderneta de poupança, no País e no exterior, bem como a manutenção das referidas contas ativas e inativas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150205",
+      "description": "Abertura de caderneta de poupança no País, bem como a manutenção da referida conta ativa e inativa.",
+      "service_item": "15.02",
+      "service_item_description": "Abertura de contas em geral, inclusive conta-corrente, conta de investimentos e aplicação e caderneta de poupança, no País e no exterior, bem como a manutenção das referidas contas ativas e inativas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150206",
+      "description": "Abertura de caderneta de poupança no exterior, bem como a manutenção da referida conta ativa e inativa.",
+      "service_item": "15.02",
+      "service_item_description": "Abertura de contas em geral, inclusive conta-corrente, conta de investimentos e aplicação e caderneta de poupança, no País e no exterior, bem como a manutenção das referidas contas ativas e inativas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150207",
+      "description": "Abertura de contas em geral no País, não abrangida em outro subitem, bem como a manutenção das referidas contas ativas e inativas.",
+      "service_item": "15.02",
+      "service_item_description": "Abertura de contas em geral, inclusive conta-corrente, conta de investimentos e aplicação e caderneta de poupança, no País e no exterior, bem como a manutenção das referidas contas ativas e inativas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150208",
+      "description": "Abertura de contas em geral no exterior, não abrangida em outro subitem, bem como a manutenção das referidas contas ativas e inativas.",
+      "service_item": "15.02",
+      "service_item_description": "Abertura de contas em geral, inclusive conta-corrente, conta de investimentos e aplicação e caderneta de poupança, no País e no exterior, bem como a manutenção das referidas contas ativas e inativas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150301",
+      "description": "Locação de cofres particulares.",
+      "service_item": "15.03",
+      "service_item_description": "Locação e manutenção de cofres particulares, de terminais eletrônicos, de terminais de atendimento e de bens e equipamentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150302",
+      "description": "Manutenção de cofres particulares.",
+      "service_item": "15.03",
+      "service_item_description": "Locação e manutenção de cofres particulares, de terminais eletrônicos, de terminais de atendimento e de bens e equipamentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150303",
+      "description": "Locação de terminais eletrônicos.",
+      "service_item": "15.03",
+      "service_item_description": "Locação e manutenção de cofres particulares, de terminais eletrônicos, de terminais de atendimento e de bens e equipamentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150304",
+      "description": "Manutenção de terminais eletrônicos.",
+      "service_item": "15.03",
+      "service_item_description": "Locação e manutenção de cofres particulares, de terminais eletrônicos, de terminais de atendimento e de bens e equipamentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150305",
+      "description": "Locação de terminais de atendimento.",
+      "service_item": "15.03",
+      "service_item_description": "Locação e manutenção de cofres particulares, de terminais eletrônicos, de terminais de atendimento e de bens e equipamentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150306",
+      "description": "Manutenção de terminais de atendimento.",
+      "service_item": "15.03",
+      "service_item_description": "Locação e manutenção de cofres particulares, de terminais eletrônicos, de terminais de atendimento e de bens e equipamentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150307",
+      "description": "Locação de bens e equipamentos em geral.",
+      "service_item": "15.03",
+      "service_item_description": "Locação e manutenção de cofres particulares, de terminais eletrônicos, de terminais de atendimento e de bens e equipamentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150308",
+      "description": "Manutenção de bens e equipamentos em geral.",
+      "service_item": "15.03",
+      "service_item_description": "Locação e manutenção de cofres particulares, de terminais eletrônicos, de terminais de atendimento e de bens e equipamentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150401",
+      "description": "Fornecimento ou emissão de atestados em geral, inclusive atestado de idoneidade, atestado de capacidade financeira e congêneres.",
+      "service_item": "15.04",
+      "service_item_description": "Fornecimento ou emissão de atestados em geral, inclusive atestado de idoneidade, atestado de capacidade financeira e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150501",
+      "description": "Cadastro, elaboração de ficha cadastral, renovação cadastral e congêneres.",
+      "service_item": "15.05",
+      "service_item_description": "Cadastro, elaboração de ficha cadastral, renovação cadastral e congêneres, inclusão ou exclusão no Cadastro de Emitentes de Cheques sem Fundos - CCF ou em quaisquer outros bancos cadastrais.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150502",
+      "description": "Inclusão no Cadastro de Emitentes de Cheques sem Fundos - CCF.",
+      "service_item": "15.05",
+      "service_item_description": "Cadastro, elaboração de ficha cadastral, renovação cadastral e congêneres, inclusão ou exclusão no Cadastro de Emitentes de Cheques sem Fundos - CCF ou em quaisquer outros bancos cadastrais.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150503",
+      "description": "Exclusão no Cadastro de Emitentes de Cheques sem Fundos - CCF.",
+      "service_item": "15.05",
+      "service_item_description": "Cadastro, elaboração de ficha cadastral, renovação cadastral e congêneres, inclusão ou exclusão no Cadastro de Emitentes de Cheques sem Fundos - CCF ou em quaisquer outros bancos cadastrais.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150504",
+      "description": "Inclusão em quaisquer outros bancos cadastrais.",
+      "service_item": "15.05",
+      "service_item_description": "Cadastro, elaboração de ficha cadastral, renovação cadastral e congêneres, inclusão ou exclusão no Cadastro de Emitentes de Cheques sem Fundos - CCF ou em quaisquer outros bancos cadastrais.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150505",
+      "description": "Exclusão em quaisquer outros bancos cadastrais.",
+      "service_item": "15.05",
+      "service_item_description": "Cadastro, elaboração de ficha cadastral, renovação cadastral e congêneres, inclusão ou exclusão no Cadastro de Emitentes de Cheques sem Fundos - CCF ou em quaisquer outros bancos cadastrais.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150601",
+      "description": "Emissão, reemissão e fornecimento de avisos, comprovantes e documentos em geral",
+      "service_item": "15.06",
+      "service_item_description": "Emissão, reemissão e fornecimento de avisos, comprovantes e documentos em geral; abono de firmas; coleta e entrega de documentos, bens e valores; comunicação com outra agência ou com a administração central; licenciamento eletrônico de veículos; transferência de veículos; agenciamento fiduciário ou depositário; devolução de bens em custódia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150602",
+      "description": "Abono de firmas.",
+      "service_item": "15.06",
+      "service_item_description": "Emissão, reemissão e fornecimento de avisos, comprovantes e documentos em geral; abono de firmas; coleta e entrega de documentos, bens e valores; comunicação com outra agência ou com a administração central; licenciamento eletrônico de veículos; transferência de veículos; agenciamento fiduciário ou depositário; devolução de bens em custódia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150603",
+      "description": "Coleta e entrega de documentos, bens e valores.",
+      "service_item": "15.06",
+      "service_item_description": "Emissão, reemissão e fornecimento de avisos, comprovantes e documentos em geral; abono de firmas; coleta e entrega de documentos, bens e valores; comunicação com outra agência ou com a administração central; licenciamento eletrônico de veículos; transferência de veículos; agenciamento fiduciário ou depositário; devolução de bens em custódia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150604",
+      "description": "Comunicação com outra agência ou com a administração central.",
+      "service_item": "15.06",
+      "service_item_description": "Emissão, reemissão e fornecimento de avisos, comprovantes e documentos em geral; abono de firmas; coleta e entrega de documentos, bens e valores; comunicação com outra agência ou com a administração central; licenciamento eletrônico de veículos; transferência de veículos; agenciamento fiduciário ou depositário; devolução de bens em custódia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150605",
+      "description": "Licenciamento eletrônico de veículos.",
+      "service_item": "15.06",
+      "service_item_description": "Emissão, reemissão e fornecimento de avisos, comprovantes e documentos em geral; abono de firmas; coleta e entrega de documentos, bens e valores; comunicação com outra agência ou com a administração central; licenciamento eletrônico de veículos; transferência de veículos; agenciamento fiduciário ou depositário; devolução de bens em custódia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150606",
+      "description": "Transferência de veículos.",
+      "service_item": "15.06",
+      "service_item_description": "Emissão, reemissão e fornecimento de avisos, comprovantes e documentos em geral; abono de firmas; coleta e entrega de documentos, bens e valores; comunicação com outra agência ou com a administração central; licenciamento eletrônico de veículos; transferência de veículos; agenciamento fiduciário ou depositário; devolução de bens em custódia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150607",
+      "description": "Agenciamento fiduciário ou depositário.",
+      "service_item": "15.06",
+      "service_item_description": "Emissão, reemissão e fornecimento de avisos, comprovantes e documentos em geral; abono de firmas; coleta e entrega de documentos, bens e valores; comunicação com outra agência ou com a administração central; licenciamento eletrônico de veículos; transferência de veículos; agenciamento fiduciário ou depositário; devolução de bens em custódia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150608",
+      "description": "Devolução de bens em custódia.",
+      "service_item": "15.06",
+      "service_item_description": "Emissão, reemissão e fornecimento de avisos, comprovantes e documentos em geral; abono de firmas; coleta e entrega de documentos, bens e valores; comunicação com outra agência ou com a administração central; licenciamento eletrônico de veículos; transferência de veículos; agenciamento fiduciário ou depositário; devolução de bens em custódia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150701",
+      "description": "Acesso, movimentação, atendimento e consulta a contas em geral, por qualquer meio ou processo, inclusive por telefone, fac-símile, internet e telex.",
+      "service_item": "15.07",
+      "service_item_description": "Acesso, movimentação, atendimento e consulta a contas em geral, por qualquer meio ou processo, inclusive por telefone, fac-símile, internet e telex, acesso a terminais de atendimento, inclusive vinte e quatro horas; acesso a outro banco e à rede compartilhada; fornecimento de saldo, extrato e demais informações relativas a contas em geral, por qualquer meio ou processo.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150702",
+      "description": "Acesso a terminais de atendimento, inclusive vinte e quatro horas.",
+      "service_item": "15.07",
+      "service_item_description": "Acesso, movimentação, atendimento e consulta a contas em geral, por qualquer meio ou processo, inclusive por telefone, fac-símile, internet e telex, acesso a terminais de atendimento, inclusive vinte e quatro horas; acesso a outro banco e à rede compartilhada; fornecimento de saldo, extrato e demais informações relativas a contas em geral, por qualquer meio ou processo.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150703",
+      "description": "Acesso a outro banco e à rede compartilhada.",
+      "service_item": "15.07",
+      "service_item_description": "Acesso, movimentação, atendimento e consulta a contas em geral, por qualquer meio ou processo, inclusive por telefone, fac-símile, internet e telex, acesso a terminais de atendimento, inclusive vinte e quatro horas; acesso a outro banco e à rede compartilhada; fornecimento de saldo, extrato e demais informações relativas a contas em geral, por qualquer meio ou processo.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150704",
+      "description": "Fornecimento de saldo, extrato e demais informações relativas a contas em geral, por qualquer meio ou processo.",
+      "service_item": "15.07",
+      "service_item_description": "Acesso, movimentação, atendimento e consulta a contas em geral, por qualquer meio ou processo, inclusive por telefone, fac-símile, internet e telex, acesso a terminais de atendimento, inclusive vinte e quatro horas; acesso a outro banco e à rede compartilhada; fornecimento de saldo, extrato e demais informações relativas a contas em geral, por qualquer meio ou processo.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150801",
+      "description": "Emissão, reemissão, alteração, cessão, substituição, cancelamento e registro de contrato de crédito.",
+      "service_item": "15.08",
+      "service_item_description": "Emissão, reemissão, alteração, cessão, substituição, cancelamento e registro de contrato de crédito; estudo, análise e avaliação de operações de crédito; emissão, concessão, alteração ou contratação de aval, fiança, anuência e congêneres; serviços relativos à abertura de crédito, para quaisquer fins.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150802",
+      "description": "Estudo, análise e avaliação de operações de crédito.",
+      "service_item": "15.08",
+      "service_item_description": "Emissão, reemissão, alteração, cessão, substituição, cancelamento e registro de contrato de crédito; estudo, análise e avaliação de operações de crédito; emissão, concessão, alteração ou contratação de aval, fiança, anuência e congêneres; serviços relativos à abertura de crédito, para quaisquer fins.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150803",
+      "description": "Emissão, concessão, alteração ou contratação de aval, fiança, anuência e congêneres.",
+      "service_item": "15.08",
+      "service_item_description": "Emissão, reemissão, alteração, cessão, substituição, cancelamento e registro de contrato de crédito; estudo, análise e avaliação de operações de crédito; emissão, concessão, alteração ou contratação de aval, fiança, anuência e congêneres; serviços relativos à abertura de crédito, para quaisquer fins.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150804",
+      "description": "Serviços relativos à abertura de crédito, para quaisquer fins.",
+      "service_item": "15.08",
+      "service_item_description": "Emissão, reemissão, alteração, cessão, substituição, cancelamento e registro de contrato de crédito; estudo, análise e avaliação de operações de crédito; emissão, concessão, alteração ou contratação de aval, fiança, anuência e congêneres; serviços relativos à abertura de crédito, para quaisquer fins.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "150901",
+      "description": "Arrendamento mercantil (leasing) de quaisquer bens, inclusive cessão de direitos e obrigações, substituição de garantia, alteração, cancelamento e registro de contrato, e demais serviços relacionados ao arrendamento mercantil (leasing).",
+      "service_item": "15.09",
+      "service_item_description": "Arrendamento mercantil (leasing) de quaisquer bens, inclusive cessão de direitos e obrigações, substituição de garantia, alteração, cancelamento e registro de contrato, e demais serviços relacionados ao arrendamento mercantil (leasing).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151001",
+      "description": "Serviços relacionados a cobranças em geral, de títulos quaisquer, de contas ou carnês, de câmbio, de tributos e por conta de terceiros, inclusive os efetuados por meio eletrônico, automático ou por máquinas de atendimento.",
+      "service_item": "15.10",
+      "service_item_description": "Serviços relacionados a cobranças, recebimentos ou pagamentos em geral, de títulos quaisquer, de contas ou carnês, de câmbio, de tributos e por conta de terceiros, inclusive os efetuados por meio eletrônico, automático ou por máquinas de atendimento; fornecimento de posição de cobrança, recebimento ou pagamento; emissão de carnês, fichas de compensação, impressos e documentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151002",
+      "description": "Serviços relacionados a recebimentos em geral, de títulos quaisquer, de contas ou carnês, de câmbio, de tributos e por conta de terceiros, inclusive os efetuados por meio eletrônico, automático ou por máquinas de atendimento.",
+      "service_item": "15.10",
+      "service_item_description": "Serviços relacionados a cobranças, recebimentos ou pagamentos em geral, de títulos quaisquer, de contas ou carnês, de câmbio, de tributos e por conta de terceiros, inclusive os efetuados por meio eletrônico, automático ou por máquinas de atendimento; fornecimento de posição de cobrança, recebimento ou pagamento; emissão de carnês, fichas de compensação, impressos e documentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151003",
+      "description": "Serviços relacionados a pagamentos em geral, de títulos quaisquer, de contas ou carnês, de câmbio, de tributos e por conta de terceiros, inclusive os efetuados por meio eletrônico, automático ou por máquinas de atendimento.",
+      "service_item": "15.10",
+      "service_item_description": "Serviços relacionados a cobranças, recebimentos ou pagamentos em geral, de títulos quaisquer, de contas ou carnês, de câmbio, de tributos e por conta de terceiros, inclusive os efetuados por meio eletrônico, automático ou por máquinas de atendimento; fornecimento de posição de cobrança, recebimento ou pagamento; emissão de carnês, fichas de compensação, impressos e documentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151004",
+      "description": "Serviços relacionados a fornecimento de posição de cobrança, recebimento ou pagamento.",
+      "service_item": "15.10",
+      "service_item_description": "Serviços relacionados a cobranças, recebimentos ou pagamentos em geral, de títulos quaisquer, de contas ou carnês, de câmbio, de tributos e por conta de terceiros, inclusive os efetuados por meio eletrônico, automático ou por máquinas de atendimento; fornecimento de posição de cobrança, recebimento ou pagamento; emissão de carnês, fichas de compensação, impressos e documentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151005",
+      "description": "Serviços relacionados a emissão de carnês, fichas de compensação, impressos e documentos em geral.",
+      "service_item": "15.10",
+      "service_item_description": "Serviços relacionados a cobranças, recebimentos ou pagamentos em geral, de títulos quaisquer, de contas ou carnês, de câmbio, de tributos e por conta de terceiros, inclusive os efetuados por meio eletrônico, automático ou por máquinas de atendimento; fornecimento de posição de cobrança, recebimento ou pagamento; emissão de carnês, fichas de compensação, impressos e documentos em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151101",
+      "description": "Devolução de títulos, protesto de títulos, sustação de protesto, manutenção de títulos, reapresentação de títulos, e demais serviços a eles relacionados.",
+      "service_item": "15.11",
+      "service_item_description": "Devolução de títulos, protesto de títulos, sustação de protesto, manutenção de títulos, reapresentação de títulos, e demais serviços a eles relacionados.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151201",
+      "description": "Custódia em geral, inclusive de títulos e valores mobiliários.",
+      "service_item": "15.12",
+      "service_item_description": "Custódia em geral, inclusive de títulos e valores mobiliários.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151301",
+      "description": "Serviços relacionados a operações de câmbio em geral, edição, alteração, prorrogação, cancelamento e baixa de contrato de câmbio.",
+      "service_item": "15.13",
+      "service_item_description": "Serviços relacionados a operações de câmbio em geral, edição, alteração, prorrogação, cancelamento e baixa de contrato de câmbio; emissão de registro de exportação ou de crédito; cobrança ou depósito no exterior; emissão, fornecimento e cancelamento de cheques de viagem; fornecimento, transferência, cancelamento e demais serviços relativos a carta de crédito de importação, exportação e garantias recebidas; envio e recebimento de mensagens em geral relacionadas a operações de câmbio.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151302",
+      "description": "Serviços relacionados a emissão de registro de exportação ou de crédito.",
+      "service_item": "15.13",
+      "service_item_description": "Serviços relacionados a operações de câmbio em geral, edição, alteração, prorrogação, cancelamento e baixa de contrato de câmbio; emissão de registro de exportação ou de crédito; cobrança ou depósito no exterior; emissão, fornecimento e cancelamento de cheques de viagem; fornecimento, transferência, cancelamento e demais serviços relativos a carta de crédito de importação, exportação e garantias recebidas; envio e recebimento de mensagens em geral relacionadas a operações de câmbio.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151303",
+      "description": "Serviços relacionados a cobrança ou depósito no exterior.",
+      "service_item": "15.13",
+      "service_item_description": "Serviços relacionados a operações de câmbio em geral, edição, alteração, prorrogação, cancelamento e baixa de contrato de câmbio; emissão de registro de exportação ou de crédito; cobrança ou depósito no exterior; emissão, fornecimento e cancelamento de cheques de viagem; fornecimento, transferência, cancelamento e demais serviços relativos a carta de crédito de importação, exportação e garantias recebidas; envio e recebimento de mensagens em geral relacionadas a operações de câmbio.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151304",
+      "description": "Serviços relacionados a emissão, fornecimento e cancelamento de cheques de viagem.",
+      "service_item": "15.13",
+      "service_item_description": "Serviços relacionados a operações de câmbio em geral, edição, alteração, prorrogação, cancelamento e baixa de contrato de câmbio; emissão de registro de exportação ou de crédito; cobrança ou depósito no exterior; emissão, fornecimento e cancelamento de cheques de viagem; fornecimento, transferência, cancelamento e demais serviços relativos a carta de crédito de importação, exportação e garantias recebidas; envio e recebimento de mensagens em geral relacionadas a operações de câmbio.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151305",
+      "description": "Serviços relacionados a fornecimento, transferência, cancelamento e demais serviços relativos a carta de crédito de importação, exportação e garantias recebidas.",
+      "service_item": "15.13",
+      "service_item_description": "Serviços relacionados a operações de câmbio em geral, edição, alteração, prorrogação, cancelamento e baixa de contrato de câmbio; emissão de registro de exportação ou de crédito; cobrança ou depósito no exterior; emissão, fornecimento e cancelamento de cheques de viagem; fornecimento, transferência, cancelamento e demais serviços relativos a carta de crédito de importação, exportação e garantias recebidas; envio e recebimento de mensagens em geral relacionadas a operações de câmbio.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151306",
+      "description": "Serviços relacionados a envio e recebimento de mensagens em geral relacionadas a operações de câmbio.",
+      "service_item": "15.13",
+      "service_item_description": "Serviços relacionados a operações de câmbio em geral, edição, alteração, prorrogação, cancelamento e baixa de contrato de câmbio; emissão de registro de exportação ou de crédito; cobrança ou depósito no exterior; emissão, fornecimento e cancelamento de cheques de viagem; fornecimento, transferência, cancelamento e demais serviços relativos a carta de crédito de importação, exportação e garantias recebidas; envio e recebimento de mensagens em geral relacionadas a operações de câmbio.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151401",
+      "description": "Fornecimento, emissão, reemissão de cartão magnético, cartão de crédito, cartão de débito, cartão salário e congêneres.",
+      "service_item": "15.14",
+      "service_item_description": "Fornecimento, emissão, reemissão, renovação e manutenção de cartão magnético, cartão de crédito, cartão de débito, cartão salário e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151402",
+      "description": "Renovação de cartão magnético, cartão de crédito, cartão de débito, cartão salário e congêneres.",
+      "service_item": "15.14",
+      "service_item_description": "Fornecimento, emissão, reemissão, renovação e manutenção de cartão magnético, cartão de crédito, cartão de débito, cartão salário e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151403",
+      "description": "Manutenção de cartão magnético, cartão de crédito, cartão de débito, cartão salário e congêneres.",
+      "service_item": "15.14",
+      "service_item_description": "Fornecimento, emissão, reemissão, renovação e manutenção de cartão magnético, cartão de crédito, cartão de débito, cartão salário e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151501",
+      "description": "Compensação de cheques e títulos quaisquer.",
+      "service_item": "15.15",
+      "service_item_description": "Compensação de cheques e títulos quaisquer; serviços relacionados a depósito, inclusive depósito identificado, a saque de contas quaisquer, por qualquer meio ou processo, inclusive em terminais eletrônicos e de atendimento.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151502",
+      "description": "Serviços relacionados a depósito, inclusive depósito identificado, a saque de contas quaisquer, por qualquer meio ou processo, inclusive em terminais eletrônicos e de atendimento.",
+      "service_item": "15.15",
+      "service_item_description": "Compensação de cheques e títulos quaisquer; serviços relacionados a depósito, inclusive depósito identificado, a saque de contas quaisquer, por qualquer meio ou processo, inclusive em terminais eletrônicos e de atendimento.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151601",
+      "description": "Emissão, reemissão, liquidação, alteração, cancelamento e baixa de ordens de pagamento, ordens de crédito e similares, por qualquer meio ou processo.",
+      "service_item": "15.16",
+      "service_item_description": "Emissão, reemissão, liquidação, alteração, cancelamento e baixa de ordens de pagamento, ordens de crédito e similares, por qualquer meio ou processo; serviços relacionados à transferência de valores, dados, fundos, pagamentos e similares, inclusive entre contas em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151602",
+      "description": "Serviços relacionados à transferência de valores, dados, fundos, pagamentos e similares, inclusive entre contas em geral.",
+      "service_item": "15.16",
+      "service_item_description": "Emissão, reemissão, liquidação, alteração, cancelamento e baixa de ordens de pagamento, ordens de crédito e similares, por qualquer meio ou processo; serviços relacionados à transferência de valores, dados, fundos, pagamentos e similares, inclusive entre contas em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151701",
+      "description": "Emissão e fornecimento de cheques quaisquer, avulso ou por talão.",
+      "service_item": "15.17",
+      "service_item_description": "Emissão, fornecimento, devolução, sustação, cancelamento e oposição de cheques quaisquer, avulso ou por talão.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151702",
+      "description": "Devolução de cheques quaisquer, avulso ou por talão.",
+      "service_item": "15.17",
+      "service_item_description": "Emissão, fornecimento, devolução, sustação, cancelamento e oposição de cheques quaisquer, avulso ou por talão.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151703",
+      "description": "Sustação, cancelamento e oposição de cheques quaisquer, avulso ou por talão.",
+      "service_item": "15.17",
+      "service_item_description": "Emissão, fornecimento, devolução, sustação, cancelamento e oposição de cheques quaisquer, avulso ou por talão.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151801",
+      "description": "Serviços relacionados a crédito imobiliário, de avaliação e vistoria de imóvel ou obra.",
+      "service_item": "15.18",
+      "service_item_description": "Serviços relacionados a crédito imobiliário, avaliação e vistoria de imóvel ou obra, análise técnica e jurídica, emissão, reemissão, alteração, transferência e renegociação de contrato, emissão e reemissão do termo de quitação e demais serviços relacionados a crédito imobiliário.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151802",
+      "description": "Serviços relacionados a crédito imobiliário, de análise técnica e jurídica.",
+      "service_item": "15.18",
+      "service_item_description": "Serviços relacionados a crédito imobiliário, avaliação e vistoria de imóvel ou obra, análise técnica e jurídica, emissão, reemissão, alteração, transferência e renegociação de contrato, emissão e reemissão do termo de quitação e demais serviços relacionados a crédito imobiliário.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151803",
+      "description": "Serviços relacionados a crédito imobiliário, de emissão, reemissão, alteração, transferência e renegociação de contrato.",
+      "service_item": "15.18",
+      "service_item_description": "Serviços relacionados a crédito imobiliário, avaliação e vistoria de imóvel ou obra, análise técnica e jurídica, emissão, reemissão, alteração, transferência e renegociação de contrato, emissão e reemissão do termo de quitação e demais serviços relacionados a crédito imobiliário.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151804",
+      "description": "Serviços relacionados a crédito imobiliário, de emissão e reemissão do termo de quitação.",
+      "service_item": "15.18",
+      "service_item_description": "Serviços relacionados a crédito imobiliário, avaliação e vistoria de imóvel ou obra, análise técnica e jurídica, emissão, reemissão, alteração, transferência e renegociação de contrato, emissão e reemissão do termo de quitação e demais serviços relacionados a crédito imobiliário.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "151805",
+      "description": "Demais serviços relacionados a crédito imobiliário.",
+      "service_item": "15.18",
+      "service_item_description": "Serviços relacionados a crédito imobiliário, avaliação e vistoria de imóvel ou obra, análise técnica e jurídica, emissão, reemissão, alteração, transferência e renegociação de contrato, emissão e reemissão do termo de quitação e demais serviços relacionados a crédito imobiliário.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "160101",
+      "description": "Serviços de transporte coletivo municipal rodoviário de passageiros.",
+      "service_item": "16.01",
+      "service_item_description": "Serviços de transporte coletivo municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "160102",
+      "description": "Serviços de transporte coletivo municipal metroviário de passageiros.",
+      "service_item": "16.01",
+      "service_item_description": "Serviços de transporte coletivo municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "160103",
+      "description": "Serviços de transporte coletivo municipal ferroviário de passageiros.",
+      "service_item": "16.01",
+      "service_item_description": "Serviços de transporte coletivo municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "160104",
+      "description": "Serviços de transporte coletivo municipal aquaviário de passageiros.",
+      "service_item": "16.01",
+      "service_item_description": "Serviços de transporte coletivo municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "160201",
+      "description": "Outros serviços de transporte de natureza municipal.",
+      "service_item": "16.02",
+      "service_item_description": "Outros serviços de transporte de natureza municipal.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "170101",
+      "description": "Assessoria ou consultoria de qualquer natureza, não contida em outros itens desta lista.",
+      "service_item": "17.01",
+      "service_item_description": "Assessoria ou consultoria de qualquer natureza, não contida em outros itens desta lista; análise, exame, pesquisa, coleta, compilação e fornecimento de dados e informações de qualquer natureza, inclusive cadastro e similares.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170102",
+      "description": "Análise, exame, pesquisa, coleta, compilação e fornecimento de dados e informações de qualquer natureza, inclusive cadastro e similares.",
+      "service_item": "17.01",
+      "service_item_description": "Assessoria ou consultoria de qualquer natureza, não contida em outros itens desta lista; análise, exame, pesquisa, coleta, compilação e fornecimento de dados e informações de qualquer natureza, inclusive cadastro e similares.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170201",
+      "description": "Datilografia, digitação, estenografia e congêneres.",
+      "service_item": "17.02",
+      "service_item_description": "Datilografia, digitação, estenografia, expediente, secretaria em geral, resposta audível, redação, edição, interpretação, revisão, tradução, apoio e infra-estrutura administrativa e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170202",
+      "description": "Expediente, secretaria em geral, apoio e infra-estrutura administrativa e congêneres.",
+      "service_item": "17.02",
+      "service_item_description": "Datilografia, digitação, estenografia, expediente, secretaria em geral, resposta audível, redação, edição, interpretação, revisão, tradução, apoio e infra-estrutura administrativa e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170203",
+      "description": "Resposta audível e congêneres.",
+      "service_item": "17.02",
+      "service_item_description": "Datilografia, digitação, estenografia, expediente, secretaria em geral, resposta audível, redação, edição, interpretação, revisão, tradução, apoio e infra-estrutura administrativa e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170204",
+      "description": "Redação, edição, revisão e congêneres.",
+      "service_item": "17.02",
+      "service_item_description": "Datilografia, digitação, estenografia, expediente, secretaria em geral, resposta audível, redação, edição, interpretação, revisão, tradução, apoio e infra-estrutura administrativa e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170205",
+      "description": "Interpretação, tradução e congêneres.",
+      "service_item": "17.02",
+      "service_item_description": "Datilografia, digitação, estenografia, expediente, secretaria em geral, resposta audível, redação, edição, interpretação, revisão, tradução, apoio e infra-estrutura administrativa e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170301",
+      "description": "Planejamento, coordenação, programação ou organização técnica.",
+      "service_item": "17.03",
+      "service_item_description": "Planejamento, coordenação, programação ou organização técnica, financeira ou administrativa.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170302",
+      "description": "Planejamento, coordenação, programação ou organização financeira.",
+      "service_item": "17.03",
+      "service_item_description": "Planejamento, coordenação, programação ou organização técnica, financeira ou administrativa.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170303",
+      "description": "Planejamento, coordenação, programação ou organização administrativa.",
+      "service_item": "17.03",
+      "service_item_description": "Planejamento, coordenação, programação ou organização técnica, financeira ou administrativa.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170401",
+      "description": "Recrutamento, agenciamento, seleção e colocação de mão-de-obra.",
+      "service_item": "17.04",
+      "service_item_description": "Recrutamento, agenciamento, seleção e colocação de mão-de-obra.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170501",
+      "description": "Fornecimento de mão-de-obra, mesmo em caráter temporário, inclusive de empregados ou trabalhadores, avulsos ou temporários, contratados pelo prestador de serviço.",
+      "service_item": "17.05",
+      "service_item_description": "Fornecimento de mão-de-obra, mesmo em caráter temporário, inclusive de empregados ou trabalhadores, avulsos ou temporários, contratados pelo prestador de serviço.",
+      "iss_location": "Customer Establishment"
+    },
+    {
+      "code": "170601",
+      "description": "Propaganda e publicidade, inclusive promoção de vendas, planejamento de campanhas ou sistemas de publicidade, elaboração de desenhos, textos e demais materiais publicitários.",
+      "service_item": "17.06",
+      "service_item_description": "Propaganda e publicidade, inclusive promoção de vendas, planejamento de campanhas ou sistemas de publicidade, elaboração de desenhos, textos e demais materiais publicitários.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170801",
+      "description": "Franquia (franchising).",
+      "service_item": "17.08",
+      "service_item_description": "Franquia (franchising).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "170901",
+      "description": "Perícias, laudos, exames técnicos e análises técnicas.",
+      "service_item": "17.09",
+      "service_item_description": "Perícias, laudos, exames técnicos e análises técnicas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "171001",
+      "description": "Planejamento, organização e administração de feiras, exposições, e congêneres.",
+      "service_item": "17.10",
+      "service_item_description": "Planejamento, organização e administração de feiras, exposições, congressos e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "171002",
+      "description": "Planejamento, organização e administração de congressos e congêneres.",
+      "service_item": "17.10",
+      "service_item_description": "Planejamento, organização e administração de feiras, exposições, congressos e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "171101",
+      "description": "Organização de festas e recepções.",
+      "service_item": "17.11",
+      "service_item_description": "Organização de festas e recepções; bufê (exceto o fornecimento de alimentação e bebidas, que fica sujeito ao ICMS).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "171102",
+      "description": "Bufê (exceto o fornecimento de alimentação e bebidas, que fica sujeito ao ICMS).",
+      "service_item": "17.11",
+      "service_item_description": "Organização de festas e recepções; bufê (exceto o fornecimento de alimentação e bebidas, que fica sujeito ao ICMS).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "171201",
+      "description": "Administração em geral, inclusive de bens e negócios de terceiros.",
+      "service_item": "17.12",
+      "service_item_description": "Administração em geral, inclusive de bens e negócios de terceiros.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "171301",
+      "description": "Leilão e congêneres.",
+      "service_item": "17.13",
+      "service_item_description": "Leilão e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "171401",
+      "description": "Advocacia",
+      "service_item": "17.14",
+      "service_item_description": "Advocacia",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "171501",
+      "description": "Arbitragem de qualquer espécie, inclusive jurídica.",
+      "service_item": "17.15",
+      "service_item_description": "Arbitragem de qualquer espécie, inclusive jurídica.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "171601",
+      "description": "Auditoria.",
+      "service_item": "17.16",
+      "service_item_description": "Auditoria.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "171701",
+      "description": "Análise de Organização e Métodos.",
+      "service_item": "17.17",
+      "service_item_description": "Análise de Organização e Métodos.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "171801",
+      "description": "Atuária e cálculos técnicos de qualquer natureza.",
+      "service_item": "17.18",
+      "service_item_description": "Atuária e cálculos técnicos de qualquer natureza.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "171901",
+      "description": "Contabilidade, inclusive serviços técnicos e auxiliares.",
+      "service_item": "17.19",
+      "service_item_description": "Contabilidade, inclusive serviços técnicos e auxiliares.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "172001",
+      "description": "Consultoria e assessoria econômica ou financeira.",
+      "service_item": "17.20",
+      "service_item_description": "Consultoria e assessoria econômica ou financeira.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "172101",
+      "description": "Estatística.",
+      "service_item": "17.21",
+      "service_item_description": "Estatística.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "172201",
+      "description": "Cobrança em geral.",
+      "service_item": "17.22",
+      "service_item_description": "Cobrança em geral.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "172301",
+      "description": "Assessoria, análise, avaliação, atendimento, consulta, cadastro, seleção, gerenciamento de informações, administração de contas a receber ou a pagar e em geral, relacionados a operações de faturização (factoring).",
+      "service_item": "17.23",
+      "service_item_description": "Assessoria, análise, avaliação, atendimento, consulta, cadastro, seleção, gerenciamento de informações, administração de contas a receber ou a pagar e em geral, relacionados a operações de faturização (factoring).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "172401",
+      "description": "Apresentação de palestras, conferências, seminários e congêneres.",
+      "service_item": "17.24",
+      "service_item_description": "Apresentação de palestras, conferências, seminários e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "172501",
+      "description": "Inserção de textos, desenhos e outros materiais de propaganda e publicidade, em qualquer meio (exceto em livros, jornais, periódicos e nas modalidades de serviços de radiodifusão sonora e de sons e imagens de recepção livre e gratuita).",
+      "service_item": "17.25",
+      "service_item_description": "Inserção de textos, desenhos e outros materiais de propaganda e publicidade, em qualquer meio (exceto em livros, jornais, periódicos e nas modalidades de serviços de radiodifusão sonora e de sons e imagens de recepção livre e gratuita).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "180101",
+      "description": "Serviços de regulação de sinistros vinculados a contratos de seguros e congêneres.",
+      "service_item": "18.01",
+      "service_item_description": "Serviços de regulação de sinistros vinculados a contratos de seguros; inspeção e avaliação de riscos para cobertura de contratos de seguros; prevenção e gerência de riscos seguráveis e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "180102",
+      "description": "Serviços de inspeção e avaliação de riscos para cobertura de contratos de seguros e congêneres.",
+      "service_item": "18.01",
+      "service_item_description": "Serviços de regulação de sinistros vinculados a contratos de seguros; inspeção e avaliação de riscos para cobertura de contratos de seguros; prevenção e gerência de riscos seguráveis e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "180103",
+      "description": "Serviços de prevenção e gerência de riscos seguráveis e congêneres.",
+      "service_item": "18.01",
+      "service_item_description": "Serviços de regulação de sinistros vinculados a contratos de seguros; inspeção e avaliação de riscos para cobertura de contratos de seguros; prevenção e gerência de riscos seguráveis e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "190101",
+      "description": "Serviços de distribuição e venda de bilhetes e demais produtos de loteria, cartões, pules ou cupons de apostas, sorteios, prêmios, inclusive os decorrentes de títulos de capitalização e congêneres.",
+      "service_item": "19.01",
+      "service_item_description": "Serviços de distribuição e venda de bilhetes e demais produtos de loteria, bingos, cartões, pules ou cupons de apostas, sorteios, prêmios, inclusive os decorrentes de títulos de capitalização e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "190102",
+      "description": "Serviços de distribuição e venda de bingos e congêneres.",
+      "service_item": "19.01",
+      "service_item_description": "Serviços de distribuição e venda de bilhetes e demais produtos de loteria, bingos, cartões, pules ou cupons de apostas, sorteios, prêmios, inclusive os decorrentes de títulos de capitalização e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "200101",
+      "description": "Serviços portuários, ferroportuários, utilização de porto, movimentação de passageiros, reboque de embarcações, rebocador escoteiro, atracação, desatracação, serviços de praticagem, capatazia, armazenagem de qualquer natureza, serviços acessórios, movimentação de mercadorias, serviços de apoio marítimo, de movimentação ao largo, serviços de armadores, estiva, conferência, logística e congêneres. (prestado em terra)",
+      "service_item": "20.01",
+      "service_item_description": "Serviços portuários, ferroportuários, utilização de porto, movimentação de passageiros, reboque de embarcações, rebocador escoteiro, atracação, desatracação, serviços de praticagem, capatazia, armazenagem de qualquer natureza, serviços acessórios, movimentação de mercadorias, serviços de apoio marítimo, de movimentação ao largo, serviços de armadores, estiva, conferência, logística e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "200102",
+      "description": "Serviços portuários, ferroportuários, utilização de porto, movimentação de passageiros, reboque de embarcações, rebocador escoteiro, atracação, desatracação, serviços de praticagem, capatazia, armazenagem de qualquer natureza, serviços acessórios, movimentação de mercadorias, serviços de apoio marítimo, de movimentação ao largo, serviços de armadores, estiva, conferência, logística e congêneres. (prestado em águas marinhas)",
+      "service_item": "20.01",
+      "service_item_description": "Serviços portuários, ferroportuários, utilização de porto, movimentação de passageiros, reboque de embarcações, rebocador escoteiro, atracação, desatracação, serviços de praticagem, capatazia, armazenagem de qualquer natureza, serviços acessórios, movimentação de mercadorias, serviços de apoio marítimo, de movimentação ao largo, serviços de armadores, estiva, conferência, logística e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "200201",
+      "description": "Serviços aeroportuários, utilização de aeroporto, movimentação de passageiros, armazenagem de qualquer natureza, capatazia, movimentação de aeronaves, serviços de apoio aeroportuários, serviços acessórios, movimentação de mercadorias, logística e congêneres.",
+      "service_item": "20.02",
+      "service_item_description": "Serviços aeroportuários, utilização de aeroporto, movimentação de passageiros, armazenagem de qualquer natureza, capatazia, movimentação de aeronaves, serviços de apoio aeroportuários, serviços acessórios, movimentação de mercadorias, logística e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "200301",
+      "description": "Serviços de terminais rodoviários, ferroviários, metroviários, movimentação de passageiros, mercadorias, inclusive suas operações, logística e congêneres.",
+      "service_item": "20.03",
+      "service_item_description": "Serviços de terminais rodoviários, ferroviários, metroviários, movimentação de passageiros, mercadorias, inclusive suas operações, logística e congêneres.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "210101",
+      "description": "Serviços de registros públicos, cartorários e notariais.",
+      "service_item": "21.01",
+      "service_item_description": "Serviços de registros públicos, cartorários e notariais.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "220101",
+      "description": "Serviços de exploração de rodovia mediante cobrança de preço ou pedágio dos usuários, envolvendo execução de serviços de conservação, manutenção, melhoramentos para adequação de capacidade e segurança de trânsito, operação, monitoração, assistência aos usuários e outros serviços definidos em contratos, atos de concessão ou de permissão ou em normas oficiais.",
+      "service_item": "22.01",
+      "service_item_description": "Serviços de exploração de rodovia mediante cobrança de preço ou pedágio dos usuários, envolvendo execução de serviços de conservação, manutenção, melhoramentos para adequação de capacidade e segurança de trânsito, operação, monitoração, assistência aos usuários e outros serviços definidos em contratos, atos de concessão ou de permissão ou em normas oficiais.",
+      "iss_location": "Place of Service"
+    },
+    {
+      "code": "230101",
+      "description": "Serviços de programação e comunicação visual e congêneres.",
+      "service_item": "23.01",
+      "service_item_description": "Serviços de programação e comunicação visual, desenho industrial e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "230102",
+      "description": "Serviços de desenho industrial e congêneres.",
+      "service_item": "23.01",
+      "service_item_description": "Serviços de programação e comunicação visual, desenho industrial e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "240101",
+      "description": "Serviços de chaveiros, confecção de carimbos e congêneres.",
+      "service_item": "24.01",
+      "service_item_description": "Serviços de chaveiros, confecção de carimbos, placas, sinalização visual, banners, adesivos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "240102",
+      "description": "Serviços de placas, sinalização visual, banners, adesivos e congêneres.",
+      "service_item": "24.01",
+      "service_item_description": "Serviços de chaveiros, confecção de carimbos, placas, sinalização visual, banners, adesivos e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "250101",
+      "description": "Funerais, inclusive fornecimento de caixão, urna ou esquifes; aluguel de capela; transporte do corpo cadavérico; fornecimento de flores, coroas e outros paramentos; desembaraço de certidão de óbito; fornecimento de véu, essa e outros adornos; embalsamento, embelezamento, conservação ou restauração de cadáveres.",
+      "service_item": "25.01",
+      "service_item_description": "Funerais, inclusive fornecimento de caixão, urna ou esquifes; aluguel de capela; transporte do corpo cadavérico; fornecimento de flores, coroas e outros paramentos; desembaraço de certidão de óbito; fornecimento de véu, essa e outros adornos; embalsamento, embelezamento, conservação ou restauração de cadáveres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "250201",
+      "description": "Translado intramunicipal de corpos e partes de corpos cadavéricos.",
+      "service_item": "25.02",
+      "service_item_description": "Translado intramunicipal e cremação de corpos e partes de corpos cadavéricos.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "250202",
+      "description": "Cremação de corpos e partes de corpos cadavéricos.",
+      "service_item": "25.02",
+      "service_item_description": "Translado intramunicipal e cremação de corpos e partes de corpos cadavéricos.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "250301",
+      "description": "Planos ou convênio funerários.",
+      "service_item": "25.03",
+      "service_item_description": "Planos ou convênio funerários.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "250401",
+      "description": "Manutenção e conservação de jazigos e cemitérios.",
+      "service_item": "25.04",
+      "service_item_description": "Manutenção e conservação de jazigos e cemitérios.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "250501",
+      "description": "Cessão de uso de espaços em cemitérios para sepultamento.",
+      "service_item": "25.05",
+      "service_item_description": "Cessão de uso de espaços em cemitérios para sepultamento.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "260101",
+      "description": "Serviços de coleta, remessa ou entrega de correspondências, documentos, objetos, bens ou valores, inclusive pelos correios e suas agências franqueadas.",
+      "service_item": "26.01",
+      "service_item_description": "Serviços de coleta, remessa ou entrega de correspondências, documentos, objetos, bens ou valores, inclusive pelos correios e suas agências franqueadas; courrier e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "260102",
+      "description": "Serviços de courrier e congêneres.",
+      "service_item": "26.01",
+      "service_item_description": "Serviços de coleta, remessa ou entrega de correspondências, documentos, objetos, bens ou valores, inclusive pelos correios e suas agências franqueadas; courrier e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "270101",
+      "description": "Serviços de assistência social.",
+      "service_item": "27.01",
+      "service_item_description": "Serviços de assistência social.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "280101",
+      "description": "Serviços de avaliação de bens e serviços de qualquer natureza.",
+      "service_item": "28.01",
+      "service_item_description": "Serviços de avaliação de bens e serviços de qualquer natureza.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "290101",
+      "description": "Serviços de biblioteconomia.",
+      "service_item": "29.01",
+      "service_item_description": "Serviços de biblioteconomia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "300101",
+      "description": "Serviços de biologia e biotecnologia.",
+      "service_item": "30.01",
+      "service_item_description": "Serviços de biologia, biotecnologia e química.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "300102",
+      "description": "Serviços de química.",
+      "service_item": "30.01",
+      "service_item_description": "Serviços de biologia, biotecnologia e química.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "310101",
+      "description": "Serviços técnicos em edificações e congêneres.",
+      "service_item": "31.01",
+      "service_item_description": "Serviços técnicos em edificações, eletrônica, eletrotécnica, mecânica, telecomunicações e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "310102",
+      "description": "Serviços técnicos em eletrônica, eletrotécnica e congêneres.",
+      "service_item": "31.01",
+      "service_item_description": "Serviços técnicos em edificações, eletrônica, eletrotécnica, mecânica, telecomunicações e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "310103",
+      "description": "Serviços técnicos em mecânica e congêneres.",
+      "service_item": "31.01",
+      "service_item_description": "Serviços técnicos em edificações, eletrônica, eletrotécnica, mecânica, telecomunicações e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "310104",
+      "description": "Serviços técnicos em telecomunicações e congêneres.",
+      "service_item": "31.01",
+      "service_item_description": "Serviços técnicos em edificações, eletrônica, eletrotécnica, mecânica, telecomunicações e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "320101",
+      "description": "Serviços de desenhos técnicos.",
+      "service_item": "32.01",
+      "service_item_description": "Serviços de desenhos técnicos.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "330101",
+      "description": "Serviços de desembaraço aduaneiro, comissários, despachantes e congêneres.",
+      "service_item": "33.01",
+      "service_item_description": "Serviços de desembaraço aduaneiro, comissários, despachantes e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "340101",
+      "description": "Serviços de investigações particulares, detetives e congêneres.",
+      "service_item": "34.01",
+      "service_item_description": "Serviços de investigações particulares, detetives e congêneres.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "350101",
+      "description": "Serviços de reportagem e jornalismo.",
+      "service_item": "35.01",
+      "service_item_description": "Serviços de reportagem, assessoria de imprensa, jornalismo e relações públicas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "350102",
+      "description": "Serviços de assessoria de imprensa.",
+      "service_item": "35.01",
+      "service_item_description": "Serviços de reportagem, assessoria de imprensa, jornalismo e relações públicas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "350103",
+      "description": "Serviços de relações públicas.",
+      "service_item": "35.01",
+      "service_item_description": "Serviços de reportagem, assessoria de imprensa, jornalismo e relações públicas.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "360101",
+      "description": "Serviços de meteorologia.",
+      "service_item": "36.01",
+      "service_item_description": "Serviços de meteorologia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "370101",
+      "description": "Serviços de artistas, atletas, modelos e manequins.",
+      "service_item": "37.01",
+      "service_item_description": "Serviços de artistas, atletas, modelos e manequins.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "380101",
+      "description": "Serviços de museologia.",
+      "service_item": "38.01",
+      "service_item_description": "Serviços de museologia.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "390101",
+      "description": "Serviços de ourivesaria e lapidação (quando o material for fornecido pelo tomador do serviço).",
+      "service_item": "39.01",
+      "service_item_description": "Serviços de ourivesaria e lapidação (quando o material for fornecido pelo tomador do serviço).",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "400101",
+      "description": "Obras de arte sob encomenda.",
+      "service_item": "40.01",
+      "service_item_description": "Obras de arte sob encomenda.",
+      "iss_location": "Provider Establishment"
+    },
+    {
+      "code": "990101",
+      "description": "Serviços sem a incidência de ISSQN e ICMS",
+      "service_item": "99.01",
+      "service_item_description": "Serviços sem a incidência de ISSQN e ICMS",
+      "iss_location": "No ISS"
+    }
+  ]
+}
