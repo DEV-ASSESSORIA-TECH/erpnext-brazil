@@ -10,6 +10,7 @@ def get_customer_address(doc):
 	In order: the primary address of the Customer, the address typed in quick entry, and the enabled linked
 	addresses. ERPNext creates the quick entry address only after saving, from the values sent with the form.
 	Among the linked addresses, the one marked as primary wins, then one in Brazil, then the oldest.
+	Without any of them, the country chosen in quick entry, which is not stored.
 	"""
 	if doc.get("customer_primary_address"):
 		return frappe.db.get_value(
@@ -17,8 +18,9 @@ def get_customer_address(doc):
 		)
 	if doc.get("address_line1"):
 		return frappe._dict(country=doc.get("country"), state=doc.get("state"))
+	typed = frappe._dict(country=doc.country, state=None) if doc.get("country") else None
 	if not doc.get("name"):
-		return None
+		return typed
 	addresses = frappe.get_all(
 		"Address",
 		filters=[
@@ -30,7 +32,7 @@ def get_customer_address(doc):
 		order_by="is_primary_address desc, creation asc",
 	)
 	if not addresses:
-		return None
+		return typed
 	if addresses[0].is_primary_address:
 		return addresses[0]
 	return next((address for address in addresses if address.country == "Brazil"), addresses[0])

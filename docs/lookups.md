@@ -1,6 +1,6 @@
 # Consultas cadastrais
 
-Botões nos formulários buscam o endereço de um CEP e os dados cadastrais de um CNPJ em serviços públicos gratuitos. A consulta só acontece quando o usuário clica, e nada é alterado sem confirmação.
+Botões nos formulários buscam o endereço de um CEP e os dados cadastrais de um CNPJ em serviços públicos gratuitos. A consulta só acontece quando o usuário clica, e nada é gravado sem confirmação.
 
 ## Buscar o endereço de um CEP
 
@@ -45,7 +45,9 @@ Ao aplicar, **Origem da Consulta** (`br_lookup_source`) e **Data da Consulta** (
 - Simples Nacional e MEI são só informação: a consulta não altera o CRT, o [regime tributário](tax-regime.md) nem a opção do fornecedor.
 - A Inscrição Estadual vem só na Company, do CNPJ.ws, e só quando há uma única inscrição ativa e válida na UF do endereço. Se essa consulta falhar, os demais dados aparecem normalmente. A Inscrição Municipal não é consultada: nenhum provedor a informa.
 
-Numa Company nova, o endereço encontrado abre sozinho depois do primeiro salvamento. Nos demais casos, **Criar Endereço** abre um Address novo, vinculado ao cadastro e preenchido com o endereço encontrado, para revisar e salvar. A ação aparece quando há endereço encontrado, o usuário pode criar Address e o cadastro não tem alterações pendentes: depois de aplicar os dados, salve e clique de novo em **Buscar CNPJ**. O logradouro e o bairro vêm em maiúsculas, como na Receita.
+Num cadastro novo, o endereço encontrado abre sozinho depois do primeiro salvamento, no [diálogo de endereço](address.md#cadastrar-um-endereco). Num cadastro já salvo, **Criar Endereço** abre o mesmo diálogo. A ação aparece quando há endereço encontrado, o usuário pode criar Address e o cadastro não tem alterações pendentes: depois de aplicar os dados, salve e clique em **Buscar CNPJ** outra vez.
+
+Na [criação de Customer e Supplier](customers-suppliers.md), a consulta preenche o próprio diálogo, sem a etapa de seleção: só os campos vazios recebem dados, e tudo pode ser revisto antes de salvar. Os CNAEs e, no Customer, os dados do cartão CNPJ também são gravados.
 
 **Aplicar Selecionados** registra a origem e a data no cadastro; **Criar Endereço**, no endereço criado. Alterar o **Tax ID** limpa a origem e a data do cadastro e, no Customer, os dados do cartão CNPJ, porque eles se referem ao CNPJ anterior.
 

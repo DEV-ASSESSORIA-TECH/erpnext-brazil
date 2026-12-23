@@ -100,6 +100,16 @@ Criação com poucos campos, plano de contas brasileiro com as contas padrão ce
 
 <div class="card" markdown>
 
+**Clientes e fornecedores**
+
+Criação em diálogos curtos, com os dados do CNPJ e o endereço, sem os campos contábeis.
+
+[Ver como criar](customers-suppliers.md)
+
+</div>
+
+<div class="card" markdown>
+
 **CNAE**
 
 CNAE principal e secundários, escolhidos na tabela oficial do IBGE.

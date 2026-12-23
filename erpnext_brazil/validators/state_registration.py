@@ -73,7 +73,17 @@ def validate_state_registration(doc, method=None) -> None:
 		return
 	registration = registration.strip()
 
-	uf = normalize_state(get_state_registration_state(doc))
+	state = get_state_registration_state(doc)
+	if not state and doc.doctype != "Company":
+		# Its address is created after it, and saving it as the primary one validates the registration.
+		frappe.msgprint(
+			_("Add an address with the state to validate the State Registration"),
+			title=_("State Registration Not Validated"),
+			indicator="orange",
+			alert=True,
+		)
+		return
+	uf = normalize_state(state)
 	if not uf:
 		frappe.throw(
 			_("A valid Brazilian state (UF) is required to validate the State Registration"),

@@ -15,6 +15,7 @@ A busca aceita o código, com ou sem separadores a partir do início (`62015`, `
 - Cada CNAE aparece uma vez, como principal ou secundário. Repetido, o salvamento falha com "O CNAE ... está repetido: informe-o uma vez, como principal ou secundário".
 - O principal não é exigido quando há secundários.
 - O app não confere se o CNAE é o do CNPJ e não o usa em cálculo de impostos.
+- Os secundários ficam em uma seção recolhida, com a quantidade no título.
 - O botão **Buscar CNPJ** mostra os CNAEs do cadastro da Receita Federal e aplica os que o usuário selecionar; veja [consultas cadastrais](lookups.md#buscar-os-dados-de-um-cnpj).
 
 Código em `erpnext_brazil/validators/cnae.py`.

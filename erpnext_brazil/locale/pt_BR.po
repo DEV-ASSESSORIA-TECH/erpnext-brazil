@@ -771,10 +771,6 @@ msgid "Reading the file"
 msgstr "Lendo o arquivo"
 
 #: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
-msgid "Importing in the background. This page is updated when it ends."
-msgstr "Importando em segundo plano. Esta página é atualizada quando terminar."
-
-#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
 msgid "Municipalities that are not in the file"
 msgstr "Municípios que não estão no arquivo"
 
@@ -901,3 +897,83 @@ msgstr "Nome da Empresa"
 #. JS
 msgid "The address found opens for review after you save."
 msgstr "O endereço encontrado abre para revisão depois que você salvar."
+
+#. Label of a section in Customer and Supplier
+msgid "Other Fiscal Data"
+msgstr "Outros Dados Fiscais"
+
+#. JS
+msgid "Street"
+msgstr "Logradouro"
+
+#. JS
+msgid "Address Complement"
+msgstr "Complemento"
+
+#. JS
+msgid "Edit Address"
+msgstr "Editar Endereço"
+
+#. JS
+msgid "Address of {0}"
+msgstr "Endereço de {0}"
+
+#. JS
+msgid "Address filled in from the CEP"
+msgstr "Endereço preenchido a partir do CEP"
+
+#. JS
+msgid "{0} filled in"
+msgstr "{0} preenchidos"
+
+#. JS
+msgid "{0} found"
+msgstr "{0} encontrados"
+
+#. JS
+msgid "{0} found, replacing the current {1}"
+msgstr "{0} encontrados, substituem os {1} atuais"
+
+#. JS
+msgid "Email of the CNPJ"
+msgstr "E-mail do CNPJ"
+
+#. JS
+msgid "Use This Email"
+msgstr "Usar este e-mail"
+
+#. JS
+msgid "Change File"
+msgstr "Trocar arquivo"
+
+#. JS
+msgid "Import ISS Rates"
+msgstr "Importar Alíquotas de ISS"
+
+#. JS
+msgid "Open Import"
+msgstr "Abrir Importação"
+
+#. JS
+msgid "{0}: {1} rates imported, {2} rows rejected."
+msgstr "{0}: {1} alíquotas importadas, {2} linhas recusadas."
+
+#. JS
+msgid "Importing in the background. You can close this page and open the import later."
+msgstr "A importação continua em segundo plano. Você pode fechar esta página e consultar a importação depois."
+
+#. Python
+msgid "Primary address is not available for {0}"
+msgstr "O endereço principal não está disponível para {0}"
+
+#. Python
+msgid "Address {0} is not linked to {1}"
+msgstr "O endereço {0} não está vinculado a {1}"
+
+#. Python
+msgid "Add an address with the state to validate the State Registration"
+msgstr "Cadastre um endereço com a UF para validar a Inscrição Estadual"
+
+#. Python
+msgid "State Registration Not Validated"
+msgstr "Inscrição Estadual Não Validada"
