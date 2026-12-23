@@ -25,6 +25,7 @@ jinja = {"methods": ["erpnext_brazil.legal_name.get_legal_name"]}
 
 # Lookups and the creation dialogs of Address, Customer, Supplier and BR ISS Rate Import.
 app_include_js = "erpnext_brazil.bundle.js"
+app_include_css = "erpnext_brazil.bundle.css"
 
 # The lookup buttons are shown when lookups are enabled in BR Lookup Settings.
 extend_bootinfo = "erpnext_brazil.lookups.set_bootinfo"

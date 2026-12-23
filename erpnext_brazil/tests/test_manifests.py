@@ -106,7 +106,7 @@ class TestManifests(IntegrationTestCase):
 			fields = [field.fieldname for field in frappe.get_meta(doctype).fields]
 			tab = fields[fields.index("tax_tab") : fields.index("items_tab")]
 			self.assertLess(tab.index("br_fiscal_details_section"), tab.index("br_main_cnae"))
-			self.assertEqual(tab[-2:], ["br_secondary_cnaes_section", "br_secondary_cnaes"])
+			self.assertEqual(tab[tab.index("br_main_cnae") + 1], "br_secondary_cnaes")
 
 	def test_company_layout_customized_on_the_site_is_kept(self):
 		name = "Company-stock_tab-depends_on"

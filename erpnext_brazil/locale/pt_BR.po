@@ -935,32 +935,12 @@ msgid "{0} found, replacing the current {1}"
 msgstr "{0} encontrados, substituem os {1} atuais"
 
 #. JS
-msgid "Email of the CNPJ"
-msgstr "E-mail do CNPJ"
-
-#. JS
-msgid "Use This Email"
-msgstr "Usar este e-mail"
-
-#. JS
 msgid "Change File"
 msgstr "Trocar arquivo"
 
 #. JS
 msgid "Import ISS Rates"
 msgstr "Importar Alíquotas de ISS"
-
-#. JS
-msgid "Open Import"
-msgstr "Abrir Importação"
-
-#. JS
-msgid "{0}: {1} rates imported, {2} rows rejected."
-msgstr "{0}: {1} alíquotas importadas, {2} linhas recusadas."
-
-#. JS
-msgid "Importing in the background. You can close this page and open the import later."
-msgstr "A importação continua em segundo plano. Você pode fechar esta página e consultar a importação depois."
 
 #. Python
 msgid "Primary address is not available for {0}"
@@ -977,3 +957,24 @@ msgstr "Cadastre um endereço com a UF para validar a Inscrição Estadual"
 #. Python
 msgid "State Registration Not Validated"
 msgstr "Inscrição Estadual Não Validada"
+
+msgid "Importing in the background. This page is updated when it ends."
+msgstr "A importação continua em segundo plano. Esta página é atualizada quando ela terminar."
+
+msgid "Upload File"
+msgstr "Enviar Arquivo"
+
+msgid "1 CNAE"
+msgstr "1 CNAE"
+
+msgid "{0} CNAEs"
+msgstr "{0} CNAEs"
+
+msgid "View"
+msgstr "Ver"
+
+msgid "Hide"
+msgstr "Ocultar"
+
+msgid "Add ISS Rate"
+msgstr "Adicionar Alíquota de ISS"

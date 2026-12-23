@@ -21,7 +21,7 @@ Com **Country** `Brazil`, a Company tem um formulário mais curto na criação, 
 | Contas, Encerramento, Compras e Estoque | Abas ocultas                                                          | Visíveis                                      |
 
 - **Domínio**, **Detalhes de registro**, **Descrição da Empresa**, **Data de Constituição** e **Fax** ficam ocultos enquanto estão vazios.
-- **CNAEs Secundários** fica recolhido, com a quantidade no título. Clique nele para ver e editar a lista.
+- **CNAEs Secundários** mostra só a quantidade. Clique em **Ver** para consultar e editar a lista.
 - **Endereços** lista os endereços da empresa, com o principal no início.
 - **Moeda de relatório** aparece só quando é diferente da moeda padrão.
 - A ordem e a visibilidade dos campos nativos podem ser mudadas em Customize Form: o app mantém a mudança do site.

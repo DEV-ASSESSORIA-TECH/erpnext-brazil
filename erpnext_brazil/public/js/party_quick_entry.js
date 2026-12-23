@@ -26,7 +26,12 @@ class BrazilPartyQuickEntryForm extends frappe.ui.form.QuickEntryForm {
 			{ fieldtype: "Column Break" },
 			{ fieldname: "country", fieldtype: "Link", options: "Country", label: __("Country"), reqd: 1 },
 			{ fieldtype: "Section Break", hide_border: 1 },
-			{ fieldname: "tax_id", label: __("Tax ID"), onchange: () => this.clear_outdated_lookup() },
+			{
+				fieldname: "tax_id",
+				label: __("Tax ID"),
+				description: "",
+				onchange: () => this.clear_outdated_lookup(),
+			},
 			{ fieldtype: "Column Break" },
 			{
 				fieldname: "br_lookup_cnpj",
@@ -60,6 +65,7 @@ class BrazilPartyQuickEntryForm extends frappe.ui.form.QuickEntryForm {
 
 	render_dialog() {
 		super.render_dialog();
+		this.$wrapper.addClass("br-dialog");
 		erpnext_brazil.align_button(this, "br_lookup_cnpj");
 		this.set_secondary_action(() => this.hide());
 		this.set_secondary_action_label(__("Cancel"));
@@ -99,7 +105,8 @@ class BrazilPartyQuickEntryForm extends frappe.ui.form.QuickEntryForm {
 		const result = response?.message;
 		if (!result || !this.display || this.get_value("tax_id") !== tax_id) return;
 
-		const { br_fiscal_email: email, ...values } = result.values;
+		// Often the accountant's email, so the user types the right one.
+		const { br_fiscal_email: _email, ...values } = result.values;
 		values[`${this.prefix}_name`] = values.br_trade_name || values.br_legal_name;
 		await this.clear_lookup();
 		// What the user typed stays.
@@ -109,37 +116,9 @@ class BrazilPartyQuickEntryForm extends frappe.ui.form.QuickEntryForm {
 		this.lookup = { tax_id: erpnext_brazil.normalize_tax_id(tax_id), result, values: found };
 		const shown = Object.fromEntries(Object.entries(found).filter(([field]) => this.fields_dict[field]));
 		await this.set_values(shown);
-		this.show_registration(result, email);
-	}
-
-	// Data of the CNPJ that the dialog does not ask for, but saves with the record.
-	show_registration(result, email) {
-		const cnaes = result.labels.br_secondary_cnaes;
-		const parts = [erpnext_brazil.get_registration_status(result)];
-		if (result.labels.br_main_cnae) {
-			parts.push(
-				`<p>${__("Main CNAE")}: ${frappe.utils.escape_html(result.labels.br_main_cnae)}</p>`
-			);
-		}
-		if (Array.isArray(cnaes)) {
-			parts.push(erpnext_brazil.get_collapsed_list(`${__("Secondary CNAEs")} · ${cnaes.length}`, cnaes));
-		}
-		if (Object.keys(result.address).length && frappe.model.can_create("Address")) {
-			parts.push(
-				`<p class="text-muted mt-2">${__("The address found opens for review after you save.")}</p>`
-			);
-		}
-		const wrapper = this.get_field("br_registration").$wrapper.html(parts.join(""));
-		if (email && !this.get_value("br_fiscal_email")) {
-			// Often the accountant's email, so the user decides.
-			$(`<p>${__("Email of the CNPJ")}: ${frappe.utils.escape_html(email)} <a href="#">${__("Use This Email")}</a></p>`)
-				.appendTo(wrapper)
-				.find("a")
-				.on("click", (event) => {
-					event.preventDefault();
-					this.set_value("br_fiscal_email", email);
-					$(event.currentTarget).remove();
-				});
+		// The rest is saved with the record without being shown; only a CNPJ with a problem gets a notice.
+		if (!result.active) {
+			this.get_field("br_registration").$wrapper.html(erpnext_brazil.get_status_pill(result));
 		}
 	}
 

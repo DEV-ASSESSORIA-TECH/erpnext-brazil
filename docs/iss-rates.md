@@ -6,16 +6,16 @@ O app não traz alíquotas: elas mudam com a lei de cada município. Você impor
 
 ## Importar do portal da NFS-e
 
-Tudo acontece em um diálogo, aberto por **Importar do Portal da NFS-e**, na lista **Alíquota de ISS**, ou por **Adicionar**, na lista **Importação de Alíquotas de ISS**:
+A importação começa em um diálogo, aberto por **Importar do Portal da NFS-e**, na lista **Alíquota de ISS**, ou por **Adicionar**, na lista **Importação de Alíquotas de ISS**:
 
 1. Abra a [página de alíquotas do portal](https://www.gov.br/nfse/pt-br/biblioteca/aliquotas), cujo link está no diálogo, baixe o arquivo ZIP e extraia.
-1. Escolha o CSV do estado, do seu dispositivo ou da biblioteca, e envie. O app confere o formato e identifica a UF.
+1. Escolha o CSV do estado, do seu dispositivo ou da biblioteca, e clique em **Enviar Arquivo**. O app confere o formato e identifica a UF.
 1. Confira os municípios. O app sugere os das suas empresas e os dos endereços dos seus clientes naquele estado. Para trazer o estado inteiro, marque **Todos os Municípios do Arquivo**.
-1. Clique em **Importar** e veja o resultado no próprio diálogo.
+1. Clique em **Importar**. O registro da importação abre com o resultado.
 
 O arquivo enviado pelo diálogo é sempre privado. Um arquivo da biblioteca mantém a visibilidade que já tem.
 
-Até 20 municípios, a importação termina na hora. Com mais, ela roda em segundo plano: o diálogo mostra o resultado quando terminar e pode ser fechado antes.
+Até 20 municípios, a importação termina na hora. Com mais, ela roda em segundo plano: você pode sair da página, que se atualiza sozinha quando a importação terminar.
 
 Cada importação fica registrada em **Importação de Alíquotas de ISS**, com o arquivo, os municípios e o resultado. Se a fila perder uma delas, abra o registro e clique em **Tentar de Novo**; enquanto ela estiver rodando, o app recusa.
 
@@ -42,7 +42,7 @@ O maior arquivo tem 23,4 MB. O limite de envio do Frappe é 25 MB, a menos que *
 
 ## Cadastrar à mão
 
-Em **Alíquota de ISS**, informe o município, o código de tributação nacional, a alíquota e o início da validade. Deixe **Válido Até** vazio enquanto ela valer.
+Na lista **Alíquota de ISS**, clique em **Adicionar**. No diálogo, informe o município, o código de tributação nacional, a alíquota e o início da validade. Deixe **Válido Até** vazio enquanto ela valer.
 
 - A alíquota fica entre 2% e 5%. Os itens 07.02, 07.05 e 16.01 da LC 116 podem ficar abaixo de 2%.
 - Duas alíquotas manuais do mesmo município e serviço não podem ter períodos sobrepostos: encerre a antiga antes de criar a nova.

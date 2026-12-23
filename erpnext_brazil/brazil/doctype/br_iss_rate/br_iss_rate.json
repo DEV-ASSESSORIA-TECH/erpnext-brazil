@@ -78,6 +78,7 @@
  "name": "BR ISS Rate",
  "naming_rule": "Random",
  "owner": "Administrator",
+ "quick_entry": 1,
  "permissions": [
   {
    "role": "System Manager",
