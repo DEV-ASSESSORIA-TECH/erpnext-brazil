@@ -167,5 +167,5 @@ Primeira versão: a base dos cadastros brasileiros no ERPNext.
 - **Clientes e fornecedores:** inscrição municipal, e-mail para documentos fiscais e, no fornecedor, a opção pelo Simples Nacional. [Campos customizados](custom-fields.md)
 - **Endereços:** número, bairro e código IBGE, UF e CEP validados e modelo de endereço brasileiro. [Endereços](address.md)
 - **Serviços:** código da LC 116 e código de tributação municipal no Item.
-- **ISS:** guia de configuração com os modelos de impostos nativos. [ISS](iss.md)
+- **ISS:** guia de configuração com os modelos de impostos nativos. [Configurar os impostos](iss-taxes.md)
 - **Interface em português:** rótulos e mensagens do app em pt-BR.

@@ -76,10 +76,6 @@ Na [criação de Customer e Supplier](customers-suppliers.md), a consulta preenc
 
 O servidor do site faz a consulta e envia ao provedor só o CEP ou o CNPJ. Os demais dados do cadastro não são enviados. Um CPF é recusado antes de qualquer envio. Os dados de sócios que os provedores devolvem são descartados.
 
-## API
+## Detalhes técnicos
 
-`POST /api/method/erpnext_brazil.lookups.cep.lookup_cep` com `cep` devolve `values` (os campos encontrados), `source` e `date`, sem gravar nada. Exige permissão de criar ou alterar Address.
-
-`POST /api/method/erpnext_brazil.lookups.cnpj.lookup_cnpj` com `cnpj` e `doctype` (`Company`, `Customer` ou `Supplier`) devolve também `status`, `active`, `simples` e `mei` (`null` quando não informados) e `address`, com os campos de um Address. Exige permissão de criar ou alterar o DocType.
-
-Código em `erpnext_brazil/lookups/`.
+Outros sistemas fazem as mesmas consultas pela [API](integrations.md#consultas-de-cep-e-cnpj). Código em `erpnext_brazil/lookups/`.

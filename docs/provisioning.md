@@ -11,16 +11,16 @@ A instalação e todo `bench migrate` aplicam os manifestos deste app. Não há 
 
 ## Quando os manifestos são aplicados
 
-| Momento                                          | Hook            | O que acontece                                                                                                                                                                                                 |
-| ------------------------------------------------ | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bench --site <site> install-app erpnext_brazil` | `after_install` | Cria os campos e carrega os snapshots versionados de municípios e CNAE do IBGE.                                                                                                                                |
-| `bench --site <site> migrate`                    | `after_migrate` | Sincroniza os campos com os manifestos e converge as tabelas de municípios e CNAE com os snapshots. Num site já atualizado, não grava alterações. Veja [Municípios IBGE](municipalities.md) e [CNAE](cnae.md). |
+| Momento                                          | Hook            | O que acontece                                                                                                                                                                                                                                                 |
+| ------------------------------------------------ | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bench --site <site> install-app erpnext_brazil` | `after_install` | Cria os campos e carrega os snapshots versionados de municípios, CNAE, serviços e NBS.                                                                                                                                                                         |
+| `bench --site <site> migrate`                    | `after_migrate` | Sincroniza os campos com os manifestos e converge as tabelas de municípios, CNAE, serviços e NBS com os snapshots. Num site já atualizado, não grava alterações. Veja [Municípios IBGE](municipalities.md), [CNAE](cnae.md) e [serviços](services.md#tabelas). |
 
 Cada aplicação:
 
 - lê só os manifestos do `erpnext_brazil`; manifestos de outros apps não são tocados;
 - usa o lock de execução do frappe-provisioning e espera até 60 segundos por outra execução no mesmo site;
-- sincroniza as tabelas do IBGE na mesma execução;
+- sincroniza as tabelas de referência na mesma execução;
 - faz commit no fim e rollback em caso de erro;
 - imprime o plano aplicado (`Plan: 0 to create, 0 to update, 10 unchanged, 0 violations.`).
 

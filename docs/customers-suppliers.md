@@ -28,4 +28,6 @@ Na aba **Tax**, CPF/CNPJ, Inscrição Estadual, indicador de contribuinte e e-ma
 - **Outros Dados Fiscais**: Inscrição Municipal, CNAE principal e origem da consulta; no Customer, os [dados do cartão CNPJ](cnpj-registration.md); no Supplier, a opção pelo Simples Nacional.
 - **CNAEs Secundários**, com a quantidade no título.
 
+## Detalhes técnicos
+
 Código em `erpnext_brazil/public/js/party_quick_entry.js`.

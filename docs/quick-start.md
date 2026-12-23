@@ -6,15 +6,10 @@ Os nomes de telas e campos nativos aparecem como no Frappe em inglês. Os campos
 
 ## 1. Instale o app
 
-```bash
-bench get-app --branch <tag> https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
-bench --site <site> install-app erpnext_brazil
-```
-
-A saída termina com o plano aplicado:
+Siga a [instalação](index.md#instalacao). A saída termina com o plano aplicado, sem violações:
 
 ```text
-Plan: 43 to create, 0 to update, 0 unchanged, 0 violations.
+Plan: <n> to create, 0 to update, 0 unchanged, 0 violations.
 ```
 
 ## 2. Cadastre a empresa
@@ -34,12 +29,10 @@ Ao salvar, o CNPJ é gravado formatado (`11.222.333/0001-81`) e o **Regime Tribu
 
 ## 3. Cadastre um cliente
 
-1. Crie o Customer com o nome do dia a dia, `Cliente Teste`, em **Customer Name** e, se houver, a **Razão Social** e o **Nome Fantasia**. Salve. Veja [nomes](names.md).
-1. Na aba **Address & Contact**, crie um Address com **Country** `Brazil`, **State** `sp` e **Postal Code** `01310100`. Os campos **Número**, **Bairro** e **Código IBGE do Município** aparecem no endereço. Ao salvar, a UF é gravada como `SP` e o CEP como `01310-100`; veja [endereços](address.md).
-1. De volta ao Customer, selecione esse endereço em **Customer Primary Address**.
-1. Na aba **Tax**, preencha **Tax ID** com `52998224725`. **Inscrição Municipal** e **E-mail para Documentos Fiscais** ficam logo abaixo. Salve.
+1. Crie um Customer. No diálogo, escolha o tipo pessoa física (**Individual**) e o país `Brazil`, digite o CPF `52998224725` e o nome `Cliente Teste`. Salve.
+1. No diálogo de endereço, digite o CEP `01310100` e clique em **Buscar CEP**. O logradouro, o bairro, o município e a UF são preenchidos. Complete o número e salve.
 
-O CPF é gravado como `529.982.247-25`. O Customer é validado pelo país do seu endereço: com endereço fora do Brasil, o `tax_id` não é validado; sem nenhum endereço, o app avisa e salva sem validar. Veja [endereço do Customer](tax-id.md#endereco-do-customer).
+O CPF é gravado como `529.982.247-25` e o CEP como `01310-100`. O Customer é validado pelo país do seu endereço: com endereço fora do Brasil, o `tax_id` não é validado. Veja [clientes e fornecedores](customers-suppliers.md), [endereços](address.md) e [endereço do Customer](tax-id.md#endereco-do-customer).
 
 ## 4. Cadastre um serviço
 
@@ -52,7 +45,7 @@ Abra um Item com **Maintain Stock** desmarcado. Na aba **Tax**, a seção **Bras
 | NBS                            | escolha uma das primeiras da lista, relacionadas ao serviço |
 | Código de Tributação Municipal | `010701`                                                    |
 
-O código de tributação municipal é definido por cada município. Todos os campos são opcionais. Com o código nacional, a fatura de venda calcula o ISS; veja [serviços](services.md) e [ISS](iss.md#na-fatura-de-venda).
+O código de tributação municipal é definido por cada município. Todos os campos são opcionais. Com o código nacional, a fatura de venda calcula o ISS; veja [serviços](services.md) e [ISS na fatura](iss.md).
 
 ## 5. Confira o site
 
@@ -61,7 +54,7 @@ bench --site <site> execute erpnext_brazil.provisioning.plan
 ```
 
 ```text
-Plan: 0 to create, 0 to update, 87 unchanged, 0 violations.
+Plan: 0 to create, 0 to update, <n> unchanged, 0 violations.
 ```
 
 Um site igual aos manifestos não tem nada a criar nem atualizar. Atualizações do app aplicam os campos no `bench migrate`; veja [provisionamento](provisioning.md).
@@ -69,6 +62,6 @@ Um site igual aos manifestos não tem nada a criar nem atualizar. Atualizações
 <div class="admonition tip" markdown>
 <p class="admonition-title">Continue daqui</p>
 
-Configure os modelos de impostos para o [ISS](iss.md) conforme o regime da empresa.
+Para faturar serviços, [configure os impostos do ISS](iss-taxes.md) conforme o regime da empresa e veja como funciona o [ISS na fatura](iss.md).
 
 </div>

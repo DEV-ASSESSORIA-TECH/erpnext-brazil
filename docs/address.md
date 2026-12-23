@@ -1,6 +1,6 @@
 # Endereços
 
-Cadastro, validação e formatação dos endereços no Brasil e o modelo de endereço brasileiro. Código em `erpnext_brazil/public/js/address_quick_entry.js`, `erpnext_brazil/addresses.py` e `erpnext_brazil/validators/address.py`.
+Cadastro, validação e formatação dos endereços no Brasil e o modelo de endereço brasileiro.
 
 ## Cadastrar um endereço
 
@@ -23,7 +23,7 @@ O menu de cada endereço da lista é o nativo do Frappe: nele, **Editar** abre o
 
 Sem o código IBGE, o app o preenche pelo nome do município na UF, se ele constar no catálogo.
 
-A validação roda no evento `validate` do Address quando **Country** é `Brazil`, também pela API REST e pela importação de dados. Campos vazios não são validados.
+A validação roda ao salvar o Address quando **Country** é `Brazil`, também pela API REST e pela importação de dados. Campos vazios não são validados.
 
 | Campo                    | Identificador               | Regra                                                                                                                                               | Digitado     | Gravado     |
 | ------------------------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- |
@@ -61,3 +61,7 @@ Email: contato@exemplo.com.br
 Logradouro (`address_line1`), número (`br_address_number`) e complemento (`address_line2`) ficam na primeira linha; depois vêm bairro, cidade e UF, CEP, telefone e e-mail. Linhas sem valor são omitidas.
 
 O modelo é criado com a política `default` do [provisionamento](provisioning.md): um site que já tem um Address Template `Brazil` mantém o seu, e alterações feitas no site não são revertidas pelo `bench migrate`.
+
+## Detalhes técnicos
+
+A validação roda no evento `validate`. Código em `erpnext_brazil/validators/address.py`, `erpnext_brazil/addresses.py` e, para o diálogo, `erpnext_brazil/public/js/address_quick_entry.js`.

@@ -1,6 +1,6 @@
 # Telefones
 
-Validação e formatação dos telefones brasileiros. Código em `erpnext_brazil/validators/phone.py`, com o plano de numeração da biblioteca `phonenumbers`, que acompanha o Frappe.
+Validação e formatação dos telefones brasileiros.
 
 ## Como digitar
 
@@ -49,3 +49,7 @@ A validação confere o formato e o DDD. Ela não confirma se a linha existe.
 Nenhum telefone é alterado em massa. Cada número é formatado quando é alterado. O de um Contact que o sistema criou sem vínculo, como o de um User, também é formatado quando o contato recebe o primeiro vínculo.
 
 Um número acrescentado a um Contact que já o tem, mesmo em outro formato, não é repetido: a marcação de principal passa para a linha existente.
+
+## Detalhes técnicos
+
+A validação roda no evento `before_validate` e usa o plano de numeração da biblioteca `phonenumbers`, que acompanha o Frappe. Código em `erpnext_brazil/validators/phone.py`.

@@ -114,7 +114,7 @@ O workflow usa um GitHub App configurado em `RELEASE_APP_ID` (variável) e `RELE
 
 - Uma mudança que o usuário percebe entra no changelog no mesmo PR, na seção da próxima versão. Refatoração, testes e CI não entram.
 - A seção começa como `## 0.6.0 - em preparação`. Depois do merge do PR de release, o workflow troca "em preparação" pela data do merge; não a preencha à mão. Sem a seção, o CI recusa esse PR.
-- Abre com uma frase sobre o que a versão traz, seguida só das partes que tiverem conteúdo, nesta ordem: `### ✨ Novidades`, `### 🔧 Correções` e `### ⚠️ Ao atualizar`. Sem outros emojis.
+- Abre com uma frase sobre o que a versão traz, seguida só das partes que tiverem conteúdo, nesta ordem: `### ✨ Novidades`, `### 🐛 Correções` e `### ⚠️ Ao atualizar`. Sem outros emojis.
 - Cada item começa pelo nome da mudança em negrito, diz o que o usuário passa a poder fazer e aponta para a página que a explica.
 - **Ao atualizar** traz comandos a rodar e comportamentos que mudam em cadastros existentes.
 
@@ -128,7 +128,8 @@ A documentação descreve o projeto como ele é agora.
 - A documentação muda no mesmo commit que o comportamento que ela descreve. O que deixou de ser verdade é apagado, não marcado como obsoleto.
 - Cada informação fica em um lugar só. Nos outros, um link.
 - Texto curto: listas, tabelas e exemplos no lugar de parágrafos.
-- As páginas ficam em `docs/` e formam o [site de documentação](https://dev-assessoria-tech.github.io/erpnext-brazil/). Página nova entra no `nav` do `zensical.toml`.
+- As páginas ficam em `docs/` e formam o [site de documentação](https://dev-assessoria-tech.github.io/erpnext-brazil/). Página nova entra no `nav` do `zensical.toml`, no grupo do seu assunto.
+- As páginas de uso começam pelo que o usuário faz e vê. Evento, algoritmo e caminho do código ficam em **Detalhes técnicos**, no fim. O que outros apps e modelos de impressão leem fica em [integrações](docs/integrations.md).
 - Links entre páginas de `docs/` usam caminhos relativos e âncoras sem acento, como o site gera (`troubleshooting.md#rotulos-e-mensagens-em-ingles`). Links para fora de `docs/` usam a URL completa do GitHub.
 - Os arquivos da raiz (`README.md`, `CONTRIBUTING.md`, ...) são lidos no GitHub: âncoras com acento, como o GitHub gera (`#verificações`), e links para o site no lugar de `docs/`.
 - O Markdown é formatado com `mdformat`; o CI recusa arquivos fora do formato.

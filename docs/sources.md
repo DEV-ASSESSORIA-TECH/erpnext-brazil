@@ -33,7 +33,7 @@ Avaliados e não usados:
 
 | Documento                                                                                                                                   | Assunto                                                                  |
 | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| [Lei Complementar 116/2003](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm)                                                      | ISS e lista de serviços; veja [ISS](iss.md)                              |
+| [Lei Complementar 116/2003](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm)                                                      | ISS e lista de serviços; veja [regras do ISS](iss-rules.md)              |
 | [Lei Complementar 123/2006](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm)                                                      | Simples Nacional                                                         |
 | [Resolução CGSN 140/2018](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/92278)                                          | Regulamento do Simples Nacional; veja [regime tributário](tax-regime.md) |
 | [Lei Complementar 214/2025](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm)                                                      | IBS, CBS e Imposto Seletivo                                              |

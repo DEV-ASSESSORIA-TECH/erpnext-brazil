@@ -16,7 +16,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
 - `erpnext_brazil/company_setup.py`: currency, chart of accounts, default accounts and national holidays of a new Company in Brazil. See `docs/company.md`.
 - `erpnext_brazil/dock/`, `erpnext_brazil/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar.
-- `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md`.
+- `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md` and `docs/integrations.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
 - `erpnext_brazil/municipalities.py`, `erpnext_brazil/cnae.py`: load the IBGE snapshots in `data/` into `BR Municipality` and `BR CNAE`, through `catalog.py`. See `docs/municipalities.md` and `docs/cnae.md`.
 - `erpnext_brazil/validators/cnpj_registration.py`: head office or branch, opening date and registration status of the Customer's CNPJ. See `docs/cnpj-registration.md`.
@@ -36,20 +36,23 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `requirements/`: pinned tools for CI (`ci.txt`), the server job (`server.txt`) and the documentation (`docs.txt`).
 - `docs/`: documentation site in Portuguese, built with zensical (`zensical.toml`) and published to GitHub Pages. Start at `docs/index.md`.
 - `docs/glossary.md`: Brazilian terms and identifiers.
-- `docs/custom-fields.md`: custom fields created by the manifests.
+- `docs/custom-fields.md`: custom fields created by the manifests, by DocType.
+- `docs/integrations.md`: what print formats, integrations and other apps read, in Python and by the REST API.
 - `docs/provisioning.md`: when and how the manifests are applied, both provisioning modes and ownership adoption.
 - `docs/company.md`: Company form on creation and edition, default accounts and national holidays.
 - `docs/customers-suppliers.md`: creation dialogs of Customer and Supplier and where their fiscal data is.
-- `docs/names.md`: everyday, legal (razão social) and trade (nome fantasia) names, and the legal name in prints and integrations.
+- `docs/names.md`: everyday, legal (razão social) and trade (nome fantasia) names.
 - `docs/tax-id.md`: CPF and CNPJ validation rules.
 - `docs/address.md`: address validation and the Brazilian address template.
 - `docs/phone.md`: phone formats, rules and exceptions.
 - `docs/cnae.md`: CNAE fields, rules, table and how to update its version.
 - `docs/lookups.md`: CEP and CNPJ lookups, providers, settings and privacy.
 - `docs/tax-regime.md`: CRT, tax regime, Simples Nacional situation and special tax regime.
-- `docs/cnpj-registration.md`: CNPJ registration data of the Customer, its rules and how to read it by API.
+- `docs/cnpj-registration.md`: CNPJ registration data of the Customer, and its rules.
 - `docs/services.md`: service codes of the Item, tables, sources and how to update them.
-- `docs/iss.md`: ISS rules, the ISS section of the Sales Invoice and how to configure the taxes with native templates.
+- `docs/iss.md`: the ISS section of the Sales Invoice, its calculation, warnings and checks.
+- `docs/iss-taxes.md`: how to configure the ISS with native tax templates.
+- `docs/iss-rules.md`: what the law defines about the ISS, by tax regime.
 - `docs/iss-rates.md`: ISS rates table, import of the official file and which rate prevails.
 - `docs/troubleshooting.md`: symptoms, error messages and fixes.
 - `docs/architecture.md`, `docs/compatibility.md`, `docs/automation.md`: components and principles, verified versions, CI and releases.

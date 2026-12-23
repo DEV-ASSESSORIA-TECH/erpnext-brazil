@@ -1,6 +1,6 @@
 # Serviços
 
-Códigos que classificam um serviço no Item, escolhidos nas tabelas oficiais da NFS-e. Código em `erpnext_brazil/services.py`.
+Códigos que classificam um serviço no Item, escolhidos nas tabelas oficiais da NFS-e.
 
 ## No Item
 
@@ -63,3 +63,7 @@ Planilhas da [documentação técnica da NFS-e](https://www.gov.br/nfse/pt-br/bi
 1. Execute `bench --site <site> migrate` em cada site.
 
 Um Item que usa um código removido da tabela só volta a ser salvo depois que o código é trocado.
+
+## Detalhes técnicos
+
+Código em `erpnext_brazil/services.py`.

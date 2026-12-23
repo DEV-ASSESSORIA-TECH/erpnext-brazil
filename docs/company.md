@@ -68,4 +68,6 @@ A primeira empresa brasileira cria a lista `Feriados Nacionais do Brasil`, com o
 
 A lista tem os feriados nacionais por lei e a Sexta-feira Santa. Carnaval e Corpus Christi, que são pontos facultativos, feriados estaduais e municipais e folgas semanais não são incluídos: acrescente-os à lista. Os feriados vêm da biblioteca [holidays](https://github.com/vacanza/holidays), dependência do ERPNext.
 
+## Detalhes técnicos
+
 Código em `erpnext_brazil/company_setup.py` e `erpnext_brazil/public/js/company.js`.
