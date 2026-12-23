@@ -1,0 +1,187 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-23 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "column_break",
+  "month",
+  "year_column",
+  "year",
+  "values_section",
+  "payroll",
+  "revenue_column",
+  "revenue_informed",
+  "domestic_revenue",
+  "export_revenue",
+  "summary_section",
+  "summary_html",
+  "title",
+  "period"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "link_filters": "[[\"Company\",\"country\",\"=\",\"Brazil\"]]"
+  },
+  {
+   "fieldname": "column_break",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Select",
+   "label": "Month",
+   "options": "January\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "year_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Year",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "values_section",
+   "fieldtype": "Section Break",
+   "hide_border": 1
+  },
+  {
+   "fieldname": "payroll",
+   "fieldtype": "Currency",
+   "label": "Payroll Paid",
+   "options": "BRL",
+   "permlevel": 1,
+   "non_negative": 1,
+   "description": "Salaries, owners' withdrawals, employer's social security and FGTS paid in the month. Used in factor R. Enter 0 when nothing was paid."
+  },
+  {
+   "fieldname": "revenue_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "revenue_informed",
+   "fieldtype": "Check",
+   "label": "Enter the Revenue by Hand",
+   "default": "0",
+   "description": "For months before ERPNext. The typed revenue replaces the one of the invoices."
+  },
+  {
+   "fieldname": "domestic_revenue",
+   "fieldtype": "Currency",
+   "label": "Domestic Revenue",
+   "options": "BRL",
+   "non_negative": 1,
+   "depends_on": "revenue_informed"
+  },
+  {
+   "fieldname": "export_revenue",
+   "fieldtype": "Currency",
+   "label": "Export Revenue",
+   "options": "BRL",
+   "non_negative": 1,
+   "depends_on": "revenue_informed"
+  },
+  {
+   "fieldname": "summary_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "summary_html",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "period",
+   "fieldtype": "Date",
+   "label": "Period",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-23 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Brazil",
+ "name": "BR Simples Nacional Month",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "period",
+ "sort_order": "DESC",
+ "states": [],
+ "naming_rule": "By script",
+ "title_field": "title",
+ "quick_entry": 1,
+ "allow_import": 1,
+ "track_changes": 1
+}

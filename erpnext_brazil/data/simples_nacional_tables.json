@@ -1,0 +1,565 @@
+{
+	"snapshot_version": "2026-11-24",
+	"tables": [
+		{
+			"annex": "I",
+			"valid_from": "2018-01-01",
+			"valid_to": "2026-12-31",
+			"max_iss_rate": 0,
+			"source": "Lei Complementar 123/2006, com a redação da Lei Complementar 155/2016",
+			"source_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.0, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "COFINS": 12.74, "PIS": 2.76, "CPP": 41.5, "ICMS": 34.0}},
+				{"up_to": 360000, "rate": 7.3, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "COFINS": 12.74, "PIS": 2.76, "CPP": 41.5, "ICMS": 34.0}},
+				{"up_to": 720000, "rate": 9.5, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "COFINS": 12.74, "PIS": 2.76, "CPP": 42.0, "ICMS": 33.5}},
+				{"up_to": 1800000, "rate": 10.7, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "COFINS": 12.74, "PIS": 2.76, "CPP": 42.0, "ICMS": 33.5}},
+				{"up_to": 3600000, "rate": 14.3, "deduction": 87300.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "COFINS": 12.74, "PIS": 2.76, "CPP": 42.0, "ICMS": 33.5}},
+				{"up_to": 4800000, "rate": 19.0, "deduction": 378000.0, "shares": {"IRPJ": 13.5, "CSLL": 10.0, "COFINS": 28.27, "PIS": 6.13, "CPP": 42.1}}
+			]
+		},
+		{
+			"annex": "I",
+			"valid_from": "2027-01-01",
+			"valid_to": "2028-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.0, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.33, "CPP": 41.5, "ICMS": 34.0, "IBS": 0.17}},
+				{"up_to": 360000, "rate": 7.3, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.33, "CPP": 41.5, "ICMS": 34.0, "IBS": 0.17}},
+				{"up_to": 720000, "rate": 9.5, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.33, "CPP": 42.0, "ICMS": 33.5, "IBS": 0.17}},
+				{"up_to": 1800000, "rate": 10.7, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.33, "CPP": 42.0, "ICMS": 33.5, "IBS": 0.17}},
+				{"up_to": 3600000, "rate": 14.3, "deduction": 87300.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.33, "CPP": 42.0, "ICMS": 33.5, "IBS": 0.17}},
+				{"up_to": 4800000, "rate": 18.9, "deduction": 378000.0, "shares": {"IRPJ": 13.58, "CSLL": 10.06, "CBS": 34.02, "CPP": 42.34}}
+			]
+		},
+		{
+			"annex": "I",
+			"valid_from": "2029-01-01",
+			"valid_to": "2029-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.0, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 41.5, "ICMS": 30.6, "IBS": 3.4}},
+				{"up_to": 360000, "rate": 7.3, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 41.5, "ICMS": 30.6, "IBS": 3.4}},
+				{"up_to": 720000, "rate": 9.5, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 30.15, "IBS": 3.35}},
+				{"up_to": 1800000, "rate": 10.7, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 30.15, "IBS": 3.35}},
+				{"up_to": 3600000, "rate": 14.3, "deduction": 87300.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 30.15, "IBS": 3.35}},
+				{"up_to": 4800000, "rate": 18.9, "deduction": 378000.0, "shares": {"IRPJ": 13.5, "CSLL": 10.0, "CBS": 34.4, "CPP": 42.1}}
+			]
+		},
+		{
+			"annex": "I",
+			"valid_from": "2030-01-01",
+			"valid_to": "2030-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.0, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 41.5, "ICMS": 27.2, "IBS": 6.8}},
+				{"up_to": 360000, "rate": 7.3, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 41.5, "ICMS": 27.2, "IBS": 6.8}},
+				{"up_to": 720000, "rate": 9.5, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 26.8, "IBS": 6.7}},
+				{"up_to": 1800000, "rate": 10.7, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 26.8, "IBS": 6.7}},
+				{"up_to": 3600000, "rate": 14.3, "deduction": 87300.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 26.8, "IBS": 6.7}},
+				{"up_to": 4800000, "rate": 18.9, "deduction": 378000.0, "shares": {"IRPJ": 13.5, "CSLL": 10.0, "CBS": 34.4, "CPP": 42.1}}
+			]
+		},
+		{
+			"annex": "I",
+			"valid_from": "2031-01-01",
+			"valid_to": "2031-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.0, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 41.5, "ICMS": 23.8, "IBS": 10.2}},
+				{"up_to": 360000, "rate": 7.3, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 41.5, "ICMS": 23.8, "IBS": 10.2}},
+				{"up_to": 720000, "rate": 9.5, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 23.45, "IBS": 10.05}},
+				{"up_to": 1800000, "rate": 10.7, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 23.45, "IBS": 10.05}},
+				{"up_to": 3600000, "rate": 14.3, "deduction": 87300.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 23.45, "IBS": 10.05}},
+				{"up_to": 4800000, "rate": 18.9, "deduction": 378000.0, "shares": {"IRPJ": 13.5, "CSLL": 10.0, "CBS": 34.4, "CPP": 42.1}}
+			]
+		},
+		{
+			"annex": "I",
+			"valid_from": "2032-01-01",
+			"valid_to": "2032-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.0, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 41.5, "ICMS": 20.4, "IBS": 13.6}},
+				{"up_to": 360000, "rate": 7.3, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 41.5, "ICMS": 20.4, "IBS": 13.6}},
+				{"up_to": 720000, "rate": 9.5, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 20.1, "IBS": 13.4}},
+				{"up_to": 1800000, "rate": 10.7, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 20.1, "IBS": 13.4}},
+				{"up_to": 3600000, "rate": 14.3, "deduction": 87300.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "ICMS": 20.1, "IBS": 13.4}},
+				{"up_to": 4800000, "rate": 18.9, "deduction": 378000.0, "shares": {"IRPJ": 13.5, "CSLL": 10.0, "CBS": 34.4, "CPP": 42.1}}
+			]
+		},
+		{
+			"annex": "I",
+			"valid_from": "2033-01-01",
+			"valid_to": null,
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.0, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 41.5, "IBS": 34.0}},
+				{"up_to": 360000, "rate": 7.3, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 41.5, "IBS": 34.0}},
+				{"up_to": 720000, "rate": 9.5, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "IBS": 33.5}},
+				{"up_to": 1800000, "rate": 10.7, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "IBS": 33.5}},
+				{"up_to": 3600000, "rate": 14.3, "deduction": 87300.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 15.5, "CPP": 42.0, "IBS": 33.5}},
+				{"up_to": 4800000, "rate": 18.9, "deduction": 378000.0, "shares": {"IRPJ": 13.5, "CSLL": 10.0, "CBS": 34.4, "CPP": 42.1}}
+			]
+		},
+		{
+			"annex": "II",
+			"valid_from": "2018-01-01",
+			"valid_to": "2026-12-31",
+			"max_iss_rate": 0,
+			"source": "Lei Complementar 123/2006, com a redação da Lei Complementar 155/2016",
+			"source_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "COFINS": 11.51, "PIS": 2.49, "CPP": 37.5, "IPI": 7.5, "ICMS": 32.0}},
+				{"up_to": 360000, "rate": 7.8, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "COFINS": 11.51, "PIS": 2.49, "CPP": 37.5, "IPI": 7.5, "ICMS": 32.0}},
+				{"up_to": 720000, "rate": 10.0, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "COFINS": 11.51, "PIS": 2.49, "CPP": 37.5, "IPI": 7.5, "ICMS": 32.0}},
+				{"up_to": 1800000, "rate": 11.2, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "COFINS": 11.51, "PIS": 2.49, "CPP": 37.5, "IPI": 7.5, "ICMS": 32.0}},
+				{"up_to": 3600000, "rate": 14.7, "deduction": 85500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "COFINS": 11.51, "PIS": 2.49, "CPP": 37.5, "IPI": 7.5, "ICMS": 32.0}},
+				{"up_to": 4800000, "rate": 30.0, "deduction": 720000.0, "shares": {"IRPJ": 8.5, "CSLL": 7.5, "COFINS": 20.96, "PIS": 4.54, "CPP": 23.5, "IPI": 35.0}}
+			]
+		},
+		{
+			"annex": "II",
+			"valid_from": "2027-01-01",
+			"valid_to": "2028-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 13.85, "CPP": 37.5, "IPI": 7.5, "ICMS": 32.0, "IBS": 0.15}},
+				{"up_to": 360000, "rate": 7.8, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 13.85, "CPP": 37.5, "IPI": 7.5, "ICMS": 32.0, "IBS": 0.15}},
+				{"up_to": 720000, "rate": 10.0, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 13.85, "CPP": 37.5, "IPI": 7.5, "ICMS": 32.0, "IBS": 0.15}},
+				{"up_to": 1800000, "rate": 11.2, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 13.85, "CPP": 37.5, "IPI": 7.5, "ICMS": 32.0, "IBS": 0.15}},
+				{"up_to": 3600000, "rate": 14.7, "deduction": 85500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 13.85, "CPP": 37.5, "IPI": 7.5, "ICMS": 32.0, "IBS": 0.15}},
+				{"up_to": 4800000, "rate": 29.9, "deduction": 720000.0, "shares": {"IRPJ": 8.53, "CSLL": 7.53, "CBS": 25.22, "CPP": 23.59, "IPI": 35.13}}
+			]
+		},
+		{
+			"annex": "II",
+			"valid_from": "2029-01-01",
+			"valid_to": "2029-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 28.8, "IBS": 3.2}},
+				{"up_to": 360000, "rate": 7.8, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 28.8, "IBS": 3.2}},
+				{"up_to": 720000, "rate": 10.0, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 28.8, "IBS": 3.2}},
+				{"up_to": 1800000, "rate": 11.2, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 28.8, "IBS": 3.2}},
+				{"up_to": 3600000, "rate": 14.7, "deduction": 85500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 28.8, "IBS": 3.2}},
+				{"up_to": 4800000, "rate": 30.0, "deduction": 720000.0, "shares": {"IRPJ": 8.5, "CSLL": 7.5, "CBS": 25.5, "CPP": 23.5, "IPI": 35.0}}
+			]
+		},
+		{
+			"annex": "II",
+			"valid_from": "2030-01-01",
+			"valid_to": "2030-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 25.6, "IBS": 6.4}},
+				{"up_to": 360000, "rate": 7.8, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 25.6, "IBS": 6.4}},
+				{"up_to": 720000, "rate": 10.0, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 25.6, "IBS": 6.4}},
+				{"up_to": 1800000, "rate": 11.2, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 25.6, "IBS": 6.4}},
+				{"up_to": 3600000, "rate": 14.7, "deduction": 85500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 25.6, "IBS": 6.4}},
+				{"up_to": 4800000, "rate": 30.0, "deduction": 720000.0, "shares": {"IRPJ": 8.5, "CSLL": 7.5, "CBS": 25.5, "CPP": 23.5, "IPI": 35.0}}
+			]
+		},
+		{
+			"annex": "II",
+			"valid_from": "2031-01-01",
+			"valid_to": "2031-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 22.4, "IBS": 9.6}},
+				{"up_to": 360000, "rate": 7.8, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 22.4, "IBS": 9.6}},
+				{"up_to": 720000, "rate": 10.0, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 22.4, "IBS": 9.6}},
+				{"up_to": 1800000, "rate": 11.2, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 22.4, "IBS": 9.6}},
+				{"up_to": 3600000, "rate": 14.7, "deduction": 85500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 22.4, "IBS": 9.6}},
+				{"up_to": 4800000, "rate": 30.0, "deduction": 720000.0, "shares": {"IRPJ": 8.5, "CSLL": 7.5, "CBS": 25.5, "CPP": 23.5, "IPI": 35.0}}
+			]
+		},
+		{
+			"annex": "II",
+			"valid_from": "2032-01-01",
+			"valid_to": "2032-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 19.2, "IBS": 12.8}},
+				{"up_to": 360000, "rate": 7.8, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 19.2, "IBS": 12.8}},
+				{"up_to": 720000, "rate": 10.0, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 19.2, "IBS": 12.8}},
+				{"up_to": 1800000, "rate": 11.2, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 19.2, "IBS": 12.8}},
+				{"up_to": 3600000, "rate": 14.7, "deduction": 85500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "ICMS": 19.2, "IBS": 12.8}},
+				{"up_to": 4800000, "rate": 30.0, "deduction": 720000.0, "shares": {"IRPJ": 8.5, "CSLL": 7.5, "CBS": 25.5, "CPP": 23.5, "IPI": 35.0}}
+			]
+		},
+		{
+			"annex": "II",
+			"valid_from": "2033-01-01",
+			"valid_to": null,
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "IBS": 32.0}},
+				{"up_to": 360000, "rate": 7.8, "deduction": 5940.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "IBS": 32.0}},
+				{"up_to": 720000, "rate": 10.0, "deduction": 13860.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "IBS": 32.0}},
+				{"up_to": 1800000, "rate": 11.2, "deduction": 22500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "IBS": 32.0}},
+				{"up_to": 3600000, "rate": 14.7, "deduction": 85500.0, "shares": {"IRPJ": 5.5, "CSLL": 3.5, "CBS": 14.0, "CPP": 37.5, "IPI": 7.5, "IBS": 32.0}},
+				{"up_to": 4800000, "rate": 30.0, "deduction": 720000.0, "shares": {"IRPJ": 8.5, "CSLL": 7.5, "CBS": 25.5, "CPP": 23.5, "IPI": 35.0}}
+			]
+		},
+		{
+			"annex": "III",
+			"valid_from": "2018-01-01",
+			"valid_to": "2026-12-31",
+			"max_iss_rate": 5,
+			"source": "Lei Complementar 123/2006, com a redação da Lei Complementar 155/2016",
+			"source_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+			"brackets": [
+				{"up_to": 180000, "rate": 6.0, "deduction": 0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "COFINS": 12.82, "PIS": 2.78, "CPP": 43.4, "ISS": 33.5}},
+				{"up_to": 360000, "rate": 11.2, "deduction": 9360.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "COFINS": 14.05, "PIS": 3.05, "CPP": 43.4, "ISS": 32.0}},
+				{"up_to": 720000, "rate": 13.5, "deduction": 17640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "COFINS": 13.64, "PIS": 2.96, "CPP": 43.4, "ISS": 32.5}},
+				{"up_to": 1800000, "rate": 16.0, "deduction": 35640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "COFINS": 13.64, "PIS": 2.96, "CPP": 43.4, "ISS": 32.5}},
+				{"up_to": 3600000, "rate": 21.0, "deduction": 125640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "COFINS": 12.82, "PIS": 2.78, "CPP": 43.4, "ISS": 33.5}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 648000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.0, "COFINS": 16.03, "PIS": 3.47, "CPP": 30.5}}
+			]
+		},
+		{
+			"annex": "III",
+			"valid_from": "2027-01-01",
+			"valid_to": "2028-12-31",
+			"max_iss_rate": 5,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 6.0, "deduction": 0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.43, "CPP": 43.4, "ISS": 33.5, "IBS": 0.17}},
+				{"up_to": 360000, "rate": 11.2, "deduction": 9360.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.91, "CPP": 43.4, "ISS": 32.0, "IBS": 0.19}},
+				{"up_to": 720000, "rate": 13.5, "deduction": 17640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.41, "CPP": 43.4, "ISS": 32.5, "IBS": 0.19}},
+				{"up_to": 1800000, "rate": 16.0, "deduction": 35640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.41, "CPP": 43.4, "ISS": 32.5, "IBS": 0.19}},
+				{"up_to": 3600000, "rate": 21.0, "deduction": 125640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.43, "CPP": 43.4, "ISS": 33.5, "IBS": 0.17}},
+				{"up_to": 4800000, "rate": 32.9, "deduction": 648000.0, "shares": {"IRPJ": 35.09, "CSLL": 15.04, "CBS": 19.29, "CPP": 30.58}}
+			]
+		},
+		{
+			"annex": "III",
+			"valid_from": "2029-01-01",
+			"valid_to": "2029-12-31",
+			"max_iss_rate": 4.5,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 6.0, "deduction": 0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.6, "CPP": 43.4, "ISS": 30.15, "IBS": 3.35}},
+				{"up_to": 360000, "rate": 11.2, "deduction": 9360.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 17.1, "CPP": 43.4, "ISS": 28.8, "IBS": 3.2}},
+				{"up_to": 720000, "rate": 13.5, "deduction": 17640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.6, "CPP": 43.4, "ISS": 29.25, "IBS": 3.25}},
+				{"up_to": 1800000, "rate": 16.0, "deduction": 35640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.6, "CPP": 43.4, "ISS": 29.25, "IBS": 3.25}},
+				{"up_to": 3600000, "rate": 21.0, "deduction": 125640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.6, "CPP": 43.4, "ISS": 30.15, "IBS": 3.35}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 648000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.0, "CBS": 19.5, "CPP": 30.5}}
+			]
+		},
+		{
+			"annex": "III",
+			"valid_from": "2030-01-01",
+			"valid_to": "2030-12-31",
+			"max_iss_rate": 4,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 6.0, "deduction": 0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.6, "CPP": 43.4, "ISS": 26.8, "IBS": 6.7}},
+				{"up_to": 360000, "rate": 11.2, "deduction": 9360.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 17.1, "CPP": 43.4, "ISS": 25.6, "IBS": 6.4}},
+				{"up_to": 720000, "rate": 13.5, "deduction": 17640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.6, "CPP": 43.4, "ISS": 26.0, "IBS": 6.5}},
+				{"up_to": 1800000, "rate": 16.0, "deduction": 35640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.6, "CPP": 43.4, "ISS": 26.0, "IBS": 6.5}},
+				{"up_to": 3600000, "rate": 21.0, "deduction": 125640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.6, "CPP": 43.4, "ISS": 26.8, "IBS": 6.7}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 648000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.0, "CBS": 19.5, "CPP": 30.5}}
+			]
+		},
+		{
+			"annex": "III",
+			"valid_from": "2031-01-01",
+			"valid_to": "2031-12-31",
+			"max_iss_rate": 3.5,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 6.0, "deduction": 0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.6, "CPP": 43.4, "ISS": 23.45, "IBS": 10.05}},
+				{"up_to": 360000, "rate": 11.2, "deduction": 9360.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 17.1, "CPP": 43.4, "ISS": 22.4, "IBS": 9.6}},
+				{"up_to": 720000, "rate": 13.5, "deduction": 17640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.6, "CPP": 43.4, "ISS": 22.75, "IBS": 9.75}},
+				{"up_to": 1800000, "rate": 16.0, "deduction": 35640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.6, "CPP": 43.4, "ISS": 22.75, "IBS": 9.75}},
+				{"up_to": 3600000, "rate": 21.0, "deduction": 125640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.6, "CPP": 43.4, "ISS": 23.45, "IBS": 10.05}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 648000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.0, "CBS": 19.5, "CPP": 30.5}}
+			]
+		},
+		{
+			"annex": "III",
+			"valid_from": "2032-01-01",
+			"valid_to": "2032-12-31",
+			"max_iss_rate": 3,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 6.0, "deduction": 0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.6, "CPP": 43.4, "ISS": 20.1, "IBS": 13.4}},
+				{"up_to": 360000, "rate": 11.2, "deduction": 9360.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 17.1, "CPP": 43.4, "ISS": 19.2, "IBS": 12.8}},
+				{"up_to": 720000, "rate": 13.5, "deduction": 17640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.6, "CPP": 43.4, "ISS": 19.5, "IBS": 13.0}},
+				{"up_to": 1800000, "rate": 16.0, "deduction": 35640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.6, "CPP": 43.4, "ISS": 19.5, "IBS": 13.0}},
+				{"up_to": 3600000, "rate": 21.0, "deduction": 125640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.6, "CPP": 43.4, "ISS": 20.1, "IBS": 13.4}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 648000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.0, "CBS": 19.5, "CPP": 30.5}}
+			]
+		},
+		{
+			"annex": "III",
+			"valid_from": "2033-01-01",
+			"valid_to": null,
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 6.0, "deduction": 0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.6, "CPP": 43.4, "IBS": 33.5}},
+				{"up_to": 360000, "rate": 11.2, "deduction": 9360.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 17.1, "CPP": 43.4, "IBS": 32.0}},
+				{"up_to": 720000, "rate": 13.5, "deduction": 17640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.6, "CPP": 43.4, "IBS": 32.5}},
+				{"up_to": 1800000, "rate": 16.0, "deduction": 35640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 16.6, "CPP": 43.4, "IBS": 32.5}},
+				{"up_to": 3600000, "rate": 21.0, "deduction": 125640.0, "shares": {"IRPJ": 4.0, "CSLL": 3.5, "CBS": 15.6, "CPP": 43.4, "IBS": 33.5}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 648000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.0, "CBS": 19.5, "CPP": 30.5}}
+			]
+		},
+		{
+			"annex": "IV",
+			"valid_from": "2018-01-01",
+			"valid_to": "2026-12-31",
+			"max_iss_rate": 5,
+			"source": "Lei Complementar 123/2006, com a redação da Lei Complementar 155/2016",
+			"source_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 18.8, "CSLL": 15.2, "COFINS": 17.67, "PIS": 3.83, "ISS": 44.5}},
+				{"up_to": 360000, "rate": 9.0, "deduction": 8100.0, "shares": {"IRPJ": 19.8, "CSLL": 15.2, "COFINS": 20.55, "PIS": 4.45, "ISS": 40.0}},
+				{"up_to": 720000, "rate": 10.2, "deduction": 12420.0, "shares": {"IRPJ": 20.8, "CSLL": 15.2, "COFINS": 19.73, "PIS": 4.27, "ISS": 40.0}},
+				{"up_to": 1800000, "rate": 14.0, "deduction": 39780.0, "shares": {"IRPJ": 17.8, "CSLL": 19.2, "COFINS": 18.9, "PIS": 4.1, "ISS": 40.0}},
+				{"up_to": 3600000, "rate": 22.0, "deduction": 183780.0, "shares": {"IRPJ": 18.8, "CSLL": 19.2, "COFINS": 18.08, "PIS": 3.92, "ISS": 40.0}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 828000.0, "shares": {"IRPJ": 53.5, "CSLL": 21.5, "COFINS": 20.55, "PIS": 4.45}}
+			]
+		},
+		{
+			"annex": "IV",
+			"valid_from": "2027-01-01",
+			"valid_to": "2028-12-31",
+			"max_iss_rate": 5,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 18.8, "CSLL": 15.2, "CBS": 21.26, "ISS": 44.5, "IBS": 0.24}},
+				{"up_to": 360000, "rate": 9.0, "deduction": 8100.0, "shares": {"IRPJ": 19.8, "CSLL": 15.2, "CBS": 24.73, "ISS": 40.0, "IBS": 0.27}},
+				{"up_to": 720000, "rate": 10.2, "deduction": 12420.0, "shares": {"IRPJ": 20.8, "CSLL": 15.2, "CBS": 23.74, "ISS": 40.0, "IBS": 0.26}},
+				{"up_to": 1800000, "rate": 14.0, "deduction": 39780.0, "shares": {"IRPJ": 17.8, "CSLL": 19.2, "CBS": 22.75, "ISS": 40.0, "IBS": 0.25}},
+				{"up_to": 3600000, "rate": 22.0, "deduction": 183780.0, "shares": {"IRPJ": 18.8, "CSLL": 19.2, "CBS": 21.76, "ISS": 40.0, "IBS": 0.24}},
+				{"up_to": 4800000, "rate": 32.9, "deduction": 828000.0, "shares": {"IRPJ": 53.71, "CSLL": 21.59, "CBS": 24.7}}
+			]
+		},
+		{
+			"annex": "IV",
+			"valid_from": "2029-01-01",
+			"valid_to": "2029-12-31",
+			"max_iss_rate": 4.5,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 18.8, "CSLL": 15.2, "CBS": 21.5, "ISS": 40.05, "IBS": 4.45}},
+				{"up_to": 360000, "rate": 9.0, "deduction": 8100.0, "shares": {"IRPJ": 19.8, "CSLL": 15.2, "CBS": 25.0, "ISS": 36.0, "IBS": 4.0}},
+				{"up_to": 720000, "rate": 10.2, "deduction": 12420.0, "shares": {"IRPJ": 20.8, "CSLL": 15.2, "CBS": 24.0, "ISS": 36.0, "IBS": 4.0}},
+				{"up_to": 1800000, "rate": 14.0, "deduction": 39780.0, "shares": {"IRPJ": 17.8, "CSLL": 19.2, "CBS": 23.0, "ISS": 36.0, "IBS": 4.0}},
+				{"up_to": 3600000, "rate": 22.0, "deduction": 183780.0, "shares": {"IRPJ": 18.8, "CSLL": 19.2, "CBS": 22.0, "ISS": 36.0, "IBS": 4.0}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 828000.0, "shares": {"IRPJ": 53.5, "CSLL": 21.5, "CBS": 25.0}}
+			]
+		},
+		{
+			"annex": "IV",
+			"valid_from": "2030-01-01",
+			"valid_to": "2030-12-31",
+			"max_iss_rate": 4,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 18.8, "CSLL": 15.2, "CBS": 21.5, "ISS": 35.6, "IBS": 8.9}},
+				{"up_to": 360000, "rate": 9.0, "deduction": 8100.0, "shares": {"IRPJ": 19.8, "CSLL": 15.2, "CBS": 25.0, "ISS": 32.0, "IBS": 8.0}},
+				{"up_to": 720000, "rate": 10.2, "deduction": 12420.0, "shares": {"IRPJ": 20.8, "CSLL": 15.2, "CBS": 24.0, "ISS": 32.0, "IBS": 8.0}},
+				{"up_to": 1800000, "rate": 14.0, "deduction": 39780.0, "shares": {"IRPJ": 17.8, "CSLL": 19.2, "CBS": 23.0, "ISS": 32.0, "IBS": 8.0}},
+				{"up_to": 3600000, "rate": 22.0, "deduction": 183780.0, "shares": {"IRPJ": 18.8, "CSLL": 19.2, "CBS": 22.0, "ISS": 32.0, "IBS": 8.0}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 828000.0, "shares": {"IRPJ": 53.5, "CSLL": 21.5, "CBS": 25.0}}
+			]
+		},
+		{
+			"annex": "IV",
+			"valid_from": "2031-01-01",
+			"valid_to": "2031-12-31",
+			"max_iss_rate": 3.5,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 18.8, "CSLL": 15.2, "CBS": 21.5, "ISS": 31.15, "IBS": 13.35}},
+				{"up_to": 360000, "rate": 9.0, "deduction": 8100.0, "shares": {"IRPJ": 19.8, "CSLL": 15.2, "CBS": 25.0, "ISS": 28.0, "IBS": 12.0}},
+				{"up_to": 720000, "rate": 10.2, "deduction": 12420.0, "shares": {"IRPJ": 20.8, "CSLL": 15.2, "CBS": 24.0, "ISS": 28.0, "IBS": 12.0}},
+				{"up_to": 1800000, "rate": 14.0, "deduction": 39780.0, "shares": {"IRPJ": 17.8, "CSLL": 19.2, "CBS": 23.0, "ISS": 28.0, "IBS": 12.0}},
+				{"up_to": 3600000, "rate": 22.0, "deduction": 183780.0, "shares": {"IRPJ": 18.8, "CSLL": 19.2, "CBS": 22.0, "ISS": 28.0, "IBS": 12.0}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 828000.0, "shares": {"IRPJ": 53.5, "CSLL": 21.5, "CBS": 25.0}}
+			]
+		},
+		{
+			"annex": "IV",
+			"valid_from": "2032-01-01",
+			"valid_to": "2032-12-31",
+			"max_iss_rate": 3,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 18.8, "CSLL": 15.2, "CBS": 21.5, "ISS": 26.7, "IBS": 17.8}},
+				{"up_to": 360000, "rate": 9.0, "deduction": 8100.0, "shares": {"IRPJ": 19.8, "CSLL": 15.2, "CBS": 25.0, "ISS": 24.0, "IBS": 16.0}},
+				{"up_to": 720000, "rate": 10.2, "deduction": 12420.0, "shares": {"IRPJ": 20.8, "CSLL": 15.2, "CBS": 24.0, "ISS": 24.0, "IBS": 16.0}},
+				{"up_to": 1800000, "rate": 14.0, "deduction": 39780.0, "shares": {"IRPJ": 17.8, "CSLL": 19.2, "CBS": 23.0, "ISS": 24.0, "IBS": 16.0}},
+				{"up_to": 3600000, "rate": 22.0, "deduction": 183780.0, "shares": {"IRPJ": 18.8, "CSLL": 19.2, "CBS": 22.0, "ISS": 24.0, "IBS": 16.0}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 828000.0, "shares": {"IRPJ": 53.5, "CSLL": 21.5, "CBS": 25.0}}
+			]
+		},
+		{
+			"annex": "IV",
+			"valid_from": "2033-01-01",
+			"valid_to": "2033-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 4.5, "deduction": 0, "shares": {"IRPJ": 18.8, "CSLL": 15.2, "CBS": 21.5, "IBS": 44.5}},
+				{"up_to": 360000, "rate": 9.0, "deduction": 8100.0, "shares": {"IRPJ": 19.8, "CSLL": 15.2, "CBS": 25.0, "IBS": 40.0}},
+				{"up_to": 720000, "rate": 10.2, "deduction": 12420.0, "shares": {"IRPJ": 20.8, "CSLL": 15.2, "CBS": 24.0, "IBS": 40.0}},
+				{"up_to": 1800000, "rate": 14.0, "deduction": 39780.0, "shares": {"IRPJ": 17.8, "CSLL": 19.2, "CBS": 23.0, "IBS": 40.0}},
+				{"up_to": 3600000, "rate": 22.0, "deduction": 183780.0, "shares": {"IRPJ": 18.8, "CSLL": 19.2, "CBS": 22.0, "IBS": 40.0}},
+				{"up_to": 4800000, "rate": 33.0, "deduction": 828000.0, "shares": {"IRPJ": 53.5, "CSLL": 21.5, "CBS": 25.0}}
+			]
+		},
+		{
+			"annex": "V",
+			"valid_from": "2018-01-01",
+			"valid_to": "2026-12-31",
+			"max_iss_rate": 5,
+			"source": "Lei Complementar 123/2006, com a redação da Lei Complementar 155/2016",
+			"source_url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+			"brackets": [
+				{"up_to": 180000, "rate": 15.5, "deduction": 0, "shares": {"IRPJ": 25.0, "CSLL": 15.0, "COFINS": 14.1, "PIS": 3.05, "CPP": 28.85, "ISS": 14.0}},
+				{"up_to": 360000, "rate": 18.0, "deduction": 4500.0, "shares": {"IRPJ": 23.0, "CSLL": 15.0, "COFINS": 14.1, "PIS": 3.05, "CPP": 27.85, "ISS": 17.0}},
+				{"up_to": 720000, "rate": 19.5, "deduction": 9900.0, "shares": {"IRPJ": 24.0, "CSLL": 15.0, "COFINS": 14.92, "PIS": 3.23, "CPP": 23.85, "ISS": 19.0}},
+				{"up_to": 1800000, "rate": 20.5, "deduction": 17100.0, "shares": {"IRPJ": 21.0, "CSLL": 15.0, "COFINS": 15.74, "PIS": 3.41, "CPP": 23.85, "ISS": 21.0}},
+				{"up_to": 3600000, "rate": 23.0, "deduction": 62100.0, "shares": {"IRPJ": 23.0, "CSLL": 12.5, "COFINS": 14.1, "PIS": 3.05, "CPP": 23.85, "ISS": 23.5}},
+				{"up_to": 4800000, "rate": 30.5, "deduction": 540000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.5, "COFINS": 16.44, "PIS": 3.56, "CPP": 29.5}}
+			]
+		},
+		{
+			"annex": "V",
+			"valid_from": "2027-01-01",
+			"valid_to": "2028-12-31",
+			"max_iss_rate": 5,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 15.5, "deduction": 0, "shares": {"IRPJ": 25.0, "CSLL": 15.0, "CBS": 16.96, "CPP": 28.85, "ISS": 14.0, "IBS": 0.19}},
+				{"up_to": 360000, "rate": 18.0, "deduction": 4500.0, "shares": {"IRPJ": 23.0, "CSLL": 15.0, "CBS": 16.96, "CPP": 27.85, "ISS": 17.0, "IBS": 0.19}},
+				{"up_to": 720000, "rate": 19.5, "deduction": 9900.0, "shares": {"IRPJ": 24.0, "CSLL": 15.0, "CBS": 17.95, "CPP": 23.85, "ISS": 19.0, "IBS": 0.2}},
+				{"up_to": 1800000, "rate": 20.5, "deduction": 17100.0, "shares": {"IRPJ": 21.0, "CSLL": 15.0, "CBS": 18.94, "CPP": 23.85, "ISS": 21.0, "IBS": 0.21}},
+				{"up_to": 3600000, "rate": 23.0, "deduction": 62100.0, "shares": {"IRPJ": 23.0, "CSLL": 12.5, "CBS": 16.96, "CPP": 23.85, "ISS": 23.5, "IBS": 0.19}},
+				{"up_to": 4800000, "rate": 30.4, "deduction": 540000.0, "shares": {"IRPJ": 35.1, "CSLL": 15.54, "CBS": 19.78, "CPP": 29.58}}
+			]
+		},
+		{
+			"annex": "V",
+			"valid_from": "2029-01-01",
+			"valid_to": "2029-12-31",
+			"max_iss_rate": 4.5,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 15.5, "deduction": 0, "shares": {"IRPJ": 25.0, "CSLL": 15.0, "CBS": 17.15, "CPP": 28.85, "ISS": 12.6, "IBS": 1.4}},
+				{"up_to": 360000, "rate": 18.0, "deduction": 4500.0, "shares": {"IRPJ": 23.0, "CSLL": 15.0, "CBS": 17.15, "CPP": 27.85, "ISS": 15.3, "IBS": 1.7}},
+				{"up_to": 720000, "rate": 19.5, "deduction": 9900.0, "shares": {"IRPJ": 24.0, "CSLL": 15.0, "CBS": 18.15, "CPP": 23.85, "ISS": 17.1, "IBS": 1.9}},
+				{"up_to": 1800000, "rate": 20.5, "deduction": 17100.0, "shares": {"IRPJ": 21.0, "CSLL": 15.0, "CBS": 19.15, "CPP": 23.85, "ISS": 18.9, "IBS": 2.1}},
+				{"up_to": 3600000, "rate": 23.0, "deduction": 62100.0, "shares": {"IRPJ": 23.0, "CSLL": 12.5, "CBS": 17.15, "CPP": 23.85, "ISS": 21.15, "IBS": 2.35}},
+				{"up_to": 4800000, "rate": 30.5, "deduction": 540000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.5, "CBS": 20.0, "CPP": 29.5}}
+			]
+		},
+		{
+			"annex": "V",
+			"valid_from": "2030-01-01",
+			"valid_to": "2030-12-31",
+			"max_iss_rate": 4,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 15.5, "deduction": 0, "shares": {"IRPJ": 25.0, "CSLL": 15.0, "CBS": 17.15, "CPP": 28.85, "ISS": 11.2, "IBS": 2.8}},
+				{"up_to": 360000, "rate": 18.0, "deduction": 4500.0, "shares": {"IRPJ": 23.0, "CSLL": 15.0, "CBS": 17.15, "CPP": 27.85, "ISS": 13.6, "IBS": 3.4}},
+				{"up_to": 720000, "rate": 19.5, "deduction": 9900.0, "shares": {"IRPJ": 24.0, "CSLL": 15.0, "CBS": 18.15, "CPP": 23.85, "ISS": 15.2, "IBS": 3.8}},
+				{"up_to": 1800000, "rate": 20.5, "deduction": 17100.0, "shares": {"IRPJ": 21.0, "CSLL": 15.0, "CBS": 19.15, "CPP": 23.85, "ISS": 16.8, "IBS": 4.2}},
+				{"up_to": 3600000, "rate": 23.0, "deduction": 62100.0, "shares": {"IRPJ": 23.0, "CSLL": 12.5, "CBS": 17.15, "CPP": 23.85, "ISS": 18.8, "IBS": 4.7}},
+				{"up_to": 4800000, "rate": 30.5, "deduction": 540000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.5, "CBS": 20.0, "CPP": 29.5}}
+			]
+		},
+		{
+			"annex": "V",
+			"valid_from": "2031-01-01",
+			"valid_to": "2031-12-31",
+			"max_iss_rate": 3.5,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 15.5, "deduction": 0, "shares": {"IRPJ": 25.0, "CSLL": 15.0, "CBS": 17.15, "CPP": 28.85, "ISS": 9.8, "IBS": 4.2}},
+				{"up_to": 360000, "rate": 18.0, "deduction": 4500.0, "shares": {"IRPJ": 23.0, "CSLL": 15.0, "CBS": 17.15, "CPP": 27.85, "ISS": 11.9, "IBS": 5.1}},
+				{"up_to": 720000, "rate": 19.5, "deduction": 9900.0, "shares": {"IRPJ": 24.0, "CSLL": 15.0, "CBS": 18.15, "CPP": 23.85, "ISS": 13.3, "IBS": 5.7}},
+				{"up_to": 1800000, "rate": 20.5, "deduction": 17100.0, "shares": {"IRPJ": 21.0, "CSLL": 15.0, "CBS": 19.15, "CPP": 23.85, "ISS": 14.7, "IBS": 6.3}},
+				{"up_to": 3600000, "rate": 23.0, "deduction": 62100.0, "shares": {"IRPJ": 23.0, "CSLL": 12.5, "CBS": 17.15, "CPP": 23.85, "ISS": 16.45, "IBS": 7.05}},
+				{"up_to": 4800000, "rate": 30.5, "deduction": 540000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.5, "CBS": 20.0, "CPP": 29.5}}
+			]
+		},
+		{
+			"annex": "V",
+			"valid_from": "2032-01-01",
+			"valid_to": "2032-12-31",
+			"max_iss_rate": 3,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 15.5, "deduction": 0, "shares": {"IRPJ": 25.0, "CSLL": 15.0, "CBS": 17.15, "CPP": 28.85, "ISS": 8.4, "IBS": 5.6}},
+				{"up_to": 360000, "rate": 18.0, "deduction": 4500.0, "shares": {"IRPJ": 23.0, "CSLL": 15.0, "CBS": 17.15, "CPP": 27.85, "ISS": 10.2, "IBS": 6.8}},
+				{"up_to": 720000, "rate": 19.5, "deduction": 9900.0, "shares": {"IRPJ": 24.0, "CSLL": 15.0, "CBS": 18.15, "CPP": 23.85, "ISS": 11.4, "IBS": 7.6}},
+				{"up_to": 1800000, "rate": 20.5, "deduction": 17100.0, "shares": {"IRPJ": 21.0, "CSLL": 15.0, "CBS": 19.15, "CPP": 23.85, "ISS": 12.6, "IBS": 8.4}},
+				{"up_to": 3600000, "rate": 23.0, "deduction": 62100.0, "shares": {"IRPJ": 23.0, "CSLL": 12.5, "CBS": 17.15, "CPP": 23.85, "ISS": 14.1, "IBS": 9.4}},
+				{"up_to": 4800000, "rate": 30.5, "deduction": 540000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.5, "CBS": 20.0, "CPP": 29.5}}
+			]
+		},
+		{
+			"annex": "V",
+			"valid_from": "2033-01-01",
+			"valid_to": "2033-12-31",
+			"max_iss_rate": 0,
+			"source": "Resolução CGSN 140/2018, com a redação da Resolução CGSN 196/2026",
+			"source_url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694",
+			"brackets": [
+				{"up_to": 180000, "rate": 15.5, "deduction": 0, "shares": {"IRPJ": 25.0, "CSLL": 15.0, "CBS": 17.15, "CPP": 28.85, "IBS": 14.0}},
+				{"up_to": 360000, "rate": 18.0, "deduction": 4500.0, "shares": {"IRPJ": 23.0, "CSLL": 15.0, "CBS": 17.15, "CPP": 27.85, "IBS": 17.0}},
+				{"up_to": 720000, "rate": 19.5, "deduction": 9900.0, "shares": {"IRPJ": 24.0, "CSLL": 15.0, "CBS": 18.15, "CPP": 23.85, "IBS": 19.0}},
+				{"up_to": 1800000, "rate": 20.5, "deduction": 17100.0, "shares": {"IRPJ": 21.0, "CSLL": 15.0, "CBS": 19.15, "CPP": 23.85, "IBS": 21.0}},
+				{"up_to": 3600000, "rate": 23.0, "deduction": 62100.0, "shares": {"IRPJ": 23.0, "CSLL": 12.5, "CBS": 17.15, "CPP": 23.85, "IBS": 23.5}},
+				{"up_to": 4800000, "rate": 30.5, "deduction": 540000.0, "shares": {"IRPJ": 35.0, "CSLL": 15.5, "CBS": 20.0, "CPP": 29.5}}
+			]
+		}
+	]
+}

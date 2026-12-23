@@ -9,6 +9,7 @@ Como modelos de impressão, integrações fiscais e outros apps leem os dados do
 | [Situação no Simples Nacional](#situacao-no-simples-nacional)               | Python                                                                     |
 | [Código do indicador de contribuinte](#codigo-do-indicador-de-contribuinte) | Python                                                                     |
 | [Alíquota de ISS](#aliquota-de-iss)                                         | Python                                                                     |
+| [Alíquotas do Simples Nacional](#aliquotas-do-simples-nacional)             | Python                                                                     |
 | [Dados do cartão CNPJ](#dados-do-cartao-cnpj)                               | API REST do Frappe                                                         |
 | [Consultas de CEP e CNPJ](#consultas-de-cep-e-cnpj)                         | API REST do app                                                            |
 
@@ -72,6 +73,25 @@ from erpnext_brazil.iss_rates import get_iss_rate
 
 get_iss_rate("3550308", "010101", "2026-12-23")
 ```
+
+## Alíquotas do Simples Nacional
+
+`get_calculation` devolve a RBT12 e o Fator R do mês da data, ou `None` antes do início de atividade. `get_rate` devolve as alíquotas efetivas de um anexo, em porcentagem.
+
+```python
+from erpnext_brazil.simples_months import get_calculation
+
+calculation = get_calculation("Minha Empresa", "2027-03-10")
+calculation.rbt12  # {'domestic': 600000.0, 'export': 0.0}
+annex = calculation.resolve_annex(item.br_simples_annex)  # "III", "IV", "V" ou None
+rate = calculation.get_rate(annex)
+rate.rate, rate.iss  # (10.56, 3.432)
+rate.taxes  # a parte de cada tributo
+```
+
+Confira antes `calculation.missing_revenue` e `calculation.missing_payroll`, os meses sem receita ou folha informada: com eles, a RBT12 está incompleta e o Fator R é `None`.
+
+Para um anexo, uma RBT12 e uma data quaisquer, use `get_effective_rate("III", 600000, "2027-03-10")`, de `erpnext_brazil.simples_tables`.
 
 ## Dados do cartão CNPJ
 

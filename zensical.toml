@@ -32,6 +32,11 @@ nav = [
     { "Impressão da fatura" = "invoice-print.md" },
     { "Regras do ISS" = "iss-rules.md" },
   ] },
+  { "Simples Nacional" = [
+    { "Como usar" = "simples-nacional.md" },
+    { "Relatório para o PGDAS-D" = "pgdas-d.md" },
+    { "Regras" = "simples-nacional-rules.md" },
+  ] },
   { "Administração" = [
     { "Provisionamento" = "provisioning.md" },
     { "Compatibilidade" = "compatibility.md" },

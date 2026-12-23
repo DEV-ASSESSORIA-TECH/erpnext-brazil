@@ -27,10 +27,10 @@ O regime da empresa está no campo CRT (`br_crt`) da Company.
 
 ## Retenção no Simples Nacional
 
-Resolução CGSN 140, art. 27:
+Resolução CGSN 140, art. 27; o cálculo do app está em [regras do Simples Nacional](simples-nacional-rules.md#iss-retido):
 
 - A alíquota retida é o percentual efetivo de ISS dos Anexos III, IV ou V para a faixa de receita bruta do mês da prestação. O prestador informa essa alíquota no documento fiscal.
-- No mês de início de atividade e no seguinte, a alíquota é 2%.
+- No mês de início de atividade e, a partir de 2027, no seguinte, a alíquota é 2%.
 - Sem alíquota informada no documento, o tomador retém 5%.
 - Se a alíquota informada for menor que a devida, o prestador recolhe a diferença em guia do município.
 - Empresa que paga o ISS em valor fixo mensal não sofre retenção, salvo quando o ISS for devido a outro município.

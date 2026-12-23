@@ -78,6 +78,16 @@ Códigos oficiais da NFS-e no Item e município, alíquota, retenção e valor d
 
 <div class="card" markdown>
 
+**Simples Nacional**
+
+Receita acumulada, Fator R, alíquota efetiva e ISS de cada mês, avisos de limite e a receita separada para o PGDAS-D.
+
+[Usar](simples-nacional.md) · [PGDAS-D](pgdas-d.md) · [Regras](simples-nacional-rules.md)
+
+</div>
+
+<div class="card" markdown>
+
 **Administração**
 
 Atualização dos campos e tabelas do app, versões verificadas e solução dos erros mais comuns.

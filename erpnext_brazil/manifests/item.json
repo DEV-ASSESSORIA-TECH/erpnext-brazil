@@ -31,9 +31,25 @@
 		},
 		{
 			"type": "custom_field",
-			"id": "item.br_service_code",
+			"id": "item.br_simples_annex",
 			"depends_on": [
 				"item.br_national_service"
+			],
+			"spec": {
+				"dt": "Item",
+				"fieldname": "br_simples_annex",
+				"fieldtype": "Select",
+				"label": "Simples Nacional Annex",
+				"options": "\nAnexo III\nAnexo IV\nAnexo III ou V (Fator R)",
+				"insert_after": "br_national_service",
+				"description": "Confirm with the accountant. Goods are always Anexo I."
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "item.br_service_code",
+			"depends_on": [
+				"item.br_simples_annex"
 			],
 			"spec": {
 				"dt": "Item",
@@ -42,7 +58,7 @@
 				"label": "Service Code (LC 116)",
 				"read_only": 1,
 				"fetch_from": "br_national_service.service_item",
-				"insert_after": "br_national_service"
+				"insert_after": "br_simples_annex"
 			}
 		},
 		{

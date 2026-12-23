@@ -30,6 +30,15 @@ Campos adicionados a DocTypes do Frappe ou do ERPNext levam o prefixo `br_` ante
 | ME/EPP                         | `ME_EPP`                                                   | Microempresa ou empresa de pequeno porte optante pelo Simples Nacional                      |
 | MEI                            | `MEI`                                                      | Microempreendedor Individual                                                                |
 | DAS                            | `das`                                                      | Documento de Arrecadação do Simples Nacional                                                |
+| PGDAS-D                        | `pgdas_d`                                                  | Declaração mensal que calcula o DAS, no portal do Simples Nacional                          |
+| RBT12                          | `rbt12`                                                    | Receita bruta acumulada em 12 meses, que decide a faixa do Simples Nacional                 |
+| Anexo                          | `annex`                                                    | Tabela de alíquotas do Simples Nacional, de I a V                                           |
+| Faixa                          | `bracket`                                                  | Linha de um anexo, escolhida pela RBT12                                                     |
+| Alíquota efetiva               | `effective_rate`                                           | Alíquota do Simples Nacional depois da parcela a deduzir                                    |
+| Fator R                        | `factor_r`                                                 | Folha dividida pela receita de 12 meses, que decide entre os Anexos III e V                 |
+| Folha                          | `payroll`                                                  | Salários, pró-labore, contribuição previdenciária patronal e FGTS pagos                     |
+| Sublimite                      | `sublimit`                                                 | Receita anual acima da qual o ISS e o ICMS saem do Simples Nacional                         |
+| Administração pública          | `public_administration`                                    | Administração direta, autarquias e fundações públicas                                       |
 | Regime especial de tributação  | `special_tax_regime`                                       | Regime especial do ISS concedido pelo município                                             |
 | Código IBGE do município       | `ibge_municipality_code`                                   | Código de 7 dígitos do município                                                            |
 | Município IBGE                 | `BR Municipality`                                          | Registro de referência com código, nome e UF do município                                   |
