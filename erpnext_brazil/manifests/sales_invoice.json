@@ -1,0 +1,194 @@
+{
+	"$schema": "https://raw.githubusercontent.com/DEV-ASSESSORIA-TECH/frappe-provisioning/v0.6.0/frappe_provisioning/schemas/manifest-v1.schema.json",
+	"policy": "managed",
+	"resources": [
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_section",
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_section",
+				"fieldtype": "Section Break",
+				"label": "ISS",
+				"insert_after": "total_taxes_and_charges",
+				"depends_on": "eval:(doc.items || []).some((row) => row.br_national_service)"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_taxation",
+			"depends_on": [
+				"sales_invoice.br_iss_section"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_taxation",
+				"fieldtype": "Select",
+				"label": "ISS Taxation",
+				"insert_after": "br_iss_section",
+				"options": "\nTributável\nImunidade\nExportação de Serviço\nNão Incidência"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_service_municipality",
+			"depends_on": [
+				"sales_invoice.br_iss_taxation"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_service_municipality",
+				"fieldtype": "Link",
+				"label": "Municipality of Service",
+				"insert_after": "br_iss_taxation",
+				"options": "BR Municipality",
+				"description": "Filled when saving, if empty.",
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_municipality",
+			"depends_on": [
+				"sales_invoice.br_service_municipality"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_municipality",
+				"fieldtype": "Link",
+				"label": "ISS Due In",
+				"insert_after": "br_service_municipality",
+				"options": "BR Municipality",
+				"read_only": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_suspension",
+			"depends_on": [
+				"sales_invoice.br_iss_municipality"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_suspension",
+				"fieldtype": "Select",
+				"label": "ISS Suspended By",
+				"insert_after": "br_iss_municipality",
+				"options": "\nDecisão Judicial\nProcesso Administrativo",
+				"depends_on": "eval:doc.br_iss_taxation == 'Tributável'",
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_suspension_process",
+			"depends_on": [
+				"sales_invoice.br_iss_suspension"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_suspension_process",
+				"fieldtype": "Data",
+				"label": "Suspension Process Number",
+				"insert_after": "br_iss_suspension",
+				"length": 30,
+				"depends_on": "br_iss_suspension",
+				"mandatory_depends_on": "br_iss_suspension",
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_column",
+			"depends_on": [
+				"sales_invoice.br_iss_suspension_process"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_column",
+				"fieldtype": "Column Break",
+				"insert_after": "br_iss_suspension_process"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_withheld",
+			"depends_on": [
+				"sales_invoice.br_iss_column"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_withheld",
+				"fieldtype": "Check",
+				"label": "ISS Withheld by the Customer",
+				"insert_after": "br_iss_column",
+				"default": "0"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_rate",
+			"depends_on": [
+				"sales_invoice.br_iss_withheld"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_rate",
+				"fieldtype": "Percent",
+				"label": "ISS Rate",
+				"insert_after": "br_iss_withheld",
+				"description": "Comes from the ISS rates table. In Simples Nacional, type the rate when the ISS is withheld.",
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_base",
+			"depends_on": [
+				"sales_invoice.br_iss_rate"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_base",
+				"fieldtype": "Currency",
+				"label": "ISS Base (Company Currency)",
+				"insert_after": "br_iss_rate",
+				"options": "Company:company:default_currency",
+				"read_only": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_amount",
+			"depends_on": [
+				"sales_invoice.br_iss_base"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_amount",
+				"fieldtype": "Currency",
+				"label": "ISS Amount (Company Currency)",
+				"insert_after": "br_iss_base",
+				"options": "Company:company:default_currency",
+				"read_only": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice_item.br_national_service",
+			"spec": {
+				"dt": "Sales Invoice Item",
+				"fieldname": "br_national_service",
+				"fieldtype": "Link",
+				"label": "National Tax Code",
+				"insert_after": "item_tax_template",
+				"options": "BR National Service",
+				"fetch_from": "item_code.br_national_service",
+				"read_only": 1
+			}
+		}
+	]
+}

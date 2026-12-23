@@ -49,6 +49,12 @@ Campos adicionados a DocTypes do Frappe ou do ERPNext levam o prefixo `br_` ante
 | Lista nacional de serviços     | `BR National Service`                                      | Registro de referência com código, descrição, item da LC 116 e local do ISS                 |
 | NBS                            | `nbs`, `BR NBS`                                            | Nomenclatura Brasileira de Serviços, Intangíveis e outras Operações                         |
 | Local em que o ISS é devido    | `iss_location`                                             | Município do prestador, da prestação ou do tomador (art. 3º da LC 116)                      |
+| Município da prestação         | `service_municipality`                                     | Município em que o serviço foi prestado                                                     |
+| Município de incidência        | `iss_municipality`                                         | Município em que o ISS é devido                                                             |
+| Alíquota de ISS                | `iss_rate`, `BR ISS Rate`                                  | Percentual do ISS de um serviço em um município, com validade                               |
+| Tributação do ISS              | `iss_taxation`                                             | Tributável, imunidade, exportação de serviço ou não incidência                              |
+| Exigibilidade suspensa         | `iss_suspension`                                           | Cobrança do ISS suspensa por decisão judicial ou processo administrativo                    |
+| ISS retido                     | `iss_withheld`                                             | ISS descontado e recolhido pelo tomador                                                     |
 | Código de tributação municipal | `municipal_tax_code`                                       | Código do serviço definido pelo município                                                   |
 | ISS                            | `iss`                                                      | Imposto Sobre Serviços                                                                      |
 | NFS-e                          | `nfse`                                                     | Nota Fiscal de Serviço eletrônica                                                           |

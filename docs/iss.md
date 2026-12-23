@@ -1,6 +1,6 @@
 # ISS
 
-Regras do ISS que afetam o cadastro e como representá-las com os recursos nativos do ERPNext. O app não calcula o ISS nem emite NFS-e.
+Regras do ISS que afetam o cadastro e como representá-las com os recursos nativos do ERPNext. O app calcula e confere o ISS da fatura de venda; os lançamentos contábeis vêm dos modelos de impostos nativos. Ele não emite NFS-e.
 
 As regras do Simples Nacional seguem a Resolução CGSN 140/2018 com a redação dada pela Resolução CGSN 190/2026, que produz efeitos a partir de 01/01/2027. Alíquotas, retenção e obrigações acessórias também dependem da lei de cada município.
 
@@ -36,6 +36,47 @@ Resolução CGSN 140, art. 27:
 - Empresa que paga o ISS em valor fixo mensal não sofre retenção, salvo quando o ISS for devido a outro município.
 - O valor retido é definitivo. A receita que sofreu retenção não paga ISS no DAS: ela é segregada na apuração do PGDAS-D.
 - Isenção ou redução municipal para o Simples Nacional é informada no documento fiscal, com a lei que a concede (§ 1º).
+
+## Na fatura de venda
+
+Quando a empresa é do Brasil e um item tem **Código de Tributação Nacional**, a Sales Invoice mostra a seção **ISS**, depois dos impostos. O app a preenche e confere ao salvar, também pela API e pela importação de dados.
+
+| Campo                   | Como é preenchido                                                                                                                                        |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tributação do ISS       | `Tributável`, `Imunidade`, `Exportação de Serviço` ou `Não Incidência`. Padrão: `Tributável`                                                             |
+| Município da Prestação  | Nos serviços em que o ISS é devido no local da prestação, o do endereço de entrega ou de cobrança do cliente; nos demais, o da empresa. Pode ser trocado |
+| ISS Devido em           | Calculado pelo [local em que o ISS é devido](services.md#local-em-que-o-iss-e-devido)                                                                    |
+| ISS Suspenso por        | Decisão judicial ou processo administrativo, com o número do processo                                                                                    |
+| ISS Retido pelo Cliente | Marcado por você, conforme a lei do município                                                                                                            |
+| Alíquota do ISS         | A da tabela de [alíquotas](iss-rates.md) na data da fatura                                                                                               |
+| Base e Valor do ISS     | Total líquido dos serviços e a alíquota sobre ele, na moeda da empresa                                                                                   |
+
+- O município da empresa é o do endereço da empresa na fatura, que pode ser de uma filial, ou o código IBGE da Company.
+- No Simples Nacional sem retenção, a alíquota e o valor ficam zerados: o ISS é pago no DAS. Com retenção, digite a alíquota efetiva.
+- Com regime especial de tributação, a alíquota e o valor ficam zerados: o cálculo segue a regra do município.
+- Serviços do grupo 99 são sempre `Não Incidência`.
+- Com a exigibilidade suspensa, o valor é calculado, e os impostos da fatura não são conferidos.
+- Uma devolução repete a tributação, o município, a retenção e a alíquota da fatura original.
+- Uma fatura duplicada calcula de novo o município e a alíquota.
+- Faturas de abertura não têm ISS.
+
+### Avisos
+
+Estes casos avisam e não impedem o salvamento:
+
+- Falta a alíquota do serviço no município. Uma alíquota digitada na fatura é mantida.
+- Não se sabe em que município o ISS é devido.
+- Falta a alíquota efetiva no Simples Nacional com retenção.
+- A fatura tem serviços com códigos nacionais diferentes. Uma NFS-e tem só um código: separe as faturas. O ISS não é calculado.
+- Os impostos da fatura não batem com o ISS calculado.
+
+### Conferência dos impostos
+
+Preencha **Conta de ISS sobre Serviços** e **Conta de ISS a Recolher** na Company para o app comparar os impostos da fatura com o ISS calculado. Sem as contas, ou sem o CRT, nada é comparado. O app não cria nem altera linhas de imposto.
+
+### Retenção recusada
+
+A fatura não é salva com **ISS Retido pelo Cliente** nos casos em que a NFS-e não aceita retenção: tributação diferente de `Tributável`, empresa MEI e empresa com regime especial de tributação.
 
 ## Configuração no ERPNext
 

@@ -32,7 +32,7 @@ O código `99.01.01` é da lista nacional, não da LC 116: serve para serviços 
 
 ### Local em que o ISS é devido
 
-O campo **ISS Devido no** (`iss_location`) resume o art. 3º da LC 116. Ele é informativo: nenhum cálculo o usa.
+O campo **ISS Devido no** (`iss_location`) resume o art. 3º da LC 116. A [fatura de venda](iss.md#na-fatura-de-venda) o usa para definir o município do ISS.
 
 | Valor                        | Códigos | Exemplo                                  |
 | ---------------------------- | ------- | ---------------------------------------- |

@@ -23,9 +23,22 @@ def validate_tax_regime(doc) -> None:
 		)
 
 
+def validate_iss_accounts(doc) -> None:
+	for field in ("br_iss_expense_account", "br_iss_payable_account"):
+		account = doc.get(field)
+		if account and frappe.db.get_value("Account", account, ["company", "is_group"]) != (doc.name, 0):
+			frappe.throw(
+				_("{0} must be an account of {1} that is not a group").format(
+					frappe.bold(_(doc.meta.get_label(field))), frappe.bold(doc.name)
+				),
+				title=_("Invalid Account"),
+			)
+
+
 def validate_company(doc, method=None):
 	"""`validate` hook for Company. Applies only to companies in Brazil."""
 	if doc.get("country") != "Brazil":
 		return
 	validate_tax_regime(doc)
 	validate_ibge_municipality_code(doc)
+	validate_iss_accounts(doc)

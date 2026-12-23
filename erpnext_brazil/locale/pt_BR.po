@@ -529,3 +529,307 @@ msgstr "Matriz em Uso"
 #: erpnext_brazil/validators/cnpj_registration.py
 msgid "This customer is the head office of the branches below. Change their head office first."
 msgstr "Este cliente é a matriz das filiais abaixo. Altere a matriz delas primeiro."
+
+#: erpnext_brazil/manifests/company.json
+msgid "ISS on Services Account"
+msgstr "Conta de ISS sobre Serviços"
+
+#: erpnext_brazil/manifests/company.json
+msgid "ISS Payable Account"
+msgstr "Conta de ISS a Recolher"
+
+#: erpnext_brazil/manifests/company.json
+msgid "Used only to check the ISS of sales invoices."
+msgstr "Usada só para conferir o ISS das faturas de venda."
+
+#: erpnext_brazil/validators/company.py
+msgid "{0} must be an account of {1} that is not a group"
+msgstr "{0} deve ser uma conta de {1} que não seja um grupo"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "ISS"
+msgstr "ISS"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "ISS Taxation"
+msgstr "Tributação do ISS"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "Municipality of Service"
+msgstr "Município da Prestação"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "ISS Due In"
+msgstr "ISS Devido em"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "Filled when saving, if empty."
+msgstr "Preenchido ao salvar, se estiver vazio."
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "ISS Suspended By"
+msgstr "ISS Suspenso por"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "Suspension Process Number"
+msgstr "Número do Processo de Suspensão"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "ISS Withheld by the Customer"
+msgstr "ISS Retido pelo Cliente"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "ISS Rate"
+msgstr "Alíquota do ISS"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "Comes from the ISS rates table. In Simples Nacional, type the rate when the ISS is withheld."
+msgstr "Vem da tabela de alíquotas de ISS. No Simples Nacional, digite a alíquota quando o ISS for retido."
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "ISS Base (Company Currency)"
+msgstr "Base do ISS (Moeda da Empresa)"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "ISS Amount (Company Currency)"
+msgstr "Valor do ISS (Moeda da Empresa)"
+
+#: erpnext_brazil/validators/iss.py
+msgid "Check the ISS"
+msgstr "Confira o ISS"
+
+#: erpnext_brazil/validators/iss.py
+msgid "The invoice has services with different national tax codes, and an NFS-e has only one. The ISS was not calculated."
+msgstr "A fatura tem serviços com códigos de tributação nacional diferentes, e uma NFS-e tem só um. O ISS não foi calculado."
+
+#: erpnext_brazil/validators/iss.py
+msgid "Enter the number of the process that suspended the ISS"
+msgstr "Informe o número do processo que suspendeu o ISS"
+
+#: erpnext_brazil/validators/iss.py
+msgid "Missing Process"
+msgstr "Processo Não Informado"
+
+#: erpnext_brazil/validators/iss.py
+msgid "the taxation of the ISS is {0}"
+msgstr "a tributação do ISS é {0}"
+
+#: erpnext_brazil/validators/iss.py
+msgid "{0} is a MEI"
+msgstr "{0} é MEI"
+
+#: erpnext_brazil/validators/iss.py
+msgid "{0} has the special tax regime {1}"
+msgstr "{0} tem o regime especial de tributação {1}"
+
+#: erpnext_brazil/validators/iss.py
+msgid "The ISS cannot be withheld: {0}"
+msgstr "O ISS não pode ser retido: {0}"
+
+#: erpnext_brazil/validators/iss.py
+msgid "Invalid ISS Withholding"
+msgstr "Retenção de ISS Inválida"
+
+#: erpnext_brazil/validators/iss.py
+msgid "Enter the ISS rate: without it in the NFS-e, the customer withholds {0}%"
+msgstr "Informe a alíquota do ISS: sem ela na NFS-e, o cliente retém {0}%"
+
+#: erpnext_brazil/validators/iss.py
+msgid "The municipality where the ISS is due is unknown. Fill in the IBGE code in the address or the municipality of service."
+msgstr "Não se sabe em que município o ISS é devido. Preencha o código IBGE no endereço ou o município da prestação."
+
+#: erpnext_brazil/validators/iss.py
+msgid "There is no ISS rate for service {0} in {1} on this date. Import it or add it in {2}."
+msgstr "Não há alíquota de ISS do serviço {0} em {1} nesta data. Importe-a ou cadastre-a em {2}."
+
+#: erpnext_brazil/validators/iss.py
+msgid "The ISS rate must be between 0% and {0}%"
+msgstr "A alíquota do ISS deve ficar entre 0% e {0}%"
+
+#: erpnext_brazil/validators/iss.py
+msgid "Account {0} has {1} in the taxes, but the ISS of this invoice requires {2}. Check the taxes template."
+msgstr "A conta {0} tem {1} nos impostos, mas o ISS desta fatura pede {2}. Confira o modelo de impostos."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.json
+msgid "BR ISS Rate"
+msgstr "Alíquota de ISS"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.json
+msgid "Valid To"
+msgstr "Válido Até"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.json
+msgid "Manual"
+msgstr "Manual"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.json
+msgid "Imported"
+msgstr "Importada"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.json
+msgid "A manual rate prevails over an imported one and is never replaced by an import. Editing an imported rate makes it manual."
+msgstr "Uma alíquota manual prevalece sobre a importada e nunca é substituída por uma importação. Editar uma alíquota importada a torna manual."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "Invalid ISS Rate"
+msgstr "Alíquota de ISS Inválida"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "Invalid Period"
+msgstr "Período Inválido"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "Overlapping Period"
+msgstr "Períodos Sobrepostos"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "The ISS rate must be between {0}% and {1}%. Only items 07.02, 07.05 and 16.01 of LC 116 can be below the minimum."
+msgstr "A alíquota do ISS deve ficar entre {0}% e {1}%. Só os itens 07.02, 07.05 e 16.01 da LC 116 podem ficar abaixo do mínimo."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "The period ends before it starts"
+msgstr "O período termina antes de começar"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "The period overlaps the one of {0}. End that rate before this one starts."
+msgstr "O período se sobrepõe ao de {0}. Encerre aquela alíquota antes do início desta."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate/br_iss_rate_list.js
+msgid "Import from the NFS-e Portal"
+msgstr "Importar do Portal da NFS-e"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_municipality/br_iss_rate_municipality.json
+msgid "BR ISS Rate Municipality"
+msgstr "Município da Importação de Alíquotas"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "BR ISS Rate Import"
+msgstr "Importação de Alíquotas de ISS"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "State CSV File"
+msgstr "Arquivo CSV do Estado"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "All Municipalities in the File"
+msgstr "Todos os Municípios do Arquivo"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "Municipalities"
+msgstr "Municípios"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "A whole state can have more than 200 thousand rows and is imported in the background."
+msgstr "Um estado inteiro pode ter mais de 200 mil linhas e é importado em segundo plano."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "Suggested: the municipalities of your companies and of your customers in this state."
+msgstr "Sugeridos: os municípios das suas empresas e dos seus clientes neste estado."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "Imported Rows"
+msgstr "Linhas Importadas"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "Rejected Rows"
+msgstr "Linhas Recusadas"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "Result Details"
+msgstr "Detalhes do Resultado"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "Choose at least one municipality"
+msgstr "Escolha pelo menos um município"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "Choose only municipalities of {0}, the state of the file"
+msgstr "Escolha só municípios de {0}, o estado do arquivo"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "File not found: {0}"
+msgstr "Arquivo não encontrado: {0}"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "Invalid File"
+msgstr "Arquivo Inválido"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "This import has already started. Create another one."
+msgstr "Esta importação já começou. Crie outra."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Download the ZIP file from the {0}, extract it and upload the CSV of the state."
+msgstr "Baixe o arquivo ZIP na {0}, extraia e envie o CSV do estado."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "ISS rates page of the NFS-e portal"
+msgstr "página de alíquotas de ISS do portal da NFS-e"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Importing"
+msgstr "Importando"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Reading the file"
+msgstr "Lendo o arquivo"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Importing in the background. This page is updated when it ends."
+msgstr "Importando em segundo plano. Esta página é atualizada quando terminar."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Municipalities that are not in the file"
+msgstr "Municípios que não estão no arquivo"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Their rates were not changed. Add the rates of the services you use by hand."
+msgstr "As alíquotas deles não foram alteradas. Cadastre à mão as dos serviços que você usa."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Only the first {0} rows are shown."
+msgstr "Só as primeiras {0} linhas são mostradas."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "The import failed and no rate was changed. Try again; the cause is in the Error Log."
+msgstr "A importação falhou e nenhuma alíquota foi alterada. Tente de novo; a causa está no Error Log."
+
+#: erpnext_brazil/iss_rates.py
+msgid "This is not a rates file of the NFS-e portal. Extract the ZIP file and upload the CSV of a state."
+msgstr "Este não é um arquivo de alíquotas do portal da NFS-e. Extraia o arquivo ZIP e envie o CSV de um estado."
+
+#: erpnext_brazil/iss_rates.py
+msgid "The file must have the rates of a single state. Upload the CSV of a state, not the TXT file."
+msgstr "O arquivo deve ter as alíquotas de um só estado. Envie o CSV de um estado, não o arquivo TXT."
+
+#: erpnext_brazil/iss_rates.py
+msgid "Wrong number of columns"
+msgstr "Número de colunas errado"
+
+#: erpnext_brazil/iss_rates.py
+msgid "Service code is not in the national list"
+msgstr "Código de serviço fora da lista nacional"
+
+#: erpnext_brazil/iss_rates.py
+msgid "No rate"
+msgstr "Sem alíquota"
+
+#: erpnext_brazil/iss_rates.py
+msgid "Invalid rate"
+msgstr "Alíquota inválida"
+
+#: erpnext_brazil/iss_rates.py
+msgid "Rate outside the limits of LC 116"
+msgstr "Alíquota fora dos limites da LC 116"
+
+#: erpnext_brazil/iss_rates.py
+msgid "Invalid date"
+msgstr "Data inválida"
+
+#: erpnext_brazil/iss_rates.py
+msgid "Municipality is not in the IBGE table"
+msgstr "Município fora da tabela do IBGE"
+
+#: erpnext_brazil/iss_rates.py
+msgid "Repeated start date for the same service"
+msgstr "Data de início repetida para o mesmo serviço"

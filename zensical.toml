@@ -22,6 +22,7 @@ nav = [
     { "Cartão CNPJ" = "cnpj-registration.md" },
     { "Serviços" = "services.md" },
     { "ISS" = "iss.md" },
+    { "Alíquotas de ISS" = "iss-rates.md" },
     { "Provisionamento" = "provisioning.md" },
     { "Solução de problemas" = "troubleshooting.md" },
   ] },
