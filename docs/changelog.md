@@ -2,7 +2,7 @@
 
 O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
 
-## 0.9.0 - em preparação
+## 0.9.0 - 23/12/2026
 
 Calcule o ISS na fatura de venda com a alíquota do município e confira os impostos.
 
