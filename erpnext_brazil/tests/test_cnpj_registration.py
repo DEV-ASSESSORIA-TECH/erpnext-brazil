@@ -74,9 +74,11 @@ class TestCNPJRegistration(IntegrationTestCase):
 		self.assertEqual(self.customer(cnpj(3), "Filial").insert().br_head_office, head_office.name)
 
 	def test_head_office_is_found_whatever_its_separators(self):
-		tax_id = cnpj(1)
-		head_office = self.customer(f"{tax_id[:4]} {tax_id[4:]}", "Matriz").insert()
-		self.assertEqual(self.customer(cnpj(2), "Filial").insert().br_head_office, head_office.name)
+		for root, before, inside in ((OTHER_ROOT, ".", ""), (None, "", " ")):
+			with self.subTest(before=before, inside=inside):
+				head_id, branch_id = (cnpj(order, root) if root else cnpj(order) for order in (1, 2))
+				head_office = self.customer(f"{before}{head_id[:4]}{inside}{head_id[4:]}", "Matriz").insert()
+				self.assertEqual(self.customer(branch_id, "Filial").insert().br_head_office, head_office.name)
 
 	def test_two_possible_head_offices_are_left_to_the_user(self):
 		first = self.customer(cnpj(1), "Matriz").insert()

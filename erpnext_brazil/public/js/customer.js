@@ -7,7 +7,7 @@ frappe.ui.form.on("Customer", {
 				filters: {
 					name: ["!=", frm.doc.name],
 					br_establishment_type: "Matriz",
-					tax_id: ["like", [...root, ""].join("%")],
+					tax_id: ["like", ["", ...root, ""].join("%")],
 				},
 			};
 		});

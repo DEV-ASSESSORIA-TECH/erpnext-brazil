@@ -90,7 +90,7 @@ def validate_head_office(doc):
 def get_establishments(tax_id: str, filters: dict) -> list[str]:
 	"""Customers matching `filters` with the CNPJ root of `tax_id`, whatever separators it was stored with."""
 	root = get_root(tax_id)
-	pattern = "%".join([*root, ""])
+	pattern = "%".join(["", *root, ""])
 	customers = frappe.get_all(
 		"Customer", filters={**filters, "tax_id": ["like", pattern]}, fields=["name", "tax_id"]
 	)
