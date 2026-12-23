@@ -48,6 +48,7 @@ doc_events = {
 	"Contact": {"before_validate": "erpnext_brazil.validators.phone.validate_contact_phones"},
 	"Item": {"validate": "erpnext_brazil.services.set_service_item"},
 	"Lead": {"before_validate": "erpnext_brazil.validators.phone.validate_phones"},
+	"Sales Invoice": {"validate": "erpnext_brazil.validators.iss.validate_iss"},
 	"Customer": {
 		"before_validate": "erpnext_brazil.validators.phone.validate_party_phone",
 		"validate": [

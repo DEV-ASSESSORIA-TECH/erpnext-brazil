@@ -1,0 +1,135 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "ISS-RATES-.#####",
+ "creation": "2026-12-23 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "instructions",
+  "file",
+  "state",
+  "all_municipalities",
+  "municipalities",
+  "result_section",
+  "status",
+  "imported_rows",
+  "rejected_rows",
+  "result",
+  "result_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "instructions",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "State CSV File",
+   "reqd": 1,
+   "read_only_depends_on": "eval:!['Pending', 'Failed'].includes(doc.status)"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State (UF)",
+   "length": 2,
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "all_municipalities",
+   "fieldtype": "Check",
+   "label": "All Municipalities in the File",
+   "default": "0",
+   "depends_on": "state",
+   "read_only_depends_on": "eval:!['Pending', 'Failed'].includes(doc.status)",
+   "description": "A whole state can have more than 200 thousand rows and is imported in the background."
+  },
+  {
+   "fieldname": "municipalities",
+   "fieldtype": "Table MultiSelect",
+   "label": "Municipalities",
+   "options": "BR ISS Rate Municipality",
+   "depends_on": "eval:doc.state && !doc.all_municipalities",
+   "read_only_depends_on": "eval:!['Pending', 'Failed'].includes(doc.status)",
+   "description": "Suggested: the municipalities of your companies and of your customers in this state."
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "Result",
+   "depends_on": "eval:doc.status != 'Pending'"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nIn Progress\nCompleted\nFailed",
+   "default": "Pending",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "imported_rows",
+   "fieldtype": "Int",
+   "label": "Imported Rows",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "depends_on": "eval:doc.status == 'Completed'"
+  },
+  {
+   "fieldname": "rejected_rows",
+   "fieldtype": "Int",
+   "label": "Rejected Rows",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "depends_on": "eval:doc.status == 'Completed'"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "JSON",
+   "label": "Result Details",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "result_html",
+   "fieldtype": "HTML"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-23 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Brazil",
+ "name": "BR ISS Rate Import",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

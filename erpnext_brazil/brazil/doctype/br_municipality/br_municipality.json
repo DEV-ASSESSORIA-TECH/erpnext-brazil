@@ -75,5 +75,8 @@
  ],
  "sort_field": "municipality_name",
  "sort_order": "ASC",
- "states": []
+ "states": [],
+ "title_field": "municipality_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "municipality_name,state"
 }

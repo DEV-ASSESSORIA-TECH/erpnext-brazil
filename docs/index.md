@@ -142,9 +142,9 @@ Código nacional da NFS-e, item da LC 116 e NBS no Item, escolhidos nas tabelas 
 
 **ISS**
 
-Regras do ISS por regime e como representá-las com os modelos de impostos nativos.
+Município, alíquota, retenção e valor do ISS na fatura de venda, conferidos com os modelos de impostos nativos.
 
-[Configurar o ISS](iss.md)
+[Ver o ISS na fatura](iss.md#na-fatura-de-venda)
 
 </div>
 

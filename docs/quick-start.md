@@ -52,7 +52,7 @@ Abra um Item com **Maintain Stock** desmarcado. Na aba **Tax**, a seção **Bras
 | NBS                            | escolha uma das primeiras da lista, relacionadas ao serviço |
 | Código de Tributação Municipal | `010701`                                                    |
 
-O código de tributação municipal é definido por cada município. Todos os campos são opcionais, e o app não calcula impostos com eles. Veja [serviços](services.md).
+O código de tributação municipal é definido por cada município. Todos os campos são opcionais. Com o código nacional, a fatura de venda calcula o ISS; veja [serviços](services.md) e [ISS](iss.md#na-fatura-de-venda).
 
 ## 5. Confira o site
 

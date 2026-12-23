@@ -90,11 +90,34 @@ def validate_head_office(doc):
 def get_establishments(tax_id: str, filters: dict) -> list[str]:
 	"""Customers matching `filters` with the CNPJ root of `tax_id`, whatever separators it was stored with."""
 	root = get_root(tax_id)
-	pattern = "%".join([*root, ""])
+	pattern = "%".join(["", *root, ""])
 	customers = frappe.get_all(
 		"Customer", filters={**filters, "tax_id": ["like", pattern]}, fields=["name", "tax_id"]
 	)
 	return [customer.name for customer in customers if get_root(customer.tax_id) == root]
+
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def search_head_offices(doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict):
+	"""Link query of `br_head_office`: the head offices that the validation accepts."""
+	filters = filters or {}
+	if not is_valid_cnpj(filters.get("tax_id")):
+		return []
+	found = get_establishments(filters["tax_id"], {"br_establishment_type": HEAD_OFFICE})
+	names = [name for name in found if name != filters.get("customer")]
+	if not names:
+		return []
+	return frappe.get_list(
+		"Customer",
+		filters={"name": ["in", names]},
+		or_filters={"name": ["like", f"%{txt}%"], "customer_name": ["like", f"%{txt}%"]},
+		fields=["name", "customer_name", "tax_id"],
+		order_by="customer_name",
+		start=start,
+		limit=page_len,
+		as_list=True,
+	)
 
 
 def find_head_office(doc) -> str | None:

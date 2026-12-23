@@ -19,7 +19,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_trade_name",
-			"depends_on": ["company.br_legal_name"],
+			"depends_on": [
+				"company.br_legal_name"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_trade_name",
@@ -46,7 +48,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_taxpayer_indicator",
-			"depends_on": ["company.br_state_registration"],
+			"depends_on": [
+				"company.br_state_registration"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_taxpayer_indicator",
@@ -61,7 +65,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_municipal_registration",
-			"depends_on": ["company.br_taxpayer_indicator"],
+			"depends_on": [
+				"company.br_taxpayer_indicator"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_municipal_registration",
@@ -74,7 +80,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_crt",
-			"depends_on": ["company.br_municipal_registration"],
+			"depends_on": [
+				"company.br_municipal_registration"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_crt",
@@ -88,7 +96,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_tax_regime",
-			"depends_on": ["company.br_crt"],
+			"depends_on": [
+				"company.br_crt"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_tax_regime",
@@ -104,7 +114,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_ibge_municipality_code",
-			"depends_on": ["company.br_tax_regime"],
+			"depends_on": [
+				"company.br_tax_regime"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_ibge_municipality_code",
@@ -118,7 +130,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_special_tax_regime",
-			"depends_on": ["company.br_ibge_municipality_code"],
+			"depends_on": [
+				"company.br_ibge_municipality_code"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_special_tax_regime",
@@ -132,7 +146,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_main_cnae",
-			"depends_on": ["company.br_special_tax_regime"],
+			"depends_on": [
+				"company.br_special_tax_regime"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_main_cnae",
@@ -146,7 +162,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_secondary_cnaes",
-			"depends_on": ["company.br_main_cnae"],
+			"depends_on": [
+				"company.br_main_cnae"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_secondary_cnaes",
@@ -160,7 +178,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_lookup_source",
-			"depends_on": ["company.br_secondary_cnaes"],
+			"depends_on": [
+				"company.br_secondary_cnaes"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_lookup_source",
@@ -175,7 +195,9 @@
 		{
 			"type": "custom_field",
 			"id": "company.br_lookup_date",
-			"depends_on": ["company.br_lookup_source"],
+			"depends_on": [
+				"company.br_lookup_source"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_lookup_date",
@@ -185,6 +207,41 @@
 				"depends_on": "eval:doc.br_lookup_source",
 				"read_only": 1,
 				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_iss_expense_account",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_iss_expense_account",
+				"fieldtype": "Link",
+				"label": "ISS on Services Account",
+				"insert_after": "br_lookup_date",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"options": "Account",
+				"link_filters": "[[\"Account\",\"company\",\"=\",\"eval:doc.name\"],[\"Account\",\"is_group\",\"=\",0]]",
+				"description": "Used only to check the ISS of sales invoices."
+			},
+			"depends_on": [
+				"company.br_lookup_date"
+			]
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_iss_payable_account",
+			"depends_on": [
+				"company.br_iss_expense_account"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_iss_payable_account",
+				"fieldtype": "Link",
+				"label": "ISS Payable Account",
+				"insert_after": "br_iss_expense_account",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"options": "Account",
+				"link_filters": "[[\"Account\",\"company\",\"=\",\"eval:doc.name\"],[\"Account\",\"is_group\",\"=\",0]]"
 			}
 		}
 	]

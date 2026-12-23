@@ -19,6 +19,8 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/municipalities.py`, `erpnext_brazil/cnae.py`: load the IBGE snapshots in `data/` into `BR Municipality` and `BR CNAE`, through `catalog.py`. See `docs/municipalities.md` and `docs/cnae.md`.
 - `erpnext_brazil/validators/cnpj_registration.py`: head office or branch, opening date and registration status of the Customer's CNPJ. See `docs/cnpj-registration.md`.
 - `erpnext_brazil/services.py`: loads the national service list of the NFS-e and the NBS into `BR National Service` and `BR NBS`, fills the LC 116 item of the Item and searches NBS. See `docs/services.md`.
+- `erpnext_brazil/iss_rates.py`: ISS rate in force and import of the official rates files of the NFS-e portal into `BR ISS Rate`; the screen is `BR ISS Rate Import`. No rates are bundled. See `docs/iss-rates.md`.
+- `erpnext_brazil/validators/iss.py`: municipality, rate, amount and withholding of the ISS, hooked to Sales Invoice; never creates tax rows. See `docs/iss.md`.
 - `erpnext_brazil/validators/cnae.py`: main and secondary CNAEs without repetition, hooked to Company, Customer and Supplier. See `docs/cnae.md`.
 - `erpnext_brazil/lookups/`: user-started lookups in public providers, chosen in `BR Lookup Settings`; `cep.py` finds the address of a CEP and `cnpj.py` the registration data of a CNPJ. See `docs/lookups.md`.
 - `erpnext_brazil/public/js/`: form scripts, loaded by `doctype_js`; `lookup.js` shows what a lookup found and applies what the user selects.
@@ -42,7 +44,8 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/tax-regime.md`: CRT, tax regime, Simples Nacional situation and special tax regime.
 - `docs/cnpj-registration.md`: CNPJ registration data of the Customer, its rules and how to read it by API.
 - `docs/services.md`: service codes of the Item, tables, sources and how to update them.
-- `docs/iss.md`: ISS rules and how to configure them with native tax templates.
+- `docs/iss.md`: ISS rules, the ISS section of the Sales Invoice and how to configure the taxes with native templates.
+- `docs/iss-rates.md`: ISS rates table, import of the official file and which rate prevails.
 - `docs/troubleshooting.md`: symptoms, error messages and fixes.
 - `docs/architecture.md`, `docs/compatibility.md`, `docs/automation.md`: components and principles, verified versions, CI and releases.
 - `docs/sources.md`: external data, APIs, laws, libraries and reference projects.

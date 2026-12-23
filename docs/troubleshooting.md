@@ -54,16 +54,18 @@ As regras completas estão em [CPF e CNPJ](tax-id.md#regras).
 
 ## Cadastro recusado
 
-| Mensagem                                                                    | Causa e solução                                                                                                                 |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| "`<valor>` não é uma UF brasileira"                                         | Use a sigla (`SP`) ou o nome da UF. Veja [endereços](address.md).                                                               |
-| "`<valor>` não é um CEP válido: o CEP tem 8 dígitos"                        | Confira o CEP; pontos, hífens e espaços são ignorados.                                                                          |
-| "`<valor>` não é um código IBGE de município válido"                        | O código tem 7 dígitos e começa pelo código da UF, como `3550308`.                                                              |
-| "`<valor>` não é um telefone brasileiro válido..."                          | Informe um único número com DDD, sem ramal, ou comece com `+` se for de outro país. Veja [telefones](phone.md#numero-invalido). |
-| "O código IBGE de município ... pertence a ..., não a ..."                  | O código é de outra UF: confira a UF ou o código.                                                                               |
-| "Com o CRT ..., o regime tributário deve ser Lucro Presumido ou Lucro Real" | Com o CRT 3, escolha Lucro Presumido ou Lucro Real. Veja [regime tributário](tax-regime.md).                                    |
-| "O CNAE ... está repetido: informe-o uma vez, como principal ou secundário" | Remova a repetição na lista de secundários. Veja [CNAE](cnae.md#regras).                                                        |
-| Regime Tributário só leitura                                                | Com CRT do Simples Nacional, o regime vem do CRT e é gravado ao salvar.                                                         |
+| Mensagem                                                                    | Causa e solução                                                                                                                              |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| "`<valor>` não é uma UF brasileira"                                         | Use a sigla (`SP`) ou o nome da UF. Veja [endereços](address.md).                                                                            |
+| "`<valor>` não é um CEP válido: o CEP tem 8 dígitos"                        | Confira o CEP; pontos, hífens e espaços são ignorados.                                                                                       |
+| "`<valor>` não é um código IBGE de município válido"                        | O código tem 7 dígitos e começa pelo código da UF, como `3550308`.                                                                           |
+| "`<valor>` não é um telefone brasileiro válido..."                          | Informe um único número com DDD, sem ramal, ou comece com `+` se for de outro país. Veja [telefones](phone.md#numero-invalido).              |
+| "O código IBGE de município ... pertence a ..., não a ..."                  | O código é de outra UF: confira a UF ou o código.                                                                                            |
+| "Com o CRT ..., o regime tributário deve ser Lucro Presumido ou Lucro Real" | Com o CRT 3, escolha Lucro Presumido ou Lucro Real. Veja [regime tributário](tax-regime.md).                                                 |
+| "O CNAE ... está repetido: informe-o uma vez, como principal ou secundário" | Remova a repetição na lista de secundários. Veja [CNAE](cnae.md#regras).                                                                     |
+| "O ISS não pode ser retido: ..."                                            | A NFS-e não aceita retenção nesse caso. Veja [retenção recusada](iss.md#retencao-recusada).                                                  |
+| "Este não é um arquivo de alíquotas do portal da NFS-e..."                  | Extraia o ZIP e envie o CSV de um estado, sem abri-lo nem salvá-lo numa planilha. Veja [importar](iss-rates.md#importar-do-portal-da-nfs-e). |
+| Regime Tributário só leitura                                                | Com CRT do Simples Nacional, o regime vem do CRT e é gravado ao salvar.                                                                      |
 
 ## `bench migrate` falha no `erpnext_brazil`
 

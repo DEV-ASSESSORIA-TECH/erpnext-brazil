@@ -2,6 +2,27 @@
 
 O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
 
+## 0.9.0 - em preparação
+
+Calcule o ISS na fatura de venda com a alíquota do município e confira os impostos.
+
+### ✨ Novidades
+
+- **Alíquotas de ISS:** importe o arquivo oficial do portal da NFS-e, só dos municípios que você usa, ou cadastre à mão. [Como importar](iss-rates.md#importar-do-portal-da-nfs-e)
+- **ISS na fatura de venda:** o app define o município em que o imposto é devido, a alíquota e o valor. [Ver os campos](iss.md#na-fatura-de-venda)
+- **Tributação, suspensão e retenção:** ficam registradas na fatura, e a retenção que a NFS-e não aceita é recusada. [Ver a regra](iss.md#retencao-recusada)
+- **Conferência dos impostos:** a fatura avisa quando o modelo de impostos não bate com o ISS calculado. [Como ativar](iss.md#conferencia-dos-impostos)
+
+### 🐛 Correções
+
+- A matriz é encontrada mesmo quando o CNPJ dela foi gravado com um separador antes do primeiro dígito.
+
+### ⚠️ Ao atualizar
+
+- Rode `bench --site <site> migrate` para criar os campos e as tabelas.
+- Importe ou cadastre as alíquotas: até lá, a fatura de serviço no regime normal avisa e é salva sem elas.
+- Os lançamentos contábeis não mudam: continuam vindo dos seus modelos de impostos.
+
 ## 0.8.0 - 22/12/2026
 
 Guarde no cliente os dados do cartão CNPJ e saiba qual é a matriz de cada filial.
