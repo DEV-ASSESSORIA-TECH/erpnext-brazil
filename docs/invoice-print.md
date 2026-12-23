@@ -14,6 +14,8 @@ O app traz o modelo de impressão **Fatura de Venda (Brasil)** (`BR Sales Invoic
 | Condições | Parcelas, quando há mais de uma, e os termos da fatura                                                                    |
 
 - Sem retenção, as linhas de ISS se anulam e não aparecem nos totais: o cliente vê o ISS só na seção própria. Com retenção, a linha aparece e diminui o total.
+- Um imposto já incluído no preço do item é identificado como incluído.
+- O valor devido sai na moeda da conta do cliente, que pode ser diferente da moeda da fatura.
 - Uma devolução sai como nota de crédito, com o número da fatura original.
 - As inscrições e a razão social são as do cadastro no momento da impressão; os endereços são os gravados na fatura.
 

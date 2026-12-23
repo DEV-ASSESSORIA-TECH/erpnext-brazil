@@ -15,7 +15,7 @@ Cadastre empresas, clientes, fornecedores e endereços em telas curtas, preenchi
 - **Endereço sem sair da página:** abre depois de cada cadastro, já preenchido pelo CNPJ, e começa pelo CEP. Também cria e edita pela lista de endereços. [Como usar](address.md#cadastrar-um-endereco)
 - **Alíquotas de ISS:** a importação e o cadastro à mão são feitos em diálogos, e a importação abre com o resultado. Os arquivos enviados são privados. [Como importar](iss-rates.md#importar-do-portal-da-nfs-e)
 - **Impressão da fatura de venda:** modelo em português com razão social, CNPJ, inscrições, endereços completos, ISS e valor por extenso. [Ver o que aparece](invoice-print.md)
-- **Resultado da importação de ISS:** mostra só o que importa, com as linhas recusadas em páginas. Ela e as tabelas de CNAE, municípios, serviços e NBS não têm mais comentários, curtida nem barra lateral.
+- **Resultado da importação de ISS:** mostra só o que importa, com as linhas recusadas em páginas. Ela e as tabelas de CNAE, municípios, serviços e NBS não têm mais comentários, curtida nem barra lateral. [Ver o resultado](iss-rates.md#importar-do-portal-da-nfs-e)
 - **CNAEs secundários:** ocupam uma linha, com a quantidade; a lista abre quando você pede.
 - **Código IBGE do endereço:** é preenchido pelo município e pela UF.
 - **CNPJ com separadores:** aparecem enquanto você digita na Empresa e nos diálogos de criação.
@@ -23,7 +23,7 @@ Cadastre empresas, clientes, fornecedores e endereços em telas curtas, preenchi
 
 ### 🐛 Correções
 
-- A importação de ISS sugere também os municípios dos endereços das empresas.
+- **Municípios sugeridos na importação de ISS:** incluem os dos endereços das empresas. [Como importar](iss-rates.md#importar-do-portal-da-nfs-e)
 - A Inscrição Estadual pode ser salva na criação da empresa: a UF vem do município enquanto não há endereço.
 - Um fornecedor com Inscrição Estadual pode ser salvo antes do endereço: o app avisa e valida depois.
 
@@ -31,7 +31,7 @@ Cadastre empresas, clientes, fornecedores e endereços em telas curtas, preenchi
 
 - Rode `bench build --app erpnext_brazil`, para carregar os diálogos novos, e depois `bench --site <site> migrate`, para reorganizar os formulários e converter os dados.
 - O **Indicador de Contribuinte do ICMS** passa a gravar `Contribuinte`, `Contribuinte isento` ou `Não contribuinte` em Empresa, Cliente e Fornecedor. Ajuste relatórios, filtros e integrações que leem `1`, `2` ou `9`. [Obter o código](state-registration.md#indicador-de-contribuinte)
-- A Sales Invoice passa a ser impressa com o modelo do app, se o site ainda usa o padrão do ERPNext. [Trocar o modelo](invoice-print.md#trocar-o-modelo)
+- **Impressão da Sales Invoice:** passa a usar o modelo do app, se o site ainda usa o padrão do ERPNext. [Trocar o modelo](invoice-print.md#trocar-o-modelo)
 - Empresas já cadastradas não mudam. Confira as contas padrão delas: o ERPNext pode ter escolhido contas inadequadas. [O que conferir](company.md#empresas-ja-cadastradas)
 - A consulta de CNPJ da Empresa também envia o CNPJ ao CNPJ.ws. Para evitar, escolha `Disabled` em **BR Lookup Settings**. [Provedores](lookups.md#provedores)
 

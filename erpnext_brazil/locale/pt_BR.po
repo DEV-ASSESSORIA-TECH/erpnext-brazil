@@ -993,3 +993,6 @@ msgstr "Valor do ISS"
 
 msgid "Commercial document. It does not replace the tax invoice (NF-e or NFS-e)."
 msgstr "Documento comercial. Não substitui a nota fiscal (NF-e ou NFS-e)."
+
+msgid "{0} (included in the price)"
+msgstr "{0} (incluído no preço)"

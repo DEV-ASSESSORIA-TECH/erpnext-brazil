@@ -63,6 +63,31 @@ class TestPrinting(IntegrationTestCase):
 		self.assertIn("ISS retido", html)
 		self.assertIn("Frete cobrado", html)
 
+	def test_tax_included_in_the_price_is_identified(self):
+		self.assertNotIn("Imposto (", self.render(("Tax", "Imposto", 100)))
+		html = self.render(
+			taxes=[
+				{
+					"account_head": "Tax",
+					"description": "Imposto",
+					"tax_amount": 100,
+					"included_in_print_rate": 1,
+				}
+			]
+		)
+		self.assertIn("Imposto (", html)
+
+	def test_outstanding_amount_in_the_currency_of_the_account(self):
+		values = {
+			"docstatus": 1,
+			"currency": "USD",
+			"party_account_currency": "BRL",
+			"base_grand_total": 7500,
+		}
+		label = frappe._("Outstanding Amount")
+		self.assertNotIn(label, self.render(outstanding_amount=7500, **values))
+		self.assertIn(label, self.render(outstanding_amount=7000, **values))
+
 	def test_identification(self):
 		html = self.render(company_tax_id="11.222.333/0001-81", tax_id="33.000.167/0001-01")
 		for text in ("11.222.333/0001-81", "33.000.167/0001-01", "13.000.000-0", "NFS-e"):
