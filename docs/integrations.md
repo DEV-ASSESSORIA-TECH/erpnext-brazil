@@ -40,6 +40,8 @@ from erpnext_brazil.legal_name import get_legal_name
 get_legal_name("Supplier", invoice.supplier)
 ```
 
+`get_amount_in_words(valor, "BRL")` também está disponível no Jinja e devolve o valor em reais por extenso, quando a impressão é em português.
+
 ## Situação no Simples Nacional
 
 Informa a opção e se os tributos federais e o ISS são pagos no DAS, conforme a [tabela por CRT](tax-regime.md#situacao-no-simples-nacional). Retorna `None` quando a Company não tem CRT.

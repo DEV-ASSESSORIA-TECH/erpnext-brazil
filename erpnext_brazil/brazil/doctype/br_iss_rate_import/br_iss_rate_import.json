@@ -7,13 +7,18 @@
  "engine": "InnoDB",
  "field_order": [
   "file",
+  "file_column",
   "state",
+  "municipalities_section",
   "all_municipalities",
   "municipalities",
   "result_section",
   "status",
+  "imported_column",
   "imported_rows",
+  "rejected_column",
   "rejected_rows",
+  "details_section",
   "result",
   "result_html"
  ],
@@ -26,6 +31,10 @@
    "read_only_depends_on": "eval:!['Pending', 'Failed'].includes(doc.status)"
   },
   {
+   "fieldname": "file_column",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "state",
    "fieldtype": "Data",
    "label": "State (UF)",
@@ -35,12 +44,16 @@
    "in_standard_filter": 1
   },
   {
+   "fieldname": "municipalities_section",
+   "fieldtype": "Section Break",
+   "hide_border": 1
+  },
+  {
    "fieldname": "all_municipalities",
    "fieldtype": "Check",
    "label": "All Municipalities in the File",
    "default": "0",
-   "depends_on": "state",
-   "read_only_depends_on": "eval:!['Pending', 'Failed'].includes(doc.status)",
+   "depends_on": "eval:doc.state && ['Pending', 'Failed'].includes(doc.status)",
    "description": "A whole state can have more than 200 thousand rows and is imported in the background."
   },
   {
@@ -70,6 +83,10 @@
    "in_standard_filter": 1
   },
   {
+   "fieldname": "imported_column",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "imported_rows",
    "fieldtype": "Int",
    "label": "Imported Rows",
@@ -79,6 +96,10 @@
    "depends_on": "eval:doc.status == 'Completed'"
   },
   {
+   "fieldname": "rejected_column",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "rejected_rows",
    "fieldtype": "Int",
    "label": "Rejected Rows",
@@ -86,6 +107,12 @@
    "no_copy": 1,
    "in_list_view": 1,
    "depends_on": "eval:doc.status == 'Completed'"
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "depends_on": "eval:doc.status != 'Pending'",
+   "hide_border": 1
   },
   {
    "fieldname": "result",
@@ -100,6 +127,7 @@
    "fieldtype": "HTML"
   }
  ],
+ "hide_toolbar": 1,
  "index_web_pages_for_search": 0,
  "links": [],
  "modified": "2026-12-23 18:00:00.000000",

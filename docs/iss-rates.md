@@ -19,7 +19,7 @@ Até 20 municípios, a importação termina na hora. Com mais, ela roda em segun
 
 Cada importação fica registrada em **Importação de Alíquotas de ISS**, com o arquivo, os municípios e o resultado. Se a fila perder uma delas, abra o registro e clique em **Tentar de Novo**; enquanto ela estiver rodando, o app recusa.
 
-O resultado traz as linhas importadas, as recusadas por motivo e os municípios escolhidos que não estão no arquivo. O detalhe das recusadas mostra as 200 primeiras.
+O resultado traz as linhas importadas, as recusadas por motivo e os municípios escolhidos que não estão no arquivo. O detalhe das recusadas vem em páginas de 10 linhas e guarda as 1.000 primeiras.
 
 São recusadas as linhas sem alíquota, com alíquota fora dos limites, com data inválida, com o fim antes do início, com código fora da [lista nacional](services.md#tabelas) ou com início repetido para o mesmo serviço.
 

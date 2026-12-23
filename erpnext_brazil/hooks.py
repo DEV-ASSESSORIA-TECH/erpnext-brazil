@@ -8,7 +8,10 @@ app_license = "apache-2.0"
 required_apps = ["frappe/erpnext"]
 
 # frappe_provisioning is a Python dependency (pyproject.toml), not a required app.
-after_install = "erpnext_brazil.provisioning.apply"
+after_install = [
+	"erpnext_brazil.provisioning.apply",
+	"erpnext_brazil.printing.set_default_print_format",
+]
 after_migrate = "erpnext_brazil.provisioning.apply"
 
 provisioning_manifests = ["manifests"]
@@ -21,7 +24,12 @@ provisioning_document_doctypes = ["Address Template", "Property Setter"]
 app_include_icons = ["/assets/erpnext_brazil/icons/icons.svg"]
 
 # Available in print formats and other Jinja templates.
-jinja = {"methods": ["erpnext_brazil.legal_name.get_legal_name"]}
+jinja = {
+	"methods": [
+		"erpnext_brazil.legal_name.get_legal_name",
+		"erpnext_brazil.printing.get_amount_in_words",
+	]
+}
 
 # Lookups and the creation dialogs of Address, Customer, Supplier and BR ISS Rate Import.
 app_include_js = "erpnext_brazil.bundle.js"

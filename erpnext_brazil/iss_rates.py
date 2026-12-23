@@ -35,7 +35,7 @@ FILE_SERVICE = re.compile(r"(\d{2})\.(\d{2})\.(\d{2})\.000")
 FILE_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}:\d{2})?")
 FILE_RATE = re.compile(r"\d{1,3}([.,]\d+)?")
 # Rejected rows kept to be shown; all of them are counted.
-MAX_REJECTIONS_SHOWN = 200
+MAX_REJECTIONS_SHOWN = 1000
 
 
 def get_iss_rate(municipality: str, national_service: str, on_date) -> float | None:
@@ -94,7 +94,8 @@ def get_state(rows: list[list[str]]) -> str:
 
 
 def suggest_municipalities(state: str) -> list[dict]:
-	"""Code and name of the municipalities, in `state`, of the companies and of the customers' addresses."""
+	"""Code and name of the municipalities, in `state`, of the companies and of the addresses of
+	companies and customers."""
 	codes = set(frappe.get_all("Company", {"country": "Brazil"}, pluck="br_ibge_municipality_code"))
 	address, link = frappe.qb.DocType("Address"), frappe.qb.DocType("Dynamic Link")
 	codes.update(
@@ -104,7 +105,11 @@ def suggest_municipalities(state: str) -> list[dict]:
 		.on((link.parent == address.name) & (link.parenttype == "Address"))
 		.select(address.br_ibge_municipality_code)
 		.distinct()
-		.where((link.link_doctype == "Customer") & (address.country == "Brazil") & (address.disabled == 0))
+		.where(
+			link.link_doctype.isin(("Company", "Customer"))
+			& (address.country == "Brazil")
+			& (address.disabled == 0)
+		)
 		.run()
 	)
 	return frappe.get_all(

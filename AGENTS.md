@@ -17,6 +17,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/company_setup.py`: currency, chart of accounts, default accounts and national holidays of a new Company in Brazil. See `docs/company.md`.
 - `erpnext_brazil/dock/`, `erpnext_brazil/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar.
 - `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md` and `docs/integrations.md`.
+- `erpnext_brazil/printing.py`, `erpnext_brazil/brazil/print_format/`: print format of the Sales Invoice, set as default once per site, and amounts in words. See `docs/invoice-print.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
 - `erpnext_brazil/municipalities.py`, `erpnext_brazil/cnae.py`: load the IBGE snapshots in `data/` into `BR Municipality` and `BR CNAE`, through `catalog.py`. See `docs/municipalities.md` and `docs/cnae.md`.
 - `erpnext_brazil/validators/cnpj_registration.py`: head office or branch, opening date and registration status of the Customer's CNPJ. See `docs/cnpj-registration.md`.
@@ -53,6 +54,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/services.md`: service codes of the Item, tables, sources and how to update them.
 - `docs/iss.md`: the ISS section of the Sales Invoice, its calculation, warnings and checks.
 - `docs/iss-taxes.md`: how to configure the ISS with native tax templates.
+- `docs/invoice-print.md`: what the printed Sales Invoice shows and how to change the format.
 - `docs/iss-rules.md`: what the law defines about the ISS, by tax regime.
 - `docs/iss-rates.md`: ISS rates table, import of the official file and which rate prevails.
 - `docs/troubleshooting.md`: symptoms, error messages and fixes.
