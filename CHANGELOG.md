@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.9.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.8.0...v0.9.0) (2026-12-23)
+
+
+### Features
+
+* **iss:** calculate and check the ISS of sales invoices ([eb30341](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/eb30341d986a76e8fd80d3996b20fe278e348c98))
+* **iss:** calculate and check the ISS of sales invoices ([19746c4](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/19746c447c865a8712fb4f778efa820112e85813))
+
+
+### Bug Fixes
+
+* **customer:** find a head office whose CNPJ starts with a separator ([2121cd6](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/2121cd6279164e15627b93726ca09898b2e3ebbf))
+* **iss:** repeat the original ISS in returns and drop outdated rates ([5ea7883](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/5ea7883082b8223fba053ae586d009fd599b9ebe))
+
 ## [0.8.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.7.0...v0.8.0) (2026-12-22)
 
 
