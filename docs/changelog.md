@@ -2,7 +2,7 @@
 
 O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
 
-## 0.10.0 - em preparação
+## 0.10.0 - 23/12/2026
 
 Cadastre empresas, clientes, fornecedores e endereços em telas curtas, preenchidas pelo CNPJ e pelo CEP.
 
