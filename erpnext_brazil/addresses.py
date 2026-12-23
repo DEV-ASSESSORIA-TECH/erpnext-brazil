@@ -15,7 +15,7 @@ def set_primary_address(doctype: str, name: str, address: str) -> None:
 	"""Make `address` the primary one of the record, as the menu of the native address list does.
 
 	A Customer or Supplier is saved, so its tax ID and State Registration are validated with the address.
-	A Company has no field for it: the address is the only one marked as primary.
+	Only then the address becomes the single one marked as primary, which is all that a Company has.
 	"""
 	if doctype != "Company" and doctype not in PRIMARY_ADDRESS_FIELDS:
 		frappe.throw(_("Primary address is not available for {0}").format(_(doctype)))
@@ -30,7 +30,6 @@ def set_primary_address(doctype: str, name: str, address: str) -> None:
 		party.set(field, address)
 		party.primary_address = get_address_display(address)
 		party.save()
-		return
 
 	others = [other for other in linked if other != address]
 	for other in frappe.get_all("Address", {"name": ["in", others], "is_primary_address": 1}, pluck="name"):

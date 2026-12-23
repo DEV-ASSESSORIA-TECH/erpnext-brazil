@@ -132,19 +132,37 @@ frappe.ui.form.AddressQuickEntryForm = class BrazilAddressQuickEntryForm extends
 		const doc = super.update_doc(...args);
 		// The code belongs to the city found; the server finds the one of the city typed.
 		if (this.get_city(doc) !== this.br_city) doc.br_ibge_municipality_code = "";
+		// Saved first and promoted next: an address that the record refuses must not replace the primary one.
+		this.make_primary =
+			this.returns_to_party() &&
+			Boolean(doc.is_primary_address) &&
+			!this.was_primary &&
+			frappe.model.can_write(this.party.doctype);
+		if (this.make_primary) doc.is_primary_address = 0;
 		return doc;
+	}
+
+	// False when created from a link field, or without a record to go back to.
+	returns_to_party() {
+		return Boolean(this.party) && !(frappe._from_link && !this.on_close);
+	}
+
+	insert(values) {
+		const saved = super.insert(values);
+		// Not in the document sent, but still chosen in the dialog, if an error keeps it open.
+		if (this.make_primary) this.doc.is_primary_address = 1;
+		return saved;
 	}
 
 	async process_after_insert(r) {
 		const { party } = this;
-		// Created from a link field, or without a record to go back to.
-		if (!party || (frappe._from_link && !this.on_close)) {
+		if (!this.returns_to_party()) {
 			super.process_after_insert(r);
 			return;
 		}
 		frappe.model.clear_doc("Address", this.doc.name);
 		this.doc = r.message;
-		if (this.doc.is_primary_address && !this.was_primary && frappe.model.can_write(party.doctype)) {
+		if (this.make_primary) {
 			// The address is already saved: the framework shows why it could not be the primary one.
 			await frappe
 				.xcall("erpnext_brazil.addresses.set_primary_address", { ...party, address: this.doc.name })

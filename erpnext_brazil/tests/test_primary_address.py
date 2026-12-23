@@ -51,6 +51,7 @@ class TestCreationInTwoSteps(IntegrationTestCase):
 
 				address = add_address(party)
 				set_primary_address(doctype, party.name, address.name)
+				self.assertTrue(frappe.db.get_value("Address", address.name, "is_primary_address"))
 				party.reload()
 				self.assertEqual(party.get(f"{doctype.lower()}_primary_address"), address.name)
 				self.assertIn("Rua Teste", party.primary_address)
@@ -59,6 +60,8 @@ class TestCreationInTwoSteps(IntegrationTestCase):
 				other = add_address(party, city="Rio de Janeiro", state="RJ")
 				with self.assertRaisesRegex(frappe.ValidationError, "not a valid State Registration"):
 					set_primary_address(doctype, party.name, other.name)
+				self.assertTrue(frappe.db.get_value("Address", address.name, "is_primary_address"))
+				self.assertFalse(frappe.db.get_value("Address", other.name, "is_primary_address"))
 
 	def test_customer_tax_id_is_validated_by_the_country_chosen(self):
 		with self.assertRaisesRegex(frappe.ValidationError, "not a valid CPF or CNPJ"):

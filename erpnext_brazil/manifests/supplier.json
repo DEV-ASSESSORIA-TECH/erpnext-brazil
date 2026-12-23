@@ -88,7 +88,7 @@
 				"insert_after": "br_fiscal_email",
 				"label": "Other Fiscal Data",
 				"collapsible": 1,
-				"depends_on": "eval:doc.country == 'Brazil'"
+				"depends_on": "eval:doc.country == 'Brazil' || doc.br_lookup_source"
 			}
 		},
 		{

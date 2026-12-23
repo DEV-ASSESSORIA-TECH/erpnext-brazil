@@ -4,6 +4,7 @@ frappe.provide("erpnext_brazil");
 // The page, not the file: the name of the file has its date and changes at each update.
 const OFFICIAL_PAGE = "https://www.gov.br/nfse/pt-br/biblioteca/aliquotas";
 const POLL_MILLISECONDS = 3000;
+const RETRY_MILLISECONDS = 15000;
 
 // What the import did, as HTML, for the dialog and for the form that keeps the history.
 erpnext_brazil.get_iss_import_result = function (doc) {
@@ -75,9 +76,10 @@ frappe.ui.form.BRISSRateImportQuickEntryForm = class extends frappe.ui.form.Quic
 	}
 
 	set_meta_and_mandatory_fields() {
-		this.meta = frappe.get_meta(this.doctype);
+		super.set_meta_and_mandatory_fields();
 		this.original_name = this.doc.name;
-		this.docfields = [];
+		// The uploader takes the place of the native field; the ones the site made mandatory stay.
+		this.docfields = this.docfields.filter(({ fieldname }) => fieldname !== "file");
 		const hidden = { hidden: 1, depends_on: "", read_only_depends_on: "" };
 		this.docfields = erpnext_brazil.get_quick_entry_fields(this, [
 			{ fieldname: "file_html", fieldtype: "HTML" },
@@ -178,6 +180,9 @@ frappe.ui.form.BRISSRateImportQuickEntryForm = class extends frappe.ui.form.Quic
 
 	async start_import() {
 		if (this.working) return;
+		// Shows which mandatory fields are empty.
+		const values = this.get_values();
+		if (!values) return;
 		const all_municipalities = this.get_value("all_municipalities");
 		const municipalities = (this.get_value("municipalities") || []).map(({ municipality }) => ({
 			municipality,
@@ -191,7 +196,7 @@ frappe.ui.form.BRISSRateImportQuickEntryForm = class extends frappe.ui.form.Quic
 			// Saved by an attempt that did not start: change it instead of creating another one.
 			const { message: saved } = await frappe.call({
 				method: "frappe.client.save",
-				args: { doc: { ...this.doc, all_municipalities, municipalities } },
+				args: { doc: { ...this.doc, ...values, all_municipalities, municipalities } },
 			});
 			this.doc = saved;
 			await frappe.call({
@@ -209,9 +214,18 @@ frappe.ui.form.BRISSRateImportQuickEntryForm = class extends frappe.ui.form.Quic
 	}
 
 	async show_result() {
-		const doc = await frappe.db.get_doc(this.doctype, this.doc.name);
+		const doc = await frappe.db.get_doc(this.doctype, this.doc.name).catch(() => null);
 		if (!this.display) return;
-		this.toggle_display(["municipalities", "all_municipalities"], false);
+		if (!doc) {
+			// The import goes on in the server: ask again after a failure of the network.
+			this.poll = setTimeout(() => this.show_result(), RETRY_MILLISECONDS);
+			return;
+		}
+		const inputs = this.fields_list.filter(({ df }) => df.fieldname && df.fieldtype !== "HTML");
+		this.toggle_display(
+			inputs.map(({ df }) => df.fieldname),
+			false
+		);
 		this.get_field("file_html").$wrapper.empty();
 		const summary =
 			doc.status === "Completed"

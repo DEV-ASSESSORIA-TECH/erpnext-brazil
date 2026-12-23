@@ -74,6 +74,10 @@ class BrazilPartyQuickEntryForm extends frappe.ui.form.QuickEntryForm {
 		};
 	}
 
+	is_brazilian_company() {
+		return this.doc.country === "Brazil" && !this.is_individual();
+	}
+
 	is_individual() {
 		return this.doc[`${this.prefix}_type`] === "Individual";
 	}
@@ -159,7 +163,7 @@ class BrazilPartyQuickEntryForm extends frappe.ui.form.QuickEntryForm {
 		const doc = super.update_doc(...args);
 		doc.mobile_no = doc.mobile_number;
 		doc.email_id = doc.email_address;
-		const company = doc.country === "Brazil" && !this.is_individual();
+		const company = this.is_brazilian_company();
 		if (company) {
 			doc.email_id = "";
 		} else {
@@ -192,7 +196,8 @@ class BrazilPartyQuickEntryForm extends frappe.ui.form.QuickEntryForm {
 			return;
 		}
 		const { country } = this.doc;
-		const result = this.lookup?.result;
+		// The same condition as the rest of the lookup.
+		const result = this.is_brazilian_company() ? this.lookup?.result : null;
 		frappe.model.clear_doc(this.doctype, this.doc.name);
 		this.doc = r.message;
 		// The form or field that receives the record waits for the address: a sales order reads it.
