@@ -194,6 +194,9 @@ class TestISSRates(IntegrationTestCase):
 		customer = frappe.get_doc({"doctype": "Customer", "customer_name": "Brazil Test ISS"}).insert().name
 		for city, code in (("Santos", SANTOS), ("Rio de Janeiro", RIO)):
 			address(city, code, "Customer", customer)
+		company_address = address("Campinas", CAMPINAS, "Customer", customer)
+		# The site can have no Company to link.
+		frappe.db.set_value("Dynamic Link", {"parent": company_address}, "link_doctype", "Company")
 		file = frappe.get_doc(
 			{
 				"doctype": "File",
@@ -205,6 +208,7 @@ class TestISSRates(IntegrationTestCase):
 		found = br_iss_rate_import.read_file(file.file_url)
 		self.assertEqual(found["state"], "SP")
 		self.assertIn({"name": SANTOS, "municipality_name": "Santos"}, found["municipalities"])
+		self.assertIn(CAMPINAS, [city.name for city in found["municipalities"]])
 		self.assertNotIn(RIO, [city.name for city in found["municipalities"]])
 
 	def test_permissions(self):
