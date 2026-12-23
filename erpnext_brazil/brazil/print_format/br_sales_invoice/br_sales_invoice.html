@@ -1,0 +1,170 @@
+{#- The company header comes from the Company, so the letterhead is not printed. -#}
+{%- set company = frappe.db.get_value("Company", doc.company, ["country", "company_logo", "br_trade_name", "br_state_registration", "br_municipal_registration", "br_iss_expense_account", "br_iss_payable_account"], as_dict=True) or {} -%}
+{%- set customer = frappe.db.get_value("Customer", doc.customer, ["br_state_registration", "br_municipal_registration"], as_dict=True) or {} -%}
+{%- set legal_name = get_legal_name("Company", doc.company) or doc.company -%}
+{%- set iss_accounts = [company.br_iss_expense_account, company.br_iss_payable_account] -%}
+{%- set iss_taxes = doc.taxes | selectattr("account_head", "in", iss_accounts) | sum(attribute="tax_amount") -%}
+{%- set payable = doc.rounded_total or doc.grand_total -%}
+
+{%- macro registrations(tax_id, state, municipal) -%}
+	{%- if tax_id %}<div>{{ _("Tax ID") }}: {{ tax_id | e }}</div>{% endif -%}
+	{%- if state %}<div>{{ _("State Registration") }}: {{ state | e }}</div>{% endif -%}
+	{%- if municipal %}<div>{{ _("Municipal Registration") }}: {{ municipal | e }}</div>{% endif -%}
+{%- endmacro -%}
+{%- macro total(label, value, class="") -%}
+	<tr class="{{ class }}"><td>{{ label }}</td><td class="number">{{ value }}</td></tr>
+{%- endmacro -%}
+
+<style>
+	.br-invoice { color: #1f2328; line-height: 1.45; }
+	.br-invoice table { width: 100%; border-collapse: collapse; margin: 0; }
+	.br-invoice td, .br-invoice th { padding: 0; vertical-align: top; }
+	.br-invoice .number { text-align: right; white-space: nowrap; }
+	.br-invoice .muted, .br-invoice .br-label { color: #6b7280; }
+	.br-invoice .br-label { font-size: 0.85em; margin-bottom: 2px; }
+	.br-invoice .name { font-size: 1.15em; font-weight: 600; }
+	.br-invoice .logo { max-height: 60px; max-width: 200px; margin-bottom: 8px; }
+	.br-invoice .block { margin-top: 18px; page-break-inside: avoid; }
+	.br-invoice .rule { border-top: 1px solid #d1d5db; padding-top: 14px; }
+	.br-invoice .grid th { border-bottom: 1px solid #1f2328; padding: 6px 8px 6px 0; font-weight: 600; text-align: left; }
+	.br-invoice .grid td { border-bottom: 1px solid #e5e7eb; padding: 8px 8px 8px 0; }
+	.br-invoice .grid .number { text-align: right; padding-right: 0; padding-left: 8px; }
+	.br-invoice .grid tr { page-break-inside: avoid; }
+	.br-invoice .totals { width: 50%; margin-left: 50%; }
+	.br-invoice .totals td { padding: 4px 0; }
+	.br-invoice .totals .due td { border-top: 1px solid #1f2328; font-weight: 600; font-size: 1.15em; padding-top: 8px; }
+	.br-invoice .address br:last-child { display: none; }
+</style>
+
+<div class="br-invoice">
+	<table>
+		<tr>
+			<td style="width: 60%">
+				{% if company.company_logo %}<img class="logo" src="{{ company.company_logo | e }}">{% endif %}
+				<div class="name">{{ legal_name | e }}</div>
+				{% if company.br_trade_name and company.br_trade_name != legal_name %}<div>{{ company.br_trade_name | e }}</div>{% endif %}
+				{{ registrations(doc.company_tax_id, company.br_state_registration, company.br_municipal_registration) }}
+				<div class="address">{{ doc.company_address_display or "" }}</div>
+			</td>
+			<td class="number">
+				<div class="name">{{ _("Credit Note") if doc.is_return else _("Sales Invoice") }}</div>
+				<div>{{ doc.name | e }}</div>
+				{% if doc.docstatus != 1 %}<div class="muted">{{ _("Draft") if doc.docstatus == 0 else _("Cancelled") }}</div>{% endif %}
+				<div class="br-label" style="margin-top: 10px">{{ _("Issue Date") }}</div>
+				<div>{{ doc.get_formatted("posting_date") }}</div>
+				{% if doc.due_date and not doc.is_return %}
+				<div class="br-label" style="margin-top: 6px">{{ _("Due Date") }}</div>
+				<div>{{ doc.get_formatted("due_date") }}</div>
+				{% endif %}
+				{% if doc.return_against %}
+				<div class="br-label" style="margin-top: 6px">{{ _("Return Against") }}</div>
+				<div>{{ doc.return_against | e }}</div>
+				{% endif %}
+			</td>
+		</tr>
+	</table>
+
+	<div class="block rule">
+		<div class="br-label">{{ _("Customer") }}</div>
+		<div class="name">{{ (get_legal_name("Customer", doc.customer) or doc.customer_name) | e }}</div>
+		{{ registrations(doc.tax_id, customer.br_state_registration, customer.br_municipal_registration) }}
+		<div class="address">{{ doc.address_display or "" }}</div>
+		{% if doc.po_no %}<div>{{ _("Customer's Purchase Order") }}: {{ doc.po_no | e }}</div>{% endif %}
+	</div>
+
+	<table class="grid" style="margin-top: 18px">
+		<thead>
+			<tr>
+				<th>{{ _("Item") }}</th>
+				<th class="number">{{ _("Quantity") }}</th>
+				<th class="number">{{ _("Rate") }}</th>
+				<th class="number">{{ _("Amount") }}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for row in doc.items %}
+			<tr>
+				<td>
+					<b>{{ row.item_name | e }}</b>
+					{% if row.description and frappe.utils.strip_html(row.description).strip() != row.item_name %}<div class="muted">{{ row.description }}</div>{% endif %}
+				</td>
+				<td class="number">{{ row.get_formatted("qty", doc) }} {{ _(row.uom) | e }}</td>
+				<td class="number">{{ row.get_formatted("rate", doc) }}</td>
+				<td class="number">{{ row.get_formatted("amount", doc) }}</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<div class="block">
+		<table class="totals">
+			{{ total(_("Total"), doc.get_formatted("total")) }}
+			{%- if doc.discount_amount %}{{ total(_("Discount"), frappe.format_value(-doc.discount_amount, {"fieldtype": "Currency"}, doc, doc.currency)) }}{% endif -%}
+			{#- Without withholding, the ISS due and its deduction cancel each other: nothing for the customer. -#}
+			{%- for tax in doc.taxes if tax.tax_amount and not (tax.account_head in iss_accounts and iss_taxes | abs < 0.01) -%}
+				{{ total(frappe.utils.strip_html(tax.description or "") | e, tax.get_formatted("tax_amount", doc)) }}
+			{%- endfor -%}
+			{%- if doc.rounded_total and doc.rounding_adjustment %}{{ total(_("Rounding Adjustment"), doc.get_formatted("rounding_adjustment")) }}{% endif -%}
+			{{ total(_("Grand Total"), frappe.format_value(payable, {"fieldtype": "Currency"}, doc, doc.currency), "due") }}
+			{%- if doc.docstatus == 1 and not doc.is_return and doc.outstanding_amount and (doc.outstanding_amount - payable) | abs > 0.01 and doc.currency == doc.party_account_currency -%}
+				{{ total(_("Outstanding Amount"), doc.get_formatted("outstanding_amount")) }}
+			{%- endif %}
+		</table>
+		<div class="number muted" style="white-space: normal; margin-top: 4px">{{ get_amount_in_words(payable | abs, doc.currency) or doc.in_words or "" }}</div>
+	</div>
+
+	{% if doc.br_iss_taxation %}
+	{% set place = frappe.db.get_value("BR Municipality", doc.br_iss_municipality or doc.br_service_municipality, ["municipality_name", "state"], as_dict=True) %}
+	<div class="block rule">
+		<table>
+			<tr>
+				<td>
+					<div class="br-label">{{ _("ISS Due In") if doc.br_iss_municipality else _("Municipality of Service") }}</div>
+					<div>{% if place %}{{ place.municipality_name | e }} - {{ place.state | e }}{% else %}-{% endif %}</div>
+				</td>
+				<td>
+					<div class="br-label">{{ _("ISS Taxation") }}</div>
+					<div>{{ _(doc.br_iss_taxation) }}{% if doc.br_iss_suspension %} ({{ _("ISS Suspended By") }}: {{ _(doc.br_iss_suspension) }}){% endif %}</div>
+				</td>
+				{% if doc.br_iss_rate %}
+				<td>
+					<div class="br-label">{{ _("ISS Rate") }}</div>
+					<div>{{ frappe.format_value(doc.br_iss_rate, {"fieldtype": "Float", "precision": 2}) }}%</div>
+				</td>
+				<td>
+					<div class="br-label">{{ _("ISS Amount") }}</div>
+					<div>{{ doc.get_formatted("br_iss_amount") }}</div>
+				</td>
+				<td>
+					<div class="br-label">{{ _("ISS Withheld by the Customer") }}</div>
+					<div>{{ _("Yes") if doc.br_iss_withheld else _("No") }}</div>
+				</td>
+				{% endif %}
+			</tr>
+		</table>
+		{% for code in doc.items | map(attribute="br_national_service") | select | unique %}
+		<div style="margin-top: 8px"><span class="muted">{{ _("National Tax Code") }}:</span> {{ (frappe.db.get_value("BR National Service", code, "title") or code) | e }}</div>
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	{% if doc.payment_schedule | length > 1 %}
+	<div class="block rule">
+		<div class="br-label">{{ _("Payment Schedule") }}</div>
+		<table class="totals" style="width: 50%; margin-left: 0">
+			{% for row in doc.payment_schedule %}{{ total(row.get_formatted("due_date", doc), row.get_formatted("payment_amount", doc)) }}{% endfor %}
+		</table>
+	</div>
+	{% endif %}
+
+	{% if doc.terms %}
+	<div class="block rule">
+		<div class="br-label">{{ _("Terms and Conditions") }}</div>
+		{{ doc.terms }}
+	</div>
+	{% endif %}
+
+	{% if company.country == "Brazil" %}
+	<div class="block rule muted" style="font-size: 0.85em">{{ _("Commercial document. It does not replace the tax invoice (NF-e or NFS-e).") }}</div>
+	{% endif %}
+</div>

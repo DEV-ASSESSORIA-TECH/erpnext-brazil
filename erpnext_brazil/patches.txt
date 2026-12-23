@@ -5,3 +5,4 @@
 # Patches added in this section will be executed after doctypes are migrated
 erpnext_brazil.patches.v0_10.name_taxpayer_indicators
 erpnext_brazil.patches.v0_10.remove_secondary_cnaes_section
+erpnext_brazil.patches.v0_10.set_default_print_format

@@ -22,7 +22,7 @@ O app grava a razão social e o nome fantasia como digitados. Os dois são opcio
 
 ## Faturas, impressão e integrações
 
-As faturas do ERPNext e os modelos de impressão nativos usam o nome nativo, isto é, o nome comum. Para mostrar a razão social num modelo de impressão ou numa integração fiscal, use `get_legal_name`; veja os exemplos em [integrações](integrations.md#razao-social).
+A [impressão da fatura de venda](invoice-print.md) do app usa a razão social. As faturas do ERPNext e os modelos de impressão nativos usam o nome nativo, isto é, o nome comum. Para mostrar a razão social num modelo de impressão ou numa integração fiscal, use `get_legal_name`; veja os exemplos em [integrações](integrations.md#razao-social).
 
 ## Detalhes técnicos
 

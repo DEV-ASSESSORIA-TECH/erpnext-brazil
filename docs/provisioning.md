@@ -13,7 +13,7 @@ A instalação e todo `bench migrate` aplicam os manifestos deste app. Não há 
 
 | Momento                                          | Hook            | O que acontece                                                                                                                                                                                                                                                 |
 | ------------------------------------------------ | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bench --site <site> install-app erpnext_brazil` | `after_install` | Cria os campos e carrega os snapshots versionados de municípios, CNAE, serviços e NBS.                                                                                                                                                                         |
+| `bench --site <site> install-app erpnext_brazil` | `after_install` | Cria os campos, carrega os snapshots versionados de municípios, CNAE, serviços e NBS e define a [impressão da fatura](invoice-print.md#trocar-o-modelo).                                                                                                       |
 | `bench --site <site> migrate`                    | `after_migrate` | Sincroniza os campos com os manifestos e converge as tabelas de municípios, CNAE, serviços e NBS com os snapshots. Num site já atualizado, não grava alterações. Veja [Municípios IBGE](municipalities.md), [CNAE](cnae.md) e [serviços](services.md#tabelas). |
 
 Cada aplicação:

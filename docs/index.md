@@ -72,7 +72,7 @@ Endereço e dados cadastrais buscados em serviços públicos por um botão, com 
 
 Códigos oficiais da NFS-e no Item e município, alíquota, retenção e valor do ISS na fatura de venda.
 
-[Serviços](services.md) · [ISS na fatura](iss.md) · [Configurar os impostos](iss-taxes.md)
+[Serviços](services.md) · [ISS na fatura](iss.md) · [Configurar os impostos](iss-taxes.md) · [Impressão](invoice-print.md)
 
 </div>
 

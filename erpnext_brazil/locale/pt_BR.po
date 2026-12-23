@@ -984,3 +984,12 @@ msgstr "{0} a {1} de {2}"
 
 msgid "{0} municipalities"
 msgstr "{0} municípios"
+
+msgid "BR Sales Invoice"
+msgstr "Fatura de Venda (Brasil)"
+
+msgid "ISS Amount"
+msgstr "Valor do ISS"
+
+msgid "Commercial document. It does not replace the tax invoice (NF-e or NFS-e)."
+msgstr "Documento comercial. Não substitui a nota fiscal (NF-e ou NFS-e)."

@@ -29,6 +29,7 @@ nav = [
     { "Alíquotas de ISS" = "iss-rates.md" },
     { "ISS na fatura" = "iss.md" },
     { "Configurar os impostos" = "iss-taxes.md" },
+    { "Impressão da fatura" = "invoice-print.md" },
     { "Regras do ISS" = "iss-rules.md" },
   ] },
   { "Administração" = [
