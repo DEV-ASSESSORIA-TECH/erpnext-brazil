@@ -6,13 +6,18 @@ O app não traz alíquotas: elas mudam com a lei de cada município. Você impor
 
 ## Importar do portal da NFS-e
 
-1. Na lista **Alíquota de ISS**, clique em **Importar do Portal da NFS-e**.
-1. Abra a [página de alíquotas do portal](https://www.gov.br/nfse/pt-br/biblioteca/aliquotas), cujo link está na tela, baixe o arquivo ZIP e extraia.
-1. Envie o CSV do estado. O app confere o formato e identifica a UF.
-1. Confira os municípios. O app sugere os das suas empresas e os dos endereços dos seus clientes naquele estado. Para trazer o estado inteiro, marque **Todos os Municípios do Arquivo**.
-1. Clique em **Importar**.
+Tudo acontece em um diálogo, aberto por **Importar do Portal da NFS-e**, na lista **Alíquota de ISS**, ou por **Adicionar**, na lista **Importação de Alíquotas de ISS**:
 
-Até 20 municípios, a importação termina na hora. Com mais, ela roda em segundo plano e a tela mostra o resultado quando terminar. Se a fila perder a importação, clique em **Tentar de Novo**; enquanto ela estiver rodando, o app recusa.
+1. Abra a [página de alíquotas do portal](https://www.gov.br/nfse/pt-br/biblioteca/aliquotas), cujo link está no diálogo, baixe o arquivo ZIP e extraia.
+1. Escolha o CSV do estado, do seu dispositivo ou da biblioteca, e envie. O app confere o formato e identifica a UF.
+1. Confira os municípios. O app sugere os das suas empresas e os dos endereços dos seus clientes naquele estado. Para trazer o estado inteiro, marque **Todos os Municípios do Arquivo**.
+1. Clique em **Importar** e veja o resultado no próprio diálogo.
+
+O arquivo enviado pelo diálogo é sempre privado. Um arquivo da biblioteca mantém a visibilidade que já tem.
+
+Até 20 municípios, a importação termina na hora. Com mais, ela roda em segundo plano: o diálogo mostra o resultado quando terminar e pode ser fechado antes.
+
+Cada importação fica registrada em **Importação de Alíquotas de ISS**, com o arquivo, os municípios e o resultado. Se a fila perder uma delas, abra o registro e clique em **Tentar de Novo**; enquanto ela estiver rodando, o app recusa.
 
 O resultado traz as linhas importadas, as recusadas por motivo e os municípios escolhidos que não estão no arquivo. O detalhe das recusadas mostra as 200 primeiras.
 
