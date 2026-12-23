@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.10.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.9.0...v0.10.0) (2026-12-23)
+
+
+### Features
+
+* add a Brazilian print format for the sales invoice ([af7d3ed](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/af7d3edef4c9c535b0e6996b00251ad1d494cfdd))
+* add a Brazilian print format for the sales invoice ([050d07d](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/050d07dd6a3c236b9601be3cc4c9642bdc9cab79))
+* **company:** simplify the creation of a Brazilian company ([48a69c2](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/48a69c262cca5515bd2655b9d55d14cdd77f13c0))
+* **company:** simplify the creation of a Brazilian company ([4c7f403](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/4c7f4037beea36f204eee1b5c78708d38e5639e5))
+* create customers, suppliers and addresses in dialogs ([6a926c5](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/6a926c5e3697449a1f5fb670a129d838164308ef))
+* create customers, suppliers and addresses in dialogs ([763a8e7](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/763a8e7a65c53891f22634ee1553f119d13a49b3))
+* **iss:** import the ISS rates in a dialog ([dec0814](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/dec0814cb5562b96993aacaa2517dffa123688d7))
+* simplify the creation dialogs and the secondary CNAEs ([084c92a](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/084c92a52103b6f1d5436fcfa1234ff3b67c1108))
+* simplify the creation dialogs and the secondary CNAEs ([3ce69bf](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/3ce69bfa7d9df0096aab87048776897f9f131542))
+* simplify the result of the ISS rates import ([1630dcd](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/1630dcddfe0eeb58d69ad3b497425b9369a88801))
+
+
+### Bug Fixes
+
+* **company:** ignore malformed state registrations and stale addresses ([2dddd69](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/2dddd698d35d453b2b7633dd377a7e5e9c49b266))
+* identify included taxes and show the balance in the account currency when printing ([947f7a5](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/947f7a5436f07799e24dfab6994502f9e58e9259))
+* keep the primary address and the site's fields in the creation dialogs ([b8adb18](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/b8adb184892b816ec8f6fdb13f3d14dce8e2c097))
+* suggest the municipalities of the company addresses in the ISS rates import ([32f1637](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/32f1637330eea9a1673fcc217de6284ada58d7be))
+
+
+### Documentation
+
+* organize the site by subject and split the long pages ([fef06ea](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/fef06ea7b3283720dc7566419a21e45c56d49e6a))
+* organize the site by subject and split the long pages ([8d85c24](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/8d85c24c69f6f219acae18fccd02e0296af43ccb))
+* show the grouped navigation in the sidebar ([bb072aa](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/bb072aaf6382859639972c400b4dd08af50a7f5b))
+* tell to build the assets when updating ([c1bad3f](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/c1bad3fc39ef05f60b2b55ee28eef1ee86f5b239))
+
 ## [0.9.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.8.0...v0.9.0) (2026-12-23)
 
 
