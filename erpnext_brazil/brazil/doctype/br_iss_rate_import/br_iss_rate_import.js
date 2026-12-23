@@ -56,6 +56,8 @@ frappe.ui.form.on("BR ISS Rate Import", {
 		const wrapper = frm.get_field("result_html").$wrapper.empty();
 		if (frm.doc.status === "In Progress") {
 			wrapper.html(`<p>${__("Importing in the background. This page is updated when it ends.")}</p>`);
+			// If the queue lost the job, the server lets it start again.
+			frm.add_custom_button(__("Try Again"), () => frm.trigger("start_import"));
 		} else if (frm.doc.status === "Failed") {
 			wrapper.html(
 				`<p>${__("The import failed and no rate was changed. Try again; the cause is in the Error Log.")}</p>`
@@ -64,7 +66,7 @@ frappe.ui.form.on("BR ISS Rate Import", {
 		if (frm.doc.status !== "Completed" || !frm.doc.result) return;
 
 		const escape = frappe.utils.escape_html;
-		const { missing, reasons, rejections, rejected } = JSON.parse(frm.doc.result);
+		const { missing, all_rejected, reasons, rejections, rejected } = JSON.parse(frm.doc.result);
 		const parts = [];
 		if (missing.length) {
 			parts.push(
@@ -73,6 +75,13 @@ frappe.ui.form.on("BR ISS Rate Import", {
 				`<p class="text-muted">${__(
 					"Their rates were not changed. Add the rates of the services you use by hand."
 				)}</p>`
+			);
+		}
+		if (all_rejected.length) {
+			parts.push(
+				`<h5>${__("Municipalities with every row rejected")}</h5>`,
+				`<p>${all_rejected.map(escape).join(", ")}</p>`,
+				`<p class="text-muted">${__("The rates they had were kept.")}</p>`
 			);
 		}
 		if (rejected) {

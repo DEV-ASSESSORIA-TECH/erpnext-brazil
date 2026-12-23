@@ -25,16 +25,20 @@ class BRISSRate(Document):
 
 	def validate_overlap(self):
 		"""Manual rates of the same municipality and service cannot overlap."""
-		for other in frappe.get_all(
-			self.doctype,
-			{
-				"municipality": self.municipality,
-				"national_service": self.national_service,
-				"source": MANUAL,
-				"name": ["!=", self.name or ""],
-			},
-			["name", "from_date", "to_date"],
-		):
+		# One save at a time for the municipality; the locking read sees what the previous one committed.
+		frappe.db.get_value("BR Municipality", self.municipality, "name", for_update=True)
+		rate = frappe.qb.DocType(self.doctype)
+		others = (
+			frappe.qb.from_(rate)
+			.select(rate.name, rate.from_date, rate.to_date)
+			.where(rate.municipality == self.municipality)
+			.where(rate.national_service == self.national_service)
+			.where(rate.source == MANUAL)
+			.where(rate.name != (self.name or ""))
+			.for_update()
+			.run(as_dict=True)
+		)
+		for other in others:
 			starts_before_other_ends = not other.to_date or getdate(self.from_date) <= other.to_date
 			ends_after_other_starts = not self.to_date or getdate(self.to_date) >= other.from_date
 			if starts_before_other_ends and ends_after_other_starts:

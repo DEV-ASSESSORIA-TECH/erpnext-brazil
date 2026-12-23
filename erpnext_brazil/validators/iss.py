@@ -14,18 +14,21 @@ NOT_SUBJECT = "Não Incidência"
 FIELDS = (
 	"br_iss_taxation",
 	"br_service_municipality",
+	"br_default_service_municipality",
 	"br_iss_municipality",
 	"br_iss_suspension",
 	"br_iss_suspension_process",
 	"br_iss_withheld",
 	"br_iss_rate",
+	"br_iss_rate_from_table",
 	"br_iss_base",
 	"br_iss_amount",
 )
-# What a return repeats from its invoice; the rest is calculated.
+# What a return repeats from its invoice; base and amount follow the returned items.
 RETURN_FIELDS = (
 	"br_iss_taxation",
 	"br_service_municipality",
+	"br_iss_municipality",
 	"br_iss_suspension",
 	"br_iss_suspension_process",
 	"br_iss_withheld",
@@ -37,6 +40,8 @@ TOLERANCE = 0.05
 
 def validate_iss(doc, method=None):
 	"""`validate` hook for Sales Invoice. Applies to companies in Brazil that invoice classified services."""
+	if repeat_returned_invoice(doc):
+		return
 	services = get_services(doc)
 	company = frappe.get_cached_doc("Company", doc.company)
 	if not services or company.country != "Brazil" or doc.get("is_opening") == "Yes":
@@ -44,7 +49,6 @@ def validate_iss(doc, method=None):
 			doc.set(field, None)
 		return
 
-	copy_from_returned_invoice(doc)
 	warnings = []
 	service = services[0]
 	location = frappe.get_cached_value("BR National Service", service, "iss_location")
@@ -78,14 +82,31 @@ def validate_iss(doc, method=None):
 		)
 
 
-def copy_from_returned_invoice(doc) -> None:
-	"""A return reverses the ISS of its invoice, even when the rate has changed since then."""
+def repeat_returned_invoice(doc) -> bool:
+	"""A return reverses the ISS of its invoice, whatever has changed since then in the rates, the
+	addresses, the items or the Company. False when the invoice has no ISS to repeat."""
 	if not (doc.get("is_return") and doc.get("return_against")):
-		return
-	invoice = frappe.db.get_value("Sales Invoice", doc.return_against, RETURN_FIELDS, as_dict=True)
+		return False
+	invoice = frappe.db.get_value(
+		"Sales Invoice", doc.return_against, (*RETURN_FIELDS, "br_iss_base"), as_dict=True
+	)
 	# An invoice from before these fields has nothing to repeat.
-	if invoice and invoice.br_iss_taxation:
-		doc.update(invoice)
+	if not invoice or not invoice.br_iss_taxation:
+		return False
+	services = dict(
+		frappe.get_all(
+			"Sales Invoice Item",
+			{"parent": doc.return_against, "parenttype": "Sales Invoice"},
+			["name", "br_national_service"],
+			as_list=True,
+		)
+	)
+	for row in doc.items:
+		if row.get("sales_invoice_item") in services:
+			row.br_national_service = services[row.sales_invoice_item]
+	doc.update({field: invoice[field] for field in RETURN_FIELDS})
+	set_base_and_amount(doc, has_base=bool(invoice.br_iss_base))
+	return True
 
 
 def get_services(doc) -> list[str]:
@@ -113,12 +134,10 @@ def validate_withholding(doc, company, situation, taxable: bool) -> None:
 def set_municipalities(doc, services: list[str], location: str, taxable: bool) -> None:
 	"""Default municipality of service and, by art. 3 of LC 116, the one where the ISS is due."""
 	default = get_default_municipality(doc)
-	before = doc.get_doc_before_save()
-	if before and before.get("br_service_municipality") == doc.br_service_municipality:
-		# A default follows the address and the service it came from; a chosen value is kept.
-		if get_default_municipality(before) == doc.br_service_municipality:
-			doc.br_service_municipality = default
-	doc.br_service_municipality = doc.br_service_municipality or default
+	# A default follows the address and the service it came from; a chosen value is kept.
+	if doc.br_service_municipality in (None, "", doc.br_default_service_municipality):
+		doc.br_service_municipality = default
+	doc.br_default_service_municipality = default
 
 	if not taxable or len(services) > 1:
 		doc.br_iss_municipality = None
@@ -164,28 +183,27 @@ def set_amounts(doc, company, situation, services: list[str], taxable: bool, war
 	in_simples = bool(situation and situation.iss_in_simples)
 	# A special regime has its own way to calculate the ISS.
 	due_by_rate = taxable and len(services) == 1 and not company.get("br_special_tax_regime")
+	rate_is_known = True
 	if due_by_rate and (not in_simples or doc.br_iss_withheld):
-		set_rate(doc, services[0], in_simples, warnings)
+		rate_is_known = set_rate(doc, services[0], in_simples, warnings)
 	else:
-		doc.br_iss_rate = 0
+		doc.br_iss_rate = doc.br_iss_rate_from_table = 0
+	set_base_and_amount(doc, has_base=due_by_rate)
 
-	doc.br_iss_base = (
-		flt(
-			sum(flt(row.base_net_amount) for row in doc.items if row.get("br_national_service")),
-			doc.precision("br_iss_base"),
-		)
-		if due_by_rate
-		else 0
-	)
-	doc.br_iss_amount = flt(doc.br_iss_base * flt(doc.br_iss_rate) / 100, doc.precision("br_iss_amount"))
-
-	rate_is_missing = due_by_rate and not doc.br_iss_rate and (not in_simples or doc.br_iss_withheld)
-	if situation and not rate_is_missing and not doc.br_iss_suspension:
+	if situation and rate_is_known and not doc.br_iss_suspension:
 		if len(services) == 1 and not company.get("br_special_tax_regime"):
 			compare_with_taxes(doc, company, in_simples, warnings)
 
 
-def set_rate(doc, service: str, in_simples: bool, warnings: list[str]) -> None:
+def set_base_and_amount(doc, has_base: bool) -> None:
+	base = sum(flt(row.base_net_amount) for row in doc.items if row.get("br_national_service"))
+	doc.br_iss_base = flt(base, doc.precision("br_iss_base")) if has_base else 0
+	doc.br_iss_amount = flt(doc.br_iss_base * flt(doc.br_iss_rate) / 100, doc.precision("br_iss_amount"))
+
+
+def set_rate(doc, service: str, in_simples: bool, warnings: list[str]) -> bool:
+	"""Set the rate; False when it is not known, which is not the same as a rate of 0% in the table."""
+	rate = None
 	if in_simples:
 		# The effective rate of the DAS, informed by the company.
 		if not doc.br_iss_rate:
@@ -199,8 +217,7 @@ def set_rate(doc, service: str, in_simples: bool, warnings: list[str]) -> None:
 				"The municipality where the ISS is due is unknown. Fill in the IBGE code in the address or the municipality of service."
 			)
 		)
-	elif not (doc.get("is_return") and doc.br_iss_rate):
-		# A return keeps the rate of the invoice.
+	else:
 		rate = get_iss_rate(doc.br_iss_municipality, service, doc.posting_date)
 		if rate is None:
 			clear_previous_rate(doc)
@@ -219,17 +236,20 @@ def set_rate(doc, service: str, in_simples: bool, warnings: list[str]) -> None:
 			)
 		else:
 			doc.br_iss_rate = rate
+	doc.br_iss_rate_from_table = int(rate is not None)
 	if not 0 <= flt(doc.br_iss_rate) <= MAX_RATE:
 		frappe.throw(
 			_("The ISS rate must be between 0% and {0}%").format(MAX_RATE), title=_("Invalid ISS Rate")
 		)
+	return rate is not None or bool(doc.br_iss_rate)
 
 
 def clear_previous_rate(doc) -> None:
-	"""Without a rate in the table, a typed one is kept while municipality and service do not change."""
+	"""Without a rate in the table, only a typed one is kept, while municipality and service do not change."""
 	before = doc.get_doc_before_save()
 	if before and before.br_iss_rate == doc.br_iss_rate:
-		if (before.br_iss_municipality, get_services(before)) != (doc.br_iss_municipality, get_services(doc)):
+		same_place = before.br_iss_municipality == doc.br_iss_municipality
+		if before.br_iss_rate_from_table or not same_place or get_services(before) != get_services(doc):
 			doc.br_iss_rate = 0
 
 

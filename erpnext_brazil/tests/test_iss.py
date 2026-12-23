@@ -153,6 +153,13 @@ class TestISSRates(IntegrationTestCase):
 		self.assertTrue(frappe.db.exists("BR ISS Rate", manual.name))
 		self.assertEqual(frappe.db.count("BR ISS Rate", {"municipality": SANTOS}), 2)
 
+	def test_rates_are_kept_when_every_row_is_rejected(self):
+		self.import_file(csv((SANTOS, "01.01.01.000", "3", "2026-01-01", "")), SANTOS)
+		doc = self.import_file(csv((SANTOS, "01.01.01.000", "9", "2026-01-01", "")), SANTOS)
+		self.assertEqual((doc.imported_rows, doc.rejected_rows), (0, 1))
+		self.assertEqual(json.loads(doc.result)["all_rejected"], ["Santos"])
+		self.assertEqual(get_iss_rate(SANTOS, SOFTWARE, "2026-06-01"), 3)
+
 	def test_edited_imported_rate_becomes_manual(self):
 		self.import_file(csv((SANTOS, "01.01.01.000", "3", "2026-01-01", "")), SANTOS)
 		rate = frappe.get_doc("BR ISS Rate", {"municipality": SANTOS})
@@ -165,7 +172,13 @@ class TestISSRates(IntegrationTestCase):
 		content = csv(*((city, "01.01.01.000", "2", "2026-01-01", "") for city in (SANTOS, CAMPINAS)))
 		with patch.object(frappe, "enqueue") as enqueue:
 			doc = self.import_file(content, all_municipalities=1)
-		self.assertEqual(doc.status, "In Progress")
+			self.assertEqual(doc.status, "In Progress")
+			# Running: refused. Lost by the queue: starts again.
+			with patch.object(br_iss_rate_import, "is_job_enqueued", return_value=True):
+				self.assertRaises(frappe.ValidationError, doc.start)
+			with patch.object(br_iss_rate_import, "is_job_enqueued", return_value=False):
+				doc.start()
+		self.assertEqual(enqueue.call_count, 2)
 		enqueue.call_args.args[0](doc.name)
 		doc.reload()
 		self.assertEqual((doc.status, doc.imported_rows), ("Completed", 2))
@@ -309,11 +322,17 @@ class TestISSInInvoice(IntegrationTestCase):
 	def test_chosen_municipality_is_kept_and_default_follows_the_service(self):
 		before = self.invoice((SOFTWARE, 100))
 		self.validate(before)
-		doc = self.invoice(
-			(WORKS, 100), before=before, br_service_municipality=before.br_service_municipality
-		)
+		saved = {field: before.get(field) for field in iss.FIELDS}
+		doc = self.invoice((WORKS, 100), before=before, **saved)
 		self.validate(doc)
 		self.assertEqual(doc.br_service_municipality, CAMPINAS)
+		# The address of the invoice was corrected.
+		saved = {field: doc.get(field) for field in iss.FIELDS}
+		frappe.db.set_value("Address", self.address, "br_ibge_municipality_code", SANTOS)
+		doc = self.invoice((WORKS, 100), before=doc, **saved)
+		self.validate(doc)
+		self.assertEqual(doc.br_service_municipality, SANTOS)
+		frappe.db.set_value("Address", self.address, "br_ibge_municipality_code", CAMPINAS)
 		doc = self.invoice((WORKS, 100), before=doc, br_service_municipality=SANTOS)
 		self.validate(doc)
 		self.assertEqual((doc.br_iss_municipality, doc.br_iss_rate), (SANTOS, 5))
@@ -386,19 +405,57 @@ class TestISSInInvoice(IntegrationTestCase):
 		self.assertNotEqual(self.validate(doc), "[]")
 		self.assertEqual((doc.br_iss_municipality, doc.br_iss_amount), (None, 0))
 
-	def test_return_keeps_the_rate(self):
-		doc = self.invoice((SOFTWARE, -100), taxes=((EXPENSE, 3), (PAYABLE, -3)), is_return=1, br_iss_rate=3)
-		self.assertEqual(self.validate(doc), "[]")
-		self.assertEqual(doc.br_iss_amount, -3)
+	def return_of(self, code, amount, **invoice):
+		"""Return, already validated, of an invoice with one item and the ISS of `invoice`."""
+		values = dict.fromkeys(iss.RETURN_FIELDS)
+		values.update(br_iss_taxation="Tributável", br_iss_base=100, **invoice)
+		doc = self.invoice((None, amount), is_return=1, return_against="Brazil Test Invoice")
+		doc.items[0].sales_invoice_item = "row"
+		with (
+			patch.object(iss.frappe.db, "get_value", return_value=frappe._dict(values)),
+			patch.object(iss.frappe, "get_all", return_value=(("row", code),)),
+		):
+			self.assertEqual(self.validate(doc), "[]")
+		return doc
 
 	def test_return_repeats_its_invoice(self):
-		invoice = frappe._dict.fromkeys(iss.RETURN_FIELDS)
-		invoice.update(br_iss_taxation="Tributável", br_service_municipality=CAMPINAS, br_iss_rate=4)
-		doc = self.invoice((SOFTWARE, -100), is_return=1, return_against="Brazil Test Invoice")
-		with patch.object(iss.frappe.db, "get_value", return_value=invoice):
-			iss.copy_from_returned_invoice(doc)
-		self.validate(doc)
-		self.assertEqual((doc.br_service_municipality, doc.br_iss_rate, doc.br_iss_amount), (CAMPINAS, 4, -4))
+		# The Company, the item and the rates have changed since the invoice.
+		self.company.update(br_crt=SIMPLES, br_special_tax_regime="Estimativa", br_ibge_municipality_code=RIO)
+		doc = self.return_of(
+			SOFTWARE,
+			-50,
+			br_service_municipality=CAMPINAS,
+			br_iss_municipality=SANTOS,
+			br_iss_rate=4,
+			br_iss_withheld=1,
+		)
+		self.assertEqual((doc.br_service_municipality, doc.br_iss_municipality), (CAMPINAS, SANTOS))
+		self.assertEqual((doc.br_iss_rate, doc.br_iss_base, doc.br_iss_amount), (4, -50, -2))
+		self.assertTrue(doc.br_iss_withheld)
+
+	def test_return_of_an_invoice_without_rate_has_none(self):
+		doc = self.return_of(SOFTWARE, -100, br_iss_municipality=SANTOS, br_iss_rate=0)
+		self.assertEqual((doc.br_iss_rate, doc.br_iss_amount), (0, 0))
+
+	def test_rate_out_of_its_period_is_not_kept(self):
+		before = self.invoice((SOFTWARE, 100))
+		self.validate(before)
+		doc = self.invoice(
+			(SOFTWARE, 100), before=before, br_iss_rate=before.br_iss_rate, posting_date="2019-12-31"
+		)
+		self.assertNotEqual(self.validate(doc), "[]")
+		self.assertEqual((doc.br_iss_rate, doc.br_iss_amount), (0, 0))
+		# Typed after the warning, it is kept in the next saves.
+		typed = self.invoice((SOFTWARE, 100), before=doc, br_iss_rate=3, posting_date="2019-12-31")
+		self.validate(typed)
+		again = self.invoice((SOFTWARE, 100), before=typed, br_iss_rate=3, posting_date="2019-12-31")
+		self.validate(again)
+		self.assertEqual(again.br_iss_rate, 3)
+
+	def test_rate_of_zero_is_not_a_missing_rate(self):
+		self.rates[CAMPINAS].update({"rate": 0}).save()
+		self.assertEqual(self.validate(self.invoice((WORKS, 100))), "[]")
+		self.assertIn(PAYABLE, self.validate(self.invoice((WORKS, 100), taxes=((PAYABLE, 3),))))
 
 	def test_does_not_apply(self):
 		for country, item, values in (

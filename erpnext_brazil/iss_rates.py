@@ -147,8 +147,8 @@ def parse_date(value: str) -> date:
 def import_rates(rows: list[list[str]], municipalities: list[str] | None) -> dict:
 	"""Replace the imported rates of `municipalities` (None: all in the file) with those of `rows`.
 
-	Municipalities that are not in the file keep the rates they have. Returns the counts, the
-	municipalities not found and the rejected rows with their reasons.
+	Municipalities without any accepted row keep the rates they have. Returns the counts, the
+	municipalities not found, those with every row rejected and the rejected rows with their reasons.
 	"""
 	in_file = {row[0] for row in rows}
 	state = get_state(rows)
@@ -192,7 +192,7 @@ def import_rates(rows: list[list[str]], municipalities: list[str] | None) -> dic
 			)
 		)
 
-	replaced = sorted(chosen & in_file)
+	replaced = sorted({municipality for municipality, _service, _start in seen})
 	if replaced:
 		# Two imports of the same municipality run one after the other.
 		municipality_table = frappe.qb.DocType("BR Municipality")
@@ -219,18 +219,22 @@ def import_rates(rows: list[list[str]], municipalities: list[str] | None) -> dic
 			values,
 			chunk_size=5000,
 		)
-	missing = chosen - in_file
 	return {
 		"imported": len(values),
 		"rejected": sum(reasons.values()),
 		"reasons": reasons,
 		"rejections": rejections,
-		"missing": frappe.get_all(
-			"BR Municipality",
-			{"name": ["in", list(missing)]},
-			pluck="municipality_name",
-			order_by="municipality_name",
-		)
-		if missing
-		else [],
+		"missing": get_names(chosen - in_file),
+		"all_rejected": get_names((chosen & in_file).difference(replaced)),
 	}
+
+
+def get_names(municipalities: set[str]) -> list[str]:
+	if not municipalities:
+		return []
+	return frappe.get_all(
+		"BR Municipality",
+		{"name": ["in", list(municipalities)]},
+		pluck="municipality_name",
+		order_by="municipality_name",
+	)

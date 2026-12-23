@@ -1,6 +1,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.utils.background_jobs import is_job_enqueued
 
 from erpnext_brazil.iss_rates import get_state, import_rates, read_rows, suggest_municipalities
 
@@ -31,7 +32,11 @@ class BRISSRateImport(Document):
 		"""Import now, or in the background when there are many municipalities."""
 		self.check_permission("write")
 		status = frappe.db.get_value(self.doctype, self.name, "status", for_update=True)
-		if status not in (PENDING, FAILED):
+		job_id = f"iss_rate_import::{self.name}"
+		if status == IN_PROGRESS and is_job_enqueued(job_id):
+			frappe.throw(_("This import is still running. Wait for it to end."))
+		# In progress without a job: the queue lost it, and nothing was imported.
+		if status not in (PENDING, FAILED, IN_PROGRESS):
 			frappe.throw(_("This import has already started. Create another one."))
 		if not self.all_municipalities and not self.municipalities:
 			frappe.throw(_("Choose at least one municipality"))
@@ -44,6 +49,8 @@ class BRISSRateImport(Document):
 			queue="long",
 			timeout=JOB_TIMEOUT_SECONDS,
 			enqueue_after_commit=True,
+			job_id=job_id,
+			deduplicate=True,
 			name=self.name,
 		)
 

@@ -52,11 +52,11 @@ Quando a empresa é do Brasil e um item tem **Código de Tributação Nacional**
 | Base e Valor do ISS     | Total líquido dos serviços e a alíquota sobre ele, na moeda da empresa                                                                                   |
 
 - O município da empresa é o do endereço da empresa na fatura, que pode ser de uma filial, ou o código IBGE da Company.
-- No Simples Nacional sem retenção, a alíquota e o valor ficam zerados: o ISS é pago no DAS. Com retenção, digite a alíquota efetiva.
+- No Simples Nacional com CRT 1 ou 4 e sem retenção, a alíquota e o valor ficam zerados: o ISS é pago no DAS. Com CRT 1 e retenção, digite a alíquota efetiva. Com CRT 2, o ISS está fora do DAS e usa a alíquota do município, como no regime normal.
 - Com regime especial de tributação, a alíquota e o valor ficam zerados: o cálculo segue a regra do município.
 - Serviços do grupo 99 são sempre `Não Incidência`.
 - Com a exigibilidade suspensa, o valor é calculado, e os impostos da fatura não são conferidos.
-- Uma devolução repete a tributação, o município, a retenção e a alíquota da fatura original.
+- Uma devolução repete o ISS da fatura original: tributação, municípios, retenção, suspensão, alíquota e códigos dos serviços. Mudanças posteriores na empresa, no item ou nas alíquotas não a alteram, e os impostos dela não são conferidos.
 - Uma fatura duplicada calcula de novo o município e a alíquota.
 - Faturas de abertura não têm ISS.
 
@@ -64,7 +64,7 @@ Quando a empresa é do Brasil e um item tem **Código de Tributação Nacional**
 
 Estes casos avisam e não impedem o salvamento:
 
-- Falta a alíquota do serviço no município. Uma alíquota digitada na fatura é mantida.
+- Falta a alíquota do serviço no município. Uma alíquota digitada na fatura é mantida enquanto o município e o serviço não mudarem.
 - Não se sabe em que município o ISS é devido.
 - Falta a alíquota efetiva no Simples Nacional com retenção.
 - A fatura tem serviços com códigos nacionais diferentes. Uma NFS-e tem só um código: separe as faturas. O ISS não é calculado.

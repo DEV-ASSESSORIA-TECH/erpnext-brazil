@@ -833,3 +833,27 @@ msgstr "Município fora da tabela do IBGE"
 #: erpnext_brazil/iss_rates.py
 msgid "Repeated start date for the same service"
 msgstr "Data de início repetida para o mesmo serviço"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "Default Municipality of Service"
+msgstr "Município Padrão da Prestação"
+
+#: erpnext_brazil/manifests/sales_invoice.json
+msgid "ISS Rate Comes from the Table"
+msgstr "Alíquota do ISS Vem da Tabela"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "This import is still running. Wait for it to end."
+msgstr "Esta importação ainda está em andamento. Espere ela terminar."
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Try Again"
+msgstr "Tentar de Novo"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Municipalities with every row rejected"
+msgstr "Municípios com todas as linhas recusadas"
+
+#: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "The rates they had were kept."
+msgstr "As alíquotas que eles tinham foram mantidas."

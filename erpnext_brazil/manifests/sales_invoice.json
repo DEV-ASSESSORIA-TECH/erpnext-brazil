@@ -48,16 +48,35 @@
 		},
 		{
 			"type": "custom_field",
-			"id": "sales_invoice.br_iss_municipality",
+			"id": "sales_invoice.br_default_service_municipality",
 			"depends_on": [
 				"sales_invoice.br_service_municipality"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_default_service_municipality",
+				"fieldtype": "Link",
+				"label": "Default Municipality of Service",
+				"insert_after": "br_service_municipality",
+				"options": "BR Municipality",
+				"read_only": 1,
+				"hidden": 1,
+				"no_copy": 1,
+				"print_hide": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_municipality",
+			"depends_on": [
+				"sales_invoice.br_default_service_municipality"
 			],
 			"spec": {
 				"dt": "Sales Invoice",
 				"fieldname": "br_iss_municipality",
 				"fieldtype": "Link",
 				"label": "ISS Due In",
-				"insert_after": "br_service_municipality",
+				"insert_after": "br_default_service_municipality",
 				"options": "BR Municipality",
 				"read_only": 1,
 				"no_copy": 1
@@ -144,16 +163,35 @@
 		},
 		{
 			"type": "custom_field",
-			"id": "sales_invoice.br_iss_base",
+			"id": "sales_invoice.br_iss_rate_from_table",
 			"depends_on": [
 				"sales_invoice.br_iss_rate"
+			],
+			"spec": {
+				"dt": "Sales Invoice",
+				"fieldname": "br_iss_rate_from_table",
+				"fieldtype": "Check",
+				"label": "ISS Rate Comes from the Table",
+				"insert_after": "br_iss_rate",
+				"default": "0",
+				"read_only": 1,
+				"hidden": 1,
+				"no_copy": 1,
+				"print_hide": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice.br_iss_base",
+			"depends_on": [
+				"sales_invoice.br_iss_rate_from_table"
 			],
 			"spec": {
 				"dt": "Sales Invoice",
 				"fieldname": "br_iss_base",
 				"fieldtype": "Currency",
 				"label": "ISS Base (Company Currency)",
-				"insert_after": "br_iss_rate",
+				"insert_after": "br_iss_rate_from_table",
 				"options": "Company:company:default_currency",
 				"read_only": 1,
 				"no_copy": 1

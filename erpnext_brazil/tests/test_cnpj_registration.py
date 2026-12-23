@@ -2,7 +2,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, getdate, today
 
-from erpnext_brazil.validators.cnpj_registration import FIELDS
+from erpnext_brazil.validators.cnpj_registration import FIELDS, search_head_offices
 from erpnext_brazil.validators.tax_id import CNPJ_WEIGHTS, check_digit, format_tax_id
 
 ROOT, OTHER_ROOT = "9ZTESTE1", "9ZTESTE2"
@@ -79,6 +79,17 @@ class TestCNPJRegistration(IntegrationTestCase):
 				head_id, branch_id = (cnpj(order, root) if root else cnpj(order) for order in (1, 2))
 				head_office = self.customer(f"{before}{head_id[:4]}{inside}{head_id[4:]}", "Matriz").insert()
 				self.assertEqual(self.customer(branch_id, "Filial").insert().br_head_office, head_office.name)
+
+	def test_head_office_search_accepts_only_the_same_root(self):
+		def search(tax_id, customer=None):
+			filters = {"tax_id": tax_id, "customer": customer}
+			return [row[0] for row in search_head_offices("Customer", "", "name", 0, 20, filters)]
+
+		head_office = self.customer(f".{cnpj(1)}", "Matriz").insert()
+		self.customer(cnpj(1, OTHER_ROOT), "Matriz").insert()
+		self.assertEqual(search(cnpj(2)), [head_office.name])
+		self.assertEqual(search(cnpj(1), head_office.name), [])
+		self.assertEqual(search(""), [])
 
 	def test_two_possible_head_offices_are_left_to_the_user(self):
 		first = self.customer(cnpj(1), "Matriz").insert()

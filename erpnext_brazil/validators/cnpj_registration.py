@@ -97,6 +97,29 @@ def get_establishments(tax_id: str, filters: dict) -> list[str]:
 	return [customer.name for customer in customers if get_root(customer.tax_id) == root]
 
 
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def search_head_offices(doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict):
+	"""Link query of `br_head_office`: the head offices that the validation accepts."""
+	filters = filters or {}
+	if not is_valid_cnpj(filters.get("tax_id")):
+		return []
+	found = get_establishments(filters["tax_id"], {"br_establishment_type": HEAD_OFFICE})
+	names = [name for name in found if name != filters.get("customer")]
+	if not names:
+		return []
+	return frappe.get_list(
+		"Customer",
+		filters={"name": ["in", names]},
+		or_filters={"name": ["like", f"%{txt}%"], "customer_name": ["like", f"%{txt}%"]},
+		fields=["name", "customer_name", "tax_id"],
+		order_by="customer_name",
+		start=start,
+		limit=page_len,
+		as_list=True,
+	)
+
+
 def find_head_office(doc) -> str | None:
 	"""The head office of a branch, when only one Customer can be it."""
 	found = [
