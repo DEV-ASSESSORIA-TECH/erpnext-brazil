@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.8.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.7.0...v0.8.0) (2026-12-22)
+
+
+### Features
+
+* **customer:** store the CNPJ registration data ([abeac9a](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/abeac9a9e966eee51a9fe339622988d150da782a))
+
+
+### Bug Fixes
+
+* **customer:** keep the CNPJ registration when only separators change ([3706024](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/37060246f7d808d206774724bdaac722702bd6c7))
+
+
+### Documentation
+
+* **changelog:** date the 0.7.0 release ([706dbf1](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/706dbf1cb43bbfef3d83da234f3acc56c59da2a9))
+* **roadmap:** remove the published 0.7.0 ([4d85f4a](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/4d85f4a00a4107acda240e8a8ad994da823fd23f))
+
 ## [0.7.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.6.0...v0.7.0) (2026-12-22)
 
 
