@@ -2,7 +2,7 @@
 
 O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
 
-## 0.8.0 - em preparação
+## 0.8.0 - 22/12/2026
 
 Guarde no cliente os dados do cartão CNPJ e saiba qual é a matriz de cada filial.
 
