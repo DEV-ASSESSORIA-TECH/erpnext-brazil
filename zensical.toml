@@ -8,43 +8,54 @@ strict = true
 extra_css = ["assets/stylesheets/brand.css"]
 nav = [
   { "Início" = "index.md" },
-  { "Guia de uso" = [
+  { "Começar" = [
     { "Primeiros passos" = "quick-start.md" },
-    { "Campos customizados" = "custom-fields.md" },
+  ] },
+  { "Cadastros" = [
     { "Empresa" = "company.md" },
     { "Clientes e fornecedores" = "customers-suppliers.md" },
+    { "Endereços" = "address.md" },
     { "Nomes" = "names.md" },
     { "CPF e CNPJ" = "tax-id.md" },
     { "Inscrição Estadual" = "state-registration.md" },
-    { "Endereços" = "address.md" },
+    { "Cartão CNPJ" = "cnpj-registration.md" },
     { "Telefones" = "phone.md" },
     { "CNAE" = "cnae.md" },
-    { "Consultas cadastrais" = "lookups.md" },
+    { "Consultas de CEP e CNPJ" = "lookups.md" },
+  ] },
+  { "Serviços e ISS" = [
     { "Regime tributário" = "tax-regime.md" },
-    { "Cartão CNPJ" = "cnpj-registration.md" },
     { "Serviços" = "services.md" },
-    { "ISS" = "iss.md" },
     { "Alíquotas de ISS" = "iss-rates.md" },
+    { "ISS na fatura" = "iss.md" },
+    { "Configurar os impostos" = "iss-taxes.md" },
+    { "Regras do ISS" = "iss-rules.md" },
+  ] },
+  { "Administração" = [
     { "Provisionamento" = "provisioning.md" },
+    { "Compatibilidade" = "compatibility.md" },
     { "Solução de problemas" = "troubleshooting.md" },
   ] },
   { "Referência" = [
+    { "Integrações" = "integrations.md" },
+    { "Campos customizados" = "custom-fields.md" },
     { "Municípios IBGE" = "municipalities.md" },
     { "Glossário" = "glossary.md" },
-    { "Arquitetura" = "architecture.md" },
-    { "Compatibilidade" = "compatibility.md" },
-    { "Automação" = "automation.md" },
     { "Fontes externas" = "sources.md" },
   ] },
-  { "Roadmap" = "roadmap.md" },
-  { "Changelog" = "changelog.md" },
+  { "Projeto" = [
+    { "Roadmap" = "roadmap.md" },
+    { "Changelog" = "changelog.md" },
+    { "Arquitetura" = "architecture.md" },
+    { "Automação" = "automation.md" },
+  ] },
 ]
 
 [project.theme]
 logo = "assets/brand/symbol.svg"
 favicon = "assets/brand/symbol.svg"
 language = "pt-BR"
-features = ["navigation.expand", "navigation.path", "navigation.top", "content.code.copy", "content.action.edit", "search.highlight"]
+features = ["navigation.tabs", "navigation.expand", "navigation.path", "navigation.top", "content.code.copy", "content.action.edit", "search.highlight"]
 
 [project.validation]
 invalid_links = true

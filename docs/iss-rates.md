@@ -55,7 +55,7 @@ Entre as que valem na data:
 1. a manual prevalece sobre a importada;
 1. entre importadas com períodos sobrepostos, prevalece a de início mais recente.
 
-Integrações podem usar `erpnext_brazil.iss_rates.get_iss_rate(municipality, national_service, on_date)`, que retorna `None` quando não há alíquota. A função não verifica permissões.
+Integrações obtêm a alíquota vigente por uma [função Python](integrations.md#aliquota-de-iss).
 
 ## Permissões
 

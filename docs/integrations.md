@@ -1,0 +1,92 @@
+# Integrações
+
+Como modelos de impressão, integrações fiscais e outros apps leem os dados do app.
+
+| Dado                                                                        | Forma de leitura                                                           |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Campos do app nos cadastros e na fatura                                     | API REST do Frappe, pelos nomes em [campos customizados](custom-fields.md) |
+| [Razão social](#razao-social)                                               | Python e modelo de impressão                                               |
+| [Situação no Simples Nacional](#situacao-no-simples-nacional)               | Python                                                                     |
+| [Código do indicador de contribuinte](#codigo-do-indicador-de-contribuinte) | Python                                                                     |
+| [Alíquota de ISS](#aliquota-de-iss)                                         | Python                                                                     |
+| [Dados do cartão CNPJ](#dados-do-cartao-cnpj)                               | API REST do Frappe                                                         |
+| [Consultas de CEP e CNPJ](#consultas-de-cep-e-cnpj)                         | API REST do app                                                            |
+
+<div class="admonition warning" markdown>
+<p class="admonition-title">Permissões</p>
+
+As funções Python não verificam permissões: quem as chama verifica. As chamadas REST usam as permissões do usuário da API.
+
+</div>
+
+As validações também rodam ao gravar pela API e pela importação de dados: o valor gravado pode voltar formatado, como em [CPF e CNPJ](tax-id.md#regras) e [endereços](address.md#quando-valida).
+
+## Razão social
+
+`get_legal_name` devolve a razão social ou, quando `br_legal_name` está vazio, o nome nativo. O valor é o do cadastro no momento da leitura: mudar a razão social muda a reimpressão de faturas antigas.
+
+Num modelo de impressão Jinja:
+
+```jinja
+{{ get_legal_name("Company", doc.company) }}
+{{ get_legal_name("Customer", doc.customer) }}
+```
+
+Em Python:
+
+```python
+from erpnext_brazil.legal_name import get_legal_name
+
+get_legal_name("Supplier", invoice.supplier)
+```
+
+## Situação no Simples Nacional
+
+Informa a opção e se os tributos federais e o ISS são pagos no DAS, conforme a [tabela por CRT](tax-regime.md#situacao-no-simples-nacional). Retorna `None` quando a Company não tem CRT.
+
+```python
+from erpnext_brazil.simples_nacional import get_simples_nacional_situation
+
+situation = get_simples_nacional_situation("Minha Empresa")
+# SimplesNacionalSituation(option='ME/EPP', federal_taxes_in_simples=True, iss_in_simples=True)
+```
+
+## Código do indicador de contribuinte
+
+Converte o valor gravado no [código dos documentos fiscais](state-registration.md#indicador-de-contribuinte).
+
+```python
+from erpnext_brazil.validators.state_registration import get_taxpayer_indicator_code
+
+get_taxpayer_indicator_code(customer.br_taxpayer_indicator)  # "9"
+```
+
+## Alíquota de ISS
+
+Devolve a [alíquota que vale](iss-rates.md#qual-aliquota-vale) na data, ou `None` quando não há. O município é o código IBGE; o serviço, o código nacional sem pontos.
+
+```python
+from erpnext_brazil.iss_rates import get_iss_rate
+
+get_iss_rate("3550308", "010101", "2026-12-23")
+```
+
+## Dados do cartão CNPJ
+
+Os campos fazem parte do Customer na API REST do Frappe:
+
+```text
+GET /api/resource/Customer?fields=["name","tax_id","br_establishment_type","br_head_office","br_opening_date","br_registration_status","br_registration_status_date","br_lookup_date"]
+```
+
+Para listar as filiais de uma matriz, acrescente `filters=[["br_head_office","=","<nome da matriz>"]]`. Um campo sem valor vem como `null` ou vazio.
+
+**Data da Consulta** (`br_lookup_date`) é a da última consulta aplicada ao cadastro. Ela só é a data da situação quando a linha **Situação Cadastral** foi aplicada nessa consulta e não foi alterada depois à mão.
+
+## Consultas de CEP e CNPJ
+
+As duas chamadas devolvem o que os [provedores](lookups.md#provedores) informam e seguem os mesmos limites de uso dos botões.
+
+`POST /api/method/erpnext_brazil.lookups.cep.lookup_cep` com `cep` devolve `values` (os campos encontrados), `source` e `date`, sem gravar nada. Exige permissão de criar ou alterar Address.
+
+`POST /api/method/erpnext_brazil.lookups.cnpj.lookup_cnpj` com `cnpj` e `doctype` (`Company`, `Customer` ou `Supplier`) devolve também `status`, `active`, `simples` e `mei` (`null` quando não informados) e `address`, com os campos de um Address. Exige permissão de criar ou alterar o DocType.

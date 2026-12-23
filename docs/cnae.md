@@ -18,8 +18,6 @@ A busca aceita o código, com ou sem separadores a partir do início (`62015`, `
 - Os secundários ficam em uma seção recolhida, com a quantidade no título.
 - O botão **Buscar CNPJ** mostra os CNAEs do cadastro da Receita Federal e aplica os que o usuário selecionar; veja [consultas cadastrais](lookups.md#buscar-os-dados-de-um-cnpj).
 
-Código em `erpnext_brazil/validators/cnae.py`.
-
 ## Tabela `BR CNAE`
 
 | Metadado           | Valor                                                                       |
@@ -40,3 +38,7 @@ A tabela é somente leitura na interface. A instalação e todo `bench migrate` 
 1. Execute `bench --site <site> migrate` em cada site.
 
 Um cadastro que usa um código removido da tabela só volta a ser salvo depois que o código é trocado. Corrija os cadastros junto com a mudança de versão.
+
+## Detalhes técnicos
+
+Código em `erpnext_brazil/validators/cnae.py`; a carga da tabela, em `erpnext_brazil/cnae.py`.

@@ -24,162 +24,6 @@
 
 Campos, validações e parâmetros que fazem o ERPNext entender o contexto brasileiro. O app não emite documentos fiscais e funciona com qualquer provedor fiscal, ou sem nenhum.
 
-## O que o app faz
-
-<div class="grid" markdown>
-
-<div class="card" markdown>
-
-**Campos customizados**
-
-Razão social, nome fantasia, inscrições estadual e municipal, indicador de contribuinte, CRT, regime tributário, código IBGE, número, bairro e códigos de serviço em Company, Customer, Supplier, Address e Item.
-
-[Ver os campos](custom-fields.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Nome comum, razão social e nome fantasia**
-
-Três nomes em Company, Customer e Supplier, e a razão social disponível para impressão e integrações.
-
-[Ver os nomes](names.md)
-
-</div>
-
-<div class="card" markdown>
-
-**CPF e CNPJ**
-
-Validação e formatação do campo nativo `tax_id`, incluindo o CNPJ alfanumérico.
-
-[Ver as regras](tax-id.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Inscrição Estadual**
-
-Validação por UF e formatação da inscrição estadual; indicador opcional de contribuinte do ICMS.
-
-[Ver as regras](state-registration.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Endereços**
-
-UF, CEP e código IBGE validados e formatados, e o modelo de endereço brasileiro.
-
-[Ver as regras](address.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Telefones**
-
-Telefones brasileiros validados e gravados num formato único, com o `+55` e o nono dígito incluídos ao salvar.
-
-[Ver as regras](phone.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Empresa**
-
-Criação com poucos campos, plano de contas brasileiro com as contas padrão certas e feriados nacionais.
-
-[Ver o que é preenchido](company.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Clientes e fornecedores**
-
-Criação em diálogos curtos, com os dados do CNPJ e o endereço, sem os campos contábeis.
-
-[Ver como criar](customers-suppliers.md)
-
-</div>
-
-<div class="card" markdown>
-
-**CNAE**
-
-CNAE principal e secundários, escolhidos na tabela oficial do IBGE.
-
-[Ver o CNAE](cnae.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Consultas cadastrais**
-
-Endereço a partir do CEP e dados cadastrais a partir do CNPJ, por um botão, com confirmação antes de preencher.
-
-[Ver as consultas](lookups.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Regime tributário**
-
-Regime coerente com o CRT, situação no Simples Nacional e regime especial municipal.
-
-[Ver o regime](tax-regime.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Cartão CNPJ**
-
-Matriz ou filial, data de abertura e situação cadastral no Customer.
-
-[Ver os dados do cartão](cnpj-registration.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Serviços**
-
-Código nacional da NFS-e, item da LC 116 e NBS no Item, escolhidos nas tabelas oficiais.
-
-[Ver os serviços](services.md)
-
-</div>
-
-<div class="card" markdown>
-
-**ISS**
-
-Município, alíquota, retenção e valor do ISS na fatura de venda, conferidos com os modelos de impostos nativos.
-
-[Ver o ISS na fatura](iss.md#na-fatura-de-venda)
-
-</div>
-
-<div class="card" markdown>
-
-**Tradução pt-BR**
-
-Rótulos dos campos e mensagens do app em português.
-
-[Conferir as traduções](troubleshooting.md#rotulos-e-mensagens-em-ingles)
-
-</div>
-
-</div>
-
 ## Instalação
 
 ```bash
@@ -189,7 +33,7 @@ bench --site <site> install-app erpnext_brazil
 
 Use a tag de uma [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) (`v0.1.0`, ...). Requisitos em [compatibilidade](compatibility.md).
 
-A instalação cria os campos customizados e carrega as tabelas versionadas de municípios e CNAE do IBGE. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
+A instalação cria os campos customizados e carrega as tabelas oficiais de municípios, CNAE, serviços e NBS. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
 
 <div class="admonition tip" markdown>
 <p class="admonition-title">Continue daqui</p>
@@ -197,6 +41,64 @@ A instalação cria os campos customizados e carrega as tabelas versionadas de m
 O guia de [primeiros passos](quick-start.md) cadastra uma empresa, um cliente e um serviço com os campos e as validações do app.
 
 </div>
+
+## O que o app faz
+
+<div class="grid" markdown>
+
+<div class="card" markdown>
+
+**Cadastros**
+
+Empresas, clientes, fornecedores e endereços criados em telas curtas, com CPF, CNPJ, Inscrição Estadual, CEP e telefones validados.
+
+[Empresa](company.md) · [Clientes e fornecedores](customers-suppliers.md) · [Endereços](address.md)
+
+</div>
+
+<div class="card" markdown>
+
+**Consultas de CEP e CNPJ**
+
+Endereço e dados cadastrais buscados em serviços públicos por um botão, com confirmação antes de gravar.
+
+[Usar as consultas](lookups.md)
+
+</div>
+
+<div class="card" markdown>
+
+**Serviços e ISS**
+
+Códigos oficiais da NFS-e no Item e município, alíquota, retenção e valor do ISS na fatura de venda.
+
+[Serviços](services.md) · [ISS na fatura](iss.md) · [Configurar os impostos](iss-taxes.md)
+
+</div>
+
+<div class="card" markdown>
+
+**Administração**
+
+Atualização dos campos e tabelas do app, versões verificadas e solução dos erros mais comuns.
+
+[Provisionamento](provisioning.md) · [Solução de problemas](troubleshooting.md)
+
+</div>
+
+<div class="card" markdown>
+
+**Integrações**
+
+Dados prontos para modelos de impressão, emissores de nota e outros apps, em Python e pela API REST.
+
+[Ler os dados](integrations.md) · [Campos](custom-fields.md)
+
+</div>
+
+</div>
+
+Os rótulos e as mensagens do app aparecem em português; veja [rótulos e mensagens em inglês](troubleshooting.md#rotulos-e-mensagens-em-ingles) se não for o caso.
 
 ## Escopo
 
@@ -207,7 +109,3 @@ O guia de [primeiros passos](quick-start.md) cadastra uma empresa, um cliente e 
 | Parâmetros tributários                                                            | Certificados digitais              |
 | Extensões ao plano de contas nativo                                               | Integrações com Helpdesk           |
 | Tradução pt-BR complementar                                                       | Regras específicas de um cliente   |
-
-## Referências
-
-[Municípios IBGE](municipalities.md) · [Glossário](glossary.md) · [Arquitetura](architecture.md) · [Compatibilidade](compatibility.md) · [Automação](automation.md) · [Fontes externas](sources.md) · [Roadmap](roadmap.md) · [Changelog](changelog.md)

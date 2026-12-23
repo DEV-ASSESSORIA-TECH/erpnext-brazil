@@ -22,21 +22,8 @@ O app grava a razão social e o nome fantasia como digitados. Os dois são opcio
 
 ## Faturas, impressão e integrações
 
-As faturas do ERPNext copiam o nome nativo, isto é, o nome comum. Modelos de impressão e integrações fiscais obtêm a razão social com `get_legal_name`, que devolve o nome nativo quando `br_legal_name` está vazio. Os modelos de impressão nativos não a usam.
+As faturas do ERPNext e os modelos de impressão nativos usam o nome nativo, isto é, o nome comum. Para mostrar a razão social num modelo de impressão ou numa integração fiscal, use `get_legal_name`; veja os exemplos em [integrações](integrations.md#razao-social).
 
-Num modelo de impressão Jinja:
+## Detalhes técnicos
 
-```jinja
-{{ get_legal_name("Company", doc.company) }}
-{{ get_legal_name("Customer", doc.customer) }}
-```
-
-Em Python:
-
-```python
-from erpnext_brazil.legal_name import get_legal_name
-
-get_legal_name("Supplier", invoice.supplier)
-```
-
-O valor é o do cadastro no momento da leitura: mudar a razão social muda a reimpressão de faturas antigas. A função não verifica permissões; quem a chama verifica. Código em `erpnext_brazil/legal_name.py` e `erpnext_brazil/validators/legal_name.py`.
+Código em `erpnext_brazil/legal_name.py` e `erpnext_brazil/validators/legal_name.py`.

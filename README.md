@@ -26,7 +26,6 @@ O **ERPNext Brazil** é a localização brasileira para o ERPNext. Ele valida CP
 - **ISS** — define na fatura de venda o município, a alíquota e o valor do ISS, com as alíquotas importadas do portal da NFS-e. [ISS](https://dev-assessoria-tech.github.io/erpnext-brazil/iss/)
 - **Consultas de CEP e CNPJ** — buscam o endereço e os dados cadastrais em serviços públicos por um botão e mostram os dados antes de preencher. [Consultas](https://dev-assessoria-tech.github.io/erpnext-brazil/lookups/)
 - **Clientes e fornecedores** — acrescenta razão social, nome fantasia, inscrição municipal, e-mail para documentos fiscais e, no fornecedor, a opção pelo Simples Nacional. [Campos customizados](https://dev-assessoria-tech.github.io/erpnext-brazil/custom-fields/)
-- **Serviços** — acrescenta ao item o código de serviço da LC 116 e o código de tributação municipal. [Campos do Item](https://dev-assessoria-tech.github.io/erpnext-brazil/custom-fields/)
 - **Interface em português** — traduz os rótulos e as mensagens do app para pt-BR.
 
 ## Veja em uso
@@ -50,7 +49,7 @@ O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioni
 
 ## Escopo
 
-O app cuida da localização cadastral e fornece campos para integrações fiscais. A emissão de documentos fiscais, o acesso a provedores e a gestão de certificados digitais ficam a cargo de integrações próprias. Para o ISS, a documentação descreve a [configuração manual](https://dev-assessoria-tech.github.io/erpnext-brazil/iss/) com os modelos de impostos nativos do ERPNext.
+O app cuida da localização cadastral e fornece campos para integrações fiscais. A emissão de documentos fiscais, o acesso a provedores e a gestão de certificados digitais ficam a cargo de integrações próprias. Para o ISS, a documentação descreve a [configuração manual](https://dev-assessoria-tech.github.io/erpnext-brazil/iss-taxes/) com os modelos de impostos nativos do ERPNext.
 
 ## Documentação e contribuição
 

@@ -1,6 +1,6 @@
 # Cartão CNPJ
 
-Dados do cartão CNPJ no Customer: matriz ou filial, data de abertura e situação cadastral. Código em `erpnext_brazil/validators/cnpj_registration.py`.
+Dados do cartão CNPJ no Customer: matriz ou filial, data de abertura e situação cadastral.
 
 ## Campos
 
@@ -35,14 +35,8 @@ Valem ao salvar o Customer, também pela API e pela importação de dados.
 
 Empresas de um mesmo grupo com raízes diferentes, como uma SPE e sua controladora, não são matriz e filial.
 
-## Ler pela API
+Para ler esses dados ou listar as filiais de uma matriz pela API, veja [integrações](integrations.md#dados-do-cartao-cnpj).
 
-Os campos fazem parte do Customer na API REST do Frappe:
+## Detalhes técnicos
 
-```text
-GET /api/resource/Customer?fields=["name","tax_id","br_establishment_type","br_head_office","br_opening_date","br_registration_status","br_registration_status_date","br_lookup_date"]
-```
-
-Para listar as filiais de uma matriz, acrescente `filters=[["br_head_office","=","<nome da matriz>"]]`. Um campo sem valor vem como `null` ou vazio.
-
-**Data da Consulta** (`br_lookup_date`) é a da última consulta aplicada ao cadastro. Ela só é a data da situação quando a linha **Situação Cadastral** foi aplicada nessa consulta e não foi alterada depois à mão.
+Código em `erpnext_brazil/validators/cnpj_registration.py`.
