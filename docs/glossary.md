@@ -13,7 +13,7 @@ Campos adicionados a DocTypes do Frappe ou do ERPNext levam o prefixo `br_` ante
 | CNPJ                           | `tax_id` (nativo)                                          | Cadastro Nacional da Pessoa Jurídica, numérico ou alfanumérico                              |
 | CEP                            | `pincode` (nativo)                                         | Código de Endereçamento Postal                                                              |
 | Inscrição Estadual             | `state_registration`                                       | Cadastro do contribuinte no estado                                                          |
-| Indicador de contribuinte ICMS | `taxpayer_indicator`                                       | Código que informa se o estabelecimento é contribuinte, isento ou não contribuinte do ICMS  |
+| Indicador de contribuinte ICMS | `taxpayer_indicator`                                       | Informa se o estabelecimento é contribuinte, isento ou não contribuinte do ICMS             |
 | Inscrição Municipal            | `municipal_registration`                                   | Cadastro do contribuinte no município                                                       |
 | UF                             | `state` (nativo)                                           | Unidade da Federação, gravada pela sigla                                                    |
 | E-mail para documentos fiscais | `fiscal_email`                                             | E-mail que recebe os documentos fiscais                                                     |

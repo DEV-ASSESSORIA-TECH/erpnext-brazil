@@ -6,7 +6,9 @@ from frappe.tests import IntegrationTestCase, UnitTestCase
 
 from erpnext_brazil.validators.address import STATES
 from erpnext_brazil.validators.state_registration import (
+	TAXPAYER_INDICATORS,
 	get_state_registration_state,
+	get_taxpayer_indicator_code,
 	validate_state_registration,
 )
 
@@ -138,7 +140,7 @@ class TestStateRegistrationRules(UnitTestCase):
 				validate_ie.assert_not_called()
 
 	def test_empty_registration_does_not_call_library_and_indicator_is_optional(self):
-		for indicator in ("", "1", "2", "9"):
+		for indicator in ("", *TAXPAYER_INDICATORS):
 			record = new_record(br_state_registration=" ", br_taxpayer_indicator=indicator)
 			with (
 				patch("erpnext_brazil.validators.state_registration.ie.validar") as validate_ie,
@@ -163,8 +165,27 @@ class TestStateRegistrationRules(UnitTestCase):
 		):
 			validate_state_registration(record)
 
+	def test_fiscal_code_is_replaced_by_its_name(self):
+		for code, name in (("1", "Contribuinte"), ("2", "Contribuinte isento"), ("9", "Não contribuinte")):
+			# Also abroad: the options of the field have no codes.
+			for country in ("Brazil", "Germany"):
+				record = new_record(doctype="Supplier", country=country, br_taxpayer_indicator=code)
+				validate_state_registration(record)
+				self.assertEqual(record.br_taxpayer_indicator, name)
+			self.assertEqual(get_taxpayer_indicator_code(name), code)
+		self.assertIsNone(get_taxpayer_indicator_code(""))
+
+	def test_company_without_address_uses_its_municipality(self):
+		company = new_record(doctype="Company", br_state_registration="692015742119")
+		with patch("erpnext_brazil.validators.state_registration.get_default_address", return_value=None):
+			with self.assertRaisesRegex(frappe.ValidationError, "valid Brazilian state"):
+				validate_state_registration(company)
+			company.br_ibge_municipality_code = "355.030-8"
+			validate_state_registration(company)
+		self.assertEqual(company.br_state_registration, "692.015.742.119")
+
 	def test_indicator_does_not_require_or_forbid_registration(self):
-		record = new_record(br_state_registration="692015742119", br_taxpayer_indicator="9")
+		record = new_record(br_state_registration="692015742119", br_taxpayer_indicator="Não contribuinte")
 		with (
 			patch(
 				"erpnext_brazil.validators.state_registration.get_state_registration_state",

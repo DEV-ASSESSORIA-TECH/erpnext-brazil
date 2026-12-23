@@ -87,6 +87,11 @@ class TestCheckPackage(TestCase):
 		self.assertIn("erpnext_brazil/data/nbs.json", required)
 		self.assertIn("erpnext_brazil/public/js/address.js", required)
 		self.assertIn("erpnext_brazil/brazil/doctype/br_municipality/br_municipality.json", required)
+		self.assertIn("erpnext_brazil/brazil/sidebar/brazil/brazil.json", required)
+		self.assertIn("erpnext_brazil/dock/erpnext_brazil/erpnext_brazil.json", required)
+		self.assertIn("erpnext_brazil/patches/v0_10/__init__.py", required)
+		self.assertIn("erpnext_brazil/patches/v0_10/name_taxpayer_indicators.py", required)
+		self.assertIn("erpnext_brazil/public/icons/icons.svg", required)
 
 	def test_built_distributions(self):
 		if importlib.util.find_spec("build") is None:

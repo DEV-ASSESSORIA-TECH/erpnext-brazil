@@ -62,6 +62,15 @@ OPENCNPJ = {
 		{"ddd": "11", "numero": "30000000", "is_fax": False},
 	],
 }
+CNPJ_WS = {
+	"estabelecimento": {
+		"inscricoes_estaduais": [
+			{"inscricao_estadual": "692015742119", "ativo": True, "estado": {"sigla": "SP"}},
+			{"inscricao_estadual": "110042490114", "ativo": False, "estado": {"sigla": "SP"}},
+			{"inscricao_estadual": "78890169", "ativo": True, "estado": {"sigla": "RJ"}},
+		]
+	}
+}
 FOUND_ADDRESS = {
 	"address_line1": "AVENIDA PAULISTA 37",
 	"br_address_number": "37",
@@ -79,7 +88,12 @@ class TestCNPJLookup(IntegrationTestCase):
 	def setUp(self):
 		frappe.cache.delete_keys("br_lookup:")
 		frappe.get_doc(SETTINGS).update(
-			{"enabled": 1, "cnpj_provider": "Minha Receita", "cnpj_fallback": "OpenCNPJ"}
+			{
+				"enabled": 1,
+				"cnpj_provider": "Minha Receita",
+				"cnpj_fallback": "OpenCNPJ",
+				"state_registration_provider": "Disabled",
+			}
 		).save()
 
 	def lookup(self, *answers, cnpj=CNPJ, doctype="Customer"):
@@ -168,6 +182,52 @@ class TestCNPJLookup(IntegrationTestCase):
 		self.assertEqual(values["phone_no"], "+55 11 3000-0000")
 		self.assertEqual(values["br_ibge_municipality_code"], "3550308")
 		self.assertNotIn("br_fiscal_email", values)
+		self.assertNotIn("br_state_registration", values)
+
+	def enable_state_registration(self):
+		frappe.get_doc(SETTINGS).update({"state_registration_provider": "CNPJ.ws"}).save()
+
+	def test_company_opening_date_and_state_registration(self):
+		self.enable_state_registration()
+		values = self.lookup(MINHA_RECEITA, CNPJ_WS, doctype="Company")["values"]
+		self.assertEqual(values["date_of_establishment"], "1966-08-01")
+		self.assertEqual(values["br_state_registration"], "692015742119")
+		self.assertEqual(self.urls[-1], "https://publica.cnpj.ws/cnpj/12ABC34501DE35")
+
+	def test_state_registration_is_only_for_the_company(self):
+		self.enable_state_registration()
+		self.assertNotIn("br_state_registration", self.lookup(MINHA_RECEITA)["values"])
+		self.assertEqual(len(self.urls), 1)
+
+	def test_state_registration_failure_keeps_the_other_data(self):
+		self.enable_state_registration()
+		for answer in (requests.HTTPError("429"), {"estabelecimento": {"inscricoes_estaduais": [{}]}}):
+			frappe.cache.delete_keys("br_lookup:")
+			values = self.lookup(MINHA_RECEITA, answer, doctype="Company")["values"]
+			self.assertEqual(values["br_legal_name"], "EMPRESA DE TESTE LTDA")
+			self.assertNotIn("br_state_registration", values)
+
+	def test_malformed_state_registration_is_ignored(self):
+		self.enable_state_registration()
+		for number in (None, "", " ", "-", "ISENTO", 692015742119, []):
+			with self.subTest(number=number):
+				frappe.cache.delete_keys("br_lookup:")
+				row = {"inscricao_estadual": number, "ativo": True, "estado": {"sigla": "SP"}}
+				answer = {"estabelecimento": {"inscricoes_estaduais": [row]}}
+				values = self.lookup(MINHA_RECEITA, answer, doctype="Company")["values"]
+				self.assertEqual(values["br_legal_name"], "EMPRESA DE TESTE LTDA")
+				self.assertNotIn("br_state_registration", values)
+
+	def test_two_active_state_registrations_are_not_chosen(self):
+		self.enable_state_registration()
+		row = CNPJ_WS["estabelecimento"]["inscricoes_estaduais"][0]
+		answer = {"estabelecimento": {"inscricoes_estaduais": [row, row]}}
+		values = self.lookup(MINHA_RECEITA, answer, doctype="Company")["values"]
+		self.assertNotIn("br_state_registration", values)
+
+	def test_disabled_state_registration_provider_is_not_called(self):
+		self.lookup(MINHA_RECEITA, doctype="Company")
+		self.assertEqual(self.urls, ["https://minhareceita.org/12ABC34501DE35"])
 
 	def test_every_field_found_exists(self):
 		for doctype in ("Company", "Customer", "Supplier"):

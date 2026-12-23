@@ -1,0 +1,24 @@
+{
+ "app": "erpnext_brazil",
+ "creation": "2026-12-23 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "br",
+   "link_to": "Brazil",
+   "link_type": "Sidebar",
+   "title": "Brazil"
+  }
+ ],
+ "modified": "2026-12-23 12:00:00.000000",
+ "modified_by": "Administrator",
+ "mount_on": "erpnext",
+ "name": "erpnext_brazil",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

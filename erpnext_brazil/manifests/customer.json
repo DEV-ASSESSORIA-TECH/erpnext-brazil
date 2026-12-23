@@ -18,7 +18,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_trade_name",
-			"depends_on": ["customer.br_legal_name"],
+			"depends_on": [
+				"customer.br_legal_name"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_trade_name",
@@ -44,21 +46,25 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_taxpayer_indicator",
-			"depends_on": ["customer.br_state_registration"],
+			"depends_on": [
+				"customer.br_state_registration"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_taxpayer_indicator",
 				"fieldtype": "Select",
 				"label": "Taxpayer Indicator",
-				"options": "\n1\n2\n9",
-				"description": "1: ICMS taxpayer; 2: ICMS-exempt taxpayer; 9: non-taxpayer",
+				"options": "\nContribuinte\nContribuinte isento\nNão contribuinte",
+				"description": "",
 				"insert_after": "br_state_registration"
 			}
 		},
 		{
 			"type": "custom_field",
 			"id": "customer.br_municipal_registration",
-			"depends_on": ["customer.br_taxpayer_indicator"],
+			"depends_on": [
+				"customer.br_taxpayer_indicator"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_municipal_registration",
@@ -70,7 +76,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_fiscal_email",
-			"depends_on": ["customer.br_municipal_registration"],
+			"depends_on": [
+				"customer.br_municipal_registration"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_fiscal_email",
@@ -83,7 +91,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_main_cnae",
-			"depends_on": ["customer.br_fiscal_email"],
+			"depends_on": [
+				"customer.br_fiscal_email"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_main_cnae",
@@ -96,7 +106,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_secondary_cnaes",
-			"depends_on": ["customer.br_main_cnae"],
+			"depends_on": [
+				"customer.br_main_cnae"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_secondary_cnaes",
@@ -109,7 +121,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_establishment_type",
-			"depends_on": ["customer.br_secondary_cnaes"],
+			"depends_on": [
+				"customer.br_secondary_cnaes"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_establishment_type",
@@ -125,7 +139,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_head_office",
-			"depends_on": ["customer.br_establishment_type"],
+			"depends_on": [
+				"customer.br_establishment_type"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_head_office",
@@ -140,7 +156,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_opening_date",
-			"depends_on": ["customer.br_head_office"],
+			"depends_on": [
+				"customer.br_head_office"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_opening_date",
@@ -154,7 +172,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_registration_status",
-			"depends_on": ["customer.br_opening_date"],
+			"depends_on": [
+				"customer.br_opening_date"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_registration_status",
@@ -170,7 +190,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_registration_status_date",
-			"depends_on": ["customer.br_registration_status"],
+			"depends_on": [
+				"customer.br_registration_status"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_registration_status_date",
@@ -184,7 +206,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_lookup_source",
-			"depends_on": ["customer.br_registration_status_date"],
+			"depends_on": [
+				"customer.br_registration_status_date"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_lookup_source",
@@ -199,7 +223,9 @@
 		{
 			"type": "custom_field",
 			"id": "customer.br_lookup_date",
-			"depends_on": ["customer.br_lookup_source"],
+			"depends_on": [
+				"customer.br_lookup_source"
+			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_lookup_date",

@@ -64,6 +64,8 @@ O primeiro comando só mostra o que será adotado. Veja [adoção explícita](ht
 
 Cada campo é um recurso `custom_field` com política `managed`, um `id` no formato `<doctype>.<fieldname>` e `depends_on` quando o campo é posicionado após outro campo do app.
 
+A organização do [formulário da Company](company.md#o-que-aparece-em-cada-momento) usa Property Setters com política `default`: são criados quando não existem, e o que o site mudar depois é mantido. A ordem dos campos (`field_order`) é um recurso `document`, porque o tipo `property_setter` só aceita propriedades da definição do DocType.
+
 ```json title="erpnext_brazil/manifests/address.json"
 {
 	"$schema": "https://raw.githubusercontent.com/DEV-ASSESSORIA-TECH/frappe-provisioning/v0.6.0/frappe_provisioning/schemas/manifest-v1.schema.json",

@@ -17,10 +17,16 @@ erpnext_brazil.normalize_tax_id = (value) => (value || "").replace(/[\s./-]/g, "
 
 erpnext_brazil.toggle_cnpj_lookup = function (frm) {
 	const label = __("Look Up CNPJ");
+	const allowed = frappe.boot.br_lookups_enabled && frm.perm[0]?.write;
+	if (frm.doctype === "Company") {
+		// The button is a field, next to the tax ID.
+		frm.toggle_display("br_lookup_cnpj", Boolean(allowed));
+		return;
+	}
 	frm.remove_custom_button(label);
 	// Customer has no country.
 	const in_brazil = frm.doctype === "Customer" || frm.doc.country === "Brazil";
-	if (!frappe.boot.br_lookups_enabled || !in_brazil || !frm.perm[0]?.write) return;
+	if (!allowed || !in_brazil) return;
 	frm.add_custom_button(label, () => erpnext_brazil.lookup_cnpj(frm));
 };
 
@@ -48,18 +54,29 @@ erpnext_brazil.lookup_cnpj = async function (frm) {
 	];
 	// The address is linked to the saved record, so its CNPJ must be the one looked up.
 	const saved = !frm.is_new() && !frm.is_dirty();
+	const is_company = frm.doctype === "Company";
+	const new_company = is_company && frm.is_new();
+	// Opened by company.js after the first save.
+	frm.br_found_address = new_company && has_address ? { tax_id: erpnext_brazil.normalize_tax_id(tax_id), result } : null;
 	if (has_address && !saved) {
-		intro.push(`<p class="text-muted">${__("Save the form to create the address found.")}</p>`);
+		const hint = new_company
+			? __("The address found opens for review after you save.")
+			: __("Save the form to create the address found.");
+		intro.push(`<p class="text-muted">${hint}</p>`);
+	}
+	if (new_company && !frm.doc.company_name) {
+		result.values.company_name = result.values.br_trade_name || result.values.br_legal_name;
 	}
 	erpnext_brazil.show_lookup_result(frm, {
 		title: __("Registration of CNPJ {0}", [frappe.utils.escape_html(tax_id)]),
 		result,
 		intro: intro.join(""),
 		rows: [
+			{ label: __("Company Name"), fields: ["company_name"] },
 			{ label: __("Legal Name"), fields: ["br_legal_name"] },
 			{ label: __("Trade Name"), fields: ["br_trade_name"] },
 			{ label: __("Establishment Type"), fields: ["br_establishment_type"] },
-			{ label: __("Opening Date"), fields: ["br_opening_date"] },
+			{ label: __("Opening Date"), fields: [is_company ? "date_of_establishment" : "br_opening_date"] },
 			{
 				label: __("Registration Status"),
 				fields: ["br_registration_status", "br_registration_status_date"],
@@ -67,10 +84,11 @@ erpnext_brazil.lookup_cnpj = async function (frm) {
 			{ label: __("Main CNAE"), fields: ["br_main_cnae"] },
 			{ label: __("Secondary CNAEs"), fields: ["br_secondary_cnaes"] },
 			{ label: __("IBGE Municipality Code"), fields: ["br_ibge_municipality_code"] },
+			{ label: __("State Registration"), fields: ["br_state_registration"] },
 			// Often the accountant's email and phone, so the user decides.
 			{
 				label: __("Email"),
-				fields: [frm.doctype === "Company" ? "email" : "br_fiscal_email"],
+				fields: [is_company ? "email" : "br_fiscal_email"],
 				optional: true,
 			},
 			{ label: __("Phone"), fields: ["phone_no"], optional: true },
@@ -98,10 +116,17 @@ erpnext_brazil.check_selected_cnaes = function (frm, values) {
 	return false;
 };
 
+// Whether the user is still in the form of this record: `frm` is the same for every record of a DocType.
+erpnext_brazil.is_open = (frm, name) => {
+	const [view, doctype, docname] = frappe.get_route();
+	return view === "Form" && doctype === frm.doctype && docname === name && frm.doc.name === name;
+};
+
 // Open the found address in the full form for review; the quick entry would hide most of its fields.
 erpnext_brazil.open_found_address = async function (frm, result) {
 	const { doctype, name } = frm.doc;
 	await frappe.model.with_doctype("Address");
+	if (!erpnext_brazil.is_open(frm, name)) return;
 	const address = frappe.model.get_new_doc("Address");
 	Object.assign(address, {
 		address_title: name,

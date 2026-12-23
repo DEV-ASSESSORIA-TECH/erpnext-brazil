@@ -20,6 +20,7 @@ FIELDS = {
 		"br_special_tax_regime",
 		"br_iss_expense_account",
 		"br_iss_payable_account",
+		"br_lookup_cnpj",
 	],
 	"Sales Invoice": [
 		"br_iss_section",
@@ -89,6 +90,27 @@ class TestManifests(IntegrationTestCase):
 			meta = frappe.get_meta(doctype)
 			for fieldname in fieldnames:
 				self.assertTrue(meta.has_field(fieldname), f"{doctype}.{fieldname}")
+
+	def test_company_layout(self):
+		fields = [field.fieldname for field in frappe.get_meta("Company").fields]
+		self.assertLess(fields.index("tax_id"), fields.index("company_name"))
+		self.assertEqual(fields[fields.index("tax_id") + 1], "br_lookup_cnpj")
+		self.assertEqual(fields[fields.index("default_finance_book") + 1], "br_iss_accounts_section")
+		# The other tabs keep the native order.
+		native = [field.fieldname for field in frappe.get_doc("DocType", "Company").fields]
+		tabs = [name for name in fields[fields.index("accounts_tab") :] if name in native]
+		self.assertEqual(tabs, native[native.index("accounts_tab") :])
+
+	def test_company_layout_customized_on_the_site_is_kept(self):
+		name = "Company-stock_tab-depends_on"
+		frappe.db.set_value("Property Setter", name, "value", "eval:false")
+		self.assertEqual(provisioning.provisioner().plan().writes, [])
+
+	def test_brazil_is_the_last_entry_of_the_erpnext_rail(self):
+		from frappe.desk.doctype.dock.dock import get_app_entry_set
+
+		entry = get_app_entry_set("erpnext")[-1]
+		self.assertEqual((entry["link_type"], entry["link_to"]), ("Sidebar", "Brazil"))
 
 	def test_brazilian_address_template_exists(self):
 		template = frappe.db.get_value("Address Template", "Brazil", "template")

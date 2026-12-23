@@ -4,20 +4,21 @@ Campos criados pelos manifestos em `erpnext_brazil/manifests/`. Os manifestos ta
 
 | DocType            | Campo                             | Tipo                         | Rótulo                            | Posição                                            |
 | ------------------ | --------------------------------- | ---------------------------- | --------------------------------- | -------------------------------------------------- |
-| Company            | `br_legal_name`                   | Data                         | Razão Social                      | após `company_name`                                |
+| Company            | `br_lookup_cnpj`                  | Button                       | Buscar CNPJ                       | após `tax_id`                                      |
+| Company            | `br_legal_name`                   | Data                         | Razão Social                      | início da segunda coluna                           |
 | Company            | `br_trade_name`                   | Data                         | Nome Fantasia                     | após `br_legal_name`                               |
-| Company            | `br_state_registration`           | Data                         | Inscrição Estadual                | após `tax_id`                                      |
-| Company            | `br_taxpayer_indicator`           | Select                       | Indicador de Contribuinte do ICMS | após `br_state_registration`                       |
+| Company            | `br_state_registration`           | Data                         | Inscrição Estadual                | após `br_ibge_municipality_code`                   |
+| Company            | `br_taxpayer_indicator`           | Select                       | Indicador de Contribuinte do ICMS | segunda coluna de Cadastro Fiscal                  |
 | Company            | `br_municipal_registration`       | Data                         | Inscrição Municipal               | após `br_taxpayer_indicator`                       |
-| Company            | `br_crt`                          | Select                       | CRT                               | após `br_municipal_registration`                   |
+| Company            | `br_crt`                          | Select                       | CRT                               | seção Tributação                                   |
 | Company            | `br_tax_regime`                   | Select                       | Regime Tributário                 | após `br_crt`                                      |
-| Company            | `br_ibge_municipality_code`       | Data (7)                     | Código IBGE do Município          | após `br_tax_regime`                               |
-| Company            | `br_special_tax_regime`           | Select                       | Regime Especial de Tributação     | após `br_ibge_municipality_code`                   |
-| Company            | `br_main_cnae`                    | Link (`BR CNAE`)             | CNAE Principal                    | após `br_special_tax_regime`                       |
-| Company            | `br_secondary_cnaes`              | Table MultiSelect            | CNAEs Secundários                 | após `br_main_cnae`                                |
-| Company            | `br_lookup_source`                | Data                         | Origem da Consulta                | após `br_secondary_cnaes`; só leitura              |
+| Company            | `br_ibge_municipality_code`       | Data (7)                     | Código IBGE do Município          | seção Cadastro Fiscal                              |
+| Company            | `br_special_tax_regime`           | Select                       | Regime Especial de Tributação     | segunda coluna de Tributação                       |
+| Company            | `br_main_cnae`                    | Link (`BR CNAE`)             | CNAE Principal                    | seção Atividades Econômicas                        |
+| Company            | `br_secondary_cnaes`              | Table MultiSelect            | CNAEs Secundários                 | segunda coluna de Atividades Econômicas            |
+| Company            | `br_lookup_source`                | Data                         | Origem da Consulta                | após `br_lookup_cnpj`; só leitura                  |
 | Company            | `br_lookup_date`                  | Datetime                     | Data da Consulta                  | após `br_lookup_source`; só leitura                |
-| Company            | `br_iss_expense_account`          | Link (`Account`)             | Conta de ISS sobre Serviços       | após `br_lookup_date`                              |
+| Company            | `br_iss_expense_account`          | Link (`Account`)             | Conta de ISS sobre Serviços       | aba Accounts, seção Contas de ISS                  |
 | Company            | `br_iss_payable_account`          | Link (`Account`)             | Conta de ISS a Recolher           | após `br_iss_expense_account`                      |
 | Address            | `br_address_number`               | Data                         | Número                            | após `address_line1`                               |
 | Address            | `br_neighborhood`                 | Data                         | Bairro                            | após `br_address_number`                           |

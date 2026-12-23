@@ -4,189 +4,28 @@
 	"resources": [
 		{
 			"type": "custom_field",
-			"id": "company.br_legal_name",
+			"id": "company.br_lookup_cnpj",
 			"spec": {
 				"dt": "Company",
-				"fieldname": "br_legal_name",
-				"fieldtype": "Data",
-				"label": "Legal Name",
-				"insert_after": "company_name",
+				"fieldname": "br_lookup_cnpj",
+				"fieldtype": "Button",
+				"label": "Look Up CNPJ",
 				"depends_on": "eval:doc.country == 'Brazil'",
-				"in_global_search": 1,
-				"no_copy": 1
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "company.br_trade_name",
-			"depends_on": [
-				"company.br_legal_name"
-			],
-			"spec": {
-				"dt": "Company",
-				"fieldname": "br_trade_name",
-				"fieldtype": "Data",
-				"label": "Trade Name",
-				"insert_after": "br_legal_name",
-				"depends_on": "eval:doc.country == 'Brazil'",
-				"in_global_search": 1,
-				"no_copy": 1
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "company.br_state_registration",
-			"spec": {
-				"dt": "Company",
-				"fieldname": "br_state_registration",
-				"fieldtype": "Data",
-				"label": "State Registration",
-				"insert_after": "tax_id",
-				"depends_on": "eval:doc.country == 'Brazil'"
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "company.br_taxpayer_indicator",
-			"depends_on": [
-				"company.br_state_registration"
-			],
-			"spec": {
-				"dt": "Company",
-				"fieldname": "br_taxpayer_indicator",
-				"fieldtype": "Select",
-				"label": "Taxpayer Indicator",
-				"options": "\n1\n2\n9",
-				"description": "1: ICMS taxpayer; 2: ICMS-exempt taxpayer; 9: non-taxpayer",
-				"insert_after": "br_state_registration",
-				"depends_on": "eval:doc.country == 'Brazil'"
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "company.br_municipal_registration",
-			"depends_on": [
-				"company.br_taxpayer_indicator"
-			],
-			"spec": {
-				"dt": "Company",
-				"fieldname": "br_municipal_registration",
-				"fieldtype": "Data",
-				"label": "Municipal Registration",
-				"insert_after": "br_taxpayer_indicator",
-				"depends_on": "eval:doc.country == 'Brazil'"
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "company.br_crt",
-			"depends_on": [
-				"company.br_municipal_registration"
-			],
-			"spec": {
-				"dt": "Company",
-				"fieldname": "br_crt",
-				"fieldtype": "Select",
-				"label": "CRT",
-				"options": "\n1 - Simples Nacional\n2 - Simples Nacional - excesso de sublimite de receita bruta\n3 - Regime Normal\n4 - Simples Nacional - Microempreendedor Individual (MEI)",
-				"insert_after": "br_municipal_registration",
-				"depends_on": "eval:doc.country == 'Brazil'"
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "company.br_tax_regime",
-			"depends_on": [
-				"company.br_crt"
-			],
-			"spec": {
-				"dt": "Company",
-				"fieldname": "br_tax_regime",
-				"fieldtype": "Select",
-				"label": "Tax Regime",
-				"options": "\nSimples Nacional\nLucro Presumido\nLucro Real",
-				"insert_after": "br_crt",
-				"depends_on": "eval:doc.country == 'Brazil'",
-				"read_only_depends_on": "eval:doc.br_crt && !doc.br_crt.startsWith('3')",
-				"mandatory_depends_on": "eval:doc.country == 'Brazil' && doc.br_crt && doc.br_crt.startsWith('3')"
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "company.br_ibge_municipality_code",
-			"depends_on": [
-				"company.br_tax_regime"
-			],
-			"spec": {
-				"dt": "Company",
-				"fieldname": "br_ibge_municipality_code",
-				"fieldtype": "Data",
-				"label": "IBGE Municipality Code",
-				"length": 7,
-				"insert_after": "br_tax_regime",
-				"depends_on": "eval:doc.country == 'Brazil'"
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "company.br_special_tax_regime",
-			"depends_on": [
-				"company.br_ibge_municipality_code"
-			],
-			"spec": {
-				"dt": "Company",
-				"fieldname": "br_special_tax_regime",
-				"fieldtype": "Select",
-				"label": "Special Tax Regime",
-				"options": "\nCooperativa\nEstimativa\nMicroempresa Municipal\nNotário ou Registrador\nProfissional Autônomo\nSociedade de Profissionais",
-				"insert_after": "br_ibge_municipality_code",
-				"depends_on": "eval:doc.country == 'Brazil'"
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "company.br_main_cnae",
-			"depends_on": [
-				"company.br_special_tax_regime"
-			],
-			"spec": {
-				"dt": "Company",
-				"fieldname": "br_main_cnae",
-				"fieldtype": "Link",
-				"options": "BR CNAE",
-				"label": "Main CNAE",
-				"insert_after": "br_special_tax_regime",
-				"depends_on": "eval:doc.country == 'Brazil'"
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "company.br_secondary_cnaes",
-			"depends_on": [
-				"company.br_main_cnae"
-			],
-			"spec": {
-				"dt": "Company",
-				"fieldname": "br_secondary_cnaes",
-				"fieldtype": "Table MultiSelect",
-				"options": "BR Secondary CNAE",
-				"label": "Secondary CNAEs",
-				"insert_after": "br_main_cnae",
-				"depends_on": "eval:doc.country == 'Brazil'"
+				"insert_after": "tax_id"
 			}
 		},
 		{
 			"type": "custom_field",
 			"id": "company.br_lookup_source",
 			"depends_on": [
-				"company.br_secondary_cnaes"
+				"company.br_lookup_cnpj"
 			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_lookup_source",
 				"fieldtype": "Data",
 				"label": "Lookup Source",
-				"insert_after": "br_secondary_cnaes",
+				"insert_after": "br_lookup_cnpj",
 				"depends_on": "eval:doc.br_lookup_source",
 				"read_only": 1,
 				"no_copy": 1
@@ -211,37 +50,486 @@
 		},
 		{
 			"type": "custom_field",
+			"id": "company.br_legal_name",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_legal_name",
+				"fieldtype": "Data",
+				"label": "Legal Name",
+				"insert_after": "cb0",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"in_global_search": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_trade_name",
+			"depends_on": [
+				"company.br_legal_name"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_trade_name",
+				"fieldtype": "Data",
+				"label": "Trade Name",
+				"insert_after": "br_legal_name",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"in_global_search": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_general_section",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_general_section",
+				"fieldtype": "Section Break",
+				"label": "General",
+				"insert_after": "default_currency"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_general_column",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_general_column",
+				"fieldtype": "Column Break",
+				"insert_after": "parent_company"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_fiscal_section",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_fiscal_section",
+				"fieldtype": "Section Break",
+				"label": "Fiscal Registration",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"insert_after": "reporting_currency"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_ibge_municipality_code",
+			"depends_on": [
+				"company.br_fiscal_section"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_ibge_municipality_code",
+				"fieldtype": "Data",
+				"label": "IBGE Municipality Code",
+				"length": 7,
+				"insert_after": "br_fiscal_section",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_state_registration",
+			"depends_on": [
+				"company.br_ibge_municipality_code"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_state_registration",
+				"fieldtype": "Data",
+				"label": "State Registration",
+				"insert_after": "br_ibge_municipality_code",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_fiscal_column",
+			"depends_on": [
+				"company.br_state_registration"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_fiscal_column",
+				"fieldtype": "Column Break",
+				"insert_after": "br_state_registration"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_taxpayer_indicator",
+			"depends_on": [
+				"company.br_fiscal_column"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_taxpayer_indicator",
+				"fieldtype": "Select",
+				"label": "Taxpayer Indicator",
+				"options": "\nContribuinte\nContribuinte isento\nNão contribuinte",
+				"description": "",
+				"insert_after": "br_fiscal_column",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_municipal_registration",
+			"depends_on": [
+				"company.br_taxpayer_indicator"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_municipal_registration",
+				"fieldtype": "Data",
+				"label": "Municipal Registration",
+				"insert_after": "br_taxpayer_indicator",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_taxation_section",
+			"depends_on": [
+				"company.br_municipal_registration"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_taxation_section",
+				"fieldtype": "Section Break",
+				"label": "Taxation",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"insert_after": "br_municipal_registration"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_crt",
+			"depends_on": [
+				"company.br_taxation_section"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_crt",
+				"fieldtype": "Select",
+				"label": "CRT",
+				"options": "\n1 - Simples Nacional\n2 - Simples Nacional - excesso de sublimite de receita bruta\n3 - Regime Normal\n4 - Simples Nacional - Microempreendedor Individual (MEI)",
+				"insert_after": "br_taxation_section",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_tax_regime",
+			"depends_on": [
+				"company.br_crt"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_tax_regime",
+				"fieldtype": "Select",
+				"label": "Tax Regime",
+				"options": "\nSimples Nacional\nLucro Presumido\nLucro Real",
+				"insert_after": "br_crt",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"read_only_depends_on": "eval:doc.br_crt && !doc.br_crt.startsWith('3')",
+				"mandatory_depends_on": "eval:doc.country == 'Brazil' && doc.br_crt && doc.br_crt.startsWith('3')"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_taxation_column",
+			"depends_on": [
+				"company.br_tax_regime"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_taxation_column",
+				"fieldtype": "Column Break",
+				"insert_after": "br_tax_regime"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_special_tax_regime",
+			"depends_on": [
+				"company.br_taxation_column"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_special_tax_regime",
+				"fieldtype": "Select",
+				"label": "Special Tax Regime",
+				"options": "\nCooperativa\nEstimativa\nMicroempresa Municipal\nNotário ou Registrador\nProfissional Autônomo\nSociedade de Profissionais",
+				"insert_after": "br_taxation_column",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_activities_section",
+			"depends_on": [
+				"company.br_special_tax_regime"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_activities_section",
+				"fieldtype": "Section Break",
+				"label": "Economic Activities",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"insert_after": "br_special_tax_regime"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_main_cnae",
+			"depends_on": [
+				"company.br_activities_section"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_main_cnae",
+				"fieldtype": "Link",
+				"options": "BR CNAE",
+				"label": "Main CNAE",
+				"insert_after": "br_activities_section",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_activities_column",
+			"depends_on": [
+				"company.br_main_cnae"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_activities_column",
+				"fieldtype": "Column Break",
+				"insert_after": "br_main_cnae"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_secondary_cnaes",
+			"depends_on": [
+				"company.br_activities_column"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_secondary_cnaes",
+				"fieldtype": "Table MultiSelect",
+				"options": "BR Secondary CNAE",
+				"label": "Secondary CNAEs",
+				"insert_after": "br_activities_column",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_iss_accounts_section",
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_iss_accounts_section",
+				"fieldtype": "Section Break",
+				"label": "ISS Accounts",
+				"depends_on": "eval:doc.country == 'Brazil'",
+				"insert_after": "default_finance_book"
+			}
+		},
+		{
+			"type": "custom_field",
 			"id": "company.br_iss_expense_account",
+			"depends_on": [
+				"company.br_iss_accounts_section"
+			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_iss_expense_account",
 				"fieldtype": "Link",
 				"label": "ISS on Services Account",
-				"insert_after": "br_lookup_date",
+				"insert_after": "br_iss_accounts_section",
 				"depends_on": "eval:doc.country == 'Brazil'",
 				"options": "Account",
 				"link_filters": "[[\"Account\",\"company\",\"=\",\"eval:doc.name\"],[\"Account\",\"is_group\",\"=\",0]]",
 				"description": "Used only to check the ISS of sales invoices."
-			},
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "company.br_iss_accounts_column",
 			"depends_on": [
-				"company.br_lookup_date"
-			]
+				"company.br_iss_expense_account"
+			],
+			"spec": {
+				"dt": "Company",
+				"fieldname": "br_iss_accounts_column",
+				"fieldtype": "Column Break",
+				"insert_after": "br_iss_expense_account"
+			}
 		},
 		{
 			"type": "custom_field",
 			"id": "company.br_iss_payable_account",
 			"depends_on": [
-				"company.br_iss_expense_account"
+				"company.br_iss_accounts_column"
 			],
 			"spec": {
 				"dt": "Company",
 				"fieldname": "br_iss_payable_account",
 				"fieldtype": "Link",
 				"label": "ISS Payable Account",
-				"insert_after": "br_iss_expense_account",
+				"insert_after": "br_iss_accounts_column",
 				"depends_on": "eval:doc.country == 'Brazil'",
 				"options": "Account",
 				"link_filters": "[[\"Account\",\"company\",\"=\",\"eval:doc.name\"],[\"Account\",\"is_group\",\"=\",0]]"
+			}
+		},
+		{
+			"type": "document",
+			"policy": "default",
+			"id": "company.field_order",
+			"depends_on": [
+				"company.br_lookup_cnpj",
+				"company.br_lookup_source",
+				"company.br_lookup_date",
+				"company.br_legal_name",
+				"company.br_trade_name",
+				"company.br_general_section",
+				"company.br_general_column",
+				"company.br_fiscal_section",
+				"company.br_ibge_municipality_code",
+				"company.br_state_registration",
+				"company.br_fiscal_column",
+				"company.br_taxpayer_indicator",
+				"company.br_municipal_registration",
+				"company.br_taxation_section",
+				"company.br_crt",
+				"company.br_tax_regime",
+				"company.br_taxation_column",
+				"company.br_special_tax_regime",
+				"company.br_activities_section",
+				"company.br_main_cnae",
+				"company.br_activities_column",
+				"company.br_secondary_cnaes",
+				"company.br_iss_accounts_section",
+				"company.br_iss_expense_account",
+				"company.br_iss_accounts_column",
+				"company.br_iss_payable_account"
+			],
+			"spec": {
+				"doctype": "Property Setter",
+				"identity": {
+					"fields": {
+						"doctype_or_field": "DocType",
+						"doc_type": "Company",
+						"property": "field_order"
+					}
+				},
+				"fields": {
+					"property_type": "Data",
+					"value": "[\"details\", \"tax_id\", \"br_lookup_cnpj\", \"br_lookup_source\", \"br_lookup_date\", \"company_name\", \"abbr\", \"cb0\", \"br_legal_name\", \"br_trade_name\", \"country\", \"default_currency\", \"br_general_section\", \"date_of_establishment\", \"is_group\", \"parent_company\", \"br_general_column\", \"default_holiday_list\", \"default_letter_head\", \"domain\", \"reporting_currency\", \"br_fiscal_section\", \"br_ibge_municipality_code\", \"br_state_registration\", \"br_fiscal_column\", \"br_taxpayer_indicator\", \"br_municipal_registration\", \"br_taxation_section\", \"br_crt\", \"br_tax_regime\", \"br_taxation_column\", \"br_special_tax_regime\", \"br_activities_section\", \"br_main_cnae\", \"br_activities_column\", \"br_secondary_cnaes\", \"company_info\", \"company_logo\", \"date_of_incorporation\", \"phone_no\", \"email\", \"company_description\", \"column_break1\", \"date_of_commencement\", \"fax\", \"website\", \"address_html\", \"registration_info\", \"registration_details\", \"lft\", \"rgt\", \"old_parent\", \"accounts_tab\", \"section_break_28\", \"create_chart_of_accounts_based_on\", \"existing_company\", \"column_break_26\", \"chart_of_accounts\", \"default_settings\", \"default_bank_account\", \"default_cash_account\", \"default_receivable_account\", \"default_payable_account\", \"write_off_account\", \"unrealized_profit_loss_account\", \"column_break0\", \"allow_account_creation_against_child_company\", \"default_expense_account\", \"default_income_account\", \"default_discount_account\", \"payment_terms\", \"cost_center\", \"default_finance_book\", \"br_iss_accounts_section\", \"br_iss_expense_account\", \"br_iss_accounts_column\", \"br_iss_payable_account\", \"exchange_gain__loss_section\", \"exchange_gain_loss_account\", \"column_break_sttp\", \"unrealized_exchange_gain_loss_account\", \"round_off_section\", \"round_off_account\", \"round_off_cost_center\", \"column_break_jqfo\", \"round_off_for_opening\", \"deferred_accounting_section\", \"default_deferred_revenue_account\", \"column_break_dcdl\", \"default_deferred_expense_account\", \"advance_payments_section\", \"book_advance_payments_in_separate_party_account\", \"reconcile_on_advance_payment_date\", \"reconciliation_takes_effect_on\", \"column_break_fwcf\", \"default_advance_received_account\", \"default_advance_paid_account\", \"exchange_rate_revaluation_settings_section\", \"auto_exchange_rate_revaluation\", \"auto_err_frequency\", \"submit_err_jv\", \"budget_detail\", \"exception_budget_approver_role\", \"fixed_asset_defaults\", \"accumulated_depreciation_account\", \"depreciation_expense_account\", \"series_for_depreciation_entry\", \"column_break_40\", \"disposal_account\", \"depreciation_cost_center\", \"capital_work_in_progress_account\", \"asset_received_but_not_billed\", \"accounts_closing_tab\", \"accounts_closing_section\", \"accounts_frozen_till_date\", \"column_break_tawz\", \"role_allowed_for_frozen_entries\", \"buying_and_selling_tab\", \"sales_settings\", \"default_buying_terms\", \"sales_monthly_history\", \"monthly_sales_target\", \"total_monthly_sales\", \"column_break_goals\", \"default_selling_terms\", \"default_sales_contact\", \"credit_limit\", \"transactions_annual_history\", \"purchase_expense_section\", \"purchase_expense_account\", \"service_expense_account\", \"column_break_ereg\", \"purchase_expense_contra_account\", \"stock_expense_section\", \"expenses_added_to_stock_account\", \"column_break_gthb\", \"expenses_added_to_stock_contra_account\", \"stock_tab\", \"auto_accounting_for_stock_settings\", \"enable_perpetual_inventory\", \"enable_item_wise_inventory_account\", \"enable_provisional_accounting_for_non_stock_items\", \"default_inventory_account\", \"valuation_method\", \"column_break_32\", \"stock_adjustment_account\", \"default_purchase_price_variance_account\", \"default_manufacturing_variance_account\", \"stock_received_but_not_billed\", \"default_provisional_account\", \"manufacturing_section\", \"default_operating_cost_account\", \"warehouse_defaults_section\", \"default_warehouse\", \"sample_retention_warehouse\", \"default_in_transit_warehouse\", \"column_break_ware\", \"default_warehouse_for_sales_return\", \"default_wip_warehouse\", \"default_fg_warehouse\", \"default_scrap_warehouse\", \"dashboard_tab\"]"
+				}
+			}
+		},
+		{
+			"type": "property_setter",
+			"policy": "default",
+			"id": "company.accounts_tab.depends_on",
+			"spec": {
+				"doc_type": "Company",
+				"field_name": "accounts_tab",
+				"property": "depends_on",
+				"value": "eval:doc.country != 'Brazil' || !doc.__islocal"
+			}
+		},
+		{
+			"type": "property_setter",
+			"policy": "default",
+			"id": "company.accounts_closing_tab.depends_on",
+			"spec": {
+				"doc_type": "Company",
+				"field_name": "accounts_closing_tab",
+				"property": "depends_on",
+				"value": "eval:doc.country != 'Brazil' || !doc.__islocal"
+			}
+		},
+		{
+			"type": "property_setter",
+			"policy": "default",
+			"id": "company.buying_and_selling_tab.depends_on",
+			"spec": {
+				"doc_type": "Company",
+				"field_name": "buying_and_selling_tab",
+				"property": "depends_on",
+				"value": "eval:doc.country != 'Brazil' || !doc.__islocal"
+			}
+		},
+		{
+			"type": "property_setter",
+			"policy": "default",
+			"id": "company.stock_tab.depends_on",
+			"spec": {
+				"doc_type": "Company",
+				"field_name": "stock_tab",
+				"property": "depends_on",
+				"value": "eval:doc.country != 'Brazil' || !doc.__islocal"
+			}
+		},
+		{
+			"type": "property_setter",
+			"policy": "default",
+			"id": "company.default_holiday_list.depends_on",
+			"spec": {
+				"doc_type": "Company",
+				"field_name": "default_holiday_list",
+				"property": "depends_on",
+				"value": "eval:doc.country != 'Brazil' || !doc.__islocal"
+			}
+		},
+		{
+			"type": "property_setter",
+			"policy": "default",
+			"id": "company.default_letter_head.depends_on",
+			"spec": {
+				"doc_type": "Company",
+				"field_name": "default_letter_head",
+				"property": "depends_on",
+				"value": "eval:doc.country != 'Brazil' || !doc.__islocal"
+			}
+		},
+		{
+			"type": "property_setter",
+			"policy": "default",
+			"id": "company.domain.depends_on",
+			"spec": {
+				"doc_type": "Company",
+				"field_name": "domain",
+				"property": "depends_on",
+				"value": "eval:doc.country != 'Brazil' || doc.domain"
+			}
+		},
+		{
+			"type": "property_setter",
+			"policy": "default",
+			"id": "company.registration_info.depends_on",
+			"spec": {
+				"doc_type": "Company",
+				"field_name": "registration_info",
+				"property": "depends_on",
+				"value": "eval:doc.country != 'Brazil' || doc.registration_details"
+			}
+		},
+		{
+			"type": "property_setter",
+			"policy": "default",
+			"id": "company.reporting_currency.depends_on",
+			"spec": {
+				"doc_type": "Company",
+				"field_name": "reporting_currency",
+				"property": "depends_on",
+				"value": "eval:doc.country != 'Brazil' || (!doc.__islocal && doc.reporting_currency !== doc.default_currency)"
 			}
 		}
 	]
