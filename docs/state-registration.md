@@ -21,7 +21,7 @@ O campo é opcional e aceita:
 | `Contribuinte isento` | `2`                           |
 | `Não contribuinte`    | `9`                           |
 
-A API e a importação também aceitam o código, gravado como o valor correspondente. Integrações obtêm o código com `get_taxpayer_indicator_code`:
+A API também aceita o código, gravado como o valor correspondente. Na importação de dados, use os valores da tabela ou, com uma planilha de códigos, relacione cada código ao seu valor no mapeamento que o Frappe pede antes de importar. Integrações obtêm o código com `get_taxpayer_indicator_code`:
 
 ```python
 from erpnext_brazil.validators.state_registration import get_taxpayer_indicator_code

@@ -52,7 +52,7 @@ def get_state_registration_state(doc) -> str | None:
 
 def validate_state_registration(doc, method=None) -> None:
 	"""`validate` hook for Company, Customer and Supplier."""
-	# The API and the data import may send the fiscal code.
+	# The API may send the fiscal code.
 	indicator = doc.get("br_taxpayer_indicator")
 	if indicator in TAXPAYER_INDICATOR_NAMES:
 		indicator = doc.br_taxpayer_indicator = TAXPAYER_INDICATOR_NAMES[indicator]

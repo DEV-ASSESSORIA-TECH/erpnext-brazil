@@ -56,6 +56,8 @@ frappe.ui.form.on("Company", {
 		if (!found || found.tax_id !== erpnext_brazil.normalize_tax_id(frm.doc.tax_id)) return;
 		if (!frappe.model.can_create("Address")) return;
 		// ERPNext loads the charts of accounts on refresh and sets them in the form open at that moment.
-		setTimeout(() => frappe.after_ajax(() => erpnext_brazil.open_found_address(frm, found.result)), 300);
+		const { name } = frm.doc;
+		const open = () => erpnext_brazil.is_open(frm, name) && erpnext_brazil.open_found_address(frm, found.result);
+		setTimeout(() => frappe.after_ajax(open), 300);
 	},
 });

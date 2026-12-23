@@ -116,10 +116,17 @@ erpnext_brazil.check_selected_cnaes = function (frm, values) {
 	return false;
 };
 
+// Whether the user is still in the form of this record: `frm` is the same for every record of a DocType.
+erpnext_brazil.is_open = (frm, name) => {
+	const [view, doctype, docname] = frappe.get_route();
+	return view === "Form" && doctype === frm.doctype && docname === name && frm.doc.name === name;
+};
+
 // Open the found address in the full form for review; the quick entry would hide most of its fields.
 erpnext_brazil.open_found_address = async function (frm, result) {
 	const { doctype, name } = frm.doc;
 	await frappe.model.with_doctype("Address");
+	if (!erpnext_brazil.is_open(frm, name)) return;
 	const address = frappe.model.get_new_doc("Address");
 	Object.assign(address, {
 		address_title: name,

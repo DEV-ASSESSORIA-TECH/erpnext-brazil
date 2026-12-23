@@ -207,6 +207,17 @@ class TestCNPJLookup(IntegrationTestCase):
 			self.assertEqual(values["br_legal_name"], "EMPRESA DE TESTE LTDA")
 			self.assertNotIn("br_state_registration", values)
 
+	def test_malformed_state_registration_is_ignored(self):
+		self.enable_state_registration()
+		for number in (None, "", " ", "-", "ISENTO", 692015742119, []):
+			with self.subTest(number=number):
+				frappe.cache.delete_keys("br_lookup:")
+				row = {"inscricao_estadual": number, "ativo": True, "estado": {"sigla": "SP"}}
+				answer = {"estabelecimento": {"inscricoes_estaduais": [row]}}
+				values = self.lookup(MINHA_RECEITA, answer, doctype="Company")["values"]
+				self.assertEqual(values["br_legal_name"], "EMPRESA DE TESTE LTDA")
+				self.assertNotIn("br_state_registration", values)
+
 	def test_two_active_state_registrations_are_not_chosen(self):
 		self.enable_state_registration()
 		row = CNPJ_WS["estabelecimento"]["inscricoes_estaduais"][0]

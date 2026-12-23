@@ -106,7 +106,7 @@ def find_state_registration(cnpj: str, uf: str | None) -> str | None:
 			registrations = [
 				(row["estado"]["sigla"], row["inscricao_estadual"])
 				for row in (data.get("estabelecimento") or {}).get("inscricoes_estaduais") or []
-				if row["ativo"]
+				if row["ativo"] and row["inscricao_estadual"]
 			]
 		except (requests.RequestException, AttributeError, KeyError, TypeError, ValueError) as error:
 			frappe.log_error(
@@ -117,7 +117,15 @@ def find_state_registration(cnpj: str, uf: str | None) -> str | None:
 			return None
 		frappe.cache.set_value(cache_key, registrations, expires_in_sec=CACHE_SECONDS)
 	found = [number for state, number in registrations if state == uf]
-	return found[0] if len(found) == 1 and ie.validar(uf.lower(), found[0]) else None
+	return found[0] if len(found) == 1 and is_valid_state_registration(uf, found[0]) else None
+
+
+def is_valid_state_registration(uf: str, number) -> bool:
+	try:
+		return bool(ie.validar(uf.lower(), number))
+	except (AttributeError, IndexError, TypeError, ValueError):
+		# The library fails with some malformed values.
+		return False
 
 
 def clean(value) -> str:
