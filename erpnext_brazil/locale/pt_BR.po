@@ -978,3 +978,9 @@ msgstr "Ocultar"
 
 msgid "Add ISS Rate"
 msgstr "Adicionar Alíquota de ISS"
+
+msgid "{0} to {1} of {2}"
+msgstr "{0} a {1} de {2}"
+
+msgid "{0} municipalities"
+msgstr "{0} municípios"

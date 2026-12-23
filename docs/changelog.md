@@ -14,6 +14,7 @@ Cadastre empresas, clientes, fornecedores e endereços em telas curtas, preenchi
 - **Clientes e fornecedores:** são criados em um diálogo com CNPJ, nome e dados fiscais, sem os dados contábeis. [Ver os campos](customers-suppliers.md)
 - **Endereço sem sair da página:** abre depois de cada cadastro, já preenchido pelo CNPJ, e começa pelo CEP. Também cria e edita pela lista de endereços. [Como usar](address.md#cadastrar-um-endereco)
 - **Alíquotas de ISS:** a importação e o cadastro à mão são feitos em diálogos, e a importação abre com o resultado. Os arquivos enviados são privados. [Como importar](iss-rates.md#importar-do-portal-da-nfs-e)
+- **Resultado da importação de ISS:** mostra só o que importa, com as linhas recusadas em páginas. Ela e as tabelas de CNAE, municípios, serviços e NBS não têm mais comentários, curtida nem barra lateral.
 - **CNAEs secundários:** ocupam uma linha, com a quantidade; a lista abre quando você pede.
 - **Código IBGE do endereço:** é preenchido pelo município e pela UF.
 - **CNPJ com separadores:** aparecem enquanto você digita na Empresa e nos diálogos de criação.

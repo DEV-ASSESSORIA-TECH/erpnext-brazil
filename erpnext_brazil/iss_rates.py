@@ -35,7 +35,7 @@ FILE_SERVICE = re.compile(r"(\d{2})\.(\d{2})\.(\d{2})\.000")
 FILE_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}:\d{2})?")
 FILE_RATE = re.compile(r"\d{1,3}([.,]\d+)?")
 # Rejected rows kept to be shown; all of them are counted.
-MAX_REJECTIONS_SHOWN = 200
+MAX_REJECTIONS_SHOWN = 1000
 
 
 def get_iss_rate(municipality: str, national_service: str, on_date) -> float | None:
