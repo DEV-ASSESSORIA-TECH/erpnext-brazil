@@ -12,7 +12,9 @@
   "cnpj_section",
   "cnpj_provider",
   "cnpj_column",
-  "cnpj_fallback"
+  "cnpj_fallback",
+  "state_registration_section",
+  "state_registration_provider"
  ],
  "fields": [
   {
@@ -73,12 +75,26 @@
    "options": "\nMinha Receita\nOpenCNPJ",
    "default": "OpenCNPJ",
    "description": "Used when the first provider fails or does not have the CNPJ."
+  },
+  {
+   "fieldname": "state_registration_section",
+   "fieldtype": "Section Break",
+   "label": "State Registration",
+   "depends_on": "enabled"
+  },
+  {
+   "fieldname": "state_registration_provider",
+   "fieldtype": "Select",
+   "label": "State Registration Provider",
+   "options": "CNPJ.ws\nDisabled",
+   "default": "CNPJ.ws",
+   "description": "Used only for the Company, together with the CNPJ lookup. CNPJ.ws accepts 3 lookups per minute."
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-22 19:00:00.000000",
+ "modified": "2026-12-23 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Brazil",
  "name": "BR Lookup Settings",

@@ -5,15 +5,29 @@ from erpbrasil.base.fiscal import ie
 from frappe import _
 from frappe.contacts.doctype.address.address import get_default_address
 
-from erpnext_brazil.validators.address import normalize_state
+from erpnext_brazil.validators.address import (
+	UF_BY_IBGE_CODE,
+	normalize_ibge_municipality_code,
+	normalize_state,
+)
 from erpnext_brazil.validators.customer import get_customer_address
 from erpnext_brazil.validators.tax_id import get_country
 
-TAXPAYER_INDICATORS = {"1", "2", "9"}
+# Stored name: code in fiscal documents (indIEDest).
+TAXPAYER_INDICATORS = {"Contribuinte": "1", "Contribuinte isento": "2", "Não contribuinte": "9"}
+TAXPAYER_INDICATOR_NAMES = {code: name for name, code in TAXPAYER_INDICATORS.items()}
+
+
+def get_taxpayer_indicator_code(indicator: str | None) -> str | None:
+	"""The fiscal document code of a stored indicator: `Não contribuinte` -> `9`."""
+	return TAXPAYER_INDICATORS.get(indicator or "")
 
 
 def get_state_registration_state(doc) -> str | None:
-	"""Read the UF from the default linked address or the address fields in quick entry."""
+	"""Read the UF from the default linked address or the address fields in quick entry.
+
+	A Company without an address uses its IBGE municipality code.
+	"""
 	if doc.doctype == "Customer":
 		address = get_customer_address(doc)
 		return address.state if address else None
@@ -25,7 +39,12 @@ def get_state_registration_state(doc) -> str | None:
 	if address_name:
 		return frappe.db.get_value("Address", address_name, "state")
 
-	if doc.doctype != "Company" and doc.get("address_line1"):
+	if doc.doctype == "Company":
+		# A new Company has no address yet.
+		code = normalize_ibge_municipality_code(doc.get("br_ibge_municipality_code"))
+		return UF_BY_IBGE_CODE[code[:2]] if code else None
+
+	if doc.get("address_line1"):
 		return doc.get("state")
 
 	return None
@@ -33,13 +52,19 @@ def get_state_registration_state(doc) -> str | None:
 
 def validate_state_registration(doc, method=None) -> None:
 	"""`validate` hook for Company, Customer and Supplier."""
+	# The API and the data import may send the fiscal code.
+	indicator = doc.get("br_taxpayer_indicator")
+	if indicator in TAXPAYER_INDICATOR_NAMES:
+		indicator = doc.br_taxpayer_indicator = TAXPAYER_INDICATOR_NAMES[indicator]
+
 	if get_country(doc) != "Brazil":
 		return
 
-	indicator = doc.get("br_taxpayer_indicator")
 	if indicator and indicator not in TAXPAYER_INDICATORS:
 		frappe.throw(
-			_("Taxpayer indicator {0} is invalid; choose 1, 2, or 9").format(frappe.bold(indicator)),
+			_("Taxpayer indicator {0} is invalid; choose one of: {1}").format(
+				frappe.bold(indicator), ", ".join(TAXPAYER_INDICATORS)
+			),
 			title=_("Invalid Taxpayer Indicator"),
 		)
 

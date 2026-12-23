@@ -7,13 +7,15 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 ## Repository map
 
 - `erpnext_brazil/hooks.py`: app hooks.
-- `erpnext_brazil/manifests/`: custom fields and the Brazilian Address Template, applied by frappe_provisioning. See `docs/custom-fields.md`.
+- `erpnext_brazil/manifests/`: custom fields, the layout of the Company form and the Brazilian Address Template, applied by frappe_provisioning. See `docs/custom-fields.md`.
 - `erpnext_brazil/validators/tax_id.py`: CPF and CNPJ validation, hooked to Company, Customer and Supplier. See `docs/tax-id.md`.
 - `erpnext_brazil/validators/state_registration.py`: Inscrição Estadual and taxpayer indicator validation, hooked to Company, Customer and Supplier. See `docs/state-registration.md`.
 - `erpnext_brazil/validators/customer.py`: address that decides the Customer's country and state, and the warning when there is none. See `docs/tax-id.md`.
 - `erpnext_brazil/validators/address.py`: UF, CEP and IBGE municipality code validation, hooked to Address. See `docs/address.md`.
 - `erpnext_brazil/validators/phone.py`: Brazilian phone numbers of Address, Company, Contact and Lead, and of the Customer and Supplier quick entry. See `docs/phone.md`.
 - `erpnext_brazil/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
+- `erpnext_brazil/company_setup.py`: currency, chart of accounts, default accounts and national holidays of a new Company in Brazil. See `docs/company.md`.
+- `erpnext_brazil/dock/`, `erpnext_brazil/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar.
 - `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
 - `erpnext_brazil/municipalities.py`, `erpnext_brazil/cnae.py`: load the IBGE snapshots in `data/` into `BR Municipality` and `BR CNAE`, through `catalog.py`. See `docs/municipalities.md` and `docs/cnae.md`.
@@ -22,8 +24,8 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/iss_rates.py`: ISS rate in force and import of the official rates files of the NFS-e portal into `BR ISS Rate`; the screen is `BR ISS Rate Import`. No rates are bundled. See `docs/iss-rates.md`.
 - `erpnext_brazil/validators/iss.py`: municipality, rate, amount and withholding of the ISS, hooked to Sales Invoice; never creates tax rows. See `docs/iss.md`.
 - `erpnext_brazil/validators/cnae.py`: main and secondary CNAEs without repetition, hooked to Company, Customer and Supplier. See `docs/cnae.md`.
-- `erpnext_brazil/lookups/`: user-started lookups in public providers, chosen in `BR Lookup Settings`; `cep.py` finds the address of a CEP and `cnpj.py` the registration data of a CNPJ. See `docs/lookups.md`.
-- `erpnext_brazil/public/js/`: form scripts, loaded by `doctype_js`; `lookup.js` shows what a lookup found and applies what the user selects.
+- `erpnext_brazil/lookups/`: user-started lookups in public providers, chosen in `BR Lookup Settings`; `cep.py` finds the address of a CEP and `cnpj.py` the registration data of a CNPJ, with the State Registration for the Company. See `docs/lookups.md`.
+- `erpnext_brazil/public/js/`: form scripts, loaded by `doctype_js`; `lookup.js` shows what a lookup found and applies what the user selects; `company.js` has the Company form.
 - `erpnext_brazil/provisioning.py`: applies this app's manifests on install and migrate. frappe_provisioning is an embedded Python dependency, not a required app; the coordinating app reads the same manifests. See `docs/provisioning.md`.
 - `erpnext_brazil/locale/pt_BR.po`: pt-BR translations of the app's strings and field labels.
 - `erpnext_brazil/tests/`: tests.
@@ -35,6 +37,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/glossary.md`: Brazilian terms and identifiers.
 - `docs/custom-fields.md`: custom fields created by the manifests.
 - `docs/provisioning.md`: when and how the manifests are applied, both provisioning modes and ownership adoption.
+- `docs/company.md`: Company form on creation and edition, default accounts and national holidays.
 - `docs/names.md`: everyday, legal (razão social) and trade (nome fantasia) names, and the legal name in prints and integrations.
 - `docs/tax-id.md`: CPF and CNPJ validation rules.
 - `docs/address.md`: address validation and the Brazilian address template.

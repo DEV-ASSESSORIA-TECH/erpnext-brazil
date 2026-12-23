@@ -19,7 +19,9 @@
 		{
 			"type": "custom_field",
 			"id": "supplier.br_trade_name",
-			"depends_on": ["supplier.br_legal_name"],
+			"depends_on": [
+				"supplier.br_legal_name"
+			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_trade_name",
@@ -46,14 +48,16 @@
 		{
 			"type": "custom_field",
 			"id": "supplier.br_taxpayer_indicator",
-			"depends_on": ["supplier.br_state_registration"],
+			"depends_on": [
+				"supplier.br_state_registration"
+			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_taxpayer_indicator",
 				"fieldtype": "Select",
 				"label": "Taxpayer Indicator",
-				"options": "\n1\n2\n9",
-				"description": "1: ICMS taxpayer; 2: ICMS-exempt taxpayer; 9: non-taxpayer",
+				"options": "\nContribuinte\nContribuinte isento\nNão contribuinte",
+				"description": "",
 				"insert_after": "br_state_registration",
 				"depends_on": "eval:doc.country == 'Brazil'"
 			}
@@ -61,7 +65,9 @@
 		{
 			"type": "custom_field",
 			"id": "supplier.br_municipal_registration",
-			"depends_on": ["supplier.br_taxpayer_indicator"],
+			"depends_on": [
+				"supplier.br_taxpayer_indicator"
+			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_municipal_registration",
@@ -74,7 +80,9 @@
 		{
 			"type": "custom_field",
 			"id": "supplier.br_fiscal_email",
-			"depends_on": ["supplier.br_municipal_registration"],
+			"depends_on": [
+				"supplier.br_municipal_registration"
+			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_fiscal_email",
@@ -88,7 +96,9 @@
 		{
 			"type": "custom_field",
 			"id": "supplier.br_simples_nacional_option",
-			"depends_on": ["supplier.br_fiscal_email"],
+			"depends_on": [
+				"supplier.br_fiscal_email"
+			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_simples_nacional_option",
@@ -102,7 +112,9 @@
 		{
 			"type": "custom_field",
 			"id": "supplier.br_main_cnae",
-			"depends_on": ["supplier.br_simples_nacional_option"],
+			"depends_on": [
+				"supplier.br_simples_nacional_option"
+			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_main_cnae",
@@ -116,7 +128,9 @@
 		{
 			"type": "custom_field",
 			"id": "supplier.br_secondary_cnaes",
-			"depends_on": ["supplier.br_main_cnae"],
+			"depends_on": [
+				"supplier.br_main_cnae"
+			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_secondary_cnaes",
@@ -130,7 +144,9 @@
 		{
 			"type": "custom_field",
 			"id": "supplier.br_lookup_source",
-			"depends_on": ["supplier.br_secondary_cnaes"],
+			"depends_on": [
+				"supplier.br_secondary_cnaes"
+			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_lookup_source",
@@ -145,7 +161,9 @@
 		{
 			"type": "custom_field",
 			"id": "supplier.br_lookup_date",
-			"depends_on": ["supplier.br_lookup_source"],
+			"depends_on": [
+				"supplier.br_lookup_source"
+			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_lookup_date",

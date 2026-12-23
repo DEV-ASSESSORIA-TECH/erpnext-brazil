@@ -19,13 +19,13 @@ Plan: 43 to create, 0 to update, 0 unchanged, 0 violations.
 
 ## 2. Cadastre a empresa
 
-Abra a Company e defina **Country** como `Brazil`. **Razão Social** e **Nome Fantasia** aparecem após **Company**; os demais campos do app, após **Tax ID**.
+Crie uma Company, ou abra a existente, com **Country** `Brazil`. O app escolhe a moeda, o plano de contas, as contas padrão e os feriados da empresa nova; veja [empresa](company.md).
 
 | Campo                    | Exemplo                |
 | ------------------------ | ---------------------- |
 | Razão Social             | `Empresa Teste Ltda`   |
 | Nome Fantasia            | `Empresa Teste`        |
-| Tax ID                   | `11222333000181`       |
+| CPF/CNPJ                 | `11222333000181`       |
 | Inscrição Municipal      | `1234567`              |
 | CRT                      | `1 - Simples Nacional` |
 | Código IBGE do Município | `3550308`              |
@@ -61,7 +61,7 @@ bench --site <site> execute erpnext_brazil.provisioning.plan
 ```
 
 ```text
-Plan: 0 to create, 0 to update, 50 unchanged, 0 violations.
+Plan: 0 to create, 0 to update, 87 unchanged, 0 violations.
 ```
 
 Um site igual aos manifestos não tem nada a criar nem atualizar. Atualizações do app aplicam os campos no `bench migrate`; veja [provisionamento](provisioning.md).

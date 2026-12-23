@@ -16,6 +16,8 @@ Usados pelo app:
 | [BrasilAPI](https://brasilapi.com.br/docs)                                                          | Provedor reserva da consulta de CEP                                               |
 | [Minha Receita](https://github.com/cuducos/minha-receita)                                           | Provedor principal da [consulta de CNPJ](lookups.md#buscar-os-dados-de-um-cnpj)   |
 | [OpenCNPJ](https://github.com/Hitmasu/OpenCNPJ)                                                     | Provedor reserva da consulta de CNPJ                                              |
+| [CNPJ.ws](https://www.cnpj.ws)                                                                      | [Inscrição Estadual da Company](lookups.md#buscar-os-dados-de-um-cnpj)            |
+| [holidays](https://github.com/vacanza/holidays)                                                     | [Feriados nacionais](company.md#feriados-nacionais)                               |
 
 Os dois provedores de CNPJ publicam os [dados abertos do CNPJ](https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/consultas/dados-publicos-cnpj) da Receita Federal.
 
@@ -24,7 +26,7 @@ Avaliados e não usados:
 | Fonte                                                                                                                                                  | Motivo                                                     |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
 | [ViaCEP](https://viacep.com.br)                                                                                                                        | A BrasilAPI já cobre a falha do provedor principal         |
-| CNPJá, CNPJ.ws e ReceitaWS                                                                                                                             | O acesso gratuito é limitado a poucas consultas por minuto |
+| CNPJá e ReceitaWS                                                                                                                                      | O acesso gratuito é limitado a poucas consultas por minuto |
 | [Tabela NBS do MDIC](https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos/arquivos/nbs2-0.csv/view) | Tem códigos que a NFS-e não aceita                         |
 
 ## Normas e documentação oficial

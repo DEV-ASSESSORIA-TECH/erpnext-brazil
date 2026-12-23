@@ -90,6 +90,16 @@ Telefones brasileiros validados e gravados num formato único, com o `+55` e o n
 
 <div class="card" markdown>
 
+**Empresa**
+
+Criação com poucos campos, plano de contas brasileiro com as contas padrão certas e feriados nacionais.
+
+[Ver o que é preenchido](company.md)
+
+</div>
+
+<div class="card" markdown>
+
 **CNAE**
 
 CNAE principal e secundários, escolhidos na tabela oficial do IBGE.

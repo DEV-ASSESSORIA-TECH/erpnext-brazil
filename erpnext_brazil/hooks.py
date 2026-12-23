@@ -14,7 +14,11 @@ after_migrate = "erpnext_brazil.provisioning.apply"
 provisioning_manifests = ["manifests"]
 
 # DocTypes the manifests may create with the `document` resource type.
-provisioning_document_doctypes = ["Address Template"]
+# Property Setter: only for `field_order`, which the `property_setter` type does not accept.
+provisioning_document_doctypes = ["Address Template", "Property Setter"]
+
+# Icon of the app in the ERPNext rail, where `dock/` mounts it.
+app_include_icons = ["/assets/erpnext_brazil/icons/icons.svg"]
 
 # Available in print formats and other Jinja templates.
 jinja = {"methods": ["erpnext_brazil.legal_name.get_legal_name"]}
@@ -23,7 +27,7 @@ jinja = {"methods": ["erpnext_brazil.legal_name.get_legal_name"]}
 extend_bootinfo = "erpnext_brazil.lookups.set_bootinfo"
 doctype_js = {
 	"Address": ["public/js/lookup.js", "public/js/address.js"],
-	"Company": ["public/js/lookup.js", "public/js/cnpj.js"],
+	"Company": ["public/js/lookup.js", "public/js/cnpj.js", "public/js/company.js"],
 	"Customer": ["public/js/lookup.js", "public/js/cnpj.js", "public/js/customer.js"],
 	"Item": "public/js/item.js",
 	"Supplier": ["public/js/lookup.js", "public/js/cnpj.js"],
@@ -31,7 +35,10 @@ doctype_js = {
 
 doc_events = {
 	"Company": {
-		"before_validate": "erpnext_brazil.validators.phone.validate_phones",
+		"before_validate": [
+			"erpnext_brazil.company_setup.set_defaults",
+			"erpnext_brazil.validators.phone.validate_phones",
+		],
 		"validate": [
 			"erpnext_brazil.validators.tax_id.validate_tax_id",
 			"erpnext_brazil.validators.state_registration.validate_state_registration",
@@ -40,6 +47,7 @@ doc_events = {
 			"erpnext_brazil.lookups.cnpj.clear_outdated_lookup",
 			"erpnext_brazil.validators.company.validate_company",
 		],
+		"on_update": "erpnext_brazil.company_setup.set_up_company",
 	},
 	"Address": {
 		"before_validate": "erpnext_brazil.validators.phone.validate_phones",

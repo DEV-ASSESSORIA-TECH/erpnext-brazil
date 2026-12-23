@@ -30,10 +30,6 @@ msgstr "Inscrição Estadual"
 msgid "Taxpayer Indicator"
 msgstr "Indicador de Contribuinte do ICMS"
 
-#. Description of a custom field in Company, Customer and Supplier
-msgid "1: ICMS taxpayer; 2: ICMS-exempt taxpayer; 9: non-taxpayer"
-msgstr "1: contribuinte do ICMS; 2: contribuinte isento; 9: não contribuinte"
-
 #. Label of a custom field in Company
 msgid "CRT"
 msgstr "CRT"
@@ -107,8 +103,8 @@ msgid "Customer Not Validated"
 msgstr "Cliente não validado"
 
 #: erpnext_brazil/validators/state_registration.py
-msgid "Taxpayer indicator {0} is invalid; choose 1, 2, or 9"
-msgstr "O indicador de contribuinte {0} é inválido; escolha 1, 2 ou 9"
+msgid "Taxpayer indicator {0} is invalid; choose one of: {1}"
+msgstr "O indicador de contribuinte {0} é inválido; escolha um destes: {1}"
 
 #: erpnext_brazil/validators/state_registration.py
 msgid "Invalid Taxpayer Indicator"
@@ -857,3 +853,51 @@ msgstr "Municípios com todas as linhas recusadas"
 #: erpnext_brazil/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
 msgid "The rates they had were kept."
 msgstr "As alíquotas que eles tinham foram mantidas."
+
+#. Label of a native field in Company, Customer and Supplier
+msgid "Tax ID"
+msgstr "CPF/CNPJ"
+
+#. Label of a custom section in Company
+msgid "General"
+msgstr "Geral"
+
+#. Label of a custom section in Company
+msgid "Fiscal Registration"
+msgstr "Cadastro Fiscal"
+
+#. Label of a custom section in Company
+msgid "Taxation"
+msgstr "Tributação"
+
+#. Label of a custom section in Company
+msgid "Economic Activities"
+msgstr "Atividades Econômicas"
+
+#. Label of a custom section in Company
+msgid "ISS Accounts"
+msgstr "Contas de ISS"
+
+#. Label of a section in the Brazil sidebar
+msgid "Brazilian Tables"
+msgstr "Cadastros"
+
+#. Label of a field in BR Lookup Settings
+msgid "State Registration Provider"
+msgstr "Provedor da Inscrição Estadual"
+
+#. Option of a field in BR Lookup Settings
+msgid "Disabled"
+msgstr "Desativado"
+
+#. Description of a field in BR Lookup Settings
+msgid "Used only for the Company, together with the CNPJ lookup. CNPJ.ws accepts 3 lookups per minute."
+msgstr "Usado só na Empresa, junto com a consulta de CNPJ. O CNPJ.ws aceita 3 consultas por minuto."
+
+#. JS
+msgid "Company Name"
+msgstr "Nome da Empresa"
+
+#. JS
+msgid "The address found opens for review after you save."
+msgstr "O endereço encontrado abre para revisão depois que você salvar."

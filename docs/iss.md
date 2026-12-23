@@ -72,7 +72,7 @@ Estes casos avisam e não impedem o salvamento:
 
 ### Conferência dos impostos
 
-Preencha **Conta de ISS sobre Serviços** e **Conta de ISS a Recolher** na Company para o app comparar os impostos da fatura com o ISS calculado. Sem as contas, ou sem o CRT, nada é comparado. O app não cria nem altera linhas de imposto.
+Preencha **Conta de ISS sobre Serviços** e **Conta de ISS a Recolher** na Company para o app comparar os impostos da fatura com o ISS calculado. Uma empresa nova com o plano de contas brasileiro já recebe as duas; veja [contas padrão](company.md#contas-padrao). Sem as contas, ou sem o CRT, nada é comparado. O app não cria nem altera linhas de imposto.
 
 ### Retenção recusada
 

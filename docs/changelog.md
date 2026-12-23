@@ -2,6 +2,29 @@
 
 O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
 
+## 0.10.0 - em preparação
+
+Cadastre uma empresa brasileira em uma tela só, já com plano de contas, contas padrão e feriados.
+
+### ✨ Novidades
+
+- **Criação de empresa:** só aparecem os dados necessários, em seções; contas, compras e estoque aparecem depois de salvar. [Ver os campos](company.md#o-que-aparece-em-cada-momento)
+- **Preenchimento automático:** a empresa nova recebe BRL, o plano de contas brasileiro, as contas padrão certas e os feriados nacionais. [Ver o que é preenchido](company.md#o-que-o-app-preenche)
+- **Buscar CNPJ:** na Empresa, o botão fica ao lado do CNPJ e traz também a Inscrição Estadual, a data de fundação e o nome; o endereço abre preenchido depois de salvar. [Como usar](lookups.md#buscar-os-dados-de-um-cnpj)
+- **CNPJ com separadores:** aparecem enquanto você digita na Empresa.
+- **BR na barra do ERPNext:** o último item reúne CNAE, municípios, serviços, NBS, alíquotas de ISS e as configurações de consultas.
+
+### 🐛 Correções
+
+- A Inscrição Estadual pode ser salva na criação da empresa: a UF vem do município enquanto não há endereço.
+
+### ⚠️ Ao atualizar
+
+- Rode `bench --site <site> migrate` para reorganizar o formulário e converter os dados.
+- O **Indicador de Contribuinte do ICMS** passa a gravar `Contribuinte`, `Contribuinte isento` ou `Não contribuinte` em Empresa, Cliente e Fornecedor. Ajuste relatórios, filtros e integrações que leem `1`, `2` ou `9`. [Obter o código](state-registration.md#indicador-de-contribuinte)
+- Empresas já cadastradas não mudam. Confira as contas padrão delas: o ERPNext pode ter escolhido contas inadequadas. [O que conferir](company.md#empresas-ja-cadastradas)
+- A consulta de CNPJ da Empresa também envia o CNPJ ao CNPJ.ws. Para evitar, escolha `Disabled` em **BR Lookup Settings**. [Provedores](lookups.md#provedores)
+
 ## 0.9.0 - 23/12/2026
 
 Calcule o ISS na fatura de venda com a alíquota do município e confira os impostos.

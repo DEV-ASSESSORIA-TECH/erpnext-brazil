@@ -4,11 +4,13 @@ import re
 from datetime import date
 
 import frappe
+import requests
+from erpbrasil.base.fiscal import ie
 from frappe import _
 from frappe.rate_limiter import rate_limit
 from frappe.utils import get_datetime
 
-from erpnext_brazil.lookups import get_json, run_lookup
+from erpnext_brazil.lookups import CACHE_SECONDS, SETTINGS, get_json, run_lookup
 from erpnext_brazil.lookups.cep import get_address
 from erpnext_brazil.validators.address import format_cep, normalize_state
 from erpnext_brazil.validators.phone import accept_found_phone, format_phone
@@ -17,7 +19,12 @@ from erpnext_brazil.validators.tax_id import is_valid_cnpj, normalize
 # Record key: field, for the DocTypes with a lookup.
 COMMON_FIELDS = {"legal_name": "br_legal_name", "trade_name": "br_trade_name"}
 FIELDS = {
-	"Company": {**COMMON_FIELDS, "email": "email", "phone": "phone_no"},
+	"Company": {
+		**COMMON_FIELDS,
+		"email": "email",
+		"phone": "phone_no",
+		"opening_date": "date_of_establishment",
+	},
 	"Customer": {
 		**COMMON_FIELDS,
 		"email": "br_fiscal_email",
@@ -81,6 +88,36 @@ def fetch_opencnpj(cnpj: str) -> dict | None:
 
 
 PROVIDERS = {"Minha Receita": fetch_minha_receita, "OpenCNPJ": fetch_opencnpj}
+
+
+def find_state_registration(cnpj: str, uf: str | None) -> str | None:
+	"""The active State Registration of `cnpj` in `uf`, or None.
+
+	Never fails: the source has a low limit of requests, and the other data is already found. More than
+	one active registration in the state is left for the user to choose.
+	"""
+	if not uf or frappe.get_cached_doc(SETTINGS).get("state_registration_provider") == "Disabled":
+		return None
+	cache_key = f"br_lookup:v1:state_registration:{cnpj}"
+	registrations = frappe.cache.get_value(cache_key)
+	if registrations is None:
+		try:
+			data = get_json(f"https://publica.cnpj.ws/cnpj/{cnpj}") or {}
+			registrations = [
+				(row["estado"]["sigla"], row["inscricao_estadual"])
+				for row in (data.get("estabelecimento") or {}).get("inscricoes_estaduais") or []
+				if row["ativo"]
+			]
+		except (requests.RequestException, AttributeError, KeyError, TypeError, ValueError) as error:
+			frappe.log_error(
+				title="State Registration lookup failed: CNPJ.ws",
+				message=f"{type(error).__name__}: {error}",
+				defer_insert=True,
+			)
+			return None
+		frappe.cache.set_value(cache_key, registrations, expires_in_sec=CACHE_SECONDS)
+	found = [number for state, number in registrations if state == uf]
+	return found[0] if len(found) == 1 and ie.validar(uf.lower(), found[0]) else None
 
 
 def clean(value) -> str:
@@ -190,8 +227,11 @@ def lookup_cnpj(cnpj: str, doctype: str) -> dict:
 			accept_found_phone(phone)
 		if address:
 			address = {**address, "phone": phone}
-	if doctype == "Company" and (ibge_code := address.get("br_ibge_municipality_code")):
-		values["br_ibge_municipality_code"] = ibge_code
+	if doctype == "Company":
+		if ibge_code := address.get("br_ibge_municipality_code"):
+			values["br_ibge_municipality_code"] = ibge_code
+		if registration := find_state_registration(normalize(cnpj), address.get("state")):
+			values["br_state_registration"] = registration
 	cnaes, labels = get_cnaes(record["main_cnae"], record["secondary_cnaes"])
 	return {
 		"values": {**values, **cnaes},
