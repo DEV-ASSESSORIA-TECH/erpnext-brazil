@@ -55,7 +55,7 @@ nav = [
 logo = "assets/brand/symbol.svg"
 favicon = "assets/brand/symbol.svg"
 language = "pt-BR"
-features = ["navigation.tabs", "navigation.expand", "navigation.path", "navigation.top", "content.code.copy", "content.action.edit", "search.highlight"]
+features = ["navigation.expand", "navigation.path", "navigation.top", "content.code.copy", "content.action.edit", "search.highlight"]
 
 [project.validation]
 invalid_links = true
