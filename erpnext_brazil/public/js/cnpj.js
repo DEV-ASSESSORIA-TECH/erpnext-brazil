@@ -27,12 +27,15 @@ erpnext_brazil.toggle_cnpj_lookup = function (frm) {
 	frm.add_custom_button(label, () => erpnext_brazil.lookup_cnpj(frm));
 };
 
+erpnext_brazil.get_status_pill = (result) =>
+	`<p><span class="indicator-pill ${result.active ? "green" : "red"}">
+		${__("Registration status: {0}", [frappe.utils.escape_html(result.status)])}
+	</span></p>`;
+
 // Status and Simples Nacional option of the CNPJ found, as HTML.
 erpnext_brazil.get_registration_status = function (result) {
 	const option = (value) => (value === null ? __("Not informed") : value ? __("Yes") : __("No"));
-	return `<p><span class="indicator-pill ${result.active ? "green" : "red"}">
-			${__("Registration status: {0}", [frappe.utils.escape_html(result.status)])}
-		</span></p>
+	return `${erpnext_brazil.get_status_pill(result)}
 		<p>${__("Simples Nacional: {0}. MEI: {1}.", [option(result.simples), option(result.mei)])}</p>`;
 };
 

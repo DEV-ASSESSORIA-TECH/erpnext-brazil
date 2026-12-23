@@ -5,11 +5,11 @@ for (const doctype of ["Company", "Customer", "Supplier"]) {
 		refresh(frm) {
 			frm.br_tax_id = erpnext_brazil.normalize_tax_id(frm.doc.tax_id);
 			erpnext_brazil.toggle_cnpj_lookup(frm);
-			erpnext_brazil.show_secondary_cnae_count(frm);
+			erpnext_brazil.show_secondary_cnaes(frm);
 			erpnext_brazil.add_address_edit_buttons(frm);
 		},
 		country: erpnext_brazil.toggle_cnpj_lookup,
-		br_secondary_cnaes: erpnext_brazil.show_secondary_cnae_count,
+		br_secondary_cnaes: erpnext_brazil.show_secondary_cnaes,
 		tax_id(frm) {
 			const tax_id = erpnext_brazil.normalize_tax_id(frm.doc.tax_id);
 			if (tax_id === frm.br_tax_id) return;

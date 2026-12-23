@@ -153,16 +153,32 @@
 		},
 		{
 			"type": "custom_field",
-			"id": "supplier.br_lookup_source",
+			"id": "supplier.br_secondary_cnaes",
 			"depends_on": [
 				"supplier.br_main_cnae"
+			],
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_secondary_cnaes",
+				"fieldtype": "Table MultiSelect",
+				"options": "BR Secondary CNAE",
+				"label": "Secondary CNAEs",
+				"insert_after": "br_main_cnae",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "supplier.br_lookup_source",
+			"depends_on": [
+				"supplier.br_secondary_cnaes"
 			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_lookup_source",
 				"fieldtype": "Data",
 				"label": "Lookup Source",
-				"insert_after": "br_main_cnae",
+				"insert_after": "br_secondary_cnaes",
 				"depends_on": "eval:doc.br_lookup_source",
 				"read_only": 1,
 				"no_copy": 1
@@ -183,38 +199,6 @@
 				"depends_on": "eval:doc.br_lookup_source",
 				"read_only": 1,
 				"no_copy": 1
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "supplier.br_secondary_cnaes_section",
-			"spec": {
-				"dt": "Supplier",
-				"fieldname": "br_secondary_cnaes_section",
-				"fieldtype": "Section Break",
-				"insert_after": "br_lookup_date",
-				"label": "Secondary CNAEs",
-				"collapsible": 1,
-				"depends_on": "eval:doc.country == 'Brazil'"
-			},
-			"depends_on": [
-				"supplier.br_lookup_date"
-			]
-		},
-		{
-			"type": "custom_field",
-			"id": "supplier.br_secondary_cnaes",
-			"depends_on": [
-				"supplier.br_secondary_cnaes_section"
-			],
-			"spec": {
-				"dt": "Supplier",
-				"fieldname": "br_secondary_cnaes",
-				"fieldtype": "Table MultiSelect",
-				"options": "BR Secondary CNAE",
-				"label": "Secondary CNAEs",
-				"insert_after": "br_secondary_cnaes_section",
-				"depends_on": "eval:doc.country == 'Brazil'"
 			}
 		}
 	]

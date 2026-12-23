@@ -15,7 +15,8 @@ Customer e Supplier são criados em dois diálogos curtos: a identificação e, 
 | Pessoa física, Brasil   | CPF, nome, e-mail e telefone                                                                                                      |
 | Outros países           | Tax ID, nome, e-mail e telefone                                                                                                   |
 
-- O e-mail do CNPJ aparece como sugestão, com **Usar este e-mail**: costuma ser o do contador.
+- Os demais dados do CNPJ, como os CNAEs, são gravados sem aparecer no diálogo. Só um CNPJ que não está ativo mostra a situação cadastral.
+- O e-mail do CNPJ não é preenchido: costuma ser o do contador.
 - O telefone, e o e-mail de pessoa física ou de outros países, criam o contato principal.
 - A Inscrição Estadual depende da UF e só é validada quando o endereço é salvo. Veja [Inscrição Estadual](state-registration.md).
 - Campos que o site tornou obrigatórios ou incluiu no cadastro rápido aparecem no fim do diálogo.
@@ -23,10 +24,7 @@ Customer e Supplier são criados em dois diálogos curtos: a identificação e, 
 
 ## Consultar e editar
 
-Na aba **Tax**, CPF/CNPJ, Inscrição Estadual, indicador de contribuinte e e-mail para documentos fiscais ficam visíveis. Duas seções vêm recolhidas:
-
-- **Outros Dados Fiscais**: Inscrição Municipal, CNAE principal e origem da consulta; no Customer, os [dados do cartão CNPJ](cnpj-registration.md); no Supplier, a opção pelo Simples Nacional.
-- **CNAEs Secundários**, com a quantidade no título.
+Na aba **Tax**, CPF/CNPJ, Inscrição Estadual, indicador de contribuinte e e-mail para documentos fiscais ficam visíveis. A seção **Outros Dados Fiscais** vem recolhida, com Inscrição Municipal, [CNAEs](cnae.md) e origem da consulta; no Customer, os [dados do cartão CNPJ](cnpj-registration.md); no Supplier, a opção pelo Simples Nacional.
 
 ## Detalhes técnicos
 

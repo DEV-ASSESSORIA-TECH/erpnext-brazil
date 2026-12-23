@@ -27,7 +27,7 @@ Valem para todos os cadastros que os têm:
 | `br_ibge_municipality_code` | Data (7)          | Código IBGE do Município          | seção Cadastro Fiscal               |
 | `br_special_tax_regime`     | Select            | Regime Especial de Tributação     | segunda coluna de Tributação        |
 | `br_main_cnae`              | Link (`BR CNAE`)  | CNAE Principal                    | seção Atividades Econômicas         |
-| `br_secondary_cnaes`        | Table MultiSelect | CNAEs Secundários                 | seção CNAEs Secundários, recolhida  |
+| `br_secondary_cnaes`        | Table MultiSelect | CNAEs Secundários                 | segunda coluna de Atividades        |
 | `br_lookup_source`          | Data              | Origem da Consulta                | após `br_lookup_cnpj`; só leitura   |
 | `br_lookup_date`            | Datetime          | Data da Consulta                  | após `br_lookup_source`; só leitura |
 | `br_iss_expense_account`    | Link (`Account`)  | Conta de ISS sobre Serviços       | aba Accounts, seção Contas de ISS   |
@@ -50,13 +50,13 @@ Valem para todos os cadastros que os têm:
 | `br_municipal_registration`   | Data              | Inscrição Municipal               | seção Outros Dados Fiscais, recolhida  |
 | `br_fiscal_email`             | Data (Email)      | E-mail para Documentos Fiscais    | após `tax_withholding_category`        |
 | `br_main_cnae`                | Link (`BR CNAE`)  | CNAE Principal                    | após `br_municipal_registration`       |
-| `br_secondary_cnaes`          | Table MultiSelect | CNAEs Secundários                 | seção CNAEs Secundários, recolhida     |
+| `br_secondary_cnaes`          | Table MultiSelect | CNAEs Secundários                 | após `br_main_cnae`                    |
 | `br_establishment_type`       | Select            | Tipo de Estabelecimento           | segunda coluna de Outros Dados Fiscais |
 | `br_head_office`              | Link (`Customer`) | Matriz                            | após `br_establishment_type`           |
 | `br_opening_date`             | Date              | Data de Abertura                  | após `br_head_office`                  |
 | `br_registration_status`      | Select            | Situação Cadastral                | após `br_opening_date`                 |
 | `br_registration_status_date` | Date              | Data da Situação Cadastral        | após `br_registration_status`          |
-| `br_lookup_source`            | Data              | Origem da Consulta                | após `br_main_cnae`; só leitura        |
+| `br_lookup_source`            | Data              | Origem da Consulta                | após `br_secondary_cnaes`; só leitura  |
 | `br_lookup_date`              | Datetime          | Data da Consulta                  | após `br_lookup_source`; só leitura    |
 
 - O Customer não tem país próprio: seus campos não dependem do país.
@@ -75,8 +75,8 @@ Valem para todos os cadastros que os têm:
 | `br_fiscal_email`            | Data (Email)      | E-mail para Documentos Fiscais    | após `tax_withholding_group`           |
 | `br_simples_nacional_option` | Select            | Opção pelo Simples Nacional       | após `br_municipal_registration`       |
 | `br_main_cnae`               | Link (`BR CNAE`)  | CNAE Principal                    | segunda coluna de Outros Dados Fiscais |
-| `br_secondary_cnaes`         | Table MultiSelect | CNAEs Secundários                 | seção CNAEs Secundários, recolhida     |
-| `br_lookup_source`           | Data              | Origem da Consulta                | após `br_main_cnae`; só leitura        |
+| `br_secondary_cnaes`         | Table MultiSelect | CNAEs Secundários                 | após `br_main_cnae`                    |
+| `br_lookup_source`           | Data              | Origem da Consulta                | após `br_secondary_cnaes`; só leitura  |
 | `br_lookup_date`             | Datetime          | Data da Consulta                  | após `br_lookup_source`; só leitura    |
 
 - Os campos aparecem só quando **Country** é `Brazil`.

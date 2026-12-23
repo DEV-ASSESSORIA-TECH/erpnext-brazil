@@ -117,16 +117,31 @@
 		},
 		{
 			"type": "custom_field",
-			"id": "customer.br_lookup_source",
+			"id": "customer.br_secondary_cnaes",
 			"depends_on": [
 				"customer.br_main_cnae"
+			],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_secondary_cnaes",
+				"fieldtype": "Table MultiSelect",
+				"options": "BR Secondary CNAE",
+				"label": "Secondary CNAEs",
+				"insert_after": "br_main_cnae"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_lookup_source",
+			"depends_on": [
+				"customer.br_secondary_cnaes"
 			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_lookup_source",
 				"fieldtype": "Data",
 				"label": "Lookup Source",
-				"insert_after": "br_main_cnae",
+				"insert_after": "br_secondary_cnaes",
 				"depends_on": "eval:doc.br_lookup_source",
 				"read_only": 1,
 				"no_copy": 1
@@ -245,36 +260,6 @@
 				"insert_after": "br_registration_status",
 				"depends_on": "eval:(doc.tax_id || '').replace(/[^0-9A-Za-z]/g, '').length == 14",
 				"no_copy": 1
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "customer.br_secondary_cnaes_section",
-			"spec": {
-				"dt": "Customer",
-				"fieldname": "br_secondary_cnaes_section",
-				"fieldtype": "Section Break",
-				"insert_after": "br_registration_status_date",
-				"label": "Secondary CNAEs",
-				"collapsible": 1
-			},
-			"depends_on": [
-				"customer.br_registration_status_date"
-			]
-		},
-		{
-			"type": "custom_field",
-			"id": "customer.br_secondary_cnaes",
-			"depends_on": [
-				"customer.br_secondary_cnaes_section"
-			],
-			"spec": {
-				"dt": "Customer",
-				"fieldname": "br_secondary_cnaes",
-				"fieldtype": "Table MultiSelect",
-				"options": "BR Secondary CNAE",
-				"label": "Secondary CNAEs",
-				"insert_after": "br_secondary_cnaes_section"
 			}
 		}
 	]

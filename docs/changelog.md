@@ -13,8 +13,8 @@ Cadastre empresas, clientes, fornecedores e endereços em telas curtas, preenchi
 - **Buscar CNPJ:** na Empresa, o botão fica ao lado do CNPJ e traz também a Inscrição Estadual, a data de fundação e o nome. [Como usar](lookups.md#buscar-os-dados-de-um-cnpj)
 - **Clientes e fornecedores:** são criados em um diálogo com CNPJ, nome e dados fiscais, sem os dados contábeis. [Ver os campos](customers-suppliers.md)
 - **Endereço sem sair da página:** abre depois de cada cadastro, já preenchido pelo CNPJ, e começa pelo CEP. Também cria e edita pela lista de endereços. [Como usar](address.md#cadastrar-um-endereco)
-- **Importação de alíquotas de ISS:** arquivo, municípios e resultado em um diálogo só. Os arquivos enviados por ele são privados. [Como importar](iss-rates.md#importar-do-portal-da-nfs-e)
-- **CNAEs secundários:** ficam recolhidos, com a quantidade no título.
+- **Alíquotas de ISS:** a importação e o cadastro à mão são feitos em diálogos, e a importação abre com o resultado. Os arquivos enviados são privados. [Como importar](iss-rates.md#importar-do-portal-da-nfs-e)
+- **CNAEs secundários:** ocupam uma linha, com a quantidade; a lista abre quando você pede.
 - **Código IBGE do endereço:** é preenchido pelo município e pela UF.
 - **CNPJ com separadores:** aparecem enquanto você digita na Empresa e nos diálogos de criação.
 - **BR na barra do ERPNext:** o último item reúne CNAE, municípios, serviços, NBS, alíquotas de ISS e as configurações de consultas.

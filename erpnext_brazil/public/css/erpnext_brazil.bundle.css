@@ -1,0 +1,30 @@
+/* Each row of a dialog is a section of the framework: the same space between all of them. */
+.br-dialog .form-section {
+	padding-bottom: 0;
+}
+.br-dialog .form-section ~ .form-section > .section-body:first-child {
+	margin-top: 0;
+	padding-top: 0;
+}
+
+/* The button to upload is in the footer of the dialog, and every file is private. */
+.br-uploader {
+	overflow-x: hidden;
+}
+.br-uploader .file-preview-area .btn-primary,
+.br-uploader .config-area {
+	display: none !important;
+}
+
+/* The secondary CNAEs take one line until the user opens them. */
+.br-cnaes-closed .control-input-wrapper {
+	display: none;
+}
+.br-cnaes-summary {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 6px;
+	padding: 3px 8px;
+	border-radius: var(--border-radius);
+	background: var(--control-bg);
+}

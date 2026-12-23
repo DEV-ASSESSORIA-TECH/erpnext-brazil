@@ -69,6 +69,7 @@ frappe.ui.form.AddressQuickEntryForm = class BrazilAddressQuickEntryForm extends
 	render_dialog() {
 		// Runs the callback that sets `source_frm`, when a form opened the dialog.
 		super.render_dialog();
+		this.$wrapper.addClass("br-dialog");
 		erpnext_brazil.align_button(this, "br_lookup_cep");
 		this.set_secondary_action(() => this.hide());
 		this.set_secondary_action_label(__("Cancel"));
@@ -196,7 +197,7 @@ erpnext_brazil.clear_quick_entry_fields = ({ doctype }, name) => {
 
 // Put the button at the height of the input next to it, which has a label above.
 erpnext_brazil.align_button = (dialog, fieldname) =>
-	dialog.get_field(fieldname).$wrapper.css("padding-top", "calc(var(--text-base) + var(--margin-sm))");
+	dialog.get_field(fieldname).$wrapper.css("padding-top", "calc(var(--text-base) * 1.5 + 6px)");
 
 erpnext_brazil.get_party_title = (party) => party[`${party.doctype.toLowerCase()}_name`] || party.name;
 
