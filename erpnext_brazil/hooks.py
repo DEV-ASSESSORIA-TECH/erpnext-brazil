@@ -23,14 +23,17 @@ app_include_icons = ["/assets/erpnext_brazil/icons/icons.svg"]
 # Available in print formats and other Jinja templates.
 jinja = {"methods": ["erpnext_brazil.legal_name.get_legal_name"]}
 
-# Forms with a lookup button, shown when lookups are enabled in BR Lookup Settings.
+# Lookups and the creation dialogs of Address, Customer, Supplier and BR ISS Rate Import.
+app_include_js = "erpnext_brazil.bundle.js"
+
+# The lookup buttons are shown when lookups are enabled in BR Lookup Settings.
 extend_bootinfo = "erpnext_brazil.lookups.set_bootinfo"
 doctype_js = {
-	"Address": ["public/js/lookup.js", "public/js/address.js"],
-	"Company": ["public/js/lookup.js", "public/js/cnpj.js", "public/js/company.js"],
-	"Customer": ["public/js/lookup.js", "public/js/cnpj.js", "public/js/customer.js"],
+	"Address": "public/js/address.js",
+	"Company": ["public/js/cnpj_form.js", "public/js/company.js"],
+	"Customer": ["public/js/cnpj_form.js", "public/js/customer.js"],
 	"Item": "public/js/item.js",
-	"Supplier": ["public/js/lookup.js", "public/js/cnpj.js"],
+	"Supplier": "public/js/cnpj_form.js",
 }
 
 doc_events = {

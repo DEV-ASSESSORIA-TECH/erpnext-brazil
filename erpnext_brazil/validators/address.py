@@ -114,8 +114,22 @@ def validate_ibge_municipality_code(doc, uf: str | None = None, city: str | None
 	doc.br_ibge_municipality_code = code
 
 
+def find_ibge_municipality_code(uf: str | None, city: str | None) -> str | None:
+	"""Code of the municipality with this name in the state, whatever its case and accents."""
+	if not uf or not city:
+		return None
+	name = fold(city)
+	for municipality in frappe.get_all(
+		"BR Municipality", filters={"state": uf}, fields=["name", "municipality_name"], limit=0
+	):
+		if fold(municipality.municipality_name) == name:
+			return municipality.name
+	return None
+
+
 def validate_address(doc, method=None):
-	"""`validate` hook for Address. Applies only to addresses in Brazil; empty fields are not checked."""
+	"""`validate` hook for Address. Applies only to addresses in Brazil; empty fields are not checked,
+	but the IBGE code is filled in from the state and city."""
 	if doc.get("country") != "Brazil":
 		return
 
@@ -136,4 +150,6 @@ def validate_address(doc, method=None):
 			)
 		doc.pincode = cep
 
+	if not doc.get("br_ibge_municipality_code"):
+		doc.br_ibge_municipality_code = find_ibge_municipality_code(doc.get("state"), doc.get("city"))
 	validate_ibge_municipality_code(doc, doc.get("state"), doc.get("city"))

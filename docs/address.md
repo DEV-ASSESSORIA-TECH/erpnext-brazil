@@ -1,8 +1,27 @@
 # Endereços
 
-Validação e formatação dos endereços no Brasil e o modelo de endereço brasileiro. Código em `erpnext_brazil/validators/address.py`.
+Cadastro, validação e formatação dos endereços no Brasil e o modelo de endereço brasileiro. Código em `erpnext_brazil/public/js/address_quick_entry.js`, `erpnext_brazil/addresses.py` e `erpnext_brazil/validators/address.py`.
+
+## Cadastrar um endereço
+
+O endereço é cadastrado em um diálogo, sem sair da página:
+
+- depois de criar uma Company no Brasil, um Customer ou um Supplier;
+- no botão **Endereço** da lista de endereços do cadastro;
+- no botão **Editar** de cada endereço da lista.
+
+O CEP vem primeiro. **Buscar CEP** preenche logradouro, bairro, município e UF no próprio diálogo e substitui o que havia neles; número e complemento ficam como estão. Confira e salve. **Cancelar** não cria o endereço e mantém o cadastro.
+
+- O primeiro endereço vem marcado como preferencial de cobrança e de entrega, e vira o principal do cadastro.
+- Ao marcar outro endereço como preferencial de cobrança, ele passa a ser o principal.
+- O título é o nome do cadastro.
+- Tornar um endereço o principal de um Customer ou Supplier valida o CPF ou CNPJ e a Inscrição Estadual dele. Se forem inválidos, o endereço fica salvo, mas não vira o principal: corrija o cadastro e use **Set as Primary** no menu do endereço.
+
+O menu de cada endereço da lista é o nativo do Frappe: nele, **Editar** abre o formulário completo.
 
 ## Quando valida
+
+Sem o código IBGE, o app o preenche pelo nome do município na UF, se ele constar no catálogo.
 
 A validação roda no evento `validate` do Address quando **Country** é `Brazil`, também pela API REST e pela importação de dados. Campos vazios não são validados.
 

@@ -121,9 +121,10 @@ class TestStateRegistrationRules(UnitTestCase):
 		)
 
 	def test_missing_or_unknown_uf_is_rejected_before_library_call(self):
-		for state in (None, "Unknown"):
-			with self.subTest(state=state):
-				record = new_record(br_state_registration="123")
+		# A Customer or Supplier without a state is saved: its address comes later.
+		for doctype, state in (("Company", None), ("Customer", "Unknown"), ("Supplier", "Unknown")):
+			with self.subTest(doctype=doctype, state=state):
+				record = new_record(doctype=doctype, br_state_registration="123")
 				with (
 					patch(
 						"erpnext_brazil.validators.state_registration.get_state_registration_state",

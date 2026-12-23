@@ -101,6 +101,13 @@ class TestManifests(IntegrationTestCase):
 		tabs = [name for name in fields[fields.index("accounts_tab") :] if name in native]
 		self.assertEqual(tabs, native[native.index("accounts_tab") :])
 
+	def test_fiscal_sections_stay_in_the_tax_tab(self):
+		for doctype in ("Customer", "Supplier"):
+			fields = [field.fieldname for field in frappe.get_meta(doctype).fields]
+			tab = fields[fields.index("tax_tab") : fields.index("items_tab")]
+			self.assertLess(tab.index("br_fiscal_details_section"), tab.index("br_main_cnae"))
+			self.assertEqual(tab[-2:], ["br_secondary_cnaes_section", "br_secondary_cnaes"])
+
 	def test_company_layout_customized_on_the_site_is_kept(self):
 		name = "Company-stock_tab-depends_on"
 		frappe.db.set_value("Property Setter", name, "value", "eval:false")

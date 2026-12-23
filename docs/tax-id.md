@@ -17,10 +17,11 @@ Um `tax_id` vazio nunca é validado. A validação roda ao salvar o Company, Cus
 O Customer não tem país próprio. O país, e a UF usada na [Inscrição Estadual](state-registration.md), vêm do primeiro endereço encontrado nesta ordem:
 
 1. **Customer Primary Address** (`customer_primary_address`).
-1. O endereço digitado no cadastro rápido, no mesmo formulário.
+1. Os campos de endereço enviados com o cadastro, pela API.
 1. Um endereço ativo vinculado ao Customer: o marcado como principal; sem ele, um no Brasil; sem ele, o mais antigo.
+1. O país escolhido no [diálogo de criação](customers-suppliers.md), que não é gravado e não informa a UF.
 
-Sem nenhum endereço, o Customer é salvo sem validação. Se tiver **Tax ID** ou Inscrição Estadual, aparece o aviso "Cadastre um endereço para validar o CPF ou CNPJ e a Inscrição Estadual deste cliente". Código em `erpnext_brazil/validators/customer.py`.
+Sem nenhum deles, o Customer é salvo sem validação. Se tiver **Tax ID** ou Inscrição Estadual, aparece o aviso "Cadastre um endereço para validar o CPF ou CNPJ e a Inscrição Estadual deste cliente". Código em `erpnext_brazil/validators/customer.py`.
 
 ## Regras
 

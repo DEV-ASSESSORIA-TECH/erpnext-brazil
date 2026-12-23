@@ -20,10 +20,13 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 			: text(value);
 	const same = (a, b) => text(a).localeCompare(text(b), "pt-BR", { sensitivity: "base" }) === 0;
 	const escape = frappe.utils.escape_html;
-	// A list, such as the secondary CNAEs, takes one line per item.
-	const to_html = (values) =>
+	// A list, such as the secondary CNAEs, shows only how many items it has until the user opens it.
+	const to_html = (values, label) =>
 		values
-			.map((value) => (Array.isArray(value) ? value.map(escape).join("<br>") : escape(value)))
+			.map((value) => {
+				if (!Array.isArray(value)) return escape(value);
+				return value.length ? erpnext_brazil.get_collapsed_list(label(value.length), value) : "";
+			})
 			.filter(Boolean)
 			.join(" - ");
 	const current_label = (field) => {
@@ -41,8 +44,19 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 		)
 		.map((row) => ({
 			...row,
-			current: to_html(row.fields.map(current_label)),
-			found: to_html(row.fields.map((field) => result.labels?.[field] || display(field, result.values[field]))),
+			current: to_html(row.fields.map(current_label), (count) => __("{0} filled in", [count])),
+			found: to_html(
+				row.fields.map((field) => result.labels?.[field] || display(field, result.values[field])),
+				(count) => {
+					const current = row.fields.reduce(
+						(total, field) => total + (Array.isArray(frm.doc[field]) ? frm.doc[field].length : 0),
+						0
+					);
+					return current
+						? __("{0} found, replacing the current {1}", [count, current])
+						: __("{0} found", [count]);
+				}
+			),
 			// Filled values are replaced only when the user asks for it.
 			selected:
 				!row.optional &&

@@ -4,23 +4,29 @@ O que muda para quem usa o app em cada versão. A lista técnica, gerada a parti
 
 ## 0.10.0 - em preparação
 
-Cadastre uma empresa brasileira em uma tela só, já com plano de contas, contas padrão e feriados.
+Cadastre empresas, clientes, fornecedores e endereços em telas curtas, preenchidas pelo CNPJ e pelo CEP.
 
 ### ✨ Novidades
 
 - **Criação de empresa:** só aparecem os dados necessários, em seções; contas, compras e estoque aparecem depois de salvar. [Ver os campos](company.md#o-que-aparece-em-cada-momento)
 - **Preenchimento automático:** a empresa nova recebe BRL, o plano de contas brasileiro, as contas padrão certas e os feriados nacionais. [Ver o que é preenchido](company.md#o-que-o-app-preenche)
-- **Buscar CNPJ:** na Empresa, o botão fica ao lado do CNPJ e traz também a Inscrição Estadual, a data de fundação e o nome; o endereço abre preenchido depois de salvar. [Como usar](lookups.md#buscar-os-dados-de-um-cnpj)
-- **CNPJ com separadores:** aparecem enquanto você digita na Empresa.
+- **Buscar CNPJ:** na Empresa, o botão fica ao lado do CNPJ e traz também a Inscrição Estadual, a data de fundação e o nome. [Como usar](lookups.md#buscar-os-dados-de-um-cnpj)
+- **Clientes e fornecedores:** são criados em um diálogo com CNPJ, nome e dados fiscais, sem os dados contábeis. [Ver os campos](customers-suppliers.md)
+- **Endereço sem sair da página:** abre depois de cada cadastro, já preenchido pelo CNPJ, e começa pelo CEP. Também cria e edita pela lista de endereços. [Como usar](address.md#cadastrar-um-endereco)
+- **Importação de alíquotas de ISS:** arquivo, municípios e resultado em um diálogo só. Os arquivos enviados por ele são privados. [Como importar](iss-rates.md#importar-do-portal-da-nfs-e)
+- **CNAEs secundários:** ficam recolhidos, com a quantidade no título.
+- **Código IBGE do endereço:** é preenchido pelo município e pela UF.
+- **CNPJ com separadores:** aparecem enquanto você digita na Empresa e nos diálogos de criação.
 - **BR na barra do ERPNext:** o último item reúne CNAE, municípios, serviços, NBS, alíquotas de ISS e as configurações de consultas.
 
 ### 🐛 Correções
 
 - A Inscrição Estadual pode ser salva na criação da empresa: a UF vem do município enquanto não há endereço.
+- Um fornecedor com Inscrição Estadual pode ser salvo antes do endereço: o app avisa e valida depois.
 
 ### ⚠️ Ao atualizar
 
-- Rode `bench --site <site> migrate` para reorganizar o formulário e converter os dados.
+- Rode `bench build --app erpnext_brazil`, para carregar os diálogos novos, e depois `bench --site <site> migrate`, para reorganizar os formulários e converter os dados.
 - O **Indicador de Contribuinte do ICMS** passa a gravar `Contribuinte`, `Contribuinte isento` ou `Não contribuinte` em Empresa, Cliente e Fornecedor. Ajuste relatórios, filtros e integrações que leem `1`, `2` ou `9`. [Obter o código](state-registration.md#indicador-de-contribuinte)
 - Empresas já cadastradas não mudam. Confira as contas padrão delas: o ERPNext pode ter escolhido contas inadequadas. [O que conferir](company.md#empresas-ja-cadastradas)
 - A consulta de CNPJ da Empresa também envia o CNPJ ao CNPJ.ws. Para evitar, escolha `Disabled` em **BR Lookup Settings**. [Provedores](lookups.md#provedores)

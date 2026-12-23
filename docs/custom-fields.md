@@ -15,7 +15,7 @@ Campos criados pelos manifestos em `erpnext_brazil/manifests/`. Os manifestos ta
 | Company            | `br_ibge_municipality_code`       | Data (7)                     | Código IBGE do Município          | seção Cadastro Fiscal                              |
 | Company            | `br_special_tax_regime`           | Select                       | Regime Especial de Tributação     | segunda coluna de Tributação                       |
 | Company            | `br_main_cnae`                    | Link (`BR CNAE`)             | CNAE Principal                    | seção Atividades Econômicas                        |
-| Company            | `br_secondary_cnaes`              | Table MultiSelect            | CNAEs Secundários                 | segunda coluna de Atividades Econômicas            |
+| Company            | `br_secondary_cnaes`              | Table MultiSelect            | CNAEs Secundários                 | seção CNAEs Secundários, recolhida                 |
 | Company            | `br_lookup_source`                | Data                         | Origem da Consulta                | após `br_lookup_cnpj`; só leitura                  |
 | Company            | `br_lookup_date`                  | Datetime                     | Data da Consulta                  | após `br_lookup_source`; só leitura                |
 | Company            | `br_iss_expense_account`          | Link (`Account`)             | Conta de ISS sobre Serviços       | aba Accounts, seção Contas de ISS                  |
@@ -34,27 +34,27 @@ Campos criados pelos manifestos em `erpnext_brazil/manifests/`. Os manifestos ta
 | Customer           | `br_trade_name`                   | Data                         | Nome Fantasia                     | após `br_legal_name`                               |
 | Customer           | `br_state_registration`           | Data                         | Inscrição Estadual                | após `tax_id`                                      |
 | Customer           | `br_taxpayer_indicator`           | Select                       | Indicador de Contribuinte do ICMS | após `br_state_registration`                       |
-| Customer           | `br_municipal_registration`       | Data                         | Inscrição Municipal               | após `br_taxpayer_indicator`                       |
-| Customer           | `br_fiscal_email`                 | Data (Email)                 | E-mail para Documentos Fiscais    | após `br_municipal_registration`                   |
-| Customer           | `br_main_cnae`                    | Link (`BR CNAE`)             | CNAE Principal                    | após `br_fiscal_email`                             |
-| Customer           | `br_secondary_cnaes`              | Table MultiSelect            | CNAEs Secundários                 | após `br_main_cnae`                                |
-| Customer           | `br_establishment_type`           | Select                       | Tipo de Estabelecimento           | após `br_secondary_cnaes`                          |
+| Customer           | `br_municipal_registration`       | Data                         | Inscrição Municipal               | seção Outros Dados Fiscais, recolhida              |
+| Customer           | `br_fiscal_email`                 | Data (Email)                 | E-mail para Documentos Fiscais    | após `tax_withholding_category`                    |
+| Customer           | `br_main_cnae`                    | Link (`BR CNAE`)             | CNAE Principal                    | após `br_municipal_registration`                   |
+| Customer           | `br_secondary_cnaes`              | Table MultiSelect            | CNAEs Secundários                 | seção CNAEs Secundários, recolhida                 |
+| Customer           | `br_establishment_type`           | Select                       | Tipo de Estabelecimento           | segunda coluna de Outros Dados Fiscais             |
 | Customer           | `br_head_office`                  | Link (`Customer`)            | Matriz                            | após `br_establishment_type`                       |
 | Customer           | `br_opening_date`                 | Date                         | Data de Abertura                  | após `br_head_office`                              |
 | Customer           | `br_registration_status`          | Select                       | Situação Cadastral                | após `br_opening_date`                             |
 | Customer           | `br_registration_status_date`     | Date                         | Data da Situação Cadastral        | após `br_registration_status`                      |
-| Customer           | `br_lookup_source`                | Data                         | Origem da Consulta                | após `br_registration_status_date`; só leitura     |
+| Customer           | `br_lookup_source`                | Data                         | Origem da Consulta                | após `br_main_cnae`; só leitura                    |
 | Customer           | `br_lookup_date`                  | Datetime                     | Data da Consulta                  | após `br_lookup_source`; só leitura                |
 | Supplier           | `br_legal_name`                   | Data                         | Razão Social                      | após `supplier_name`                               |
 | Supplier           | `br_trade_name`                   | Data                         | Nome Fantasia                     | após `br_legal_name`                               |
 | Supplier           | `br_state_registration`           | Data                         | Inscrição Estadual                | após `tax_id`                                      |
 | Supplier           | `br_taxpayer_indicator`           | Select                       | Indicador de Contribuinte do ICMS | após `br_state_registration`                       |
-| Supplier           | `br_municipal_registration`       | Data                         | Inscrição Municipal               | após `br_taxpayer_indicator`                       |
-| Supplier           | `br_fiscal_email`                 | Data (Email)                 | E-mail para Documentos Fiscais    | após `br_municipal_registration`                   |
-| Supplier           | `br_simples_nacional_option`      | Select                       | Opção pelo Simples Nacional       | após `br_fiscal_email`                             |
-| Supplier           | `br_main_cnae`                    | Link (`BR CNAE`)             | CNAE Principal                    | após `br_simples_nacional_option`                  |
-| Supplier           | `br_secondary_cnaes`              | Table MultiSelect            | CNAEs Secundários                 | após `br_main_cnae`                                |
-| Supplier           | `br_lookup_source`                | Data                         | Origem da Consulta                | após `br_secondary_cnaes`; só leitura              |
+| Supplier           | `br_municipal_registration`       | Data                         | Inscrição Municipal               | seção Outros Dados Fiscais, recolhida              |
+| Supplier           | `br_fiscal_email`                 | Data (Email)                 | E-mail para Documentos Fiscais    | após `tax_withholding_group`                       |
+| Supplier           | `br_simples_nacional_option`      | Select                       | Opção pelo Simples Nacional       | após `br_municipal_registration`                   |
+| Supplier           | `br_main_cnae`                    | Link (`BR CNAE`)             | CNAE Principal                    | segunda coluna de Outros Dados Fiscais             |
+| Supplier           | `br_secondary_cnaes`              | Table MultiSelect            | CNAEs Secundários                 | seção CNAEs Secundários, recolhida                 |
+| Supplier           | `br_lookup_source`                | Data                         | Origem da Consulta                | após `br_main_cnae`; só leitura                    |
 | Supplier           | `br_lookup_date`                  | Datetime                     | Data da Consulta                  | após `br_lookup_source`; só leitura                |
 | Sales Invoice      | `br_iss_section`                  | Section Break                | ISS                               | após `total_taxes_and_charges`                     |
 | Sales Invoice      | `br_iss_taxation`                 | Select                       | Tributação do ISS                 | após `br_iss_section`                              |

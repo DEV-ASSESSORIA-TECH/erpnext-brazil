@@ -64,32 +64,45 @@
 		},
 		{
 			"type": "custom_field",
-			"id": "supplier.br_municipal_registration",
-			"depends_on": [
-				"supplier.br_taxpayer_indicator"
-			],
-			"spec": {
-				"dt": "Supplier",
-				"fieldname": "br_municipal_registration",
-				"fieldtype": "Data",
-				"label": "Municipal Registration",
-				"insert_after": "br_taxpayer_indicator",
-				"depends_on": "eval:doc.country == 'Brazil'"
-			}
-		},
-		{
-			"type": "custom_field",
 			"id": "supplier.br_fiscal_email",
-			"depends_on": [
-				"supplier.br_municipal_registration"
-			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_fiscal_email",
 				"fieldtype": "Data",
 				"options": "Email",
 				"label": "Fiscal Documents Email",
-				"insert_after": "br_municipal_registration",
+				"insert_after": "tax_withholding_group",
+				"depends_on": "eval:doc.country == 'Brazil'"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "supplier.br_fiscal_details_section",
+			"depends_on": [
+				"supplier.br_fiscal_email"
+			],
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_fiscal_details_section",
+				"fieldtype": "Section Break",
+				"insert_after": "br_fiscal_email",
+				"label": "Other Fiscal Data",
+				"collapsible": 1,
+				"depends_on": "eval:doc.country == 'Brazil' || doc.br_lookup_source"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "supplier.br_municipal_registration",
+			"depends_on": [
+				"supplier.br_fiscal_details_section"
+			],
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_municipal_registration",
+				"fieldtype": "Data",
+				"label": "Municipal Registration",
+				"insert_after": "br_fiscal_details_section",
 				"depends_on": "eval:doc.country == 'Brazil'"
 			}
 		},
@@ -97,7 +110,7 @@
 			"type": "custom_field",
 			"id": "supplier.br_simples_nacional_option",
 			"depends_on": [
-				"supplier.br_fiscal_email"
+				"supplier.br_municipal_registration"
 			],
 			"spec": {
 				"dt": "Supplier",
@@ -105,15 +118,28 @@
 				"fieldtype": "Select",
 				"label": "Simples Nacional Option",
 				"options": "\nNão optante\nME/EPP\nMEI",
-				"insert_after": "br_fiscal_email",
+				"insert_after": "br_municipal_registration",
 				"depends_on": "eval:doc.country == 'Brazil'"
 			}
 		},
 		{
 			"type": "custom_field",
-			"id": "supplier.br_main_cnae",
+			"id": "supplier.br_fiscal_details_column",
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_fiscal_details_column",
+				"fieldtype": "Column Break",
+				"insert_after": "br_simples_nacional_option"
+			},
 			"depends_on": [
 				"supplier.br_simples_nacional_option"
+			]
+		},
+		{
+			"type": "custom_field",
+			"id": "supplier.br_main_cnae",
+			"depends_on": [
+				"supplier.br_fiscal_details_column"
 			],
 			"spec": {
 				"dt": "Supplier",
@@ -121,23 +147,7 @@
 				"fieldtype": "Link",
 				"options": "BR CNAE",
 				"label": "Main CNAE",
-				"insert_after": "br_simples_nacional_option",
-				"depends_on": "eval:doc.country == 'Brazil'"
-			}
-		},
-		{
-			"type": "custom_field",
-			"id": "supplier.br_secondary_cnaes",
-			"depends_on": [
-				"supplier.br_main_cnae"
-			],
-			"spec": {
-				"dt": "Supplier",
-				"fieldname": "br_secondary_cnaes",
-				"fieldtype": "Table MultiSelect",
-				"options": "BR Secondary CNAE",
-				"label": "Secondary CNAEs",
-				"insert_after": "br_main_cnae",
+				"insert_after": "br_fiscal_details_column",
 				"depends_on": "eval:doc.country == 'Brazil'"
 			}
 		},
@@ -145,14 +155,14 @@
 			"type": "custom_field",
 			"id": "supplier.br_lookup_source",
 			"depends_on": [
-				"supplier.br_secondary_cnaes"
+				"supplier.br_main_cnae"
 			],
 			"spec": {
 				"dt": "Supplier",
 				"fieldname": "br_lookup_source",
 				"fieldtype": "Data",
 				"label": "Lookup Source",
-				"insert_after": "br_secondary_cnaes",
+				"insert_after": "br_main_cnae",
 				"depends_on": "eval:doc.br_lookup_source",
 				"read_only": 1,
 				"no_copy": 1
@@ -173,6 +183,38 @@
 				"depends_on": "eval:doc.br_lookup_source",
 				"read_only": 1,
 				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "supplier.br_secondary_cnaes_section",
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_secondary_cnaes_section",
+				"fieldtype": "Section Break",
+				"insert_after": "br_lookup_date",
+				"label": "Secondary CNAEs",
+				"collapsible": 1,
+				"depends_on": "eval:doc.country == 'Brazil'"
+			},
+			"depends_on": [
+				"supplier.br_lookup_date"
+			]
+		},
+		{
+			"type": "custom_field",
+			"id": "supplier.br_secondary_cnaes",
+			"depends_on": [
+				"supplier.br_secondary_cnaes_section"
+			],
+			"spec": {
+				"dt": "Supplier",
+				"fieldname": "br_secondary_cnaes",
+				"fieldtype": "Table MultiSelect",
+				"options": "BR Secondary CNAE",
+				"label": "Secondary CNAEs",
+				"insert_after": "br_secondary_cnaes_section",
+				"depends_on": "eval:doc.country == 'Brazil'"
 			}
 		}
 	]

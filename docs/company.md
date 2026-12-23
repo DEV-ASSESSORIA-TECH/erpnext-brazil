@@ -7,7 +7,7 @@ Com **Country** `Brazil`, a Company tem um formulário mais curto na criação, 
 1. Preencha **CPF/CNPJ** e clique em **Buscar CNPJ**, ao lado do campo. O CNPJ recebe os separadores enquanto é digitado.
 1. Confira os dados encontrados, clique em **Aplicar Selecionados** e ajuste o nome e a abreviação. Veja [consultas cadastrais](lookups.md#buscar-os-dados-de-um-cnpj).
 1. Complete o CRT, a Inscrição Municipal e o indicador de contribuinte. A consulta não informa esses dados.
-1. Salve. O endereço encontrado abre preenchido, para revisar e salvar.
+1. Salve. Um diálogo pede o [endereço](address.md#cadastrar-um-endereco), já preenchido com o encontrado pelo CNPJ. **Cancelar** mantém a empresa criada, sem o endereço.
 
 ## O que aparece em cada momento
 
@@ -17,10 +17,12 @@ Com **Country** `Brazil`, a Company tem um formulário mais curto na criação, 
 | Geral                                   | Fundação, grupo e empresa controladora                                | Também a lista de feriados e o papel timbrado |
 | Cadastro Fiscal                         | Município, inscrições estadual e municipal, indicador de contribuinte | Igual                                         |
 | Tributação e Atividades Econômicas      | CRT, regime tributário, regime especial e CNAEs                       | Igual                                         |
-| Endereço e Contato                      | Oculto                                                                | Visível                                       |
+| Endereços e Contato                     | Ocultos                                                               | Visíveis, em seções separadas                 |
 | Contas, Encerramento, Compras e Estoque | Abas ocultas                                                          | Visíveis                                      |
 
-- **Domínio** e **Detalhes de registro** ficam ocultos enquanto estão vazios.
+- **Domínio**, **Detalhes de registro**, **Descrição da Empresa**, **Data de Constituição** e **Fax** ficam ocultos enquanto estão vazios.
+- **CNAEs Secundários** fica recolhido, com a quantidade no título. Clique nele para ver e editar a lista.
+- **Endereços** lista os endereços da empresa, com o principal no início.
 - **Moeda de relatório** aparece só quando é diferente da moeda padrão.
 - A ordem e a visibilidade dos campos nativos podem ser mudadas em Customize Form: o app mantém a mudança do site.
 

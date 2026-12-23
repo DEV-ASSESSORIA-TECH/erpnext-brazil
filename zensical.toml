@@ -12,6 +12,7 @@ nav = [
     { "Primeiros passos" = "quick-start.md" },
     { "Campos customizados" = "custom-fields.md" },
     { "Empresa" = "company.md" },
+    { "Clientes e fornecedores" = "customers-suppliers.md" },
     { "Nomes" = "names.md" },
     { "CPF e CNPJ" = "tax-id.md" },
     { "Inscrição Estadual" = "state-registration.md" },

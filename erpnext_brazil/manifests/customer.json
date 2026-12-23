@@ -61,38 +61,50 @@
 		},
 		{
 			"type": "custom_field",
-			"id": "customer.br_municipal_registration",
-			"depends_on": [
-				"customer.br_taxpayer_indicator"
-			],
-			"spec": {
-				"dt": "Customer",
-				"fieldname": "br_municipal_registration",
-				"fieldtype": "Data",
-				"label": "Municipal Registration",
-				"insert_after": "br_taxpayer_indicator"
-			}
-		},
-		{
-			"type": "custom_field",
 			"id": "customer.br_fiscal_email",
-			"depends_on": [
-				"customer.br_municipal_registration"
-			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_fiscal_email",
 				"fieldtype": "Data",
 				"options": "Email",
 				"label": "Fiscal Documents Email",
-				"insert_after": "br_municipal_registration"
+				"insert_after": "tax_withholding_category"
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_fiscal_details_section",
+			"depends_on": [
+				"customer.br_fiscal_email"
+			],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_fiscal_details_section",
+				"fieldtype": "Section Break",
+				"insert_after": "br_fiscal_email",
+				"label": "Other Fiscal Data",
+				"collapsible": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_municipal_registration",
+			"depends_on": [
+				"customer.br_fiscal_details_section"
+			],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_municipal_registration",
+				"fieldtype": "Data",
+				"label": "Municipal Registration",
+				"insert_after": "br_fiscal_details_section"
 			}
 		},
 		{
 			"type": "custom_field",
 			"id": "customer.br_main_cnae",
 			"depends_on": [
-				"customer.br_fiscal_email"
+				"customer.br_municipal_registration"
 			],
 			"spec": {
 				"dt": "Customer",
@@ -100,36 +112,68 @@
 				"fieldtype": "Link",
 				"options": "BR CNAE",
 				"label": "Main CNAE",
-				"insert_after": "br_fiscal_email"
+				"insert_after": "br_municipal_registration"
 			}
 		},
 		{
 			"type": "custom_field",
-			"id": "customer.br_secondary_cnaes",
+			"id": "customer.br_lookup_source",
 			"depends_on": [
 				"customer.br_main_cnae"
 			],
 			"spec": {
 				"dt": "Customer",
-				"fieldname": "br_secondary_cnaes",
-				"fieldtype": "Table MultiSelect",
-				"options": "BR Secondary CNAE",
-				"label": "Secondary CNAEs",
-				"insert_after": "br_main_cnae"
+				"fieldname": "br_lookup_source",
+				"fieldtype": "Data",
+				"label": "Lookup Source",
+				"insert_after": "br_main_cnae",
+				"depends_on": "eval:doc.br_lookup_source",
+				"read_only": 1,
+				"no_copy": 1
 			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_lookup_date",
+			"depends_on": [
+				"customer.br_lookup_source"
+			],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_lookup_date",
+				"fieldtype": "Datetime",
+				"label": "Lookup Date",
+				"insert_after": "br_lookup_source",
+				"depends_on": "eval:doc.br_lookup_source",
+				"read_only": 1,
+				"no_copy": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_fiscal_details_column",
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_fiscal_details_column",
+				"fieldtype": "Column Break",
+				"insert_after": "br_lookup_date"
+			},
+			"depends_on": [
+				"customer.br_lookup_date"
+			]
 		},
 		{
 			"type": "custom_field",
 			"id": "customer.br_establishment_type",
 			"depends_on": [
-				"customer.br_secondary_cnaes"
+				"customer.br_fiscal_details_column"
 			],
 			"spec": {
 				"dt": "Customer",
 				"fieldname": "br_establishment_type",
 				"fieldtype": "Select",
 				"label": "Establishment Type",
-				"insert_after": "br_secondary_cnaes",
+				"insert_after": "br_fiscal_details_column",
 				"depends_on": "eval:(doc.tax_id || '').replace(/[^0-9A-Za-z]/g, '').length == 14",
 				"options": "\nMatriz\nFilial",
 				"in_standard_filter": 1,
@@ -205,36 +249,32 @@
 		},
 		{
 			"type": "custom_field",
-			"id": "customer.br_lookup_source",
-			"depends_on": [
-				"customer.br_registration_status_date"
-			],
+			"id": "customer.br_secondary_cnaes_section",
 			"spec": {
 				"dt": "Customer",
-				"fieldname": "br_lookup_source",
-				"fieldtype": "Data",
-				"label": "Lookup Source",
+				"fieldname": "br_secondary_cnaes_section",
+				"fieldtype": "Section Break",
 				"insert_after": "br_registration_status_date",
-				"depends_on": "eval:doc.br_lookup_source",
-				"read_only": 1,
-				"no_copy": 1
-			}
+				"label": "Secondary CNAEs",
+				"collapsible": 1
+			},
+			"depends_on": [
+				"customer.br_registration_status_date"
+			]
 		},
 		{
 			"type": "custom_field",
-			"id": "customer.br_lookup_date",
+			"id": "customer.br_secondary_cnaes",
 			"depends_on": [
-				"customer.br_lookup_source"
+				"customer.br_secondary_cnaes_section"
 			],
 			"spec": {
 				"dt": "Customer",
-				"fieldname": "br_lookup_date",
-				"fieldtype": "Datetime",
-				"label": "Lookup Date",
-				"insert_after": "br_lookup_source",
-				"depends_on": "eval:doc.br_lookup_source",
-				"read_only": 1,
-				"no_copy": 1
+				"fieldname": "br_secondary_cnaes",
+				"fieldtype": "Table MultiSelect",
+				"options": "BR Secondary CNAE",
+				"label": "Secondary CNAEs",
+				"insert_after": "br_secondary_cnaes_section"
 			}
 		}
 	]
