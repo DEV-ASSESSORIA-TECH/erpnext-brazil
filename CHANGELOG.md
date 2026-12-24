@@ -1,5 +1,53 @@
 # Changelog
 
+## [0.11.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.10.0...v0.11.0) (2026-12-24)
+
+
+### Features
+
+* calculate Simples Nacional rates, withheld ISS and PGDAS-D revenue ([670cd4a](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/670cd4aa78f9bc597e6c918b7d0d9cfbfdfc1ff5))
+* calculate Simples Nacional rates, withheld ISS and PGDAS-D revenue ([cea7f58](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/cea7f58a26f3858a89da987d962413d4015dad84))
+* replace the default tax templates of new companies in Brazil ([f555b2b](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/f555b2b2071887b4cbfebdd4071864b92e75a869))
+* replace the default tax templates of new companies in Brazil ([c1e00cc](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/c1e00ccc5f82a378a7f86a91215cee0d0047ff97))
+
+
+### Bug Fixes
+
+* correct the issues found in the 0.11.0 review ([6dce589](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/6dce5896bd1dab809727c24c06a64d1eb241ed62))
+* correct the issues found in the 0.11.0 review ([7715050](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/77150509e870e7dcd62d00333b92368e5a162377))
+* do not assume missing payroll, revenue or taxes in Simples Nacional ([d44bfa8](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/d44bfa8b443ab50ec057acf793775fa25b48b145))
+* keep cents in totals, complete addresses and typed payroll ([448bfbf](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/448bfbf9a8ee004950ce762418fc6ca297185479))
+* keep the cents of totals in reais and print complete addresses ([61b1fe3](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/61b1fe38b41aca6219107b94198eb7d18470ae26))
+* keep the payroll typed before Tab when filling in previous months ([e3af767](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/e3af767eff1bb80c9bfc7ed96cd0635a779f4270))
+
+
+### Documentation
+
+* add screenshots of addresses and phones ([d72a0c7](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/d72a0c71e7d4a207dcd116b371438f87a8f265cc))
+* add screenshots of customers and suppliers ([b9cb875](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/b9cb875809a2a0c5dc692331717d95366790d3a3))
+* add screenshots of service items ([ba420e6](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/ba420e68bcd8c813d3a665f02250d9a3cdad6ff9))
+* add screenshots of the BR menu and tables ([3e331cb](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/3e331cb685d682b0337238e3b52d79d1bdfb8e66))
+* add screenshots of the company setup ([25e8a15](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/25e8a1500534c55c441583a3dc5faaedc641d5b5))
+* add screenshots of the ISS rates and the Simples Nacional report ([cd9c563](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/cd9c5639d4f048fda1e0131c4e182ce87aa23067))
+* add screenshots of the PGDAS-D report and the credit note ([1dcb24f](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/1dcb24fcdcf5199bfbc7791b59ba5d9bc8ab5309))
+* add screenshots of the regular regime, purchase and print ([8426515](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/84265159320e0ee55913aecf40db5f78ef39a7ed))
+* add screenshots of the Simples Nacional invoices ([35cdb2b](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/35cdb2b87fb831a4d96da734e662a437301de6d3))
+* add screenshots of the Simples Nacional limit alerts ([a118ed8](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/a118ed85031ff2c638766d33402400f1c556ee76))
+* add screenshots of the Simples Nacional months ([ad40961](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/ad40961db769d4efe6978aecdda2aa2f2314692b))
+* crop the ISS rates import screenshot ([582b85f](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/582b85fe6b102fbaad8811bd00c1b7c4dedea0c3))
+* fix inconsistencies between pages and remove the generator notice ([91768f6](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/91768f6f609252cf4bb1a8d49c9eb52c1ea6fc80))
+* install the latest release in the README and complete the sources ([613650e](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/613650eefed7e4c001b5c6140a7829e77487d17b))
+* rebuild the home page around one screenshot and entry points ([dd188f7](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/dd188f784e067c37b431d3823ba297b5f6b00f96))
+* remove the maintainer commit rule and a reference without a link ([efffeb2](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/efffeb21b1fd166146837440ee7581b24ffc5174))
+* restore conditions lost in the reorganization and keep published anchors ([a430946](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/a4309466ecb7a65327a0097fa7194f863c776802))
+* restore the logo, colors, menu and width of the home page ([cb677d0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/cb677d00585704989abb9ddc040de5c340529cd1))
+* retake the invoice screenshots with the exact total ([4df8485](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/4df84856abc8dc83267265ef7d548ee457c1fb94))
+* **roadmap:** complete the features validated for 0.11.0 ([a69c6a7](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/a69c6a7ad07e70a7b1d8443b921638c07afbdc43))
+* **roadmap:** plan the versions after 0.11.0 ([966a28d](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/966a28d26a13301328d38016a65f628e0f682af2))
+* separate usage from rules and illustrate the documentation ([d6ece88](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/d6ece88c825ee6f1ec5aa4ec677a8fa2882f4c23))
+* separate usage from rules and illustrate the usage pages ([8b9b6ac](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/8b9b6ac49530c76090d7f4c500bcaaea61a9803c))
+* update screenshots changed by the 0.11.0 fixes ([ed6022a](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/commit/ed6022a4225b284e1de78abb9e876116458fba33))
+
 ## [0.10.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.9.0...v0.10.0) (2026-12-23)
 
 
