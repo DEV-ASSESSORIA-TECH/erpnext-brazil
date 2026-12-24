@@ -104,9 +104,9 @@ bench get-app --branch <tag> https://github.com/DEV-ASSESSORIA-TECH/erpnext-braz
 bench --site <site> install-app erpnext_brazil
 ```
 
-Use a tag de uma [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) (`v0.1.0`, ...). Requisitos em [compatibilidade](compatibility.md).
+Troque `<tag>` pela [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) mais recente. Requisitos em [compatibilidade](compatibility.md).
 
-A instalação cria os campos customizados e carrega as tabelas oficiais de municípios, CNAE, serviços e NBS. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
+A instalação cria os campos customizados e carrega as tabelas oficiais de municípios, CNAE, serviços, NBS e Simples Nacional. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
 
 ## Escopo
 

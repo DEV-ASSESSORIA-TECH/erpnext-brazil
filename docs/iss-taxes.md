@@ -59,7 +59,7 @@ Com retenção, o cliente fica devendo o valor líquido e a receita fica com o p
 
 O app corrige a taxa no Simples Nacional quando a **Conta de ISS sobre Serviços** da empresa está em uma única linha **Sobre o Total Líquido** e todos os itens têm código de tributação nacional. Nos demais casos, ajuste à mão.
 
-Serviços com alíquotas diferentes usam um **Modelo de Imposto do Item** por alíquota, com as mesmas contas do modelo de vendas. Para escolher o modelo pelo cliente, use Tax Category no cliente e Tax Rule.
+Serviços com alíquotas diferentes usam um **Modelo de Imposto do Item** por alíquota, com as mesmas contas do modelo de vendas. Para escolher o modelo pelo cliente, use **Categoria de Impostos** no cliente e **Regras de Aplicação de Impostos**.
 
 ### Compras
 

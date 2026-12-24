@@ -44,7 +44,7 @@ O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioni
 
 ## Escopo
 
-O app não emite documentos fiscais: a emissão, o acesso a provedores e os certificados digitais ficam a cargo de integrações próprias. Para o ISS, a documentação descreve a [configuração manual](https://dev-assessoria-tech.github.io/erpnext-brazil/iss-taxes/) com os modelos de impostos nativos do ERPNext.
+O app não emite documentos fiscais: a emissão, o acesso a provedores e os certificados digitais ficam a cargo de integrações próprias. Os impostos usam os modelos nativos do ERPNext: uma empresa nova já recebe os do ISS, e a documentação mostra [quando usar cada um](https://dev-assessoria-tech.github.io/erpnext-brazil/iss-taxes/).
 
 ## Documentação e contribuição
 

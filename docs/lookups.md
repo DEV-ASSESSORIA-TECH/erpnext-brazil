@@ -1,8 +1,10 @@
 # Consultas cadastrais
 
-Botões nos formulários buscam o endereço de um CEP e os dados cadastrais de um CNPJ em serviços públicos gratuitos. A consulta só acontece quando o usuário clica, e nada é gravado sem confirmação. O uso no dia a dia está em [empresa](company.md), [clientes e fornecedores](customers-suppliers.md) e [endereços](address.md).
+Botões nos formulários buscam o endereço de um CEP e os dados cadastrais de um CNPJ em serviços públicos gratuitos. A consulta só acontece quando o usuário clica, e nada é gravado antes de você salvar. O uso no dia a dia está em [empresa](company.md), [clientes e fornecedores](customers-suppliers.md) e [endereços](address.md).
 
 ## Buscar o endereço de um CEP
+
+No [diálogo de endereço](address.md#cadastrar-um-endereco), os dados encontrados substituem direto os campos, e você os confere antes de salvar. No formulário completo do endereço, há uma etapa de seleção:
 
 1. Num endereço do Brasil, preencha o **CEP** e clique em **Buscar CEP**.
 1. A janela mostra o valor atual e o encontrado de cada campo. Campos vazios vêm marcados; campos já preenchidos com outro valor vêm desmarcados.
@@ -14,13 +16,13 @@ Botões nos formulários buscam o endereço de um CEP e os dados cadastrais de u
 | Bairro              | `br_neighborhood`                            |
 | Município           | `city`, `state`, `br_ibge_municipality_code` |
 
-Cidade, UF e código IBGE são aplicados juntos, porque [a validação](address.md) os confere entre si. Se o município não for encontrado no catálogo, aplicar a linha limpa o código IBGE anterior. O nome da cidade vem do catálogo de [municípios IBGE](municipalities.md). Um CEP que atende um município inteiro não tem rua nem bairro. O número e o complemento são sempre preenchidos à mão.
+Cidade, UF e código IBGE são aplicados juntos, porque [a validação](address-rules.md) os confere entre si. Se o município não for encontrado no catálogo, aplicar a linha limpa o código IBGE anterior. O nome da cidade vem do catálogo de [municípios IBGE](municipalities.md). Um CEP que atende um município inteiro não tem rua nem bairro. O número e o complemento são sempre preenchidos à mão.
 
 Ao aplicar, **Origem da Consulta** (`br_lookup_source`) e **Data da Consulta** (`br_lookup_date`) registram o provedor e quando ele respondeu.
 
 ## Buscar os dados de um CNPJ
 
-1. Em Company, Customer ou Supplier, preencha **Tax ID** com o CNPJ, numérico ou alfanumérico, e clique em **Buscar CNPJ**. Em Company e Supplier, o botão aparece quando **Country** é `Brazil`; na Company, fica ao lado do campo.
+1. Em Company, Customer ou Supplier, preencha **CPF/CNPJ** com o CNPJ, numérico ou alfanumérico, e clique em **Buscar CNPJ**. Em Company e Supplier, o botão aparece quando **País** é `Brasil`; na Company, fica ao lado do campo.
 1. A janela mostra a situação cadastral, em vermelho quando não é `ATIVA`, a opção pelo Simples Nacional e pelo MEI, e o valor atual e o encontrado de cada campo.
 1. Marque o que deve ser aplicado, clique em **Aplicar Selecionados** e salve.
 
@@ -49,11 +51,11 @@ Num cadastro novo, o endereço encontrado abre sozinho depois do primeiro salvam
 
 Na [criação de Customer e Supplier](customers-suppliers.md), a consulta preenche o próprio diálogo, sem a etapa de seleção: só os campos vazios recebem dados, e tudo pode ser revisto antes de salvar. Os CNAEs e, no Customer, os dados do cartão CNPJ também são gravados.
 
-**Aplicar Selecionados** registra a origem e a data no cadastro; **Criar Endereço**, no endereço criado. Alterar o **Tax ID** limpa a origem e a data do cadastro e, no Customer, os dados do cartão CNPJ, porque eles se referem ao CNPJ anterior.
+**Aplicar Selecionados** registra a origem e a data no cadastro; **Criar Endereço**, no endereço criado. Alterar o **CPF/CNPJ** limpa a origem e a data do cadastro e, no Customer, os dados do cartão CNPJ, porque eles se referem ao CNPJ anterior.
 
 ## Provedores
 
-**BR Lookup Settings** (Configurações de Consultas), em **Consultas** no menu **BR**, acessível ao System Manager, ativa ou desativa as consultas e escolhe os provedores. Desativadas, o botão não aparece depois que a página é recarregada, e o servidor recusa a consulta.
+**Configurações de Consultas** (`BR Lookup Settings`), em **Consultas** no menu **BR**, acessível ao System Manager, ativa ou desativa as consultas e escolhe os provedores. Desativadas, o botão não aparece depois que a página é recarregada, e o servidor recusa a consulta.
 
 | Consulta           | Provedor                                  | Padrão    | Características                                                                         |
 | ------------------ | ----------------------------------------- | --------- | --------------------------------------------------------------------------------------- |
@@ -63,14 +65,14 @@ Na [criação de Customer e Supplier](customers-suppliers.md), a consulta preenc
 | CNPJ               | [OpenCNPJ](https://opencnpj.org)          | Reserva   | Com e-mail, sem código IBGE.                                                            |
 | Inscrição Estadual | [CNPJ.ws](https://www.cnpj.ws)            | Principal | API pública, usada só na Company.                                                       |
 
-- **Provedor da Inscrição Estadual** pode ser `Disabled`; vazio equivale a `CNPJ.ws`.
+- **Provedor da Inscrição Estadual** pode ser `Desativado`; vazio equivale a `CNPJ.ws`.
 - O reserva é usado quando o principal falha ou não tem o registro. Ele é opcional.
 - Os provedores de CNPJ usam a base mensal de dados abertos da Receita Federal: uma empresa recente pode não aparecer, e uma mudança recente pode não constar.
 - Sem código IBGE na resposta, o município é localizado pelo nome e pela UF.
 - Cada provedor tem 8 segundos para responder. O resultado fica em cache por 24 horas.
 - Cada usuário pode fazer até 30 consultas de cada tipo por minuto.
 - O CNPJ.ws aceita 3 consultas por minuto; acima disso, a Inscrição Estadual não vem.
-- São serviços de terceiros, sem garantia de disponibilidade. Se nenhum responder, o cadastro manual continua funcionando, e a falha fica no Error Log.
+- São serviços de terceiros, sem garantia de disponibilidade. Se nenhum responder, o cadastro manual continua funcionando, e a falha fica no Registro de erros.
 
 ## Privacidade
 

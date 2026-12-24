@@ -17,12 +17,12 @@ Comece por `bench --site <site> execute erpnext_brazil.provisioning.plan`: ele m
 
 ## Campos do app não aparecem
 
-| Sintoma                                                              | Verifique                                                                                                                                            |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Campos ausentes em Company ou Address                                | **Country** é `Brazil`. Os campos só aparecem para o Brasil.                                                                                         |
-| Seção Brasil ausente no Item                                         | A seção fica na aba **Tax**, após a tabela de impostos.                                                                                              |
-| Campo ausente em qualquer DocType                                    | `bench --site <site> execute erpnext_brazil.provisioning.plan`. Um `create` indica que o campo não foi aplicado: rode `bench --site <site> migrate`. |
-| Campo com rótulo, posição ou obrigatoriedade diferentes do manifesto | Um Property Setter do Customize Form prevalece sobre o manifesto. Veja [alterações pela interface](custom-fields.md#alteracoes-pela-interface).      |
+| Sintoma                                                              | Verifique                                                                                                                                                    |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Campos ausentes em Company ou Address                                | **País** é `Brasil`. Os campos só aparecem para o Brasil.                                                                                                    |
+| Seção Brasil ausente no Item                                         | A seção fica na aba **Imposto**, após a tabela de impostos.                                                                                                  |
+| Campo ausente em qualquer DocType                                    | `bench --site <site> execute erpnext_brazil.provisioning.plan`. Um `create` indica que o campo não foi aplicado: rode `bench --site <site> migrate`.         |
+| Campo com rótulo, posição ou obrigatoriedade diferentes do manifesto | Um Property Setter do **Personalizar Formulário** prevalece sobre o manifesto. Veja [alterações pela interface](custom-fields.md#alteracoes-pela-interface). |
 
 ## Rótulos e mensagens em inglês
 
@@ -48,15 +48,15 @@ As regras completas estão em [CPF e CNPJ](tax-id.md#regras).
 
 | DocType           | Causa provável                                                                                                              |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Company, Supplier | **Country** diferente de `Brazil`.                                                                                          |
+| Company, Supplier | **País** diferente de `Brasil`.                                                                                             |
 | Customer          | Sem nenhum endereço (o app avisa ao salvar) ou com o [endereço considerado](tax-id.md#endereco-do-customer) fora do Brasil. |
-| Qualquer um       | **Tax ID** vazio. A validação roda ao salvar o próprio registro: mudar o país do endereço não revalida o Customer.          |
+| Qualquer um       | **CPF/CNPJ** vazio. A validação roda ao salvar o próprio registro: mudar o país do endereço não revalida o Customer.        |
 
 ## Cadastro recusado
 
 | Mensagem                                                                    | Causa e solução                                                                                                                                       |
 | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "`<valor>` não é uma UF brasileira"                                         | Use a sigla (`SP`) ou o nome da UF. Veja [endereços](address.md).                                                                                     |
+| "`<valor>` não é uma UF brasileira"                                         | Use a sigla (`SP`) ou o nome da UF. Veja [regras de endereço](address-rules.md#quando-valida).                                                        |
 | "`<valor>` não é um CEP válido: o CEP tem 8 dígitos"                        | Confira o CEP; pontos, hífens e espaços são ignorados.                                                                                                |
 | "`<valor>` não é um código IBGE de município válido"                        | O código tem 7 dígitos e começa pelo código da UF, como `3550308`.                                                                                    |
 | "`<valor>` não é um telefone brasileiro válido..."                          | Informe um único número com DDD, sem ramal, ou comece com `+` se for de outro país. Veja [telefones](phone.md#numero-invalido).                       |

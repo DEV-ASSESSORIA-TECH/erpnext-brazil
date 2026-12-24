@@ -61,7 +61,7 @@ O início de atividade é a **Data de Fundação** (`date_of_establishment`) mai
 Exemplo, no Anexo III: com RBT12 de R$ 600.000,00, a faixa é a 3ª, com 13,5% e R$ 17.640,00 a deduzir, e a alíquota efetiva é 10,56%. A parte do ISS, de 32,5%, dá 3,43%.
 
 - **ISS máximo:** o ISS efetivo é limitado a 5% até 2028, 4,5% em 2029, 4% em 2030, 3,5% em 2031 e 3% em 2032. O excedente vai para os outros tributos, na proporção deles.
-- **6ª faixa:** ICMS, ISS e IBS seguem a 5ª faixa, porque saem do Simples acima do sublimite.
+- **6ª faixa:** ICMS, ISS e, a partir de 2027, IBS seguem a 5ª faixa, porque saem do Simples acima do sublimite.
 
 ## Fator R
 
@@ -81,10 +81,10 @@ Na retenção pelo cliente, a alíquota informada é a parte do ISS na alíquota
 
 Valem para a receita de janeiro a dezembro, com um limite para o mercado interno e outro, igual, para a exportação.
 
-| Valor no ano               | O que acontece quando passa    |
-| -------------------------- | ------------------------------ |
-| Sublimite: R$ 3.600.000,00 | O ISS e o ICMS saem do Simples |
-| Limite: R$ 4.800.000,00    | A empresa sai do Simples       |
+| Valor no ano               | O que acontece quando passa                              |
+| -------------------------- | -------------------------------------------------------- |
+| Sublimite: R$ 3.600.000,00 | O ISS, o ICMS e, a partir de 2027, o IBS saem do Simples |
+| Limite: R$ 4.800.000,00    | A empresa sai do Simples                                 |
 
 Até 20% acima, o efeito começa em janeiro do ano seguinte; mais que isso, no mês seguinte. No ano de início de atividade, os valores são R$ 300.000,00 e R$ 400.000,00 por mês de atividade, e o excesso de mais de 20% vale desde o início.
 

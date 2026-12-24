@@ -2,7 +2,7 @@
 
 O que a legislação define sobre o ISS e afeta o cadastro e a fatura. O que o app calcula está em [ISS na fatura](iss.md); os lançamentos, em [configurar os impostos](iss-taxes.md).
 
-As regras do Simples Nacional seguem a Resolução CGSN 140/2018 com a redação dada pela Resolução CGSN 190/2026, que produz efeitos a partir de 01/01/2027. Alíquotas, retenção e obrigações acessórias também dependem da lei de cada município.
+As regras do Simples Nacional seguem a Resolução CGSN 140/2018. O que muda a partir de 01/01/2027, pela Resolução CGSN 190/2026, está indicado em cada regra. Alíquotas, retenção e obrigações acessórias também dependem da lei de cada município.
 
 ## Regras gerais
 
@@ -18,12 +18,12 @@ Lei Complementar 116/2003:
 
 O regime da empresa está no campo CRT (`br_crt`) da Company.
 
-| CRT                                         | Como o ISS é pago                                                                                                                                                                                                                      |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 - Simples Nacional                        | Dentro do DAS, como parte da alíquota efetiva dos Anexos III, IV ou V. O percentual efetivo do ISS é limitado a 5%; o excedente vai para os tributos federais e o IBS (Resolução CGSN 140, art. 25, III). Não há guia de ISS por nota. |
-| 2 - Simples Nacional - excesso de sublimite | Acima de R$ 3.600.000,00 de receita bruta acumulada no ano, o ISS, o ICMS e o IBS saem do Simples e seguem as normas gerais, como no regime normal (Resolução CGSN 140, arts. 9º e 12).                                                |
-| 3 - Regime Normal                           | Alíquota do município sobre o preço do serviço, em guia própria do município.                                                                                                                                                          |
-| 4 - MEI                                     | Valor fixo mensal no DAS, conforme o Anexo XIII da Resolução CGSN 140 (art. 101). A nota de serviço é a NFS-e de padrão nacional (art. 106-A).                                                                                         |
+| CRT                                         | Como o ISS é pago                                                                                                                                                                                                                                                     |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 - Simples Nacional                        | Dentro do DAS, como parte da alíquota efetiva dos Anexos III, IV ou V. O percentual efetivo do ISS é limitado a 5%; o excedente vai para os tributos federais e, a partir de 2027, também para o IBS (Resolução CGSN 140, art. 25, III). Não há guia de ISS por nota. |
+| 2 - Simples Nacional - excesso de sublimite | Acima de R$ 3.600.000,00 de receita bruta acumulada no ano, o ISS, o ICMS e, a partir de 2027, o IBS saem do Simples e seguem as normas gerais, como no regime normal (Resolução CGSN 140, arts. 9º e 12).                                                            |
+| 3 - Regime Normal                           | Alíquota do município sobre o preço do serviço, em guia própria do município.                                                                                                                                                                                         |
+| 4 - MEI                                     | Valor fixo mensal no DAS, conforme o Anexo XIII da Resolução CGSN 140 (art. 101). A nota de serviço é a NFS-e de padrão nacional (art. 106-A).                                                                                                                        |
 
 ## Retenção no Simples Nacional
 

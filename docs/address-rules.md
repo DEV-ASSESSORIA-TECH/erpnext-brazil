@@ -4,15 +4,13 @@ O que o app confere num endereço do Brasil e como ele é impresso. O cadastro e
 
 ## Quando valida
 
-Sem o código IBGE, o app o preenche pelo nome do município na UF, se ele constar no catálogo.
+A validação roda ao salvar o Address quando **País** é `Brasil`, também pela API REST e pela importação de dados. Campos vazios não são validados. Sem o código IBGE, o app o preenche pelo nome do município na UF, se ele constar no catálogo.
 
-A validação roda ao salvar o Address quando **Country** é `Brazil`, também pela API REST e pela importação de dados. Campos vazios não são validados.
-
-| Campo                    | Identificador               | Regra                                                                                                                                               | Digitado     | Gravado     |
-| ------------------------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- |
-| State                    | `state` (nativo)            | Sigla ou nome de uma das 27 UFs, com ou sem acento, em qualquer caixa. Grava a sigla.                                                               | `são paulo`  | `SP`        |
-| Postal Code              | `pincode` (nativo)          | CEP com 8 dígitos. Pontos, hífens e espaços são ignorados. Grava `00000-000`.                                                                       | `01.310-100` | `01310-100` |
-| Código IBGE do Município | `br_ibge_municipality_code` | Código de 7 dígitos existente no catálogo; com a UF preenchida, deve pertencer a ela. Se City também estiver preenchida, deve corresponder ao nome. | `355.030-8`  | `3550308`   |
+| Campo                    | Identificador               | Regra                                                                                                                                                   | Digitado     | Gravado     |
+| ------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- |
+| Estado                   | `state` (nativo)            | Sigla ou nome de uma das 27 UFs, com ou sem acento, em qualquer caixa. Grava a sigla.                                                                   | `são paulo`  | `SP`        |
+| CEP                      | `pincode` (nativo)          | CEP com 8 dígitos. Pontos, hífens e espaços são ignorados. Grava `00000-000`.                                                                           | `01.310-100` | `01310-100` |
+| Código IBGE do Município | `br_ibge_municipality_code` | Código de 7 dígitos existente no catálogo; com a UF preenchida, deve pertencer a ela. Se a cidade também estiver preenchida, deve corresponder ao nome. | `355.030-8`  | `3550308`   |
 
 O código IBGE da Company também precisa existir no catálogo, sem conferência de UF ou cidade: a Company não tem esses campos. Campos vazios continuam permitidos. A origem e atualização do catálogo estão em [Municípios IBGE](municipalities.md).
 
@@ -35,8 +33,8 @@ Bela Vista
 São Paulo - SP
 CEP 01310-100
 
-Phone: +55 11 3000-0000
-Email: contato@exemplo.com.br
+Telefone: +55 11 3000-0000
+E-mail: contato@exemplo.com.br
 ```
 
 Logradouro (`address_line1`), número (`br_address_number`) e complemento (`address_line2`) ficam na primeira linha; depois vêm bairro, cidade e UF, CEP, telefone e e-mail. Linhas sem valor são omitidas.

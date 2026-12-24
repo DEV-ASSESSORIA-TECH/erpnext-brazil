@@ -24,7 +24,7 @@ Produtos, com **Manter estoque** marcado, são sempre do Anexo I. A venda de pro
 
 ### Preencher os meses anteriores { #preencher-os-meses-anteriores }
 
-A alíquota de um mês depende da receita de até 13 meses antes.
+A alíquota de um mês depende da receita de até 13 meses antes. A tela pede os últimos 14, para calcular também o mês anterior.
 
 1. Em **Meses**, clique em **Preencher Meses Anteriores** e escolha a empresa.
 1. Digite a receita de cada mês e, se houver serviços sujeitos ao Fator R, a folha. Digite 0 quando não houve.

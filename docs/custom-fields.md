@@ -30,10 +30,10 @@ Valem para todos os cadastros que os têm:
 | `br_secondary_cnaes`        | Table MultiSelect | CNAEs Secundários                 | segunda coluna de Atividades        |
 | `br_lookup_source`          | Data              | Origem da Consulta                | após `br_lookup_cnpj`; só leitura   |
 | `br_lookup_date`            | Datetime          | Data da Consulta                  | após `br_lookup_source`; só leitura |
-| `br_iss_expense_account`    | Link (`Account`)  | Conta de ISS sobre Serviços       | aba Accounts, seção Contas de ISS   |
+| `br_iss_expense_account`    | Link (`Account`)  | Conta de ISS sobre Serviços       | aba Contas, seção Contas de ISS     |
 | `br_iss_payable_account`    | Link (`Account`)  | Conta de ISS a Recolher           | após `br_iss_expense_account`       |
 
-- Os campos aparecem só quando **Country** é `Brazil`.
+- Os campos aparecem só quando **País** é `Brasil`.
 - Opções de CRT: 1 - Simples Nacional; 2 - Simples Nacional - excesso de sublimite de receita bruta; 3 - Regime Normal; 4 - Simples Nacional - Microempreendedor Individual (MEI).
 - Opções de regime tributário: Simples Nacional, Lucro Presumido, Lucro Real. Veja quando cada uma vale em [regime tributário](tax-regime.md).
 - Opções de regime especial de tributação: Cooperativa, Estimativa, Microempresa Municipal, Notário ou Registrador, Profissional Autônomo, Sociedade de Profissionais.
@@ -61,9 +61,9 @@ Valem para todos os cadastros que os têm:
 | `br_lookup_date`              | Datetime          | Data da Consulta                  | após `br_lookup_source`; só leitura    |
 
 - O Customer não tem país próprio: seus campos não dependem do país.
-- O nome fantasia não aparece quando o tipo é Individual; veja [nomes](names.md).
+- O nome fantasia não aparece quando o tipo é Pessoa Física; veja [nomes](names.md).
 - **Administração Pública** separa a receita no [relatório para o PGDAS-D](pgdas-d.md#administracao-publica).
-- Os dados do cartão CNPJ aparecem só com um CNPJ em **Tax ID**; veja [cartão CNPJ](cnpj-registration.md).
+- Os dados do cartão CNPJ aparecem só com um CNPJ em **CPF/CNPJ**; veja [cartão CNPJ](cnpj-registration.md).
 
 ## Supplier
 
@@ -81,8 +81,8 @@ Valem para todos os cadastros que os têm:
 | `br_lookup_source`           | Data              | Origem da Consulta                | após `br_secondary_cnaes`; só leitura  |
 | `br_lookup_date`             | Datetime          | Data da Consulta                  | após `br_lookup_source`; só leitura    |
 
-- Os campos aparecem só quando **Country** é `Brazil`.
-- O nome fantasia não aparece quando o tipo é Individual; veja [nomes](names.md).
+- Os campos aparecem só quando **País** é `Brasil`.
+- O nome fantasia não aparece quando o tipo é Pessoa Física; veja [nomes](names.md).
 - Opções de opção pelo Simples Nacional: Não optante, ME/EPP, MEI.
 
 ## Address
@@ -95,21 +95,21 @@ Valem para todos os cadastros que os têm:
 | `br_lookup_source`          | Data     | Origem da Consulta       | após `pincode`; só leitura          |
 | `br_lookup_date`            | Datetime | Data da Consulta         | após `br_lookup_source`; só leitura |
 
-- Os campos aparecem só quando **Country** é `Brazil`.
-- UF, CEP e código IBGE são validados; veja [endereços](address.md).
+- Os campos aparecem só quando **País** é `Brasil`.
+- UF, CEP e código IBGE são validados; veja [regras de endereço](address-rules.md#quando-valida).
 
 ## Item
 
 | Campo                   | Tipo                         | Rótulo                         | Posição                             |
 | ----------------------- | ---------------------------- | ------------------------------ | ----------------------------------- |
-| `br_section`            | Section Break                | Brasil                         | aba Tax, após `taxes`               |
+| `br_section`            | Section Break                | Brasil                         | aba Imposto, após `taxes`           |
 | `br_national_service`   | Link (`BR National Service`) | Código de Tributação Nacional  | após `br_section`                   |
 | `br_simples_annex`      | Select                       | Anexo do Simples Nacional      | após `br_national_service`          |
 | `br_service_code`       | Data                         | Código de Serviço (LC 116)     | após `br_simples_annex`; só leitura |
 | `br_nbs`                | Link (`BR NBS`)              | NBS                            | após `br_service_code`              |
 | `br_municipal_tax_code` | Data                         | Código de Tributação Municipal | após `br_nbs`                       |
 
-Os campos aparecem só quando **Maintain Stock** está desmarcado; veja [serviços](services.md).
+Os campos aparecem só quando **Manter estoque** está desmarcado; veja [serviços](services.md).
 
 ## Sales Invoice
 
@@ -142,10 +142,10 @@ A seção ISS aparece só quando um item tem código de tributação nacional; v
 
 | Onde a alteração é feita                  | Efeito                                                                                                                                                                                          |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Customize Form                            | Grava um Property Setter, que prevalece sobre o Custom Field. O `bench migrate` não o reverte.                                                                                                  |
+| Personalizar Formulário                   | Grava um Property Setter, que prevalece sobre o Custom Field. O `bench migrate` não o reverte.                                                                                                  |
 | Registro Custom Field (formulário ou API) | Atributos declarados no manifesto (rótulo, tipo, opções, posição, condição de exibição, ...) voltam ao valor do manifesto no próximo `bench migrate`. Atributos não declarados são preservados. |
 
-Para ajustar um campo num site, como torná-lo obrigatório, use o Customize Form. Para mudar o campo em todos os sites, altere o manifesto.
+Para ajustar um campo num site, como torná-lo obrigatório, use **Personalizar Formulário**. Para mudar o campo em todos os sites, altere o manifesto.
 
 ## Origem dos campos
 

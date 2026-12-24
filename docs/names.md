@@ -21,7 +21,7 @@ Ao buscar o CNPJ num cadastro novo, o app sugere o nome fantasia. Sem ele, ou qu
 
 ## Nome fantasia
 
-- Em Customer e Supplier, o campo não aparece quando o tipo é Individual.
+- Em Customer e Supplier, o campo não aparece quando o tipo é Pessoa Física.
 - O campo nativo Alias não é usado porque exige um valor único por registro.
 
 ## Faturas, impressão e integrações

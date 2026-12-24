@@ -64,6 +64,9 @@ favicon = "assets/brand/symbol.svg"
 language = "pt-BR"
 features = ["navigation.expand", "navigation.path", "navigation.top", "content.code.copy", "content.action.edit", "search.highlight"]
 
+[project.extra]
+generator = false
+
 [project.validation]
 invalid_links = true
 invalid_link_anchors = true

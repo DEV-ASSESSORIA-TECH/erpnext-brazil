@@ -39,3 +39,6 @@
 
 /* On phones, the enlarged screenshot keeps a readable size and scrolls. */
 @media (max-width: 45em) { .br-zoom img { width: 40rem; max-width: none; } }
+
+/* The footer has no content: without the generator notice, only an empty bar is left. */
+.md-footer { display: none; }

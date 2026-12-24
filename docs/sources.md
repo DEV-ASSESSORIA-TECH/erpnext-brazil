@@ -31,16 +31,16 @@ Avaliados e não usados:
 
 ## Normas e documentação oficial
 
-| Documento                                                                                                                                   | Assunto                                                                                                            |
-| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [Lei Complementar 116/2003](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm)                                                      | ISS e lista de serviços; veja [regras do ISS](iss-rules.md)                                                        |
-| [Lei Complementar 123/2006](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm)                                                      | Simples Nacional                                                                                                   |
-| [Resolução CGSN 140/2018](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/92278)                                          | Regulamento do Simples Nacional, com as Resoluções 190 e 196/2026; veja [regras](simples-nacional-rules.md#fontes) |
-| [Lei Complementar 214/2025](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm)                                                      | IBS, CBS e Imposto Seletivo                                                                                        |
-| [Lei 12.741/2012](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12741.htm)                                                  | Total aproximado de tributos na nota                                                                               |
-| [CNPJ alfanumérico](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico) | Formato e dígitos verificadores; veja [CPF e CNPJ](tax-id.md)                                                      |
-| [Plano de Numeração Brasileiro](https://www.gov.br/anatel/pt-br/regulado/numeracao/plano-de-numeracao-brasileiro)                           | Formato dos telefones, da Anatel; veja [telefones](phone.md)                                                       |
-| [Documentação técnica da NFS-e](https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica)                                              | Leiautes e tabelas da NFS-e de padrão nacional                                                                     |
+| Documento                                                                                                                                   | Assunto                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [Lei Complementar 116/2003](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm)                                                      | ISS e lista de serviços; veja [regras do ISS](iss-rules.md)                                                 |
+| [Lei Complementar 123/2006](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm)                                                      | Simples Nacional                                                                                            |
+| [Resolução CGSN 140/2018](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/92278)                                          | Regulamento do Simples Nacional, com as alterações de 2026; veja [regras](simples-nacional-rules.md#fontes) |
+| [Lei Complementar 214/2025](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm)                                                      | IBS, CBS e Imposto Seletivo                                                                                 |
+| [Lei 12.741/2012](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12741.htm)                                                  | Total aproximado de tributos na nota                                                                        |
+| [CNPJ alfanumérico](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico) | Formato e dígitos verificadores; veja [CPF e CNPJ](tax-id.md)                                               |
+| [Plano de Numeração Brasileiro](https://www.gov.br/anatel/pt-br/regulado/numeracao/plano-de-numeracao-brasileiro)                           | Formato dos telefones, da Anatel; veja [telefones](phone.md)                                                |
+| [Documentação técnica da NFS-e](https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica)                                              | Leiautes e tabelas da NFS-e de padrão nacional                                                              |
 
 ## Bibliotecas
 

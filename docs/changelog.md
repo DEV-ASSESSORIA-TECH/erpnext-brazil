@@ -33,7 +33,7 @@ Acompanhe o Simples Nacional: alíquota efetiva, ISS retido, limites de receita 
 
 - Rode `bench build --app erpnext_brazil` e depois `bench --site <site> migrate`.
 - **Empresas do Simples Nacional:** escolha o anexo de cada serviço e preencha os meses anteriores. Sem eles, a alíquota do ISS retido continua sendo digitada. [Por onde começar](simples-nacional.md)
-- **Empresas já cadastradas:** ao atualizar, desmarque **Default** no `Brazil ICMS 19%`, nos modelos de vendas e de compras. [Como fazer](iss-taxes.md#empresas-ja-cadastradas)
+- **Empresas já cadastradas:** ao atualizar, desmarque **Padrão** no `Brazil ICMS 19%`, nos modelos de vendas e de compras. [Como fazer](iss-taxes.md#empresas-ja-cadastradas)
 - **Totais em reais:** passam a ter centavos no site todo. Os documentos já enviados não mudam; os rascunhos são recalculados ao salvar. [Entenda](company-defaults.md#arredondamento)
 
 ## 0.10.0 - 23/12/2026
