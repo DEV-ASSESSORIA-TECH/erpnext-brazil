@@ -1,29 +1,10 @@
-/* The logo's own blue and green are too light for text: links use a darker blue. */
-[data-md-color-scheme="default"] {
-  --md-primary-fg-color: #1d4ed8;
-  --md-primary-fg-color--light: #3b82f6;
-  --md-primary-fg-color--dark: #1e40af;
-  --md-typeset-a-color: #1d4ed8;
-  --md-accent-fg-color: #047857;
-  --md-accent-fg-color--transparent: #0478571a;
-}
-
-[data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #2563eb;
-  --md-typeset-a-color: #7db0ff;
-  --md-accent-fg-color: #34d399;
-  --md-accent-fg-color--transparent: #34d3991a;
-}
-
-.md-typeset .br-hero { display: flex; align-items: center; gap: .7rem; margin: 0 0 .8rem; }
-.md-typeset .br-hero p { margin: 0; line-height: 0; }
-.md-typeset .br-hero .br-logo { width: 2.2rem; height: auto; }
-.md-typeset .br-hero h1 { margin: 0; font-size: 1.8rem; font-weight: 750; letter-spacing: -.03em; }
-.md-typeset .br-lead { max-width: 40rem; font-size: .95rem; line-height: 1.6; }
-.md-typeset .br-caption { margin-top: -.5rem; color: var(--md-default-fg-color--light); font-size: .7rem; }
+.md-typeset .br-hero { margin: 0 0 1rem; padding: .25rem 0; max-width: 32rem; }
+.br-hero > svg { display: block; height: auto; width: 100%; margin: 0; }
 .md-nav--primary .md-nav__item--nested > .md-nav__link { font-weight: 700; }
 .md-nav--primary .md-nav .md-nav { border-inline-start: 1px solid var(--md-default-fg-color--lightest); margin-inline-start: .6rem; padding-inline-start: .6rem; }
 
+.br-hero .name { fill: var(--md-default-fg-color); }
+.br-hero .tagline { fill: var(--md-default-fg-color--light); }
 
 .md-typeset .mermaid {
   --md-mermaid-node-bg-color: var(--md-code-bg-color);
@@ -53,14 +34,8 @@
 .br-zoom button { display: block; padding: 0; border: 0; background: none; cursor: zoom-out; }
 .br-zoom img { display: block; max-width: 94vw; height: auto; }
 
+.md-typeset .br-caption { margin-top: -.5rem; color: var(--md-default-fg-color--light); font-size: .7rem; }
 .md-typeset img.br-cover { width: 100%; aspect-ratio: 1742 / 1176; object-fit: cover; object-position: top; margin-top: 1.75rem; }
-
-.md-typeset .br-paths { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
-.md-typeset .br-paths > .card { border-top: 3px solid #10b981; }
-.md-typeset .br-paths strong a { font-size: .85rem; }
-
-/* The home page has no table of contents, so the screenshot gets its width. */
-.md-main__inner:has(.br-cover) .md-sidebar--secondary { display: none; }
 
 /* On phones, the enlarged screenshot keeps a readable size and scrolls. */
 @media (max-width: 45em) { .br-zoom img { width: 40rem; max-width: none; } }

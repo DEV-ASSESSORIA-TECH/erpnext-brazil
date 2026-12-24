@@ -1,13 +1,26 @@
-<div class="br-hero" markdown>
+<h1 class="br-hero">
+<svg xmlns="http://www.w3.org/2000/svg" width="652" height="200" viewBox="25 0 652 200" role="img" aria-labelledby="title desc">
+  <title id="title">ERPNext Brazil</title>
+  <desc id="desc">A validation mark over a record line, in a green-to-blue transition. Localização brasileira para o ERPNext.</desc>
+  <defs>
+    <linearGradient id="local" x1="0" x2="1"><stop offset=".2" stop-color="#10B981"/><stop offset=".9" stop-color="#3B82F6"/></linearGradient>
+    <style>
+      .name { fill: #172033; }
+      .tagline { fill: #526176; }
+      @media (prefers-color-scheme: dark) { .name { fill: #F1F5F9; } .tagline { fill: #94A3B8; } }
+    </style>
+  </defs>
+  <g transform="translate(20 20) scale(1.25)" fill="none">
+    <path d="M20 58L48 86L108 26 M20 108H108" stroke="url(#local)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif">
+    <text class="name" x="218" y="97" font-size="54" font-weight="700" letter-spacing="-1.8">ERPNext Brazil</text>
+    <text class="tagline" x="220" y="140" font-size="24" font-weight="400">Localização brasileira para o ERPNext.</text>
+  </g>
+</svg>
+</h1>
 
-![](assets/brand/symbol.svg){ .br-logo }
-
-# ERPNext Brazil
-
-</div>
-
-Localização brasileira e de código aberto para o ERPNext: cadastros, validações, classificações oficiais e regras tributárias dentro dos recursos nativos, para empresas de serviços no Simples Nacional ou no regime normal.
-{ .br-lead }
+Cadastros, validações, classificações oficiais e regras tributárias dentro dos recursos nativos do ERPNext, para empresas de serviços no Simples Nacional ou no regime normal.
 
 Para o [ERPNext v16](compatibility.md). O app **não emite notas fiscais**: ele prepara os dados e funciona com qualquer emissor.
 
@@ -20,7 +33,7 @@ Uma fatura de R$ 1.000,00 com ISS retido no Simples Nacional: o app calcula a al
 
 ## Explore a documentação
 
-<div class="grid br-paths" markdown>
+<div class="grid" markdown>
 
 <div class="card" markdown>
 
