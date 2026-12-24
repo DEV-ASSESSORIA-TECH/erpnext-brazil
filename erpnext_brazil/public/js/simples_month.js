@@ -70,6 +70,7 @@ frappe.ui.form.BRSimplesNacionalMonthQuickEntryForm = class extends frappe.ui.fo
 			{ fieldname: "year" },
 			{ fieldtype: "Section Break", hide_border: 1 },
 			{ fieldname: "payroll" },
+			{ fieldname: "no_payroll" },
 			{ fieldname: "revenue_informed" },
 			{ fieldname: "domestic_revenue" },
 			{ fieldname: "export_revenue" },
@@ -111,10 +112,16 @@ erpnext_brazil.simples.fill_previous_months = function (company, on_save) {
 	const load = async () => {
 		const company = dialog.get_value("company");
 		const grid = dialog.get_field("months").grid;
+		// The rows of the previous company must not be saved in this one.
+		dialog.br_loaded = null;
+		dialog.get_primary_btn().prop("disabled", true);
+		grid.df.data = [];
+		grid.refresh();
 		const { message = [] } = company
 			? await frappe.call({ method: `${METHOD}.get_missing_months`, args: { company } })
 			: {};
 		if (dialog.get_value("company") !== company) return;
+		dialog.br_loaded = company;
 		grid.df.data = message.map((row, i) => ({ ...row, idx: i + 1, name: `month-${i}`, payroll: null }));
 		grid.refresh();
 		dialog.set_df_property("months", "hidden", !message.length);
@@ -122,7 +129,7 @@ erpnext_brazil.simples.fill_previous_months = function (company, on_save) {
 			`<p class="text-muted">${
 				message.length
 					? __(
-							"The revenue of the invoices is already filled in. Enter the payroll and the revenue of the months before ERPNext; 0 means that there was none. Delete the months you do not want to save."
+							"The revenue of the invoices is already filled in. Enter the revenue of the months before ERPNext and the payroll, used only in factor R; 0 means that there was none. Delete the months you do not want to save."
 						)
 					: company
 						? __("Every month that the rates use is filled in.")
@@ -170,7 +177,7 @@ erpnext_brazil.simples.fill_previous_months = function (company, on_save) {
 		primary_action_label: __("Save"),
 		async primary_action({ company }) {
 			const rows = dialog.get_field("months").grid.get_data();
-			if (!rows.length) return;
+			if (!rows.length || company !== dialog.br_loaded) return;
 			const saved = await frappe
 				.call({
 					method: `${METHOD}.save_months`,

@@ -16,11 +16,13 @@ from erpnext_brazil.simples_months import (
 	check_permission,
 	format_month,
 	get_establishments,
+	get_missing_messages,
 	get_months,
 	get_period,
+	get_window,
 	is_in_simples,
-	join_months,
 	to_month,
+	uses_factor_r,
 )
 
 SUMMARY_ANNEXES = ("I", "III", "IV", "V")
@@ -40,6 +42,8 @@ class BRSimplesNacionalMonth(Document):
 		self.set_period()
 		if self.period > to_month(None):
 			frappe.throw(_("{0} has not started yet").format(self.title), title=_("Invalid Month"))
+		if self.payroll:
+			self.no_payroll = 0
 		if not self.revenue_informed:
 			self.domestic_revenue = self.export_revenue = 0
 		self.validate_unique()
@@ -79,11 +83,12 @@ class BRSimplesNacionalMonth(Document):
 		year = {market: history.get_year(month, market) for market in (DOMESTIC, EXPORT)}
 		markets = [DOMESTIC] + ([EXPORT] if calculation.rbt12[EXPORT] or year[EXPORT] else [])
 		show_payroll = can_read_payroll()
-		months = get_months(add_months(month, -12), month)
+		window, _factor = get_window(month, history.start)
+		months = get_months(min([add_months(month, -12), *window]), month)
 		return {
 			"title": self.title,
 			"alerts": get_alerts(history, month),
-			"missing": get_missing_messages(calculation),
+			"missing": get_missing_messages(calculation, with_payroll=uses_factor_r()),
 			"factor_r": calculation.factor_r,
 			"sublimit": sublimit,
 			"limit": limit,
@@ -113,23 +118,6 @@ class BRSimplesNacionalMonth(Document):
 		}
 
 
-def get_missing_messages(calculation) -> list[str]:
-	messages = []
-	if calculation.missing_revenue:
-		messages.append(
-			_("The RBT12 is incomplete: enter the revenue of {0}.").format(
-				join_months(calculation.missing_revenue)
-			)
-		)
-	if calculation.missing_payroll:
-		messages.append(
-			_("Factor R was not calculated: enter the payroll of {0}.").format(
-				join_months(calculation.missing_payroll)
-			)
-		)
-	return messages
-
-
 def get_rates(calculation, market: str) -> list[dict]:
 	rates = (calculation.get_rate(annex, market) for annex in SUMMARY_ANNEXES)
 	return [
@@ -147,8 +135,8 @@ def get_rates(calculation, market: str) -> list[dict]:
 
 @frappe.whitelist()
 def get_missing_months(company: str) -> list[dict]:
-	"""Months without a record that the rates of this month and the previous one use, with the revenue of
-	the invoices, or None when there were no invoices yet."""
+	"""Months without a record that the rates of this month and the previous one use. The revenue is the
+	one of the invoices, kept in `invoiced`, or None when there were no invoices yet."""
 	frappe.has_permission("BR Simples Nacional Month", "create", throw=True)
 	check_permission(company)
 	last = add_months(to_month(None), -1)
@@ -158,29 +146,27 @@ def get_missing_months(company: str) -> list[dict]:
 		{
 			"month": format_month(month),
 			"domestic_revenue": None if data.missing else data.domestic,
-			"export_revenue": None if data.missing else data.export,
+			"export_revenue": data.export,
+			"invoiced": None if data.missing else [data.domestic, data.export],
 		}
 		for month, data in history.months.items()
-		if month >= first and data.payroll is None and not (history.start and month < history.start)
+		if month >= first and not data.recorded and not (history.start and month < history.start)
 	]
 
 
 @frappe.whitelist(methods=["POST"])
 def save_months(company: str, rows: str | list) -> int:
-	"""Create the months of `get_missing_months`. A revenue equal to the one of the invoices keeps coming
-	from them; a different one, or of a month before the first invoice, is saved as typed."""
+	"""Create the months of `get_missing_months`. A revenue equal to the one in `invoiced` keeps coming from
+	the invoices, even if they changed since then; a different one, or of a month before the first invoice,
+	is saved as typed. An empty payroll is not informed."""
 	rows = json.loads(rows) if isinstance(rows, str) else rows
 	# Zero changes the rates, so it is never assumed.
 	if empty := [
 		row.get("month")
 		for row in rows
-		if any(row.get(field) in (None, "") for field in ("domestic_revenue", "payroll"))
+		if any(row.get(field) in (None, "") for field in ("domestic_revenue", "export_revenue"))
 	]:
-		frappe.throw(
-			_("Enter the revenue and the payroll of {0}. Enter 0 when there was none.").format(
-				", ".join(empty)
-			)
-		)
+		frappe.throw(_("Enter the revenue of {0}. Enter 0 when there was none.").format(", ".join(empty)))
 	missing = {row["month"]: row for row in get_missing_months(company)}
 	for row in rows:
 		current = missing.get(row.get("month"))
@@ -188,16 +174,17 @@ def save_months(company: str, rows: str | list) -> int:
 			frappe.throw(_("Reload the page: {0} was already filled in").format(row.get("month")))
 		number, year = current["month"].split("/")
 		revenue = {field: flt(row.get(field), 2) for field in ("domestic_revenue", "export_revenue")}
-		from_invoices = all(
-			current[field] is not None and flt(current[field], 2) == value for field, value in revenue.items()
-		)
+		invoiced = row["invoiced"] if "invoiced" in row else current["invoiced"]
+		from_invoices = bool(invoiced) and [flt(value, 2) for value in invoiced] == list(revenue.values())
+		payroll = row.get("payroll")
 		doc = frappe.new_doc("BR Simples Nacional Month")
 		doc.update(
 			{
 				"company": company,
 				"month": MONTHS[int(number) - 1],
 				"year": int(year),
-				"payroll": flt(row.get("payroll"), 2),
+				"payroll": flt(payroll, 2),
+				"no_payroll": int(payroll not in (None, "") and not flt(payroll, 2)),
 				"revenue_informed": int(not from_invoices),
 				**({} if from_invoices else revenue),
 			}

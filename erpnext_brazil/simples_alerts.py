@@ -4,7 +4,7 @@ import datetime
 
 import frappe
 from frappe import _
-from frappe.desk.doctype.notification_log.notification_log import enqueue_create_notification
+from frappe.desk.doctype.notification_log.notification_log import make_notification_logs
 from frappe.utils import fmt_money, getdate
 from frappe.utils.user import get_users_with_role
 
@@ -12,7 +12,9 @@ from erpnext_brazil.simples_months import (
 	DOCTYPE,
 	EXPORT,
 	MARKETS,
+	MONTHS,
 	SimplesHistory,
+	get_currency_message,
 	get_establishments,
 	is_in_simples,
 	to_month,
@@ -81,36 +83,45 @@ def notify() -> None:
 	for company in frappe.get_all("Company", {"country": "Brazil"}, pluck="name", order_by="creation"):
 		if company in done or not is_in_simples(company):
 			continue
-		done.update(get_establishments(company))
+		establishments = get_establishments(company)
+		done.update(establishments)
+		if get_currency_message(establishments):
+			continue
+		frappe.db.savepoint("simples_alerts")
 		try:
 			history = SimplesHistory(company, months[0], months[-1])
 			for month in months:
 				for alert in get_alerts(history, month):
-					notify_level(company, month.year, alert)
+					notify_level(establishments, month, alert)
 		except Exception:
+			frappe.db.rollback(save_point="simples_alerts")
 			frappe.log_error(title=f"Simples Nacional alerts: {company}")
 
 
-def notify_level(company: str, year: int, alert: dict) -> None:
-	key = f"br_simples_alert:{company}:{year}:{alert['market']}"
+def notify_level(establishments: list[str], month: datetime.date, alert: dict) -> None:
+	company = establishments[0]
+	key = f"br_simples_alert:{company}:{month.year}:{alert['market']}"
 	if int(frappe.db.get_global(key) or 0) >= alert["level"]:
 		return
+	# The revenue is of every establishment, as in `check_permission`.
 	users = [
 		user
 		for user in get_users_with_role(RECIPIENTS)
-		if frappe.has_permission("Company", "read", company, user=user)
+		if all(frappe.has_permission("Company", "read", name, user=user) for name in establishments)
 	]
 	if not users:
 		return
-	enqueue_create_notification(
-		users,
+	# In the transaction of the level: a queued job could be lost after the level is saved.
+	make_notification_logs(
 		{
 			"type": "Alert",
 			"document_type": "Company",
 			"document_name": company,
-			"title": _("{0}: Simples Nacional {1}").format(company, year),
+			"title": _("{0}: Simples Nacional {1}").format(company, month.year),
 			"description": alert["message"],
-			"link": f"/desk/query-report/BR Simples Nacional Revenue?company={frappe.utils.quote(company)}",
+			"link": "/desk/query-report/BR Simples Nacional Revenue?"
+			+ f"company={frappe.utils.quote(company)}&month={MONTHS[month.month - 1]}&year={month.year}",
 		},
+		users,
 	)
 	frappe.db.set_global(key, alert["level"])

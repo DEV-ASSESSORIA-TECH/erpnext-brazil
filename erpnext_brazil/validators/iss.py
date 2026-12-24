@@ -43,9 +43,7 @@ def set_simples_withholding(doc, method=None):
 	"""`before_validate` hook for Sales Invoice: the effective ISS rate that a Simples Nacional company
 	informs when the customer withholds it. Runs before ERPNext calculates the taxes, whose row follows it."""
 	doc.flags.br_iss_rate_reason = None
-	if not doc.br_iss_withheld or doc.get("is_opening") == "Yes":
-		return
-	if doc.get("is_return") and doc.get("return_against"):
+	if doc.get("is_opening") == "Yes" or (doc.get("is_return") and doc.get("return_against")):
 		return
 	services = [row for row in doc.items if row.get("br_national_service")]
 	company = frappe.get_cached_doc("Company", doc.company)
@@ -55,27 +53,54 @@ def set_simples_withholding(doc, method=None):
 		return
 
 	before = doc.get_doc_before_save()
-	calculated = doc.br_iss_rate_from_table and (not before or before.br_iss_rate == doc.br_iss_rate)
-	if not doc.br_iss_rate or calculated:
-		# ERPNext replaces the date when the user does not set it.
-		date = doc.posting_date if doc.get("set_posting_time") and doc.posting_date else nowdate()
+	if not doc.br_iss_withheld or len({row.br_national_service for row in services}) > 1:
+		# `validate_iss` clears the rate, and warns about the services that need separate invoices.
+		doc.br_iss_rate = doc.br_iss_rate_from_table = 0
+	elif not doc.br_iss_rate or (
+		doc.br_iss_rate_from_table and (not before or before.br_iss_rate == doc.br_iss_rate)
+	):
 		annexes = {row.get("br_simples_annex") for row in services}
-		doc.br_iss_rate, doc.flags.br_iss_rate_reason = get_withholding_rate(doc.company, annexes, date)
-		doc.br_iss_rate_from_table = int(bool(doc.br_iss_rate))
+		doc.br_iss_rate, reason = get_withholding_rate(doc.company, annexes, get_final_date(doc))
+		doc.flags.br_iss_rate_reason = reason
+		# A calculated rate can be zero, as from 2033.
+		doc.br_iss_rate_from_table = int(reason is None)
 	else:
 		doc.br_iss_rate_from_table = 0
-	set_tax_rate(doc, company)
+	set_tax_rate(doc, company, before)
 
 
-def set_tax_rate(doc, company) -> None:
-	"""Put the rate in the tax row that came from the template. Never creates a row; without a single row
-	over the whole invoice, `compare_with_taxes` warns about the difference."""
+def get_final_date(doc):
+	"""Date of the invoice after ERPNext replaces the one that the user did not set."""
+	kept = doc.get("set_posting_time") or frappe.flags.in_import or doc.flags.from_restore
+	return doc.posting_date if kept and doc.posting_date else nowdate()
+
+
+def set_tax_rate(doc, company, before) -> None:
+	"""Put the rate in the tax row that came from the template, or zero when the row has a previous rate
+	that is no longer valid. Never creates a row; without a single row over the whole invoice,
+	`compare_with_taxes` warns about the difference."""
 	account = company.get("br_iss_expense_account")
-	rows = [tax for tax in doc.taxes if account and tax.account_head == account]
-	if not doc.br_iss_rate or len(rows) != 1 or not all(row.get("br_national_service") for row in doc.items):
+	if not account:
 		return
-	if rows[0].charge_type == "On Net Total":
-		rows[0].rate = -flt(doc.br_iss_rate)
+	load_taxes_template(doc)
+	rows = [tax for tax in doc.taxes if tax.account_head == account]
+	if len(rows) != 1 or rows[0].charge_type != "On Net Total":
+		return
+	if doc.br_iss_rate or doc.br_iss_rate_from_table:
+		if all(row.get("br_national_service") for row in doc.items):
+			rows[0].rate = -flt(doc.br_iss_rate)
+	elif before and before.br_iss_withheld and before.br_iss_rate:
+		if flt(rows[0].rate + before.br_iss_rate, 6) == 0:
+			rows[0].rate = 0
+
+
+def load_taxes_template(doc) -> None:
+	"""ERPNext can add the rows of the template during `validate`, right before the totals: add them now, in
+	the same way. The setting excludes the one that adds rows from the items."""
+	if doc.get("taxes") or not doc.get("taxes_and_charges"):
+		return
+	if frappe.get_single_value("Accounts Settings", "add_taxes_from_taxes_and_charges_template"):
+		doc.set_taxes_and_charges()
 
 
 def validate_iss(doc, method=None):
@@ -246,7 +271,9 @@ def set_rate(doc, service: str, in_simples: bool, warnings: list[str]) -> bool:
 	rate = None
 	if in_simples:
 		# Set by `set_simples_withholding`, or typed.
-		if not doc.br_iss_rate:
+		if doc.br_iss_rate_from_table:
+			rate = doc.br_iss_rate
+		elif not doc.br_iss_rate:
 			if doc.flags.br_iss_rate_reason:
 				warnings.append(
 					_("The ISS rate was not calculated: {0}.").format(doc.flags.br_iss_rate_reason)

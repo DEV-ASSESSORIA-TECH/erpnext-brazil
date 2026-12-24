@@ -14,6 +14,7 @@ from erpnext_brazil.simples_months import (
 	format_month,
 	get_months,
 	get_period,
+	uses_factor_r,
 )
 from erpnext_brazil.simples_tables import get_effective_rate
 
@@ -30,7 +31,8 @@ def execute(filters=None):
 	show_payroll = can_read_payroll()
 	months = get_months(add_months(last, -11), last)
 	history = SimplesHistory(filters.company, months[0], last)
-	data = [get_row(history, month, annex, show_payroll) for month in months]
+	with_payroll = uses_factor_r()
+	data = [get_row(history, month, annex, show_payroll, with_payroll) for month in months]
 	incomplete = any(row["incomplete"] for row in data)
 	message = (
 		_("The months marked as incomplete have revenue or payroll to enter in {0}.").format(
@@ -42,7 +44,7 @@ def execute(filters=None):
 	return get_columns(annex, show_payroll), data, message
 
 
-def get_row(history: SimplesHistory, month, annex: str, show_payroll: bool) -> dict:
+def get_row(history: SimplesHistory, month, annex: str, show_payroll: bool, with_payroll: bool) -> dict:
 	values = history.months[month]
 	row = {
 		"month": format_month(month),
@@ -65,7 +67,9 @@ def get_row(history: SimplesHistory, month, annex: str, show_payroll: bool) -> d
 		"bracket": rate.bracket if rate else None,
 		"rate": rate.rate if rate else None,
 		"iss": rate.iss if rate else None,
-		"incomplete": cint(bool(calculation.missing_revenue or calculation.missing_payroll)),
+		"incomplete": cint(
+			bool(calculation.missing_revenue or (with_payroll and calculation.missing_payroll))
+		),
 	}
 
 

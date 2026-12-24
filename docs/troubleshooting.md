@@ -65,6 +65,7 @@ As regras completas estão em [CPF e CNPJ](tax-id.md#regras).
 | "O CNAE ... está repetido: informe-o uma vez, como principal ou secundário" | Remova a repetição na lista de secundários. Veja [CNAE](cnae.md#regras).                                                                              |
 | "O ISS não pode ser retido: ..."                                            | A NFS-e não aceita retenção nesse caso. Veja [retenção recusada](iss.md#retencao-recusada).                                                           |
 | "A alíquota do ISS não foi calculada: ..."                                  | Falta um dado do Simples Nacional, dito na mensagem, como a receita de um mês. Veja [ISS retido na fatura](simples-nacional.md#iss-retido-na-fatura). |
+| "Empresas com a mesma raiz de CNPJ têm um só registro por mês ..."          | O CNPJ novo junta empresas que já têm os mesmos meses do Simples. Exclua os registros repetidos de uma delas e salve de novo.                         |
 | "Este não é um arquivo de alíquotas do portal da NFS-e..."                  | Extraia o ZIP e envie o CSV de um estado, sem abri-lo nem salvá-lo numa planilha. Veja [importar](iss-rates.md#importar-do-portal-da-nfs-e).          |
 | Regime Tributário só leitura                                                | Com CRT do Simples Nacional, o regime vem do CRT e é gravado ao salvar.                                                                               |
 

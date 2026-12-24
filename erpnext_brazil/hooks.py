@@ -58,6 +58,7 @@ doc_events = {
 			"erpnext_brazil.validators.cnae.validate_cnaes",
 			"erpnext_brazil.lookups.cnpj.clear_outdated_lookup",
 			"erpnext_brazil.validators.company.validate_company",
+			"erpnext_brazil.simples_months.validate_cnpj_root",
 		],
 		"on_update": "erpnext_brazil.company_setup.set_up_company",
 	},

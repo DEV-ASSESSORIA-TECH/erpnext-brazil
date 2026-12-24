@@ -12,6 +12,7 @@
   "year",
   "values_section",
   "payroll",
+  "no_payroll",
   "revenue_column",
   "revenue_informed",
   "domestic_revenue",
@@ -70,7 +71,16 @@
    "options": "BRL",
    "permlevel": 1,
    "non_negative": 1,
-   "description": "Salaries, owners' withdrawals, employer's social security and FGTS paid in the month. Used in factor R. Enter 0 when nothing was paid."
+   "description": "Salaries, owners' withdrawals, employer's social security and FGTS paid in the month. Used only in factor R."
+  },
+  {
+   "fieldname": "no_payroll",
+   "fieldtype": "Check",
+   "label": "No Payroll in the Month",
+   "default": "0",
+   "permlevel": 1,
+   "depends_on": "eval:!doc.payroll",
+   "description": "Without this mark, an empty payroll is one that was not informed."
   },
   {
    "fieldname": "revenue_column",

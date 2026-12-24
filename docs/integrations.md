@@ -89,7 +89,7 @@ rate.rate, rate.iss  # (10.56, 3.432)
 rate.taxes  # a parte de cada tributo
 ```
 
-Confira antes `calculation.missing_revenue` e `calculation.missing_payroll`, os meses sem receita ou folha informada: com eles, a RBT12 está incompleta e o Fator R é `None`.
+Confira antes `calculation.missing_revenue` e `calculation.missing_payroll`, os meses sem receita ou folha informada: com eles, o Fator R é `None`, e sem a receita a RBT12 está incompleta.
 
 Para um anexo, uma RBT12 e uma data quaisquer, use `get_effective_rate("III", 600000, "2027-03-10")`, de `erpnext_brazil.simples_tables`.
 

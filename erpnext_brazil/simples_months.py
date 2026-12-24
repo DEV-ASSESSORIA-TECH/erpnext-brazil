@@ -108,6 +108,8 @@ class Month:
 	"""None when it was not informed."""
 	informed: bool = False
 	"""The revenue was typed, and replaces the one of the invoices."""
+	recorded: bool = False
+	"""Has a `BR Simples Nacional Month`, even without the payroll."""
 	missing: bool = False
 	"""Before the first invoice, and the revenue was not informed."""
 
@@ -121,7 +123,7 @@ class Calculation:
 	month: datetime.date
 	rbt12: dict[str, float]
 	factor_r: float | None
-	"""None while there is payroll to inform."""
+	"""None while there is payroll or revenue to inform."""
 	missing_revenue: list[datetime.date] = field(default_factory=list)
 	missing_payroll: list[datetime.date] = field(default_factory=list)
 
@@ -142,9 +144,14 @@ class SimplesHistory:
 
 	def __init__(self, company: str, first: datetime.date, last: datetime.date):
 		self.companies = get_establishments(company)
+		if message := get_currency_message(self.companies):
+			frappe.throw(message, title=_("Invalid Currency"))
 		self.start = get_start_of_activity(self.companies)
-		# A month needs up to 14 before it; the returns of the year before can still reduce its revenue.
-		self.months = {month: Month(month) for month in get_months(add_months(first, -26), last)}
+		# A month needs up to 14 before it. Returns can reduce every month after them, so the history
+		# starts at the first one: the revenue of a month must not depend on the months asked for.
+		first = add_months(first, -14)
+		first = min(first, get_first_invoice_month(self.companies, is_return=1) or first)
+		self.months = {month: Month(month) for month in get_months(first, last)}
 		self.load_invoices()
 		self.load_records()
 
@@ -166,14 +173,16 @@ class SimplesHistory:
 					"company": ["in", self.companies],
 					"period": ["between", (min(self.months), max(self.months))],
 				},
-				["period", "payroll", "revenue_informed", "domestic_revenue", "export_revenue"],
+				["period", "payroll", "no_payroll", "revenue_informed", "domestic_revenue", "export_revenue"],
 			)
 		}
 		first_known = self.first_invoice or to_month(None)
 		carried = dict.fromkeys(MARKETS, 0)
 		for month, data in self.months.items():
 			record = records.get(month)
-			data.payroll = flt(record.payroll) if record else None
+			data.recorded = bool(record)
+			if record and (record.payroll or record.no_payroll):
+				data.payroll = flt(record.payroll)
 			data.informed = bool(record and record.revenue_informed)
 			data.missing = (
 				not data.informed and month < first_known and not (self.start and month < self.start)
@@ -195,6 +204,7 @@ class SimplesHistory:
 		window, factor = get_window(month, self.start, lag)
 		months = [self.months[item] for item in window]
 		missing_payroll = [data.month for data in months if data.payroll is None]
+		missing_revenue = [data.month for data in months if data.missing]
 		payroll = sum(data.payroll or 0 for data in months)
 		revenue = sum(data.revenue for data in months)
 		return Calculation(
@@ -202,8 +212,10 @@ class SimplesHistory:
 			rbt12={
 				market: flt(sum(getattr(data, market) for data in months) * factor, 2) for market in MARKETS
 			},
-			factor_r=None if missing_payroll else get_factor_r(payroll, revenue, has_months=bool(months)),
-			missing_revenue=[data.month for data in months if data.missing],
+			factor_r=None
+			if missing_payroll or missing_revenue
+			else get_factor_r(payroll, revenue, has_months=bool(months)),
+			missing_revenue=missing_revenue,
 			missing_payroll=missing_payroll,
 		)
 
@@ -242,6 +254,42 @@ def get_establishments(company: str) -> list[str]:
 	return names if company in names else [company, *names]
 
 
+def get_currency_message(companies: list[str]) -> str | None:
+	"""The revenue is in the currency of the company, and the tables and limits are in BRL."""
+	others = frappe.get_all(
+		"Company", {"name": ["in", companies], "default_currency": ["!=", "BRL"]}, pluck="name"
+	)
+	return _("the currency of {0} is not BRL").format(", ".join(others)) if others else None
+
+
+def validate_cnpj_root(doc, method=None) -> None:
+	"""`validate` hook for Company: a new CNPJ root or country cannot join two records of a month."""
+	before = doc.get_doc_before_save()
+	root = get_cnpj_root(doc.tax_id)
+	if not before or not root or doc.country != "Brazil":
+		return
+	if get_cnpj_root(before.tax_id) == root and before.country == doc.country:
+		return
+	periods = frappe.get_all(DOCTYPE, {"company": doc.name}, pluck="period")
+	companies = frappe.get_all("Company", {"country": "Brazil", "name": ["!=", doc.name]}, ["name", "tax_id"])
+	others = [row.name for row in companies if get_cnpj_root(row.tax_id) == root]
+	if not periods or not others:
+		return
+	repeated = frappe.get_all(
+		DOCTYPE,
+		{"company": ["in", others], "period": ["in", periods]},
+		pluck="period",
+		order_by="period",
+	)
+	if repeated:
+		frappe.throw(
+			_(
+				"Companies with the same CNPJ root have one record for each month in {0}. Delete the repeated ones before you change the CNPJ: {1}"
+			).format(frappe.bold(_(DOCTYPE)), join_months(repeated)),
+			title=_("Duplicate Month"),
+		)
+
+
 def get_start_of_activity(companies: list[str]) -> datetime.date | None:
 	"""Month of the oldest Date of Establishment."""
 	dates = frappe.get_all(
@@ -252,14 +300,16 @@ def get_start_of_activity(companies: list[str]) -> datetime.date | None:
 	return to_month(min(dates)) if dates else None
 
 
-def get_first_invoice_month(companies: list[str]) -> datetime.date | None:
+def get_first_invoice_month(companies: list[str], is_return: int | None = None) -> datetime.date | None:
 	invoice = frappe.qb.DocType("Sales Invoice")
-	day = (
+	query = (
 		frappe.qb.from_(invoice)
 		.select(Min(invoice.posting_date))
 		.where((invoice.docstatus == 1) & invoice.company.isin(companies) & (invoice.is_opening != "Yes"))
-		.run()
-	)[0][0]
+	)
+	if is_return is not None:
+		query = query.where(invoice.is_return == is_return)
+	day = query.run()[0][0]
 	return to_month(day) if day else None
 
 
@@ -356,6 +406,8 @@ def get_withholding_rate(company: str, annexes: Iterable[str | None], on_date) -
 	effective ISS of the annex, always over the 12 months before the previous month.
 	"""
 	month = to_month(on_date)
+	if message := get_currency_message(get_establishments(company)):
+		return 0, message
 	history = SimplesHistory(company, month, month)
 	if history.start:
 		age = count_months(history.start, month)
@@ -378,6 +430,28 @@ def get_withholding_rate(company: str, annexes: Iterable[str | None], on_date) -
 	if not rate:
 		return 0, _("there is no Simples Nacional table for this date")
 	return flt(rate.iss, 2), None
+
+
+def uses_factor_r() -> bool:
+	"""The payroll matters only with services subject to factor R."""
+	return bool(frappe.db.exists("Item", {"br_simples_annex": ANNEX_BY_FACTOR, "disabled": 0}))
+
+
+def get_missing_messages(calculation: Calculation, with_payroll: bool = True) -> list[str]:
+	messages = []
+	if calculation.missing_revenue:
+		messages.append(
+			_("The RBT12 is incomplete: enter the revenue of {0}.").format(
+				join_months(calculation.missing_revenue)
+			)
+		)
+	if with_payroll and calculation.missing_payroll:
+		messages.append(
+			_("Factor R was not calculated: enter the payroll of {0}.").format(
+				join_months(calculation.missing_payroll)
+			)
+		)
+	return messages
 
 
 def join_months(months: list[datetime.date]) -> str:

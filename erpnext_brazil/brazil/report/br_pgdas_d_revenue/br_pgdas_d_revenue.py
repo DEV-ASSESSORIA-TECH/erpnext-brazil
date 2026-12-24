@@ -13,8 +13,8 @@ from erpnext_brazil.simples_months import (
 	SimplesHistory,
 	check_permission,
 	get_invoiced_revenue,
+	get_missing_messages,
 	get_period,
-	join_months,
 )
 from erpnext_brazil.validators.iss import TAXABLE
 
@@ -59,8 +59,10 @@ def get_group(row, calculation) -> tuple:
 
 
 def get_iss_situation(row) -> str | None:
-	if not row.is_service:
+	if row.is_goods:
 		return None
+	if not row.is_service:
+		return _("No national tax code")
 	if row.br_iss_taxation and row.br_iss_taxation != TAXABLE:
 		return _(row.br_iss_taxation)
 	if row.br_iss_suspension:
@@ -89,10 +91,12 @@ def get_messages(values, calculation, data: list[dict], invoiced: float) -> str 
 			)
 		)
 	if any(row["annex"] == ANNEX_BY_FACTOR for row in data) and calculation:
+		messages += get_missing_messages(calculation)
+	if any(row.get("iss") == _("No national tax code") for row in data):
 		messages.append(
-			_("Factor R was not calculated: enter the payroll of {0}.").format(
-				join_months(calculation.missing_payroll)
-			)
+			_(
+				"There are items without {0}, and their ISS is unknown. Fill it in for the next invoices."
+			).format(frappe.bold(_("National Tax Code")))
 		)
 	return "<br>".join(messages) or None
 

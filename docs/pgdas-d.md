@@ -23,7 +23,8 @@ O relatório mostra só a receita das faturas. Ele avisa quando:
 - a receita do mês foi digitada e é outra;
 - devoluções maiores que a receita de um mês mudam o valor deste;
 - há serviços sem anexo, que aparecem como **Sem anexo**;
-- falta a folha para calcular o Fator R.
+- falta a folha ou a receita de algum mês para calcular o Fator R: o anexo aparece como `Anexo III ou V (Fator R)`;
+- há itens sem estoque e sem código de tributação nacional, que aparecem como **Sem código nacional**.
 
 Substituição tributária, tributação monofásica e outros casos que o PGDAS-D separa para produtos não aparecem: separe esses valores à parte.
 

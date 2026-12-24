@@ -30,7 +30,7 @@ Itens com **Maintain Stock** são sempre do Anexo I e não têm o campo. A venda
 A alíquota de um mês depende da receita de até 13 meses antes. Para informar todos de uma vez:
 
 1. Em **BR** > **Simples Nacional** > **Meses**, clique em **Preencher Meses Anteriores** e escolha a empresa.
-1. Digite a receita e a folha de cada mês. Digite 0 quando não houve: um valor vazio é recusado. Exclua da lista os meses que não quer informar agora.
+1. Digite a receita de cada mês e, se houver serviços sujeitos ao Fator R, a folha. Digite 0 quando não houve: uma receita vazia é recusada, e uma folha vazia conta como não informada. Exclua da lista os meses que não quer informar agora.
 1. Salve. Os meses já preenchidos não aparecem de novo.
 
 Nos meses com faturas de venda, a receita já vem preenchida e continua acompanhando as faturas; ela só passa a ser digitada se você mudar o valor.
@@ -39,6 +39,7 @@ Nos meses com faturas de venda, a receita já vem preenchida e continua acompanh
 
 Todo mês, clique em **Adicionar** e informe a **Folha Paga**: salários, pró-labore, contribuição previdenciária patronal e FGTS pagos no mês. Ela é usada só no Fator R: uma empresa sem serviços sujeitos a ele não precisa informá-la.
 
+- Num mês sem folha, marque **Sem Folha no Mês**. Sem a marca, a folha vazia conta como não informada, e o Fator R não é calculado.
 - Cada mês é informado uma vez por raiz de CNPJ e vale para a matriz e as filiais cadastradas como Company.
 - Marque **Digitar a Receita** quando as faturas não têm toda a receita do mês. O valor digitado substitui o das faturas.
 
@@ -53,12 +54,13 @@ O relatório **Receita e Alíquotas** mostra os mesmos números para os 12 meses
 Quando a empresa tem CRT 1 e a fatura tem **ISS Retido pelo Cliente**, o app preenche a **Alíquota do ISS** com o [ISS efetivo](simples-nacional-rules.md#iss-retido) do anexo dos serviços e atualiza a linha de imposto que veio do modelo; veja [configurar os impostos](iss-taxes.md#vendas).
 
 - Uma alíquota digitada é mantida. Apague-a para o app calcular de novo.
+- Quando a alíquota deixa de valer, como ao desmarcar a retenção, a linha de imposto que a seguia volta a zero.
 - Quando falta algum dado, a alíquota fica vazia e o aviso diz o que preencher, como a receita de um mês.
 - Serviços de anexos diferentes na mesma fatura não têm uma alíquota única: separe as faturas.
 
 ## Avisos de limite
 
-O app avisa quando a receita do ano passa de 80% do sublimite, do sublimite, do limite e de mais de 20% de cada um deles; veja [os valores e os efeitos](simples-nacional-rules.md#sublimite-e-limite). O aviso aparece no registro do mês e chega uma vez por nível, no sino do ERPNext, aos usuários com o papel **Accounts Manager**. Nenhuma venda é bloqueada.
+O app avisa quando a receita do ano passa de 80% do sublimite, do sublimite, do limite e de mais de 20% de cada um deles; veja [os valores e os efeitos](simples-nacional-rules.md#sublimite-e-limite). O aviso aparece no registro do mês e chega uma vez por nível, no sino do ERPNext, aos usuários com o papel **Accounts Manager** e acesso a todas as empresas da raiz de CNPJ. Nenhuma venda é bloqueada.
 
 O CRT não muda sozinho: com a receita acima do sublimite, confirme com o contador quando passar a empresa para o CRT 2.
 
@@ -82,7 +84,7 @@ Frete ou outro valor cobrado do cliente numa linha de impostos não entra na rec
 
 </div>
 
-A receita segue o regime de competência. Empresas que optaram pelo regime de caixa podem digitar a receita de cada mês.
+Todas as empresas da raiz de CNPJ precisam ter o real (BRL) como moeda. A receita segue o regime de competência. Empresas que optaram pelo regime de caixa podem digitar a receita de cada mês.
 
 ## Permissões
 

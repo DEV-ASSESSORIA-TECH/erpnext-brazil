@@ -1171,8 +1171,8 @@ msgstr "Receita mês a mês"
 msgid "Revenue of the Year"
 msgstr "Receita no Ano"
 
-msgid "Salaries, owners' withdrawals, employer's social security and FGTS paid in the month. Used in factor R. Enter 0 when nothing was paid."
-msgstr "Salários, pró-labore, contribuição previdenciária patronal e FGTS pagos no mês. Usada no Fator R. Informe 0 quando não houve pagamento."
+msgid "Salaries, owners' withdrawals, employer's social security and FGTS paid in the month. Used only in factor R."
+msgstr "Salários, pró-labore, contribuição previdenciária patronal e FGTS pagos no mês. Usada só no Fator R."
 
 msgid "Share of Each Tax"
 msgstr "Repartição dos Tributos"
@@ -1204,8 +1204,8 @@ msgstr "A empresa sai do Simples Nacional"
 msgid "The months marked as incomplete have revenue or payroll to enter in {0}."
 msgstr "Os meses marcados como incompletos têm receita ou folha a informar em {0}."
 
-msgid "The revenue of the invoices is already filled in. Enter the payroll and the revenue of the months before ERPNext; 0 means that there was none. Delete the months you do not want to save."
-msgstr "A receita das faturas já está preenchida. Digite a folha e a receita dos meses anteriores ao ERPNext; 0 significa que não houve. Exclua os meses que não quer salvar."
+msgid "The revenue of the invoices is already filled in. Enter the revenue of the months before ERPNext and the payroll, used only in factor R; 0 means that there was none. Delete the months you do not want to save."
+msgstr "A receita das faturas já está preenchida. Digite a receita dos meses anteriores ao ERPNext e a folha, usada só no Fator R; 0 significa que não houve. Exclua os meses que não quer salvar."
 
 msgid "The revenue of the year, {0}, passed 80% of the sublimit of {1}."
 msgstr "A receita do ano, {0}, passou de 80% do sublimite de {1}."
@@ -1327,5 +1327,26 @@ msgstr "Novembro"
 msgid "December"
 msgstr "Dezembro"
 
-msgid "Enter the revenue and the payroll of {0}. Enter 0 when there was none."
-msgstr "Informe a receita e a folha de {0}. Digite 0 quando não houve."
+msgid "Enter the revenue of {0}. Enter 0 when there was none."
+msgstr "Informe a receita de {0}. Digite 0 quando não houve."
+
+msgid "No Payroll in the Month"
+msgstr "Sem Folha no Mês"
+
+msgid "Without this mark, an empty payroll is one that was not informed."
+msgstr "Sem esta marca, a folha vazia conta como não informada."
+
+msgid "the currency of {0} is not BRL"
+msgstr "a moeda de {0} não é BRL"
+
+msgid "Invalid Currency"
+msgstr "Moeda Inválida"
+
+msgid "No national tax code"
+msgstr "Sem código nacional"
+
+msgid "There are items without {0}, and their ISS is unknown. Fill it in for the next invoices."
+msgstr "Há itens sem {0}, e não se sabe a situação do ISS deles. Preencha-o para as próximas faturas."
+
+msgid "Companies with the same CNPJ root have one record for each month in {0}. Delete the repeated ones before you change the CNPJ: {1}"
+msgstr "Empresas com a mesma raiz de CNPJ têm um só registro por mês em {0}. Exclua os repetidos antes de mudar o CNPJ: {1}"
