@@ -23,12 +23,17 @@ Acompanhe o Simples Nacional: alíquota efetiva, ISS retido, limites de receita 
 - **Totais com centavos:** uma fatura de R$ 965,70 não é mais arredondada para R$ 966,00, na cobrança e na impressão. [Entenda](company.md#arredondamento)
 - **Endereço completo:** número e bairro aparecem nos endereços também quando o setup wizard rodou antes da instalação do app. [Ver o modelo](address.md#modelo-de-endereco)
 - **Meses anteriores pelo teclado:** a tecla Tab não perde mais a folha digitada nem leva o próximo valor para a coluna errada. [Como preencher](simples-nacional.md#preencher-os-meses-anteriores)
+- **Impostos na instalação:** as empresas sem lançamentos deixam de ter o ICMS de 19% como padrão, que impedia salvar a fatura das outras empresas. [Entenda](iss-taxes.md#empresas-ja-cadastradas)
+- **Municípios:** a busca mostra primeiro o nome exato, e todos aparecem com a UF, como `Campinas/SP`. A tabela do IBGE agora é só leitura. [Ver a tabela](municipalities.md)
+- **Lista de alíquotas de ISS:** mostra a porcentagem e o município com a UF. [Alíquotas](iss-rates.md)
+- **Fatura de venda:** a suspensão do ISS pode ser preenchida antes do primeiro salvamento. [Ver os campos](iss.md#na-fatura-de-venda)
+- **Criação de clientes e fornecedores:** o aviso de endereço só aparece se você não o cadastrar, e um nome fantasia como `DIRECAO GERAL` não é mais sugerido como nome. [Como criar](customers-suppliers.md)
 
 ### ⚠️ Ao atualizar
 
 - Rode `bench build --app erpnext_brazil` e depois `bench --site <site> migrate`.
 - **Empresas do Simples Nacional:** escolha o anexo de cada serviço e preencha os meses anteriores. Sem eles, a alíquota do ISS retido continua sendo digitada. [Por onde começar](simples-nacional.md)
-- **Empresas já cadastradas:** desmarque **Default** no `Brazil ICMS 19%`, nos modelos de vendas e de compras. [Como fazer](iss-taxes.md#empresas-ja-cadastradas)
+- **Empresas já cadastradas:** ao atualizar, desmarque **Default** no `Brazil ICMS 19%`, nos modelos de vendas e de compras. [Como fazer](iss-taxes.md#empresas-ja-cadastradas)
 - **Totais em reais:** passam a ter centavos no site todo. Os documentos já enviados não mudam; os rascunhos são recalculados ao salvar. [Entenda](company.md#arredondamento)
 
 ## 0.10.0 - 23/12/2026

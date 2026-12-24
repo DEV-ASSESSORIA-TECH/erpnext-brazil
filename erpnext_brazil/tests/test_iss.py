@@ -3,9 +3,12 @@ from unittest.mock import patch
 
 import frappe
 from frappe.tests import IntegrationTestCase, UnitTestCase
+from frappe.utils import formatdate
 
+from erpnext_brazil.brazil.doctype.br_iss_rate.br_iss_rate import get_label
 from erpnext_brazil.brazil.doctype.br_iss_rate_import import br_iss_rate_import
 from erpnext_brazil.iss_rates import HEADER, get_iss_rate, get_state, is_valid_rate, read_rows
+from erpnext_brazil.services import format_service
 from erpnext_brazil.validators import iss
 
 SAO_PAULO, CAMPINAS, SANTOS, RIO = "3550308", "3509502", "3548500", "3304557"
@@ -110,6 +113,13 @@ class TestISSRates(IntegrationTestCase):
 			with self.subTest(values=values), self.assertRaises(frappe.ValidationError):
 				self.rate(**values)
 
+	def test_overlap_shows_the_period_instead_of_the_name(self):
+		first = self.rate(3, end="2026-06-30")
+		with self.assertRaises(frappe.ValidationError) as error:
+			self.rate(4, start="2026-06-01")
+		self.assertIn(f">{get_label(first)}</a>", str(error.exception))
+		self.assertIn(formatdate("2026-06-30"), get_label(first))
+
 	def test_import(self):
 		content = csv(
 			(SANTOS, "01.01.01.000", "2,5", "2026-01-01", "2026-05-20"),
@@ -207,7 +217,7 @@ class TestISSRates(IntegrationTestCase):
 		).insert()
 		found = br_iss_rate_import.read_file(file.file_url)
 		self.assertEqual(found["state"], "SP")
-		self.assertIn({"name": SANTOS, "municipality_name": "Santos"}, found["municipalities"])
+		self.assertIn({"name": SANTOS, "title": "Santos/SP"}, found["municipalities"])
 		self.assertIn(CAMPINAS, [city.name for city in found["municipalities"]])
 		self.assertNotIn(RIO, [city.name for city in found["municipalities"]])
 
@@ -372,7 +382,9 @@ class TestISSInInvoice(IntegrationTestCase):
 
 	def test_missing_rate_warns_and_keeps_a_typed_one(self):
 		doc = self.invoice((LABOUR, 100), br_iss_rate=4)
-		self.assertIn("Campinas", self.validate(doc))
+		message = self.validate(doc)
+		self.assertIn("Campinas/SP", message)
+		self.assertIn(format_service(LABOUR), message)
 		self.assertEqual(doc.br_iss_amount, 4)
 		# The rate of another service is not kept.
 		before = self.invoice((SOFTWARE, 100))
@@ -394,6 +406,10 @@ class TestISSInInvoice(IntegrationTestCase):
 		doc = self.invoice((SOFTWARE, 100), br_iss_suspension_process="123", **values)
 		self.assertEqual(self.validate(doc), "[]")
 		self.assertEqual(doc.br_iss_amount, 2)
+		doc.br_iss_suspension = None
+		self.validate(doc)
+		self.assertFalse(doc.br_iss_suspension_process)
+		doc.update({**values, "br_iss_suspension_process": "123"})
 		doc.br_iss_taxation = "Imunidade"
 		self.validate(doc)
 		self.assertFalse(doc.br_iss_suspension or doc.br_iss_suspension_process)

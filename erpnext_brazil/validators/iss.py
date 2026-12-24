@@ -5,6 +5,7 @@ from frappe import _
 from frappe.utils import flt, fmt_money, nowdate
 
 from erpnext_brazil.iss_rates import MAX_RATE, get_iss_rate
+from erpnext_brazil.services import format_service
 from erpnext_brazil.simples_months import get_withholding_rate
 from erpnext_brazil.simples_nacional import ME_EPP, MEI, situation_from_crt
 
@@ -296,12 +297,8 @@ def set_rate(doc, service: str, in_simples: bool, warnings: list[str]) -> bool:
 				_(
 					"There is no ISS rate for service {0} in {1} on this date. Import it or add it in {2}."
 				).format(
-					frappe.bold(service),
-					frappe.bold(
-						frappe.get_cached_value(
-							"BR Municipality", doc.br_iss_municipality, "municipality_name"
-						)
-					),
+					frappe.bold(format_service(service)),
+					frappe.bold(frappe.get_cached_value("BR Municipality", doc.br_iss_municipality, "title")),
 					frappe.bold(_("BR ISS Rate")),
 				)
 			)

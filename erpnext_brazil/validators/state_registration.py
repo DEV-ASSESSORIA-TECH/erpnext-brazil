@@ -10,7 +10,7 @@ from erpnext_brazil.validators.address import (
 	normalize_ibge_municipality_code,
 	normalize_state,
 )
-from erpnext_brazil.validators.customer import get_customer_address
+from erpnext_brazil.validators.customer import ADDRESS_IS_NEXT, get_customer_address
 from erpnext_brazil.validators.tax_id import get_country
 
 # Stored name: code in fiscal documents (indIEDest).
@@ -76,6 +76,8 @@ def validate_state_registration(doc, method=None) -> None:
 	state = get_state_registration_state(doc)
 	if not state and doc.doctype != "Company":
 		# Its address is created after it, and saving it as the primary one validates the registration.
+		if doc.get(ADDRESS_IS_NEXT):
+			return
 		frappe.msgprint(
 			_("Add an address with the state to validate the State Registration"),
 			title=_("State Registration Not Validated"),

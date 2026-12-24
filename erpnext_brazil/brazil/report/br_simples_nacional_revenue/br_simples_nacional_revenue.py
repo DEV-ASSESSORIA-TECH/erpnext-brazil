@@ -7,11 +7,13 @@ from frappe.utils import cint
 from erpnext_brazil.simples_months import (
 	DOMESTIC,
 	EXPORT,
+	Calculation,
 	SimplesHistory,
 	add_months,
 	can_read_payroll,
 	check_permission,
 	format_month,
+	get_missing_messages,
 	get_months,
 	get_period,
 	uses_factor_r,
@@ -33,15 +35,24 @@ def execute(filters=None):
 	history = SimplesHistory(filters.company, months[0], last)
 	with_payroll = uses_factor_r()
 	data = [get_row(history, month, annex, show_payroll, with_payroll) for month in months]
-	incomplete = any(row["incomplete"] for row in data)
-	message = (
-		_("The months marked as incomplete have revenue or payroll to enter in {0}.").format(
-			frappe.bold(_("BR Simples Nacional Month"))
-		)
-		if incomplete
-		else None
+	has_exports = any(row.get(field) for row in data for field in ("export", "rbt12_export", "year_export"))
+	message = get_message([history.calculate(month) for month in months], with_payroll)
+	return get_columns(annex, show_payroll, has_exports), data, message
+
+
+def get_message(calculations: list, with_payroll: bool) -> str | None:
+	"""Which months to fill in, or None when every row is complete."""
+	calculations = [calculation for calculation in calculations if calculation]
+	if not calculations:
+		return None
+	missing = Calculation(
+		month=calculations[-1].month,
+		rbt12={},
+		factor_r=None,
+		missing_revenue=sorted({month for item in calculations for month in item.missing_revenue}),
+		missing_payroll=sorted({month for item in calculations for month in item.missing_payroll}),
 	)
-	return get_columns(annex, show_payroll), data, message
+	return "<br>".join(get_missing_messages(missing, with_payroll)) or None
 
 
 def get_row(history: SimplesHistory, month, annex: str, show_payroll: bool, with_payroll: bool) -> dict:
@@ -73,26 +84,31 @@ def get_row(history: SimplesHistory, month, annex: str, show_payroll: bool, with
 	}
 
 
-def get_columns(annex: str, show_payroll: bool) -> list[dict]:
+def get_columns(annex: str, show_payroll: bool, has_exports: bool) -> list[dict]:
 	def column(fieldname, label, fieldtype="Currency", width=140, **values):
 		if fieldtype == "Currency":
 			values["options"] = "BRL"
 		return {"fieldname": fieldname, "label": label, "fieldtype": fieldtype, "width": width, **values}
 
-	payroll = [column("payroll", _("Payroll Paid"))] if show_payroll else []
+	def export(*args):
+		return [column(*args)] if has_exports else []
+
+	payroll = [column("payroll", _("Payroll Paid"), "Currency", 120)] if show_payroll else []
+	revenue = (_("Domestic Revenue"), "Currency", 190) if has_exports else (_("Revenue"), "Currency", 120)
+	# The rates come first: the columns that explain them can be out of a small screen.
 	return [
-		column("month", _("Month"), "Data", 90),
-		column("domestic", _("Domestic Revenue")),
-		column("export", _("Export Revenue")),
-		column("source", _("Source"), "Data", 110),
+		column("month", _("Month"), "Data", 85),
+		column("domestic", *revenue),
 		*payroll,
-		column("rbt12", _("RBT12")),
-		column("rbt12_export", _("RBT12 of Exports")),
-		column("year", _("Revenue of the Year")),
-		column("year_export", _("Exports of the Year")),
-		column("factor_r", _("Factor R"), "Percent", 100),
-		column("bracket", _("Bracket"), "Int", 80),
-		column("rate", _("Effective Rate ({0})").format(annex), "Percent", 180),
+		column("rbt12", _("RBT12"), "Currency", 125),
+		column("factor_r", _("Factor R"), "Percent", 75),
+		column("bracket", _("Bracket"), "Int", 60),
+		column("rate", _("Effective Rate ({0})").format(annex), "Percent", 205),
 		column("iss", _("Effective ISS ({0})").format(annex), "Percent", 180),
 		column("incomplete", _("Incomplete"), "Check", 100),
+		*export("export", _("Export Revenue"), "Currency", 150),
+		*export("rbt12_export", _("RBT12 of Exports"), "Currency", 160),
+		column("year", _("Revenue of the Year"), "Currency", 130),
+		*export("year_export", _("Exports of the Year"), "Currency", 160),
+		column("source", _("Source"), "Data", 110),
 	]

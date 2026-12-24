@@ -14,8 +14,8 @@ erpnext_brazil.show_secondary_cnaes = function (frm) {
 	const count = (frm.doc.br_secondary_cnaes || []).length;
 	const last = frm.br_cnaes;
 	const same = last?.name === frm.doc.name;
-	// Another record, or several CNAEs added at once by the lookup. One typed by the user keeps it open.
-	const open = same && count - last.count <= 1 ? last.open : false;
+	// One typed by the user keeps it open.
+	const open = same ? last.open : false;
 	frm.br_cnaes = { name: frm.doc.name, count, open };
 
 	field.$wrapper.find(".br-cnaes-summary").remove();

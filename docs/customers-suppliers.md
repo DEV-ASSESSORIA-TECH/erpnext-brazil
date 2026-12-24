@@ -5,9 +5,9 @@ Customer e Supplier são criados em dois diálogos curtos: a identificação e, 
 ## Criar
 
 1. Escolha o tipo e o país. O país vem com o padrão do site.
-1. Digite o **CPF/CNPJ**, que recebe os separadores enquanto é digitado. Para um CNPJ, clique em **Buscar CNPJ**: os campos vazios são preenchidos, com o nome fantasia ou a razão social como nome. Veja [consultas cadastrais](lookups.md#buscar-os-dados-de-um-cnpj).
+1. Digite o **CPF/CNPJ**, que recebe os separadores enquanto é digitado. Para um CNPJ, clique em **Buscar CNPJ**: os campos vazios são preenchidos, com o [nome sugerido](names.md#nome-comum). Veja [consultas cadastrais](lookups.md#buscar-os-dados-de-um-cnpj).
 1. Complete o que faltar e salve.
-1. Preencha o [endereço](address.md#cadastrar-um-endereco), que vem com o encontrado pelo CNPJ. **Cancelar** mantém o cadastro criado, sem o endereço.
+1. Preencha o [endereço](address.md#cadastrar-um-endereco), que vem com o encontrado pelo CNPJ. **Cancelar** mantém o cadastro criado, sem o endereço, e avisa o que deixou de ser validado.
 
 | Cadastro                | O que o diálogo pede                                                                                                              |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |

@@ -3,7 +3,7 @@ import json
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, get_link_to_form, getdate
+from frappe.utils import cint, flt, get_link_to_form, getdate
 
 from erpnext_brazil.simples_alerts import get_alerts
 from erpnext_brazil.simples_months import (
@@ -28,6 +28,7 @@ from erpnext_brazil.simples_months import (
 SUMMARY_ANNEXES = ("I", "III", "IV", "V")
 # The rates of this month and the previous one depend on them.
 PREVIOUS_MONTHS = 14
+MAX_PREVIOUS_MONTHS = 36
 
 
 class BRSimplesNacionalMonth(Document):
@@ -134,29 +135,37 @@ def get_rates(calculation, market: str) -> list[dict]:
 
 
 @frappe.whitelist()
-def get_missing_months(company: str) -> list[dict]:
-	"""Months without a record that the rates of this month and the previous one use. The revenue is the
-	one of the invoices, kept in `invoiced`, or None when there were no invoices yet."""
+def get_missing_months(company: str, month: str | None = None, count: int = PREVIOUS_MONTHS) -> list[dict]:
+	"""What to fill in of the `count` months before `month`, by default the current one: months without a
+	record, without revenue or, when there are services subject to factor R, without payroll. The revenue is
+	the one of the invoices, kept in `invoiced`, or typed; None when there were no invoices yet."""
 	frappe.has_permission("BR Simples Nacional Month", "create", throw=True)
 	check_permission(company)
-	last = add_months(to_month(None), -1)
-	first = add_months(last, 1 - PREVIOUS_MONTHS)
+	last = add_months(min(to_month(month), to_month(None)), -1)
+	first = add_months(last, 1 - max(1, min(cint(count), MAX_PREVIOUS_MONTHS)))
 	history = SimplesHistory(company, first, last)
+	with_payroll = uses_factor_r()
+
+	def is_missing(data) -> bool:
+		return not data.recorded or data.missing or (with_payroll and data.payroll is None)
+
 	return [
 		{
 			"month": format_month(month),
 			"domestic_revenue": None if data.missing else data.domestic,
 			"export_revenue": data.export,
-			"invoiced": None if data.missing else [data.domestic, data.export],
+			"invoiced": None if data.missing or data.informed else [data.domestic, data.export],
 		}
 		for month, data in history.months.items()
-		if month >= first and not data.recorded and not (history.start and month < history.start)
+		if month >= first and is_missing(data) and not (history.start and month < history.start)
 	]
 
 
 @frappe.whitelist(methods=["POST"])
-def save_months(company: str, rows: str | list) -> int:
-	"""Create the months of `get_missing_months`. A revenue equal to the one in `invoiced` keeps coming from
+def save_months(
+	company: str, rows: str | list, month: str | None = None, count: int = PREVIOUS_MONTHS
+) -> int:
+	"""Create or complete the months of `get_missing_months`. A revenue equal to the one in `invoiced` keeps coming from
 	the invoices, even if they changed since then; a different one, or of a month before the first invoice,
 	is saved as typed. An empty payroll is not informed."""
 	rows = json.loads(rows) if isinstance(rows, str) else rows
@@ -167,7 +176,8 @@ def save_months(company: str, rows: str | list) -> int:
 		if any(row.get(field) in (None, "") for field in ("domestic_revenue", "export_revenue"))
 	]:
 		frappe.throw(_("Enter the revenue of {0}. Enter 0 when there was none.").format(", ".join(empty)))
-	missing = {row["month"]: row for row in get_missing_months(company)}
+	missing = {row["month"]: row for row in get_missing_months(company, month, count)}
+	establishments = get_establishments(company)
 	for row in rows:
 		current = missing.get(row.get("month"))
 		if not current:
@@ -177,17 +187,15 @@ def save_months(company: str, rows: str | list) -> int:
 		invoiced = row["invoiced"] if "invoiced" in row else current["invoiced"]
 		from_invoices = bool(invoiced) and [flt(value, 2) for value in invoiced] == list(revenue.values())
 		payroll = row.get("payroll")
-		doc = frappe.new_doc("BR Simples Nacional Month")
-		doc.update(
-			{
-				"company": company,
-				"month": MONTHS[int(number) - 1],
-				"year": int(year),
-				"payroll": flt(payroll, 2),
-				"no_payroll": int(payroll not in (None, "") and not flt(payroll, 2)),
-				"revenue_informed": int(not from_invoices),
-				**({} if from_invoices else revenue),
-			}
-		)
-		doc.insert()
+		period = get_period(MONTHS[int(number) - 1], year)
+		filters = {"company": ["in", establishments], "period": period}
+		if name := frappe.db.get_value("BR Simples Nacional Month", filters):
+			doc = frappe.get_doc("BR Simples Nacional Month", name)
+		else:
+			doc = frappe.new_doc("BR Simples Nacional Month")
+			doc.update({"company": company, "month": MONTHS[period.month - 1], "year": period.year})
+		if payroll not in (None, ""):
+			doc.update({"payroll": flt(payroll, 2), "no_payroll": int(not flt(payroll, 2))})
+		doc.update({"revenue_informed": int(not from_invoices), **({} if from_invoices else revenue)})
+		doc.save()
 	return len(rows)

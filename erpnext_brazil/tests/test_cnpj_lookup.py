@@ -5,7 +5,7 @@ import requests
 from frappe.tests import IntegrationTestCase
 
 from erpnext_brazil.lookups import SETTINGS, LookupNotFoundError, LookupUnavailableError
-from erpnext_brazil.lookups.cnpj import lookup_cnpj
+from erpnext_brazil.lookups.cnpj import get_suggested_name, lookup_cnpj
 from erpnext_brazil.validators.cnpj_registration import FIELDS as REGISTRATION_FIELDS
 
 CNPJ = "12.ABC.345/01DE-35"
@@ -193,6 +193,22 @@ class TestCNPJLookup(IntegrationTestCase):
 		self.assertEqual(values["date_of_establishment"], "1966-08-01")
 		self.assertEqual(values["br_state_registration"], "692015742119")
 		self.assertEqual(self.urls[-1], "https://publica.cnpj.ws/cnpj/12ABC34501DE35")
+
+	def test_suggested_name(self):
+		for trade_name, expected in (
+			("PADARIA PAO QUENTE", "PADARIA PAO QUENTE"),
+			("LOJA DO ZE", "LOJA DO ZE"),
+			("SEDE NOVA MODAS", "SEDE NOVA MODAS"),
+			("", "TESTE LTDA"),
+			("DIRECAO GERAL", "TESTE LTDA"),
+			("Direção Geral", "TESTE LTDA"),
+			("MATRIZ", "TESTE LTDA"),
+			("FILIAL 12", "TESTE LTDA"),
+			("LOJA Nº 3", "TESTE LTDA"),
+		):
+			with self.subTest(trade_name=trade_name):
+				record = {"trade_name": trade_name, "legal_name": "TESTE LTDA"}
+				self.assertEqual(get_suggested_name(record), expected)
 
 	def test_state_registration_is_only_for_the_company(self):
 		self.enable_state_registration()

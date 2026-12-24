@@ -161,6 +161,7 @@ frappe.ui.form.AddressQuickEntryForm = class BrazilAddressQuickEntryForm extends
 			super.process_after_insert(r);
 			return;
 		}
+		this.br_saved = true;
 		frappe.model.clear_doc("Address", this.doc.name);
 		this.doc = r.message;
 		if (this.make_primary) {
@@ -201,9 +202,21 @@ erpnext_brazil.align_button = (dialog, fieldname) =>
 
 erpnext_brazil.get_party_title = (party) => party[`${party.doctype.toLowerCase()}_name`] || party.name;
 
+// The warnings of the server for a Customer or Supplier without an address.
+function warn_missing_address({ doctype, tax_id, br_state_registration }, country) {
+	let message;
+	if (doctype === "Customer" && !country && (tax_id || br_state_registration)) {
+		message = __("Add an address to validate the Tax ID and the State Registration of this Customer");
+	} else if (doctype !== "Company" && (!country || country === "Brazil") && br_state_registration) {
+		message = __("Add an address with the state to validate the State Registration");
+	}
+	if (message) frappe.show_alert({ message, indicator: "orange" });
+}
+
 // Open the dialog for the address of `party`, a saved record. `result` is the CNPJ lookup with the address
 // to review; without it, only the country is filled in. `on_close` runs when the dialog closes, saved or not.
-erpnext_brazil.new_address = async function (party, { result, country, on_close } = {}) {
+// `is_next` is for a record that was just created: the server left to this dialog the warning about its address.
+erpnext_brazil.new_address = async function (party, { result, country, on_close, is_next } = {}) {
 	await frappe.model.with_doctype("Address");
 	const address = frappe.model.get_new_doc("Address", null, null, true);
 	Object.assign(address, {
@@ -223,7 +236,10 @@ erpnext_brazil.new_address = async function (party, { result, country, on_close 
 	address.links = [{ link_doctype: party.doctype, link_name: party.name }];
 	const dialog = await frappe.ui.form.make_quick_entry("Address", null, null, address);
 	dialog.set_title(__("Address of {0}", [frappe.utils.escape_html(address.address_title)]));
-	dialog.on_close = on_close;
+	dialog.on_close = () => {
+		if (is_next && !dialog.br_saved) warn_missing_address(party, country);
+		on_close?.();
+	};
 	return dialog;
 };
 

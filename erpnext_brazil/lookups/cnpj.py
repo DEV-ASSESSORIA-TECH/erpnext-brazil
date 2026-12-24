@@ -12,7 +12,7 @@ from frappe.utils import get_datetime
 
 from erpnext_brazil.lookups import CACHE_SECONDS, SETTINGS, get_json, run_lookup
 from erpnext_brazil.lookups.cep import get_address
-from erpnext_brazil.validators.address import format_cep, normalize_state
+from erpnext_brazil.validators.address import fold, format_cep, normalize_state
 from erpnext_brazil.validators.phone import accept_found_phone, format_phone
 from erpnext_brazil.validators.tax_id import is_valid_cnpj, normalize
 
@@ -37,6 +37,12 @@ FIELDS = {
 }
 ESTABLISHMENT_TYPES = ("Matriz", "Filial")
 REGISTRATION_STATUSES = ("Ativa", "Suspensa", "Inapta", "Baixada", "Nula")
+
+# Trade names that do not identify the company, without accents and in lowercase.
+UNIT_NAME = re.compile(
+	r"((direcao|administracao|diretoria|superintendencia|gerencia)( (geral|central|regional))?"
+	r"|(matriz|sede|filial|agencia|unidade|loja|escritorio)( (geral|central|regional))?( n?o?\.? ?\d+)?)"
+)
 
 
 def fetch_minha_receita(cnpj: str) -> dict | None:
@@ -126,6 +132,12 @@ def is_valid_state_registration(uf: str, number) -> bool:
 	except (AttributeError, IndexError, TypeError, ValueError):
 		# The library fails with some malformed values.
 		return False
+
+
+def get_suggested_name(record: dict) -> str:
+	"""Trade name, or the legal name when there is none or it only names a unit, such as `DIRECAO GERAL`."""
+	trade_name = record["trade_name"]
+	return record["legal_name"] if not trade_name or UNIT_NAME.fullmatch(fold(trade_name)) else trade_name
 
 
 def clean(value) -> str:
@@ -246,6 +258,7 @@ def lookup_cnpj(cnpj: str, doctype: str) -> dict:
 		"labels": labels,
 		"source": result["source"],
 		"date": result["date"],
+		"name": get_suggested_name(record),
 		"status": record["status"],
 		"active": record["status"] == "ATIVA",
 		"simples": record["simples"],

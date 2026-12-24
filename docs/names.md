@@ -10,6 +10,10 @@ Company, Customer e Supplier seguem a mesma regra: o nome nativo é o do dia a d
 
 O app grava a razão social e o nome fantasia como digitados. Os dois são opcionais, podem repetir entre cadastros (matriz, filiais e franquias) e entram na busca global do Frappe.
 
+## Nome comum
+
+Ao buscar o CNPJ num cadastro novo, o app sugere o nome fantasia. Sem ele, ou quando ele só descreve a unidade, como `DIRECAO GERAL` ou `MATRIZ`, sugere a razão social. O nome pode ser trocado antes de salvar.
+
 ## Razão social
 
 - Com CNPJ preenchido e razão social vazia, o app avisa ao salvar e não bloqueia. O aviso não aparece em cadastros de outro país.

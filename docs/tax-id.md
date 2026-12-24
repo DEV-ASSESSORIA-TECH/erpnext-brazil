@@ -21,7 +21,7 @@ O Customer não tem país próprio. O país, e a UF usada na [Inscrição Estadu
 1. Um endereço ativo vinculado ao Customer: o marcado como principal; sem ele, um no Brasil; sem ele, o mais antigo.
 1. O país escolhido no [diálogo de criação](customers-suppliers.md), que não é gravado e não informa a UF.
 
-Sem nenhum deles, o Customer é salvo sem validação. Se tiver **Tax ID** ou Inscrição Estadual, aparece o aviso "Cadastre um endereço para validar o CPF ou CNPJ e a Inscrição Estadual deste cliente".
+Sem nenhum deles, o Customer é salvo sem validação. Se tiver **Tax ID** ou Inscrição Estadual, aparece o aviso "Cadastre um endereço para validar o CPF ou CNPJ e a Inscrição Estadual deste cliente". Na criação pela tela, o aviso só aparece se o diálogo do endereço for fechado sem salvar.
 
 ## Regras
 

@@ -1,7 +1,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, get_link_to_form, getdate
+from frappe.utils import flt, fmt_money, formatdate, get_link_to_form, getdate
 
 from erpnext_brazil.iss_rates import MANUAL, MAX_RATE, MIN_RATE, is_valid_rate
 
@@ -30,7 +30,7 @@ class BRISSRate(Document):
 		rate = frappe.qb.DocType(self.doctype)
 		others = (
 			frappe.qb.from_(rate)
-			.select(rate.name, rate.from_date, rate.to_date)
+			.select(rate.name, rate.rate, rate.from_date, rate.to_date)
 			.where(rate.municipality == self.municipality)
 			.where(rate.national_service == self.national_service)
 			.where(rate.source == MANUAL)
@@ -44,10 +44,18 @@ class BRISSRate(Document):
 			if starts_before_other_ends and ends_after_other_starts:
 				frappe.throw(
 					_("The period overlaps the one of {0}. End that rate before this one starts.").format(
-						get_link_to_form(self.doctype, other.name)
+						get_link_to_form(self.doctype, other.name, get_label(other))
 					),
 					title=_("Overlapping Period"),
 				)
+
+
+def get_label(rate) -> str:
+	"""Rate and period, which identify it for the user; its name is random."""
+	value = f"{fmt_money(rate.rate, precision=2)}%"
+	if rate.to_date:
+		return _("{0} from {1} to {2}").format(value, formatdate(rate.from_date), formatdate(rate.to_date))
+	return _("{0} since {1}").format(value, formatdate(rate.from_date))
 
 
 def on_doctype_update():

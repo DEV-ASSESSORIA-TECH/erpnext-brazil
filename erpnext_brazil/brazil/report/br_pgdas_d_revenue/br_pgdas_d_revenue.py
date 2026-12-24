@@ -53,9 +53,14 @@ def get_group(row, calculation) -> tuple:
 		annex,
 		_("Foreign Market") if row.market == EXPORT else _("Domestic Market"),
 		get_iss_situation(row),
-		row.br_iss_municipality if row.is_service else None,
-		int(bool(row.br_public_administration)),
+		get_municipality(row.br_iss_municipality) if row.is_service else None,
+		_("Yes") if row.br_public_administration else _("No"),
 	)
+
+
+def get_municipality(code: str | None) -> str | None:
+	"""Name and UF: the exported file would have only the code of a link."""
+	return frappe.get_cached_value("BR Municipality", code, "title") if code else None
 
 
 def get_iss_situation(row) -> str | None:
@@ -103,28 +108,28 @@ def get_messages(values, calculation, data: list[dict], invoiced: float) -> str 
 
 def get_columns() -> list[dict]:
 	return [
-		{"fieldname": "annex", "label": _("Annex"), "fieldtype": "Data", "width": 190},
-		{"fieldname": "market", "label": _("Market"), "fieldtype": "Data", "width": 140},
-		{"fieldname": "iss", "label": _("ISS"), "fieldtype": "Data", "width": 180},
+		{"fieldname": "annex", "label": _("Annex"), "fieldtype": "Data", "width": 170},
+		{"fieldname": "market", "label": _("Market"), "fieldtype": "Data", "width": 130},
+		{"fieldname": "iss", "label": _("ISS"), "fieldtype": "Data", "width": 170},
 		{
 			"fieldname": "municipality",
 			"label": _("ISS Due In"),
-			"fieldtype": "Link",
-			"options": "BR Municipality",
-			"width": 180,
+			"fieldtype": "Data",
+			"align": "left",
+			"width": 170,
 		},
 		{
 			"fieldname": "public_administration",
 			"label": _("Public Administration"),
-			"fieldtype": "Check",
-			"width": 160,
+			"fieldtype": "Data",
+			"width": 180,
 		},
 		{
 			"fieldname": "amount",
 			"label": _("Revenue"),
 			"fieldtype": "Currency",
 			"options": "BRL",
-			"width": 150,
+			"width": 120,
 		},
 		{
 			"fieldname": "company",

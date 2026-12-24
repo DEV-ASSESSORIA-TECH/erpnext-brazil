@@ -44,7 +44,7 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 		)
 		.map((row) => ({
 			...row,
-			current: to_html(row.fields.map(current_label), (count) => __("{0} filled in", [count])),
+			current: to_html(row.fields.map(current_label), (count) => (count === 1 ? __("1 filled in") : __("{0} filled in", [count]))),
 			found: to_html(
 				row.fields.map((field) => result.labels?.[field] || display(field, result.values[field])),
 				(count) => {
@@ -52,9 +52,8 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 						(total, field) => total + (Array.isArray(frm.doc[field]) ? frm.doc[field].length : 0),
 						0
 					);
-					return current
-						? __("{0} found, replacing the current {1}", [count, current])
-						: __("{0} found", [count]);
+					const label = count === 1 ? __("1 found") : __("{0} found", [count]);
+					return current ? `${label}, ${__("replacing the current {0}", [current])}` : label;
 				}
 			),
 			// Filled values are replaced only when the user asks for it.
@@ -121,11 +120,20 @@ erpnext_brazil.show_lookup_result = function (frm, { title, result, rows, intro,
 			if (validate && !validate(values)) return;
 			dialog.hide();
 			if (!Object.keys(values).length) return;
+			// The field shows the names already found instead of the codes.
+			(values.br_secondary_cnaes || []).forEach(({ cnae }, i) =>
+				frappe.utils.add_link_title("BR CNAE", cnae, result.labels.br_secondary_cnaes[i])
+			);
 			await frm.set_value({
 				...values,
 				br_lookup_source: result.source,
 				br_lookup_date: result.date,
 			});
+			if (values.br_secondary_cnaes) {
+				// The list found starts closed, even if the previous one was open.
+				frm.br_cnaes = null;
+				erpnext_brazil.show_secondary_cnaes(frm);
+			}
 			// Clearing a table does not mark the form as changed.
 			frm.dirty();
 		};

@@ -68,7 +68,7 @@ erpnext_brazil.lookup_cnpj = async function (frm) {
 		intro.push(`<p class="text-muted">${hint}</p>`);
 	}
 	if (is_company && frm.is_new() && !frm.doc.company_name) {
-		result.values.company_name = result.values.br_trade_name || result.values.br_legal_name;
+		result.values.company_name = result.name;
 	}
 	erpnext_brazil.show_lookup_result(frm, {
 		title: __("Registration of CNPJ {0}", [frappe.utils.escape_html(tax_id)]),

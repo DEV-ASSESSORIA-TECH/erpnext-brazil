@@ -40,7 +40,7 @@ Ao aplicar, **Origem da Consulta** (`br_lookup_source`) e **Data da Consulta** (
 | E-mail                   | `br_fiscal_email` em Customer e Supplier; `email` na Company                       |
 
 - O e-mail e o telefone nunca vêm marcados: no cadastro da Receita, costumam ser os do contador. O telefone também preenche o endereço criado; um número inválido é aceito com um aviso, veja [telefones](phone.md#numero-invalido).
-- O nome comum (`customer_name`, `supplier_name`, `company_name`) de um cadastro existente não é alterado; numa Company nova, o nome fantasia ou a razão social é sugerido; veja [nomes](names.md).
+- O nome comum (`customer_name`, `supplier_name`, `company_name`) de um cadastro existente não é alterado; num cadastro novo, ele é [sugerido](names.md#nome-comum).
 - CNAEs que não existem na [tabela](cnae.md) são ignorados. A janela não aplica uma seleção que deixe o mesmo CNAE como principal e secundário.
 - Simples Nacional e MEI são só informação: a consulta não altera o CRT, o [regime tributário](tax-regime.md) nem a opção do fornecedor.
 - A Inscrição Estadual vem só na Company, do CNPJ.ws, e só quando há uma única inscrição ativa e válida na UF do endereço. Se essa consulta falhar, os demais dados aparecem normalmente. A Inscrição Municipal não é consultada: nenhum provedor a informa.
@@ -53,7 +53,7 @@ Na [criação de Customer e Supplier](customers-suppliers.md), a consulta preenc
 
 ## Provedores
 
-**BR Lookup Settings** (Configurações de Consultas), acessível ao System Manager, ativa ou desativa as consultas e escolhe os provedores. Desativadas, o botão não aparece depois que a página é recarregada, e o servidor recusa a consulta.
+**BR Lookup Settings** (Configurações de Consultas), em **Consultas** no menu **BR**, acessível ao System Manager, ativa ou desativa as consultas e escolhe os provedores. Desativadas, o botão não aparece depois que a página é recarregada, e o servidor recusa a consulta.
 
 | Consulta           | Provedor                                  | Padrão    | Características                                                                         |
 | ------------------ | ----------------------------------------- | --------- | --------------------------------------------------------------------------------------- |

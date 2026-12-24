@@ -86,8 +86,8 @@ frappe.ui.form.BRISSRateImportQuickEntryForm = class extends frappe.ui.form.Quic
 			return;
 		}
 		const { state, municipalities } = response.message;
-		municipalities.forEach(({ name, municipality_name }) =>
-			frappe.utils.add_link_title("BR Municipality", name, municipality_name)
+		municipalities.forEach(({ name, title }) =>
+			frappe.utils.add_link_title("BR Municipality", name, title)
 		);
 		const wrapper = this.get_field("file_html").$wrapper.html(
 			`<p>${__("File")}: <b>${frappe.utils.escape_html(file.file_name || file.file_url)}</b>

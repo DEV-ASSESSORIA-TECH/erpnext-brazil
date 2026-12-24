@@ -410,7 +410,7 @@ class TestSimplesMonths(IntegrationTestCase):
 
 	def test_fill_in_previous_months(self):
 		self.invoice("2027-02-10", 1000)
-		self.add_month(2027, 1)
+		self.add_month(2027, 1, revenue_informed=1)
 		rows = get_missing_months(self.company)
 		self.assertEqual((len(rows), rows[0]["month"], rows[-1]["month"]), (13, "01/2026", "02/2027"))
 		self.assertEqual((rows[0]["domestic_revenue"], rows[-1]["domestic_revenue"]), (None, 1000))
@@ -429,13 +429,41 @@ class TestSimplesMonths(IntegrationTestCase):
 		informed = frappe.get_all(
 			simples_months.DOCTYPE, {"company": self.company, "revenue_informed": 1}, pluck="title"
 		)
-		self.assertEqual(len(informed), 12)
+		self.assertEqual(len(informed), 13)
 		self.assertNotIn("02/2027", informed)
 		months = self.history().months
 		self.assertEqual(months[month(2027, 2)].domestic, 1500)
 		self.assertEqual((months[month(2026, 1)].payroll, months[month(2026, 2)].payroll), (None, 0))
 		with self.assertRaises(frappe.ValidationError):
 			save_months(self.company, rows)
+
+	def test_fill_in_months_without_payroll(self):
+		self.invoice("2027-02-10", 1000)
+		self.add_month(2027, 1, revenue_informed=1, domestic_revenue=700)
+		self.add_month(2027, 2)
+		self.assertNotIn("02/2027", [row["month"] for row in get_missing_months(self.company)])
+		# The payroll matters only with services subject to factor R.
+		frappe.db.set_value("Item", self.items["Service"], "br_simples_annex", ANNEX_BY_FACTOR)
+		rows = get_missing_months(self.company)[-2:]
+		self.assertEqual([row["month"] for row in rows], ["01/2027", "02/2027"])
+		self.assertEqual([row["domestic_revenue"] for row in rows], [700, 1000])
+		for row in rows:
+			row["payroll"] = 300
+		self.assertEqual(save_months(self.company, rows), 2)
+		months = self.history().months
+		self.assertEqual([months[month(2027, number)].payroll for number in (1, 2)], [300, 300])
+		self.assertEqual([months[month(2027, number)].informed for number in (1, 2)], [True, False])
+		self.assertEqual(frappe.db.count(simples_months.DOCTYPE, {"company": self.company}), 2)
+
+	def test_fill_in_the_months_before_another_one(self):
+		rows = get_missing_months(self.company, "2026-06-01", 24)
+		self.assertEqual((len(rows), rows[0]["month"], rows[-1]["month"]), (24, "06/2024", "05/2026"))
+		# Never a month that has not ended.
+		self.assertEqual(get_missing_months(self.company, "2030-01-01")[-1]["month"], "02/2027")
+		row = {**rows[0], "domestic_revenue": 10}
+		with self.assertRaises(frappe.ValidationError):
+			save_months(self.company, [row])
+		self.assertEqual(save_months(self.company, [row], "2026-06-01", 24), 1)
 
 	def test_summary(self):
 		self.add_history(revenue=300000, payroll=1000, last=month(2027, 3))
@@ -472,14 +500,16 @@ class TestSimplesMonths(IntegrationTestCase):
 
 	def test_revenue_report(self):
 		self.add_history()
-		_columns, data, message = br_simples_nacional_revenue.execute(
+		columns, data, message = br_simples_nacional_revenue.execute(
 			{"company": self.company, "month": "March", "year": 2027, "annex": "Anexo IV"}
 		)
 		self.assertEqual((len(data), data[0]["month"], data[-1]["month"]), (12, "04/2026", "03/2027"))
 		self.assertEqual((data[-1]["rbt12"], data[-1]["year"], data[-1]["bracket"]), (600000, 50000, 3))
 		# The first months use revenue of 2025, which was not informed.
-		self.assertTrue(data[0]["incomplete"] and message)
+		self.assertTrue(data[0]["incomplete"])
+		self.assertIn("04/2025", message)
 		self.assertFalse(data[-1]["incomplete"])
+		self.assertFalse([column for column in columns if "export" in column["fieldname"]])
 
 	def test_pgdas_report(self):
 		self.add_history(payroll=20000)
@@ -502,7 +532,7 @@ class TestSimplesMonths(IntegrationTestCase):
 			},
 		)
 		withheld = rows["Anexo III", "Domestic Market", "Withheld by the customer"]
-		self.assertEqual((withheld["municipality"], withheld["public_administration"]), (SANTOS, 1))
+		self.assertEqual((withheld["municipality"], withheld["public_administration"]), ("Santos/SP", "Yes"))
 		self.assertEqual((data[-1]["amount"], message), (1830, None))
 
 		frappe.db.set_value("Item", self.items["Service"], "br_simples_annex", None)
@@ -532,13 +562,16 @@ class TestSimplesMonths(IntegrationTestCase):
 			before = frappe.get_all("Notification Log", filters, pluck="name")
 			simples_alerts.notify()
 			filters["name"] = ["not in", before]
-			return frappe.get_all("Notification Log", filters, ["description", "link"], order_by="creation")
+			return frappe.get_all(
+				"Notification Log", filters, ["title", "description", "link"], order_by="creation"
+			)
 
 		# Without the notification, the level is not saved, and the next run tries again.
 		with patch.object(simples_alerts, "make_notification_logs", side_effect=frappe.ValidationError):
 			self.assertEqual(run(), [])
 		sent = run()
 		self.assertIn("80%", sent[0].description)
+		self.assertEqual(sent[0].title, f"{self.company}: revenue near the Simples Nacional sublimit")
 		self.assertIn("month=March&year=2027", sent[0].link)
 		self.assertFalse(frappe.db.exists("Notification Log", {"for_user": partial}))
 		self.assertEqual(run(), [])

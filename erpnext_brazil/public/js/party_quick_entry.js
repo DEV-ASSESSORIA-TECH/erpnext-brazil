@@ -107,7 +107,7 @@ class BrazilPartyQuickEntryForm extends frappe.ui.form.QuickEntryForm {
 
 		// Often the accountant's email, so the user types the right one.
 		const { br_fiscal_email: _email, ...values } = result.values;
-		values[`${this.prefix}_name`] = values.br_trade_name || values.br_legal_name;
+		values[`${this.prefix}_name`] = result.name;
 		await this.clear_lookup();
 		// What the user typed stays.
 		const found = Object.fromEntries(
@@ -140,6 +140,7 @@ class BrazilPartyQuickEntryForm extends frappe.ui.form.QuickEntryForm {
 
 	update_doc(...args) {
 		const doc = super.update_doc(...args);
+		doc.__br_address_is_next = frappe.model.can_create("Address") ? 1 : 0;
 		doc.mobile_no = doc.mobile_number;
 		doc.email_id = doc.email_address;
 		const company = this.is_brazilian_company();
@@ -182,7 +183,7 @@ class BrazilPartyQuickEntryForm extends frappe.ui.form.QuickEntryForm {
 		// The form or field that receives the record waits for the address: a sales order reads it.
 		const finish = () => super.process_after_insert(r);
 		this.open_address = () =>
-			erpnext_brazil.new_address(this.doc, { result, country, on_close: finish });
+			erpnext_brazil.new_address(this.doc, { result, country, on_close: finish, is_next: true });
 	}
 }
 

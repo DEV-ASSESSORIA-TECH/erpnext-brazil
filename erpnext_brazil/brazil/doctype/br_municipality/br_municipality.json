@@ -8,6 +8,7 @@
   "municipality_code",
   "municipality_name",
   "state",
+  "title",
   "snapshot_version",
   "reference_date"
  ],
@@ -25,7 +26,6 @@
   {
    "fieldname": "municipality_name",
    "fieldtype": "Data",
-   "in_list_view": 1,
    "label": "Municipality Name",
    "read_only": 1,
    "reqd": 1
@@ -37,7 +37,15 @@
    "label": "State (UF)",
    "length": 2,
    "read_only": 1,
-   "reqd": 1
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Municipality",
+   "read_only": 1,
+   "hidden": 1
   },
   {
    "fieldname": "snapshot_version",
@@ -54,6 +62,7 @@
    "reqd": 1
   }
  ],
+ "in_create": 1,
  "hide_toolbar": 1,
  "index_web_pages_for_search": 0,
  "links": [],
@@ -65,19 +74,12 @@
   {
    "read": 1,
    "role": "All"
-  },
-  {
-   "create": 1,
-   "delete": 1,
-   "read": 1,
-   "role": "System Manager",
-   "write": 1
   }
  ],
  "sort_field": "municipality_name",
  "sort_order": "ASC",
  "states": [],
- "title_field": "municipality_name",
+ "title_field": "title",
  "show_title_field_in_link": 1,
- "search_fields": "municipality_name,state"
+ "search_fields": "title"
 }
