@@ -22,6 +22,7 @@ Acompanhe o Simples Nacional: alíquota efetiva, ISS retido, limites de receita 
 - **Fatura sem ICMS indevido:** numa empresa nova, a fatura não começa mais com o ICMS de 19% que o ERPNext somava ao preço. [Entenda](iss-taxes.md#modelos-prontos)
 - **Totais com centavos:** uma fatura de R$ 965,70 não é mais arredondada para R$ 966,00, na cobrança e na impressão. [Entenda](company.md#arredondamento)
 - **Endereço completo:** número e bairro aparecem nos endereços também quando o setup wizard rodou antes da instalação do app. [Ver o modelo](address.md#modelo-de-endereco)
+- **Meses anteriores pelo teclado:** a tecla Tab não perde mais a folha digitada nem leva o próximo valor para a coluna errada. [Como preencher](simples-nacional.md#preencher-os-meses-anteriores)
 
 ### ⚠️ Ao atualizar
 
