@@ -63,6 +63,12 @@ As contas de baixa e de variação cambial ficam vazias: o ERPNext exige uma con
 
 O app não altera empresas existentes. Na aba Accounts, confira as contas padrão: o ERPNext pode ter escolhido `Contas Bancárias – Doações`, `Clientes 1`, `Fornecedores 1` (longo prazo) e `Receita de Locação de Bens Móveis e Imóveis`. Troque-as pelas da tabela. `Arredondamentos`, `ISS a Recolher` e `ISS Retido de Terceiros a Recolher` precisam ser criadas no plano de contas. Confira também o [modelo de impostos padrão](iss-taxes.md#empresas-ja-cadastradas).
 
+## Arredondamento
+
+O ERPNext arredonda o total das faturas, dos pedidos e dos orçamentos para um múltiplo do menor valor da moeda, e para reais inteiros quando esse valor está vazio: uma fatura de R$ 965,70 seria cobrada por R$ 966,00.
+
+Na instalação ou na atualização, o app preenche uma vez **Smallest Currency Fraction Value** da moeda `BRL` com 0,01, e os totais em reais mantêm os centavos. Um valor já escolhido no site é mantido, e as outras moedas não mudam. Documentos já enviados ficam como estão.
+
 ## Feriados nacionais
 
 A primeira empresa brasileira cria a lista `Feriados Nacionais do Brasil`, com o ano atual e os quatro seguintes; as próximas usam a mesma lista enquanto ela estiver em vigor. Uma lista escolhida na criação é mantida.
@@ -71,4 +77,4 @@ A lista tem os feriados nacionais por lei e a Sexta-feira Santa. Carnaval e Corp
 
 ## Detalhes técnicos
 
-Código em `erpnext_brazil/company_setup.py` e `erpnext_brazil/public/js/company.js`.
+Código em `erpnext_brazil/company_setup.py`, `erpnext_brazil/public/js/company.js` e, para o arredondamento, `erpnext_brazil/site_defaults.py`.

@@ -60,8 +60,8 @@ Email: contato@exemplo.com.br
 
 Logradouro (`address_line1`), número (`br_address_number`) e complemento (`address_line2`) ficam na primeira linha; depois vêm bairro, cidade e UF, CEP, telefone e e-mail. Linhas sem valor são omitidas.
 
-O modelo é criado com a política `default` do [provisionamento](provisioning.md): um site que já tem um Address Template `Brazil` mantém o seu, e alterações feitas no site não são revertidas pelo `bench migrate`.
+O setup wizard do ERPNext cria um Address Template `Brazil` genérico, sem número nem bairro. O app o substitui uma vez, na instalação ou na atualização. Um modelo alterado no site é mantido, e o `bench migrate` não reverte as mudanças.
 
 ## Detalhes técnicos
 
-A validação roda no evento `validate`. Código em `erpnext_brazil/validators/address.py`, `erpnext_brazil/addresses.py` e, para o diálogo, `erpnext_brazil/public/js/address_quick_entry.js`.
+A validação roda no evento `validate`. Código em `erpnext_brazil/validators/address.py`, `erpnext_brazil/addresses.py` e, para o diálogo, `erpnext_brazil/public/js/address_quick_entry.js`. O modelo está em `erpnext_brazil/manifests/address_template.json`; a substituição do genérico, em `erpnext_brazil/site_defaults.py`.

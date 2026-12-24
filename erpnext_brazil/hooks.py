@@ -11,6 +11,7 @@ required_apps = ["frappe/erpnext"]
 after_install = [
 	"erpnext_brazil.provisioning.apply",
 	"erpnext_brazil.printing.set_default_print_format",
+	"erpnext_brazil.site_defaults.set_site_defaults",
 ]
 after_migrate = "erpnext_brazil.provisioning.apply"
 
