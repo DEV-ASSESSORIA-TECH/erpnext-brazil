@@ -14,7 +14,7 @@ Plan: <n> to create, 0 to update, 0 unchanged, 0 violations.
 
 ## 2. Crie a empresa
 
-Crie uma **Empresa** com os dados abaixo. Com uma empresa real, **Buscar CNPJ** preenche a maior parte.
+Crie uma **Empresa** com **País** `Brasil` e os dados abaixo. Com uma empresa real, **Buscar CNPJ** preenche a maior parte.
 
 | Campo                    | Valor                        |
 | ------------------------ | ---------------------------- |
@@ -32,7 +32,7 @@ O app já escolheu o plano de contas brasileiro, as contas padrão, os modelos d
 
 ## 3. Crie o cliente
 
-1. Em **Cliente**, clique em **Adicionar Cliente**, digite o CNPJ `33000167000101` e clique em **Buscar CNPJ**.
+1. Em **Cliente**, clique em **Adicionar Cliente**, confirme o **País** `Brasil`, digite o CNPJ `33000167000101` e clique em **Buscar CNPJ**.
 1. Troque o nome para `Petrobras` e salve.
 1. Confira o endereço encontrado e salve.
 
@@ -60,11 +60,11 @@ Com essa receita, o app chega à alíquota efetiva e ao ISS do mês. Veja [Simpl
 
 ![Fatura com ISS retido: a linha de imposto acompanha a alíquota calculada](assets/screenshots/invoice-iss-withheld.png){ .br-shot width="700" }
 
-O modelo tinha 5%, e o app o corrigiu para os 3,43% calculados: o cliente retém R$ 34,30 e paga R$ 965,70. Veja [ISS na fatura](iss.md).
+O modelo tinha 5%, e o app o corrigiu para os 3,43% calculados, com as tabelas em vigor até 2028: o cliente retém R$ 34,30 e paga R$ 965,70. Veja [ISS na fatura](iss.md).
 
 ## 7. Imprima
 
-Clique em **Submeter** e abra a impressão. O modelo brasileiro já é o padrão.
+Clique em **Submeter** e abra a impressão. O modelo brasileiro já é o padrão, a menos que o site use outro: nesse caso, escolha **Fatura de Venda (Brasil)**.
 
 ![Fatura impressa com ISS retido e valor por extenso](assets/screenshots/invoice-print.png){ .br-shot width="600" }
 

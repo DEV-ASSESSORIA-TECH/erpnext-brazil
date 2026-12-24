@@ -4,7 +4,7 @@ Como a Company informa o regime tributário, a situação no Simples Nacional e 
 
 ## CRT e regime tributário
 
-O CRT (`br_crt`) define o regime. A validação roda ao salvar a Company quando **País** é `Brasil`.
+O CRT (`br_crt`) define o regime. A validação roda ao salvar a Company quando **País** é `Brasil` (`Brazil` na API).
 
 | CRT                                         | Regime Tributário (`br_tax_regime`)                                   |
 | ------------------------------------------- | --------------------------------------------------------------------- |

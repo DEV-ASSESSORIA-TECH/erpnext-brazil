@@ -10,6 +10,8 @@ O diálogo abre sozinho depois de criar um cadastro. Para acrescentar outro, use
 1. Informe o **Número** e o **Complemento**, que a busca não altera.
 1. Salve.
 
+Sem o botão, porque as [consultas](lookups.md) estão desativadas, ou se o CEP não for encontrado, preencha os campos à mão.
+
 ![Diálogo de endereço preenchido pela busca do CEP](assets/screenshots/address-dialog.png){ .br-shot width="575" }
 
 ## Endereço principal

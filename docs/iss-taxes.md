@@ -1,15 +1,15 @@
 # Configurar os impostos do ISS
 
-O app calcula o ISS, mas não cria linhas de imposto. Os lançamentos contábeis vêm dos modelos de impostos do ERPNext, que uma empresa nova já recebe prontos.
+O app calcula o ISS, mas não cria linhas de imposto. Os lançamentos contábeis vêm dos modelos de impostos do ERPNext, que uma empresa nova com o plano de contas brasileiro já recebe prontos. Com outro plano, o app só cria os modelos cujas contas existem nele; crie os demais com as [linhas abaixo](#vendas).
 
 ## Modelos prontos
 
-| Situação da fatura                         | Modelo                    | O cliente paga   |
-| ------------------------------------------ | ------------------------- | ---------------- |
-| Simples Nacional, sem retenção             | Nenhum: o ISS está no DAS | Preço do serviço |
-| Qualquer regime, com retenção pelo cliente | `ISS Retido pelo Cliente` | Valor líquido    |
-| Regime normal, sem retenção                | `ISS a Recolher`          | Preço do serviço |
-| Compra com retenção do ISS do fornecedor   | `ISS Retido de Terceiros` | Valor líquido    |
+| Situação da fatura                       | Modelo                    | O cliente paga   |
+| ---------------------------------------- | ------------------------- | ---------------- |
+| CRT 1 ou MEI, sem retenção               | Nenhum: o ISS está no DAS | Preço do serviço |
+| Com retenção pelo cliente                | `ISS Retido pelo Cliente` | Valor líquido    |
+| Regime normal ou CRT 2, sem retenção     | `ISS a Recolher`          | Preço do serviço |
+| Compra com retenção do ISS do fornecedor | `ISS Retido de Terceiros` | Valor líquido    |
 
 ![Modelo ISS a Recolher, com as duas linhas que se anulam no total](assets/screenshots/iss-tax-template.png){ .br-shot width="700" }
 
@@ -17,8 +17,8 @@ O app calcula o ISS, mas não cria linhas de imposto. Os lançamentos contábeis
 
 Os modelos vêm com 5%, o máximo da lei, e não com a alíquota do seu município.
 
-- **Regime normal:** troque a taxa no modelo. A fatura avisa quando ela difere da **Alíquota do ISS**.
-- **Simples Nacional com retenção:** deixe como está. Ao salvar a fatura, o app corrige a linha.
+- **Regime normal ou CRT 2:** troque a taxa no modelo. A fatura avisa quando ela difere da **Alíquota do ISS**.
+- **CRT 1 com retenção:** deixe como está. Ao salvar a fatura, o app corrige a linha. Se o aviso disser que a alíquota não foi calculada, a linha continua com 5%: preencha o que falta, ou digite a alíquota, antes de enviar.
 
 Nenhum modelo é padrão, e a fatura nova começa sem impostos. Se a maioria das suas faturas usa o mesmo, marque **Padrão** nele. Confirme as contas com a contabilidade; o app não muda os modelos de novo.
 
@@ -49,15 +49,15 @@ Os nomes e a posição das contas são decisão da contabilidade.
 
 As linhas têm tipo **Sobre o Total Líquido**. O ERPNext aceita taxa negativa em vendas: a linha diminui o total da fatura e lança a débito na conta da linha.
 
-| Situação                       | Linhas do modelo                                                                              |
-| ------------------------------ | --------------------------------------------------------------------------------------------- |
-| Simples Nacional, com retenção | ISS sobre serviços, taxa negativa igual à alíquota efetiva                                    |
-| Regime normal, sem retenção    | ISS a recolher, taxa igual à alíquota do município; ISS sobre serviços, a mesma taxa negativa |
-| Regime normal, com retenção    | ISS sobre serviços, taxa negativa igual à alíquota do município                               |
+| Situação                             | Linhas do modelo                                                                              |
+| ------------------------------------ | --------------------------------------------------------------------------------------------- |
+| CRT 1, com retenção                  | ISS sobre serviços, taxa negativa igual à alíquota efetiva                                    |
+| Regime normal ou CRT 2, sem retenção | ISS a recolher, taxa igual à alíquota do município; ISS sobre serviços, a mesma taxa negativa |
+| Regime normal ou CRT 2, com retenção | ISS sobre serviços, taxa negativa igual à alíquota do município                               |
 
-Com retenção, o cliente fica devendo o valor líquido e a receita fica com o preço cheio. No regime normal sem retenção, as duas linhas se anulam no total e registram a dedução e a obrigação de recolher. No Simples sem retenção, o ISS é apurado no PGDAS-D e lançado fora da fatura.
+Com retenção, o cliente fica devendo o valor líquido e a receita fica com o preço cheio. No regime normal ou no CRT 2 sem retenção, as duas linhas se anulam no total e registram a dedução e a obrigação de recolher. No CRT 1 sem retenção, o ISS é apurado no PGDAS-D e lançado fora da fatura.
 
-O app corrige a taxa no Simples Nacional quando a **Conta de ISS sobre Serviços** da empresa está em uma única linha **Sobre o Total Líquido** e todos os itens têm código de tributação nacional. Nos demais casos, ajuste à mão.
+O app corrige a taxa no CRT 1 quando a alíquota foi calculada ou digitada, a **Conta de ISS sobre Serviços** da empresa está em uma única linha **Sobre o Total Líquido** e todos os itens têm código de tributação nacional. Nos demais casos, ajuste à mão.
 
 Serviços com alíquotas diferentes usam um **Modelo de Imposto do Item** por alíquota, com as mesmas contas do modelo de vendas. Para escolher o modelo pelo cliente, use **Categoria de Impostos** no cliente e **Regras de Aplicação de Impostos**.
 

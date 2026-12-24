@@ -48,12 +48,12 @@ O relatório **Receita e Alíquotas** traz 12 meses de uma vez e diz que receita
 
 ## ISS retido na fatura
 
-Quando você marca **ISS Retido pelo Cliente**, o app preenche a alíquota com o [ISS efetivo](simples-nacional-rules.md#iss-retido) do anexo e corrige a linha do [modelo de impostos](iss-taxes.md#ajustar-a-taxa).
+Com o CRT 1, quando você marca **ISS Retido pelo Cliente**, o app preenche a alíquota com o [ISS efetivo](simples-nacional-rules.md#iss-retido) do anexo e corrige a linha do [modelo de impostos](iss-taxes.md#ajustar-a-taxa).
 
 - Uma alíquota digitada é mantida. Apague-a para o app calcular de novo.
 - Quando falta algum dado, a alíquota fica vazia e o aviso diz o que preencher.
 - Serviços de anexos diferentes não têm uma alíquota única: separe as faturas.
-- Ao desmarcar a retenção, a linha de imposto volta a zero.
+- Ao desmarcar a retenção, a linha de imposto volta a zero se ainda tiver a alíquota calculada. Uma taxa alterada à mão continua: retire o modelo de impostos.
 
 ## Avisos de limite
 

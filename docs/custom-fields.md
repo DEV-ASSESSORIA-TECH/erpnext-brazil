@@ -33,7 +33,7 @@ Valem para todos os cadastros que os têm:
 | `br_iss_expense_account`    | Link (`Account`)  | Conta de ISS sobre Serviços       | aba Contas, seção Contas de ISS     |
 | `br_iss_payable_account`    | Link (`Account`)  | Conta de ISS a Recolher           | após `br_iss_expense_account`       |
 
-- Os campos aparecem só quando **País** é `Brasil`.
+- Os campos aparecem só quando **País** é `Brasil` (`Brazil` na API).
 - Opções de CRT: 1 - Simples Nacional; 2 - Simples Nacional - excesso de sublimite de receita bruta; 3 - Regime Normal; 4 - Simples Nacional - Microempreendedor Individual (MEI).
 - Opções de regime tributário: Simples Nacional, Lucro Presumido, Lucro Real. Veja quando cada uma vale em [regime tributário](tax-regime.md).
 - Opções de regime especial de tributação: Cooperativa, Estimativa, Microempresa Municipal, Notário ou Registrador, Profissional Autônomo, Sociedade de Profissionais.
@@ -81,7 +81,7 @@ Valem para todos os cadastros que os têm:
 | `br_lookup_source`           | Data              | Origem da Consulta                | após `br_secondary_cnaes`; só leitura  |
 | `br_lookup_date`             | Datetime          | Data da Consulta                  | após `br_lookup_source`; só leitura    |
 
-- Os campos aparecem só quando **País** é `Brasil`.
+- Os campos aparecem só quando **País** é `Brasil` (`Brazil` na API).
 - O nome fantasia não aparece quando o tipo é Pessoa Física; veja [nomes](names.md).
 - Opções de opção pelo Simples Nacional: Não optante, ME/EPP, MEI.
 
@@ -95,7 +95,7 @@ Valem para todos os cadastros que os têm:
 | `br_lookup_source`          | Data     | Origem da Consulta       | após `pincode`; só leitura          |
 | `br_lookup_date`            | Datetime | Data da Consulta         | após `br_lookup_source`; só leitura |
 
-- Os campos aparecem só quando **País** é `Brasil`.
+- Os campos aparecem só quando **País** é `Brasil` (`Brazil` na API).
 - UF, CEP e código IBGE são validados; veja [regras de endereço](address-rules.md#quando-valida).
 
 ## Item

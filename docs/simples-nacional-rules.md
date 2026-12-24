@@ -4,16 +4,16 @@ O que o app aplica, conforme a Resolução CGSN 140/2018 com as alterações at�
 
 ## O que conta como receita { #o-que-conta-como-receita }
 
-| Situação                                                       | Como entra                                                                  |
-| -------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Fatura de venda enviada                                        | Valor líquido dos itens, no mês da data da fatura                           |
-| Rascunho, cancelada, de abertura, venda de ativo imobilizado   | Não entra                                                                   |
-| Venda entre estabelecimentos da mesma raiz de CNPJ             | Não entra, quando a fatura é de cliente interno                             |
-| Devolução de serviço                                           | Reduz o mês da fatura original                                              |
-| Devolução de produto                                           | Reduz o mês da devolução; o que passar da receita do mês reduz os seguintes |
-| Devolução a partir de 2027 de venda feita até 2026             | Reduz o mês da fatura original                                              |
-| Serviço com tributação do ISS `Exportação de Serviço`          | Exportação                                                                  |
-| Produto com endereço de entrega, ou de cobrança, em outro país | Exportação                                                                  |
+| Situação                                                             | Como entra                                                                  |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Fatura de venda enviada                                              | Valor líquido dos itens, no mês da data da fatura                           |
+| Rascunho, cancelada, de abertura, venda de ativo imobilizado         | Não entra                                                                   |
+| Venda entre estabelecimentos da mesma raiz de CNPJ                   | Não entra, quando a fatura é de cliente interno                             |
+| Devolução de item com **Manter estoque** desmarcado, como um serviço | Reduz o mês da fatura original                                              |
+| Devolução de item de estoque                                         | Reduz o mês da devolução; o que passar da receita do mês reduz os seguintes |
+| Devolução a partir de 2027 de venda feita até 2026                   | Reduz o mês da fatura original                                              |
+| Serviço com tributação do ISS `Exportação de Serviço`                | Exportação                                                                  |
+| Produto com endereço de entrega, ou de cobrança, em outro país       | Exportação                                                                  |
 
 <div class="admonition warning" markdown>
 <p class="admonition-title">Valores fora dos itens</p>

@@ -19,6 +19,7 @@ Todos os campos são opcionais. Sem o código nacional, a fatura não calcula o 
 
 - **LC 116:** segue sempre o código nacional, e limpar o código nacional o limpa. Um valor digitado num Item que ainda não tem código nacional é mantido até que um seja escolhido.
 - **NBS:** qualquer uma é aceita. A relação com a LC 116 só ordena a busca, porque vem de uma tabela que o portal da NFS-e publica sem regra de validação.
+- **Local do ISS:** o código nacional define [onde o ISS é devido](service-tables.md#local-em-que-o-iss-e-devido){ #local-em-que-o-iss-e-devido }.
 - **Variantes:** o ERPNext copia do modelo só os campos listados em **Configurações da Variante de Item**. Inclua os campos ali para que as variantes os recebam.
 - **API e importação:** use o código sem pontos, como `010101` no código nacional e `115021000` na NBS. Um código que não existe na [tabela](service-tables.md) é recusado.
 

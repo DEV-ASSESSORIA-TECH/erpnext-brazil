@@ -4,7 +4,7 @@ O que o app confere num endereço do Brasil e como ele é impresso. O cadastro e
 
 ## Quando valida
 
-A validação roda ao salvar o Address quando **País** é `Brasil`, também pela API REST e pela importação de dados. Campos vazios não são validados. Sem o código IBGE, o app o preenche pelo nome do município na UF, se ele constar no catálogo.
+A validação roda ao salvar o Address quando **País** é `Brasil`, também pela API REST e pela importação de dados, onde o valor de `country` é `Brazil`. Campos vazios não são validados. Sem o código IBGE, o app o preenche pelo nome do município na UF, se ele constar no catálogo.
 
 | Campo                    | Identificador               | Regra                                                                                                                                                   | Digitado     | Gravado     |
 | ------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- |

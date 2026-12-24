@@ -29,6 +29,9 @@
   cursor: zoom-in;
 }
 
+.md-typeset .br-open { display: block; max-width: 100%; padding: 0; border: 0; background: none; }
+.md-typeset .br-open:has(.br-cover) { width: 100%; }
+
 .br-zoom { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; border-radius: .6rem; overflow: auto; }
 .br-zoom::backdrop { background: rgb(15 23 42 / 70%); }
 .br-zoom button { display: block; padding: 0; border: 0; background: none; cursor: zoom-out; }
