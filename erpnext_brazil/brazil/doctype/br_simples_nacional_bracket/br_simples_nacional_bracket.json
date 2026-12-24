@@ -1,0 +1,113 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-23 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "up_to",
+  "nominal_rate",
+  "deduction",
+  "shares_section",
+  "irpj",
+  "csll",
+  "cofins",
+  "pis",
+  "cbs",
+  "cpp",
+  "ipi",
+  "icms",
+  "iss",
+  "ibs"
+ ],
+ "fields": [
+  {
+   "fieldname": "up_to",
+   "fieldtype": "Currency",
+   "label": "Revenue Up To",
+   "options": "BRL",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nominal_rate",
+   "fieldtype": "Percent",
+   "label": "Nominal Rate",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "deduction",
+   "fieldtype": "Currency",
+   "label": "Amount to Deduct",
+   "options": "BRL",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shares_section",
+   "fieldtype": "Section Break",
+   "label": "Share of Each Tax"
+  },
+  {
+   "fieldname": "irpj",
+   "fieldtype": "Percent",
+   "label": "IRPJ"
+  },
+  {
+   "fieldname": "csll",
+   "fieldtype": "Percent",
+   "label": "CSLL"
+  },
+  {
+   "fieldname": "cofins",
+   "fieldtype": "Percent",
+   "label": "COFINS"
+  },
+  {
+   "fieldname": "pis",
+   "fieldtype": "Percent",
+   "label": "PIS"
+  },
+  {
+   "fieldname": "cbs",
+   "fieldtype": "Percent",
+   "label": "CBS"
+  },
+  {
+   "fieldname": "cpp",
+   "fieldtype": "Percent",
+   "label": "CPP"
+  },
+  {
+   "fieldname": "ipi",
+   "fieldtype": "Percent",
+   "label": "IPI"
+  },
+  {
+   "fieldname": "icms",
+   "fieldtype": "Percent",
+   "label": "ICMS"
+  },
+  {
+   "fieldname": "iss",
+   "fieldtype": "Percent",
+   "label": "ISS"
+  },
+  {
+   "fieldname": "ibs",
+   "fieldtype": "Percent",
+   "label": "IBS"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-23 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Brazil",
+ "name": "BR Simples Nacional Bracket",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -24,6 +24,7 @@ O **ERPNext Brazil** é a localização brasileira para o ERPNext. Ele valida CP
 - **Cartão CNPJ** — guarda no Customer se é matriz ou filial, a data de abertura e a situação cadastral. [Cartão CNPJ](https://dev-assessoria-tech.github.io/erpnext-brazil/cnpj-registration/)
 - **Serviços** — classifica o Item pelo código nacional da NFS-e, pelo item da LC 116 e pela NBS, com as tabelas oficiais. [Serviços](https://dev-assessoria-tech.github.io/erpnext-brazil/services/)
 - **ISS** — define na fatura de venda o município, a alíquota e o valor do ISS, com as alíquotas importadas do portal da NFS-e. [ISS](https://dev-assessoria-tech.github.io/erpnext-brazil/iss/)
+- **Simples Nacional** — calcula a receita acumulada, o Fator R, a alíquota efetiva e o ISS retido, avisa sobre os limites e separa a receita para o PGDAS-D. [Simples Nacional](https://dev-assessoria-tech.github.io/erpnext-brazil/simples-nacional/)
 - **Consultas de CEP e CNPJ** — buscam o endereço e os dados cadastrais em serviços públicos por um botão e mostram os dados antes de preencher. [Consultas](https://dev-assessoria-tech.github.io/erpnext-brazil/lookups/)
 - **Clientes e fornecedores** — acrescenta razão social, nome fantasia, inscrição municipal, e-mail para documentos fiscais e, no fornecedor, a opção pelo Simples Nacional. [Campos customizados](https://dev-assessoria-tech.github.io/erpnext-brazil/custom-fields/)
 - **Interface em português** — traduz os rótulos e as mensagens do app para pt-BR.

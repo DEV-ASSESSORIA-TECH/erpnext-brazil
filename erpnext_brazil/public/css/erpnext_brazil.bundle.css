@@ -28,3 +28,18 @@
 	border-radius: var(--border-radius);
 	background: var(--control-bg);
 }
+
+/* Figures of a Simples Nacional month, side by side. */
+.br-figures {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 40px;
+	margin-bottom: 12px;
+}
+.br-figures > div {
+	display: flex;
+	flex-direction: column;
+}
+.br-figures b {
+	font-size: var(--text-lg);
+}

@@ -24,7 +24,7 @@ Customer e Supplier são criados em dois diálogos curtos: a identificação e, 
 
 ## Consultar e editar
 
-Na aba **Tax**, CPF/CNPJ, Inscrição Estadual, indicador de contribuinte e e-mail para documentos fiscais ficam visíveis. A seção **Outros Dados Fiscais** vem recolhida, com Inscrição Municipal, [CNAEs](cnae.md) e origem da consulta; no Customer, os [dados do cartão CNPJ](cnpj-registration.md); no Supplier, a opção pelo Simples Nacional.
+Na aba **Tax**, CPF/CNPJ, Inscrição Estadual, indicador de contribuinte e e-mail para documentos fiscais ficam visíveis. A seção **Outros Dados Fiscais** vem recolhida, com Inscrição Municipal, [CNAEs](cnae.md) e origem da consulta; no Customer, os [dados do cartão CNPJ](cnpj-registration.md) e a marca de [administração pública](pgdas-d.md#administracao-publica); no Supplier, a opção pelo Simples Nacional.
 
 ## Detalhes técnicos
 

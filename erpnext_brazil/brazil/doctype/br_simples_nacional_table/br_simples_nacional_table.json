@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-23 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "annex",
+  "max_iss_rate",
+  "column_break",
+  "valid_from",
+  "valid_to",
+  "brackets_section",
+  "brackets_html",
+  "brackets",
+  "source_section",
+  "source",
+  "source_url",
+  "snapshot_version"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "annex",
+   "fieldtype": "Select",
+   "label": "Annex",
+   "options": "Anexo I\nAnexo II\nAnexo III\nAnexo IV\nAnexo V",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_iss_rate",
+   "fieldtype": "Percent",
+   "label": "Maximum ISS Rate",
+   "depends_on": "max_iss_rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Valid To",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "brackets_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "brackets_html",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "brackets",
+   "fieldtype": "Table",
+   "label": "Brackets",
+   "options": "BR Simples Nacional Bracket",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "Source",
+   "length": 255,
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Source URL",
+   "options": "URL",
+   "length": 255,
+   "read_only": 1
+  },
+  {
+   "fieldname": "snapshot_version",
+   "fieldtype": "Data",
+   "label": "Snapshot Version",
+   "hidden": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-23 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Brazil",
+ "name": "BR Simples Nacional Table",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "name",
+ "sort_order": "ASC",
+ "states": [],
+ "autoname": "field:title",
+ "naming_rule": "By fieldname",
+ "in_create": 1,
+ "hide_toolbar": 1,
+ "title_field": "title"
+}

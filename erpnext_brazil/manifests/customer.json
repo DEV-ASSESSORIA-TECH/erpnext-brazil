@@ -102,9 +102,25 @@
 		},
 		{
 			"type": "custom_field",
-			"id": "customer.br_main_cnae",
+			"id": "customer.br_public_administration",
 			"depends_on": [
 				"customer.br_municipal_registration"
+			],
+			"spec": {
+				"dt": "Customer",
+				"fieldname": "br_public_administration",
+				"fieldtype": "Check",
+				"label": "Public Administration",
+				"default": "0",
+				"insert_after": "br_municipal_registration",
+				"description": "Government bodies and public agencies and foundations. Not for state-owned companies."
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "customer.br_main_cnae",
+			"depends_on": [
+				"customer.br_public_administration"
 			],
 			"spec": {
 				"dt": "Customer",
@@ -112,7 +128,7 @@
 				"fieldtype": "Link",
 				"options": "BR CNAE",
 				"label": "Main CNAE",
-				"insert_after": "br_municipal_registration"
+				"insert_after": "br_public_administration"
 			}
 		},
 		{

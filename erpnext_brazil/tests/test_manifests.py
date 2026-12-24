@@ -36,7 +36,7 @@ FIELDS = {
 		"br_iss_base",
 		"br_iss_amount",
 	],
-	"Sales Invoice Item": ["br_national_service"],
+	"Sales Invoice Item": ["br_national_service", "br_simples_annex"],
 	"Address": [
 		"br_address_number",
 		"br_neighborhood",
@@ -47,6 +47,7 @@ FIELDS = {
 	"Item": [
 		"br_section",
 		"br_national_service",
+		"br_simples_annex",
 		"br_service_code",
 		"br_nbs",
 		"br_municipal_tax_code",
@@ -61,6 +62,7 @@ FIELDS = {
 		"br_opening_date",
 		"br_registration_status",
 		"br_registration_status_date",
+		"br_public_administration",
 		"br_legal_name",
 		"br_trade_name",
 		"br_municipal_registration",

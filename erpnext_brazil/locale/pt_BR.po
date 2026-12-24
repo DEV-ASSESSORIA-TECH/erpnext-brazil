@@ -579,8 +579,8 @@ msgid "ISS Rate"
 msgstr "Alíquota do ISS"
 
 #: erpnext_brazil/manifests/sales_invoice.json
-msgid "Comes from the ISS rates table. In Simples Nacional, type the rate when the ISS is withheld."
-msgstr "Vem da tabela de alíquotas de ISS. No Simples Nacional, digite a alíquota quando o ISS for retido."
+msgid "Comes from the ISS rates table. In Simples Nacional, it is calculated when the ISS is withheld, and a typed rate is kept."
+msgstr "Vem da tabela de alíquotas de ISS. No Simples Nacional, é calculada quando o ISS é retido, e a alíquota digitada é mantida."
 
 #: erpnext_brazil/manifests/sales_invoice.json
 msgid "ISS Base (Company Currency)"
@@ -996,3 +996,357 @@ msgstr "Documento comercial. Não substitui a nota fiscal (NF-e ou NFS-e)."
 
 msgid "{0} (included in the price)"
 msgstr "{0} (incluído no preço)"
+
+msgid "Add Simples Nacional Month"
+msgstr "Adicionar Mês do Simples Nacional"
+
+msgid "Amount to Deduct"
+msgstr "Parcela a Deduzir"
+
+msgid "Annex"
+msgstr "Anexo"
+
+msgid "BR PGDAS-D Revenue"
+msgstr "Receita para o PGDAS-D"
+
+msgid "BR Simples Nacional Bracket"
+msgstr "Faixa do Simples Nacional"
+
+msgid "BR Simples Nacional Month"
+msgstr "Mês do Simples Nacional"
+
+msgid "BR Simples Nacional Revenue"
+msgstr "Receita e Alíquotas do Simples Nacional"
+
+msgid "BR Simples Nacional Table"
+msgstr "Tabela do Simples Nacional"
+
+msgid "Bracket"
+msgstr "Faixa"
+
+msgid "Brackets"
+msgstr "Faixas"
+
+msgid "CBS"
+msgstr "CBS"
+
+msgid "COFINS"
+msgstr "COFINS"
+
+msgid "CPP"
+msgstr "CPP"
+
+msgid "CSLL"
+msgstr "CSLL"
+
+msgid "IBS"
+msgstr "IBS"
+
+msgid "ICMS"
+msgstr "ICMS"
+
+msgid "IPI"
+msgstr "IPI"
+
+msgid "IRPJ"
+msgstr "IRPJ"
+
+msgid "PIS"
+msgstr "PIS"
+
+msgid "RBT12"
+msgstr "RBT12"
+
+msgid "Simples Nacional"
+msgstr "Simples Nacional"
+
+msgid "Confirm with the accountant. Goods are always Anexo I."
+msgstr "Confirme com o contador. Produtos são sempre do Anexo I."
+
+msgid "Domestic Market"
+msgstr "Mercado interno"
+
+msgid "Foreign Market"
+msgstr "Mercado externo"
+
+msgid "Domestic Revenue"
+msgstr "Receita no Mercado Interno"
+
+msgid "Export Revenue"
+msgstr "Receita de Exportação"
+
+msgid "Exports"
+msgstr "Exportação"
+
+msgid "Duplicate Month"
+msgstr "Mês Repetido"
+
+msgid "Effective Rate"
+msgstr "Alíquota Efetiva"
+
+msgid "Effective ISS"
+msgstr "ISS Efetivo"
+
+msgid "Effective Rate ({0})"
+msgstr "Alíquota Efetiva ({0})"
+
+msgid "Effective ISS ({0})"
+msgstr "ISS Efetivo ({0})"
+
+msgid "Enter the Revenue by Hand"
+msgstr "Digitar a Receita"
+
+msgid "Enter the month and the year with 4 digits"
+msgstr "Informe o mês e o ano com 4 dígitos"
+
+msgid "Establishment"
+msgstr "Estabelecimento"
+
+msgid "Every month that the rates use is filled in."
+msgstr "Todos os meses usados nas alíquotas já estão preenchidos."
+
+msgid "Exports of the Year"
+msgstr "Exportação no Ano"
+
+msgid "Exports: {0}"
+msgstr "Exportação: {0}"
+
+msgid "Factor R"
+msgstr "Fator R"
+
+msgid "Factor R was not calculated: enter the payroll of {0}."
+msgstr "O Fator R não foi calculado: informe a folha de {0}."
+
+msgid "Fill In Previous Months"
+msgstr "Preencher Meses Anteriores"
+
+msgid "For months before ERPNext. The typed revenue replaces the one of the invoices."
+msgstr "Para meses anteriores ao ERPNext. A receita digitada substitui a das faturas."
+
+msgid "Government bodies and public agencies and foundations. Not for state-owned companies."
+msgstr "Órgãos públicos, autarquias e fundações públicas. Não marque para empresas estatais."
+
+msgid "In the DAS"
+msgstr "No DAS"
+
+msgid "Incomplete"
+msgstr "Incompleto"
+
+msgid "Invalid Month"
+msgstr "Mês Inválido"
+
+msgid "Market"
+msgstr "Mercado"
+
+msgid "Maximum ISS Rate"
+msgstr "Alíquota Máxima do ISS"
+
+msgid "No annex"
+msgstr "Sem anexo"
+
+msgid "Nominal Rate"
+msgstr "Alíquota Nominal"
+
+msgid "Payroll Paid"
+msgstr "Folha Paga"
+
+msgid "Public Administration"
+msgstr "Administração Pública"
+
+msgid "RBT12 of Exports"
+msgstr "RBT12 da Exportação"
+
+msgid "Reload the page: {0} was already filled in"
+msgstr "Recarregue a página: {0} já foi preenchido"
+
+msgid "Remaining to the Sublimit"
+msgstr "Falta para o Sublimite"
+
+msgid "Revenue Up To"
+msgstr "Receita Até"
+
+msgid "Revenue month by month"
+msgstr "Receita mês a mês"
+
+msgid "Revenue of the Year"
+msgstr "Receita no Ano"
+
+msgid "Salaries, owners' withdrawals, employer's social security and FGTS paid in the month. Used only in factor R."
+msgstr "Salários, pró-labore, contribuição previdenciária patronal e FGTS pagos no mês. Usada só no Fator R."
+
+msgid "Share of Each Tax"
+msgstr "Repartição dos Tributos"
+
+msgid "Simples Nacional Annex"
+msgstr "Anexo do Simples Nacional"
+
+msgid "Source URL"
+msgstr "Endereço da Fonte"
+
+msgid "The CRT of the company is not of Simples Nacional."
+msgstr "O CRT da empresa não é do Simples Nacional."
+
+msgid "The ISS and ICMS leave the Simples Nacional"
+msgstr "O ISS e o ICMS saem do Simples Nacional"
+
+msgid "The ISS rate was not calculated: {0}."
+msgstr "A alíquota do ISS não foi calculada: {0}."
+
+msgid "The RBT12 is incomplete: enter the revenue of {0}."
+msgstr "A RBT12 está incompleta: informe a receita de {0}."
+
+msgid "The columns of the taxes are their share of the effective rate, which is (RBT12 x nominal rate - amount to deduct) / RBT12."
+msgstr "As colunas dos tributos são a parte de cada um na alíquota efetiva, que é (RBT12 x alíquota nominal - parcela a deduzir) / RBT12."
+
+msgid "The company leaves the Simples Nacional"
+msgstr "A empresa sai do Simples Nacional"
+
+msgid "The months marked as incomplete have revenue or payroll to enter in {0}."
+msgstr "Os meses marcados como incompletos têm receita ou folha a informar em {0}."
+
+msgid "The revenue of the invoices is already filled in. Enter the revenue of the months before ERPNext and the payroll, used only in factor R; 0 means that there was none. Delete the months you do not want to save."
+msgstr "A receita das faturas já está preenchida. Digite a receita dos meses anteriores ao ERPNext e a folha, usada só no Fator R; 0 significa que não houve. Exclua os meses que não quer salvar."
+
+msgid "The revenue of the year, {0}, passed 80% of the sublimit of {1}."
+msgstr "A receita do ano, {0}, passou de 80% do sublimite de {1}."
+
+msgid "The revenue of the year, {0}, passed the {1} of {2}. {3} {4}: confirm with the accountant."
+msgstr "A receita do ano, {0}, passou do {1} de {2}. {3} {4}: confirme com o contador."
+
+msgid "The revenue of this month was typed: {0}. This report shows only the {1} of the invoices."
+msgstr "A receita deste mês foi digitada: {0}. Este relatório mostra só a das faturas, {1}."
+
+msgid "There are services without annex. Fill in {0} in the item."
+msgstr "Há serviços sem anexo. Preencha {0} no item."
+
+msgid "This month is before the Date of Establishment of the company."
+msgstr "Este mês é anterior à data de fundação da empresa."
+
+msgid "Typed"
+msgstr "Digitada"
+
+msgid "With the returns that exceed the revenue of a month, which reduce the next ones, the revenue of this month is {0}."
+msgstr "Com as devoluções que passam da receita de um mês e reduzem os seguintes, a receita deste mês é {0}."
+
+msgid "Withheld by the customer"
+msgstr "Retido pelo cliente"
+
+msgid "a service has no Simples Nacional annex in its item"
+msgstr "um serviço está sem o anexo do Simples Nacional no item"
+
+msgid "from January of next year"
+msgstr "a partir de janeiro do próximo ano"
+
+msgid "from the next month"
+msgstr "a partir do próximo mês"
+
+msgid "from the start of activity"
+msgstr "desde o início de atividade"
+
+msgid "limit"
+msgstr "limite"
+
+msgid "sublimit"
+msgstr "sublimite"
+
+msgid "services subject to factor R are in {0}"
+msgstr "serviços sujeitos ao Fator R ficam no {0}"
+
+msgid "the invoice is before the Date of Establishment of the company"
+msgstr "a fatura é anterior à data de fundação da empresa"
+
+msgid "the payroll of {0} is not informed"
+msgstr "a folha de {0} não foi informada"
+
+msgid "the revenue of {0} is not informed"
+msgstr "a receita de {0} não foi informada"
+
+msgid "the services have different Simples Nacional annexes"
+msgstr "os serviços têm anexos diferentes do Simples Nacional"
+
+msgid "there is no Simples Nacional table for this date"
+msgstr "não há tabela do Simples Nacional para esta data"
+
+msgid "{0} already has {1}, also for the other establishments of the same CNPJ root"
+msgstr "{0} já tem {1}, que vale também para os outros estabelecimentos da mesma raiz de CNPJ"
+
+msgid "{0} has not started yet"
+msgstr "{0} ainda não começou"
+
+msgid "{0} months saved"
+msgstr "{0} meses salvos"
+
+msgid "{0} of 6"
+msgstr "{0} de 6"
+
+msgid "{0}: Simples Nacional {1}"
+msgstr "{0}: Simples Nacional {1}"
+
+msgid "Simples Nacional Tables"
+msgstr "Tabelas do Simples"
+
+msgid "Simples Nacional Months"
+msgstr "Meses"
+
+msgid "Revenue and Rates"
+msgstr "Receita e Alíquotas"
+
+msgid "January"
+msgstr "Janeiro"
+
+msgid "February"
+msgstr "Fevereiro"
+
+msgid "March"
+msgstr "Março"
+
+msgid "April"
+msgstr "Abril"
+
+msgid "May"
+msgstr "Maio"
+
+msgid "June"
+msgstr "Junho"
+
+msgid "July"
+msgstr "Julho"
+
+msgid "August"
+msgstr "Agosto"
+
+msgid "September"
+msgstr "Setembro"
+
+msgid "October"
+msgstr "Outubro"
+
+msgid "November"
+msgstr "Novembro"
+
+msgid "December"
+msgstr "Dezembro"
+
+msgid "Enter the revenue of {0}. Enter 0 when there was none."
+msgstr "Informe a receita de {0}. Digite 0 quando não houve."
+
+msgid "No Payroll in the Month"
+msgstr "Sem Folha no Mês"
+
+msgid "Without this mark, an empty payroll is one that was not informed."
+msgstr "Sem esta marca, a folha vazia conta como não informada."
+
+msgid "the currency of {0} is not BRL"
+msgstr "a moeda de {0} não é BRL"
+
+msgid "Invalid Currency"
+msgstr "Moeda Inválida"
+
+msgid "No national tax code"
+msgstr "Sem código nacional"
+
+msgid "There are items without {0}, and their ISS is unknown. Fill it in for the next invoices."
+msgstr "Há itens sem {0}, e não se sabe a situação do ISS deles. Preencha-o para as próximas faturas."
+
+msgid "Companies with the same CNPJ root have one record for each month in {0}. Delete the repeated ones before you change the CNPJ: {1}"
+msgstr "Empresas com a mesma raiz de CNPJ têm um só registro por mês em {0}. Exclua os repetidos antes de mudar o CNPJ: {1}"

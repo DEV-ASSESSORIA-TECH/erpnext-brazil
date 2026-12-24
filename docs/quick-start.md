@@ -41,13 +41,23 @@ Abra um Item com **Maintain Stock** desmarcado. Na aba **Tax**, a seção **Bras
 | Campo                          | Exemplo                                                     |
 | ------------------------------ | ----------------------------------------------------------- |
 | Código de Tributação Nacional  | busque `01.07` e escolha `01.07.01`                         |
+| Anexo do Simples Nacional      | `Anexo III`                                                 |
 | Código de Serviço (LC 116)     | `01.07`, preenchido pelo app                                |
 | NBS                            | escolha uma das primeiras da lista, relacionadas ao serviço |
 | Código de Tributação Municipal | `010701`                                                    |
 
 O código de tributação municipal é definido por cada município. Todos os campos são opcionais. Com o código nacional, a fatura de venda calcula o ISS; veja [serviços](services.md) e [ISS na fatura](iss.md).
 
-## 5. Confira o site
+## 5. Prepare o Simples Nacional
+
+Só para empresas do Simples Nacional:
+
+1. No item **BR** da barra do ERPNext, abra **Simples Nacional** > **Meses** e clique em **Preencher Meses Anteriores**.
+1. Digite a receita e a folha dos meses anteriores ao ERPNext e salve.
+
+O registro de cada mês mostra a alíquota efetiva, e a fatura com ISS retido recebe a alíquota sozinha. Veja [Simples Nacional](simples-nacional.md).
+
+## 6. Confira o site
 
 ```bash
 bench --site <site> execute erpnext_brazil.provisioning.plan

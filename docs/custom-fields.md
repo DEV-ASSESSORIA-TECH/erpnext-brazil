@@ -56,11 +56,13 @@ Valem para todos os cadastros que os têm:
 | `br_opening_date`             | Date              | Data de Abertura                  | após `br_head_office`                  |
 | `br_registration_status`      | Select            | Situação Cadastral                | após `br_opening_date`                 |
 | `br_registration_status_date` | Date              | Data da Situação Cadastral        | após `br_registration_status`          |
+| `br_public_administration`    | Check             | Administração Pública             | após `br_registration_status_date`     |
 | `br_lookup_source`            | Data              | Origem da Consulta                | após `br_secondary_cnaes`; só leitura  |
 | `br_lookup_date`              | Datetime          | Data da Consulta                  | após `br_lookup_source`; só leitura    |
 
 - O Customer não tem país próprio: seus campos não dependem do país.
 - O nome fantasia não aparece quando o tipo é Individual; veja [nomes](names.md).
+- **Administração Pública** separa a receita no [relatório para o PGDAS-D](pgdas-d.md#administracao-publica).
 - Os dados do cartão CNPJ aparecem só com um CNPJ em **Tax ID**; veja [cartão CNPJ](cnpj-registration.md).
 
 ## Supplier
@@ -98,13 +100,14 @@ Valem para todos os cadastros que os têm:
 
 ## Item
 
-| Campo                   | Tipo                         | Rótulo                         | Posição                                |
-| ----------------------- | ---------------------------- | ------------------------------ | -------------------------------------- |
-| `br_section`            | Section Break                | Brasil                         | aba Tax, após `taxes`                  |
-| `br_national_service`   | Link (`BR National Service`) | Código de Tributação Nacional  | após `br_section`                      |
-| `br_service_code`       | Data                         | Código de Serviço (LC 116)     | após `br_national_service`; só leitura |
-| `br_nbs`                | Link (`BR NBS`)              | NBS                            | após `br_service_code`                 |
-| `br_municipal_tax_code` | Data                         | Código de Tributação Municipal | após `br_nbs`                          |
+| Campo                   | Tipo                         | Rótulo                         | Posição                             |
+| ----------------------- | ---------------------------- | ------------------------------ | ----------------------------------- |
+| `br_section`            | Section Break                | Brasil                         | aba Tax, após `taxes`               |
+| `br_national_service`   | Link (`BR National Service`) | Código de Tributação Nacional  | após `br_section`                   |
+| `br_simples_annex`      | Select                       | Anexo do Simples Nacional      | após `br_national_service`          |
+| `br_service_code`       | Data                         | Código de Serviço (LC 116)     | após `br_simples_annex`; só leitura |
+| `br_nbs`                | Link (`BR NBS`)              | NBS                            | após `br_service_code`              |
+| `br_municipal_tax_code` | Data                         | Código de Tributação Municipal | após `br_nbs`                       |
 
 Os campos aparecem só quando **Maintain Stock** está desmarcado; veja [serviços](services.md).
 
@@ -133,6 +136,7 @@ A seção ISS aparece só quando um item tem código de tributação nacional; v
 | Campo                 | Tipo                         | Rótulo                        | Posição                                           |
 | --------------------- | ---------------------------- | ----------------------------- | ------------------------------------------------- |
 | `br_national_service` | Link (`BR National Service`) | Código de Tributação Nacional | após `item_tax_template`; vem do Item; só leitura |
+| `br_simples_annex`    | Data                         | Anexo do Simples Nacional     | após `br_national_service`; vem do Item; oculto   |
 
 ## Alterações pela interface
 

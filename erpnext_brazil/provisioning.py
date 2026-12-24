@@ -14,6 +14,7 @@ from frappe_provisioning.engine.resource import ProvisioningError
 from erpnext_brazil.cnae import sync_cnae
 from erpnext_brazil.municipalities import sync_municipalities
 from erpnext_brazil.services import sync_services
+from erpnext_brazil.simples_tables import sync_simples_tables
 
 APP = "erpnext_brazil"
 
@@ -46,6 +47,7 @@ def apply():
 			sync_municipalities()
 			sync_cnae()
 			sync_services()
+			sync_simples_tables()
 			frappe.db.commit()
 		except BaseException:
 			frappe.db.rollback()

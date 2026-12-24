@@ -27,7 +27,7 @@ Linhas de imposto com tipo `On Net Total`. O ERPNext aceita taxa negativa em ven
 
 Com retenção, o cliente fica devendo o valor líquido e a receita fica com o preço cheio. No regime normal sem retenção, as duas linhas se anulam no total e registram a dedução e a obrigação de recolher.
 
-A alíquota efetiva do Simples muda com a faixa de receita bruta: a taxa do template é atualizada quando a faixa muda.
+A alíquota efetiva do Simples muda todo mês. Crie o template com qualquer taxa negativa, como `-2`: ao salvar a fatura, o app põe na linha a **Alíquota do ISS**. Ele faz isso quando a **Conta de ISS sobre Serviços** da Company está em uma única linha `On Net Total` e todos os itens da fatura têm código de tributação nacional; nos demais casos, ajuste a taxa à mão.
 
 Serviços com alíquotas diferentes usam um Item Tax Template por alíquota, com as mesmas contas do template de vendas. Para escolher o template pelo cliente, use Tax Category no Customer e Tax Rule.
 

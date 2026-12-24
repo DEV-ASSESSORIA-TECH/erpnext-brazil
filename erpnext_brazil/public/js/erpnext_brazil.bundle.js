@@ -7,3 +7,4 @@ import "./address_quick_entry.js";
 import "./party_quick_entry.js";
 import "./iss_rate.js";
 import "./iss_rate_import.js";
+import "./simples_month.js";

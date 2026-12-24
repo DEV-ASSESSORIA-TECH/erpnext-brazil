@@ -19,14 +19,18 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md` and `docs/integrations.md`.
 - `erpnext_brazil/printing.py`, `erpnext_brazil/brazil/print_format/`: print format of the Sales Invoice, set as default once per site, and amounts in words. See `docs/invoice-print.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
+- `erpnext_brazil/simples_tables.py`: Simples Nacional tables by annex and validity, loaded from `data/` into `BR Simples Nacional Table`, and effective rates. See `docs/simples-nacional-rules.md`.
+- `erpnext_brazil/simples_months.py`: revenue by month and CNPJ root, RBT12, factor R and the ISS rate withheld in Simples Nacional; `BR Simples Nacional Month` has the payroll and the typed revenue. See `docs/simples-nacional.md`.
+- `erpnext_brazil/simples_alerts.py`: daily alerts of the Simples Nacional sublimit and limit.
+- `erpnext_brazil/brazil/report/`: Simples Nacional revenue and rates, and revenue for the PGDAS-D. See `docs/pgdas-d.md`.
 - `erpnext_brazil/municipalities.py`, `erpnext_brazil/cnae.py`: load the IBGE snapshots in `data/` into `BR Municipality` and `BR CNAE`, through `catalog.py`. See `docs/municipalities.md` and `docs/cnae.md`.
 - `erpnext_brazil/validators/cnpj_registration.py`: head office or branch, opening date and registration status of the Customer's CNPJ. See `docs/cnpj-registration.md`.
 - `erpnext_brazil/services.py`: loads the national service list of the NFS-e and the NBS into `BR National Service` and `BR NBS`, fills the LC 116 item of the Item and searches NBS. See `docs/services.md`.
 - `erpnext_brazil/iss_rates.py`: ISS rate in force and import of the official rates files of the NFS-e portal into `BR ISS Rate`; the screen is `BR ISS Rate Import`. No rates are bundled. See `docs/iss-rates.md`.
-- `erpnext_brazil/validators/iss.py`: municipality, rate, amount and withholding of the ISS, hooked to Sales Invoice; never creates tax rows. See `docs/iss.md`.
+- `erpnext_brazil/validators/iss.py`: municipality, rate, amount and withholding of the ISS, hooked to Sales Invoice; never creates tax rows, and only updates the rate of the withheld ISS row in Simples Nacional. See `docs/iss.md`.
 - `erpnext_brazil/validators/cnae.py`: main and secondary CNAEs without repetition, hooked to Company, Customer and Supplier. See `docs/cnae.md`.
 - `erpnext_brazil/lookups/`: user-started lookups in public providers, chosen in `BR Lookup Settings`; `cep.py` finds the address of a CEP and `cnpj.py` the registration data of a CNPJ, with the State Registration for the Company. See `docs/lookups.md`.
-- `erpnext_brazil/public/js/`: `erpnext_brazil.bundle.js` is loaded in the whole desk and imports the lookups and the creation dialogs, which extend the native quick entry: `address_quick_entry.js`, `party_quick_entry.js` (Customer and Supplier), `iss_rate.js` and `iss_rate_import.js`; `lookup.js` shows what a lookup found and applies what the user selects. The other files are form scripts, loaded by `doctype_js`; `cnpj_form.js` is shared by Company, Customer and Supplier.
+- `erpnext_brazil/public/js/`: `erpnext_brazil.bundle.js` is loaded in the whole desk and imports the lookups and the creation dialogs, which extend the native quick entry: `address_quick_entry.js`, `party_quick_entry.js` (Customer and Supplier), `iss_rate.js`, `iss_rate_import.js` and `simples_month.js`; `lookup.js` shows what a lookup found and applies what the user selects. The other files are form scripts, loaded by `doctype_js`; `cnpj_form.js` is shared by Company, Customer and Supplier.
 - `erpnext_brazil/public/css/erpnext_brazil.bundle.css`: styles of the dialogs and of the secondary CNAEs.
 - `erpnext_brazil/addresses.py`: makes an address the primary one of a Company, Customer or Supplier, for the address dialog. See `docs/address.md`.
 - `erpnext_brazil/provisioning.py`: applies this app's manifests on install and migrate. frappe_provisioning is an embedded Python dependency, not a required app; the coordinating app reads the same manifests. See `docs/provisioning.md`.
@@ -54,6 +58,9 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/services.md`: service codes of the Item, tables, sources and how to update them.
 - `docs/iss.md`: the ISS section of the Sales Invoice, its calculation, warnings and checks.
 - `docs/iss-taxes.md`: how to configure the ISS with native tax templates.
+- `docs/simples-nacional.md`: how to use the Simples Nacional months, rates and alerts, and what counts as revenue.
+- `docs/pgdas-d.md`: the report with the revenue that the PGDAS-D asks for.
+- `docs/simples-nacional-rules.md`: RBT12, effective rate, factor R and limits, before and from 2027.
 - `docs/invoice-print.md`: what the printed Sales Invoice shows and how to change the format.
 - `docs/iss-rules.md`: what the law defines about the ISS, by tax regime.
 - `docs/iss-rates.md`: ISS rates table, import of the official file and which rate prevails.

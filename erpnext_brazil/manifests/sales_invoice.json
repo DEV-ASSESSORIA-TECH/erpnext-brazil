@@ -157,7 +157,7 @@
 				"fieldtype": "Percent",
 				"label": "ISS Rate",
 				"insert_after": "br_iss_withheld",
-				"description": "Comes from the ISS rates table. In Simples Nacional, type the rate when the ISS is withheld.",
+				"description": "Comes from the ISS rates table. In Simples Nacional, it is calculated when the ISS is withheld, and a typed rate is kept.",
 				"no_copy": 1
 			}
 		},
@@ -226,6 +226,23 @@
 				"options": "BR National Service",
 				"fetch_from": "item_code.br_national_service",
 				"read_only": 1
+			}
+		},
+		{
+			"type": "custom_field",
+			"id": "sales_invoice_item.br_simples_annex",
+			"depends_on": [
+				"sales_invoice_item.br_national_service"
+			],
+			"spec": {
+				"dt": "Sales Invoice Item",
+				"fieldname": "br_simples_annex",
+				"fieldtype": "Data",
+				"label": "Simples Nacional Annex",
+				"insert_after": "br_national_service",
+				"fetch_from": "item_code.br_simples_annex",
+				"read_only": 1,
+				"print_hide": 1
 			}
 		}
 	]

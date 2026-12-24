@@ -9,6 +9,7 @@ Os campos ficam na seção **Brasil** da aba **Tax**, visível quando **Maintain
 | Campo                          | Identificador           | Como preencher                                                                                       |
 | ------------------------------ | ----------------------- | ---------------------------------------------------------------------------------------------------- |
 | Código de Tributação Nacional  | `br_national_service`   | Escolha na lista nacional de serviços. A busca aceita o código (`01.01`) ou parte da descrição.      |
+| Anexo do Simples Nacional      | `br_simples_annex`      | Para empresas do Simples Nacional; veja [anexo do serviço](simples-nacional.md#anexo-do-servico).    |
 | Código de Serviço (LC 116)     | `br_service_code`       | Preenchido pelo código nacional, como `01.01`; só leitura.                                           |
 | NBS                            | `br_nbs`                | Escolha na Nomenclatura Brasileira de Serviços. As relacionadas ao item da LC 116 aparecem primeiro. |
 | Código de Tributação Municipal | `br_municipal_tax_code` | Digite o código definido pela prefeitura, em qualquer formato.                                       |

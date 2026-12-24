@@ -28,6 +28,8 @@ A situação deriva do CRT; não há campo a preencher.
 
 Com o CRT 2, a receita acumulada no ano passou do sublimite: o ISS sai do Simples e segue as normas gerais do município. Veja [ISS por regime](iss-rules.md#por-regime).
 
+Com o CRT 1, o app calcula as alíquotas e acompanha os limites; veja [Simples Nacional](simples-nacional.md).
+
 Integrações leem a situação em Python; veja [integrações](integrations.md#situacao-no-simples-nacional).
 
 O Supplier informa a própria opção no campo **Opção pelo Simples Nacional** (`br_simples_nacional_option`), com os mesmos valores. Ela é declarada pelo fornecedor e não é validada.
@@ -38,7 +40,7 @@ O campo **Regime Especial de Tributação** (`br_special_tax_regime`) registra o
 
 ## Início de atividade
 
-A data de início de atividade é o campo nativo **Date of Establishment** (`date_of_establishment`) da Company. No mês de início de atividade e no seguinte, a retenção de ISS no Simples Nacional usa a alíquota de 2%; veja [retenção no Simples Nacional](iss-rules.md#retencao-no-simples-nacional).
+A data de início de atividade é o campo nativo **Date of Establishment** (`date_of_establishment`) da Company. Ela define a RBT12 e os limites do primeiro ano no [Simples Nacional](simples-nacional-rules.md#rbt12). No mês de início de atividade e no seguinte, a retenção de ISS no Simples Nacional usa a alíquota de 2%; veja [retenção no Simples Nacional](iss-rules.md#retencao-no-simples-nacional).
 
 ## Detalhes técnicos
 
