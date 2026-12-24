@@ -23,14 +23,14 @@ A validação roda ao salvar, também pela API REST e pela importação de dados
 
 | Cadastro | Campos                              | País usado para um número sem `+`                                                                |
 | -------- | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Address  | `phone`                             | **Country** do endereço                                                                          |
-| Company  | `phone_no`                          | **Country** da empresa                                                                           |
-| Lead     | `phone`, `mobile_no`, `whatsapp_no` | **Country** do lead ou, sem ele, o país do site                                                  |
+| Address  | `phone`                             | **País** do endereço                                                                             |
+| Company  | `phone_no`                          | **País** da empresa                                                                              |
+| Lead     | `phone`, `mobile_no`, `whatsapp_no` | **País** do lead ou, sem ele, o país do site                                                     |
 | Contact  | Tabela `phone_nos`                  | País do endereço do contato, do cadastro vinculado ou, na falta deles, o país do site            |
 | Customer | `mobile_no`, no cadastro rápido     | País do [endereço que decide a validação](tax-id.md#endereco-do-customer) ou, sem ele, o do site |
-| Supplier | `mobile_no`, no cadastro rápido     | **Country** do fornecedor ou, sem ele, o país do site                                            |
+| Supplier | `mobile_no`, no cadastro rápido     | **País** do fornecedor ou, sem ele, o país do site                                               |
 
-O país do site é o **Country** de System Settings; sem ele, vale o Brasil. Um número com `+55` é validado em qualquer cadastro. Um número sem `+` num cadastro de outro país não é validado nem alterado.
+O país do site é o **País** das Configurações do sistema; sem ele, vale o Brasil. Um número com `+55` é validado em qualquer cadastro. Um número sem `+` num cadastro de outro país não é validado nem alterado.
 
 Os telefones de Customer e Supplier ficam no Contact principal. Os de User, Employee, Warehouse e Opportunity não são validados.
 

@@ -1,8 +1,8 @@
 # Primeiros passos
 
-Este guia cadastra uma empresa, um cliente e um serviço com os campos e as validações do app. Use um site de teste com o ERPNext configurado.
+Este roteiro vai da instalação à fatura impressa, com uma empresa fictícia do Simples Nacional que presta serviços de suporte. Use um site de teste com o ERPNext em português.
 
-Os nomes de telas e campos nativos aparecem como no Frappe em inglês. Os campos do app aparecem em português quando o idioma do usuário é `pt-BR`; veja [rótulos e mensagens em inglês](troubleshooting.md#rotulos-e-mensagens-em-ingles).
+Se os rótulos aparecerem em inglês, veja [como corrigir](troubleshooting.md#rotulos-e-mensagens-em-ingles).
 
 ## 1. Instale o app
 
@@ -12,66 +12,67 @@ Siga a [instalação](index.md#instalacao). A saída termina com o plano aplicad
 Plan: <n> to create, 0 to update, 0 unchanged, 0 violations.
 ```
 
-## 2. Cadastre a empresa
+## 2. Crie a empresa
 
-Crie uma Company, ou abra a existente, com **Country** `Brazil`. O app escolhe a moeda, o plano de contas, as contas padrão e os feriados da empresa nova; veja [empresa](company.md).
+Crie uma **Empresa** com **País** `Brasil` e os dados abaixo. Com uma empresa real, **Buscar CNPJ** preenche a maior parte.
 
-| Campo                    | Exemplo                |
-| ------------------------ | ---------------------- |
-| Razão Social             | `Empresa Teste Ltda`   |
-| Nome Fantasia            | `Empresa Teste`        |
-| CPF/CNPJ                 | `11222333000181`       |
-| Inscrição Municipal      | `1234567`              |
-| CRT                      | `1 - Simples Nacional` |
-| Código IBGE do Município | `3550308`              |
+| Campo                    | Valor                        |
+| ------------------------ | ---------------------------- |
+| CPF/CNPJ                 | `HR.ZTE.C01/0001-01`         |
+| Empresa e abreviação     | `Horizonte Tecnologia`, `HT` |
+| Razão Social             | `Horizonte Tecnologia Ltda`  |
+| Data de Fundação         | `10/03/2015`                 |
+| Código IBGE do Município | `3550308`                    |
+| Inscrição Municipal      | `1234567`                    |
+| CRT                      | `1 - Simples Nacional`       |
 
-Ao salvar, o CNPJ é gravado formatado (`11.222.333/0001-81`) e o **Regime Tributário** é preenchido com `Simples Nacional`, conforme o CRT; veja [regime tributário](tax-regime.md). Um CNPJ com dígito verificador errado impede o salvamento com a mensagem "`<valor>` não é um CPF ou CNPJ válido". As regras estão em [CPF e CNPJ](tax-id.md).
+Salve. No diálogo de endereço, digite o CEP `01310100`, clique em **Buscar CEP**, informe o número `1000` e salve.
 
-## 3. Cadastre um cliente
+O app já escolheu o plano de contas brasileiro, as contas padrão, os modelos de ISS e os feriados nacionais. Veja [empresa](company.md).
 
-1. Crie um Customer. No diálogo, escolha o tipo pessoa física (**Individual**) e o país `Brazil`, digite o CPF `52998224725` e o nome `Cliente Teste`. Salve.
-1. No diálogo de endereço, digite o CEP `01310100` e clique em **Buscar CEP**. O logradouro, o bairro, o município e a UF são preenchidos. Complete o número e salve.
+## 3. Crie o cliente
 
-O CPF é gravado como `529.982.247-25` e o CEP como `01310-100`. O Customer é validado pelo país do seu endereço: com endereço fora do Brasil, o `tax_id` não é validado. Veja [clientes e fornecedores](customers-suppliers.md), [endereços](address.md) e [endereço do Customer](tax-id.md#endereco-do-customer).
+1. Em **Cliente**, clique em **Adicionar Cliente**, confirme o **País** `Brasil`, digite o CNPJ `33000167000101` e clique em **Buscar CNPJ**.
+1. Troque o nome para `Petrobras` e salve.
+1. Confira o endereço encontrado e salve.
 
-## 4. Cadastre um serviço
+![Diálogo Novo Cliente preenchido pela busca do CNPJ](assets/screenshots/customer-creation.png){ .br-shot width="575" }
 
-Abra um Item com **Maintain Stock** desmarcado. Na aba **Tax**, a seção **Brasil** tem:
+O CNPJ foi validado e formatado, e os CNAEs e a situação cadastral ficaram gravados. Veja [clientes e fornecedores](customers-suppliers.md).
 
-| Campo                          | Exemplo                                                     |
-| ------------------------------ | ----------------------------------------------------------- |
-| Código de Tributação Nacional  | busque `01.07` e escolha `01.07.01`                         |
-| Anexo do Simples Nacional      | `Anexo III`                                                 |
-| Código de Serviço (LC 116)     | `01.07`, preenchido pelo app                                |
-| NBS                            | escolha uma das primeiras da lista, relacionadas ao serviço |
-| Código de Tributação Municipal | `010701`                                                    |
+## 4. Classifique o serviço
 
-O código de tributação municipal é definido por cada município. Todos os campos são opcionais. Com o código nacional, a fatura de venda calcula o ISS; veja [serviços](services.md) e [ISS na fatura](iss.md).
+Crie o Item `Suporte`, com **Manter estoque** desmarcado. Na aba **Imposto**, busque o código nacional `01.07.01` e escolha o `Anexo III`.
 
-## 5. Prepare o Simples Nacional
+Veja [serviços](services.md).
 
-Só para empresas do Simples Nacional:
+## 5. Informe os meses anteriores
 
-1. No item **BR** da barra do ERPNext, abra **Simples Nacional** > **Meses** e clique em **Preencher Meses Anteriores**.
-1. Digite a receita e a folha dos meses anteriores ao ERPNext e salve.
+Em **BR** > **Simples Nacional** > **Meses**, clique em **Preencher Meses Anteriores**. Escolha a empresa, digite `50000` de receita e `15000` de folha em cada mês e salve.
 
-O registro de cada mês mostra a alíquota efetiva, e a fatura com ISS retido recebe a alíquota sozinha. Veja [Simples Nacional](simples-nacional.md).
+Com essa receita, o app chega à alíquota efetiva e ao ISS do mês. Veja [Simples Nacional](simples-nacional.md).
 
-## 6. Confira o site
+## 6. Fature com ISS retido
 
-```bash
-bench --site <site> execute erpnext_brazil.provisioning.plan
-```
+1. Crie uma **Fatura de Venda** da `Horizonte Tecnologia` para a `Petrobras`, com 1 `Suporte` de R$ 1.000,00.
+1. No modelo de impostos, escolha `ISS Retido pelo Cliente`.
+1. Na seção **ISS**, marque **ISS Retido pelo Cliente** e salve.
 
-```text
-Plan: 0 to create, 0 to update, <n> unchanged, 0 violations.
-```
+![Fatura com ISS retido: a linha de imposto acompanha a alíquota calculada](assets/screenshots/invoice-iss-withheld.png){ .br-shot width="700" }
 
-Um site igual aos manifestos não tem nada a criar nem atualizar. Atualizações do app aplicam os campos no `bench migrate`; veja [provisionamento](provisioning.md).
+O modelo tinha 5%, e o app o corrigiu para os 3,43% calculados, com as tabelas em vigor até 2028: o cliente retém R$ 34,30 e paga R$ 965,70. Veja [ISS na fatura](iss.md).
+
+## 7. Imprima
+
+Clique em **Submeter** e abra a impressão. O modelo brasileiro já é o padrão, a menos que o site use outro: nesse caso, escolha **Fatura de Venda (Brasil)**.
+
+![Fatura impressa com ISS retido e valor por extenso](assets/screenshots/invoice-print.png){ .br-shot width="600" }
 
 <div class="admonition tip" markdown>
-<p class="admonition-title">Continue daqui</p>
+<p class="admonition-title">Agora na sua empresa</p>
 
-Para faturar serviços, [configure os impostos do ISS](iss-taxes.md) conforme o regime da empresa e veja como funciona o [ISS na fatura](iss.md).
+- **Simples Nacional:** confirme o [anexo de cada serviço](simples-nacional.md#anexo-do-servico) com o contador e preencha os meses reais.
+- **Regime normal:** importe as [alíquotas de ISS](iss-rates.md) e ajuste a taxa dos [modelos de impostos](iss-taxes.md).
+- **Quem administra o site:** veja [como os campos são atualizados](provisioning.md).
 
 </div>

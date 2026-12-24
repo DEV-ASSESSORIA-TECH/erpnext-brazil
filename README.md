@@ -9,48 +9,42 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-10B981" alt="Licença Apache 2.0"></a>
 </p>
 
-O **ERPNext Brazil** é a localização brasileira para o ERPNext. Ele valida CPF e CNPJ nos cadastros nativos e acrescenta os dados municipais usados no cadastro de empresas, endereços e serviços.
+O **ERPNext Brazil** é a localização brasileira para o ERPNext: cadastros a partir do CNPJ, endereços, serviços, ISS e Simples Nacional.
 
 [Instalação](#instala%C3%A7%C3%A3o) · [Documentação](#documenta%C3%A7%C3%A3o-e-contribui%C3%A7%C3%A3o) · [Roadmap](https://dev-assessoria-tech.github.io/erpnext-brazil/roadmap/) · [Changelog](https://dev-assessoria-tech.github.io/erpnext-brazil/changelog/) · [Releases](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases)
 
+<p align="center">
+  <a href="https://dev-assessoria-tech.github.io/erpnext-brazil/quick-start/"><img src="docs/assets/screenshots/simples-month.png" alt="Mês do Simples Nacional com o Fator R, a RBT12 e as alíquotas de cada anexo" width="640"></a>
+</p>
+
 ## O que o app faz
 
-- **CPF e CNPJ** — valida e formata o campo nativo `tax_id` de empresas, clientes e fornecedores brasileiros. Aceita CNPJ numérico e alfanumérico. [Regras e exemplos](https://dev-assessoria-tech.github.io/erpnext-brazil/tax-id/)
-- **Inscrição Estadual** — valida e formata por UF e registra o indicador de contribuinte do ICMS. [Regras](https://dev-assessoria-tech.github.io/erpnext-brazil/state-registration/)
-- **Empresas** — acrescenta razão social, nome fantasia, inscrição municipal, CRT, regime tributário coerente com o CRT, regime especial de tributação e código IBGE do município. [Regime tributário](https://dev-assessoria-tech.github.io/erpnext-brazil/tax-regime/)
-- **Endereços** — acrescenta número, bairro e código IBGE do município, valida e formata UF e CEP e cria o modelo de endereço brasileiro. [Endereços](https://dev-assessoria-tech.github.io/erpnext-brazil/address/)
-- **CNAE** — registra o CNAE principal e os secundários de empresas, clientes e fornecedores, com a tabela oficial do IBGE. [CNAE](https://dev-assessoria-tech.github.io/erpnext-brazil/cnae/)
-- **Telefones** — valida os telefones brasileiros e grava todos no mesmo formato, com `+55` e nono dígito. [Telefones](https://dev-assessoria-tech.github.io/erpnext-brazil/phone/)
-- **Cartão CNPJ** — guarda no Customer se é matriz ou filial, a data de abertura e a situação cadastral. [Cartão CNPJ](https://dev-assessoria-tech.github.io/erpnext-brazil/cnpj-registration/)
-- **Serviços** — classifica o Item pelo código nacional da NFS-e, pelo item da LC 116 e pela NBS, com as tabelas oficiais. [Serviços](https://dev-assessoria-tech.github.io/erpnext-brazil/services/)
-- **ISS** — define na fatura de venda o município, a alíquota e o valor do ISS, com as alíquotas importadas do portal da NFS-e. [ISS](https://dev-assessoria-tech.github.io/erpnext-brazil/iss/)
-- **Simples Nacional** — calcula a receita acumulada, o Fator R, a alíquota efetiva e o ISS retido, avisa sobre os limites e separa a receita para o PGDAS-D. [Simples Nacional](https://dev-assessoria-tech.github.io/erpnext-brazil/simples-nacional/)
-- **Consultas de CEP e CNPJ** — buscam o endereço e os dados cadastrais em serviços públicos por um botão e mostram os dados antes de preencher. [Consultas](https://dev-assessoria-tech.github.io/erpnext-brazil/lookups/)
-- **Clientes e fornecedores** — acrescenta razão social, nome fantasia, inscrição municipal, e-mail para documentos fiscais e, no fornecedor, a opção pelo Simples Nacional. [Campos customizados](https://dev-assessoria-tech.github.io/erpnext-brazil/custom-fields/)
-- **Interface em português** — traduz os rótulos e as mensagens do app para pt-BR.
+- **[Empresas](https://dev-assessoria-tech.github.io/erpnext-brazil/company/)** — formulário brasileiro, com plano de contas, impostos e feriados prontos.
+- **[Clientes e fornecedores](https://dev-assessoria-tech.github.io/erpnext-brazil/customers-suppliers/)** — cadastro preenchido pelo CNPJ, com CPF, CNPJ, Inscrição Estadual e telefones validados.
+- **[Endereços](https://dev-assessoria-tech.github.io/erpnext-brazil/address/)** — busca pelo CEP, com UF e município conferidos.
+- **[Serviços](https://dev-assessoria-tech.github.io/erpnext-brazil/services/)** — códigos oficiais da NFS-e, da LC 116 e da NBS no Item.
+- **[ISS na fatura](https://dev-assessoria-tech.github.io/erpnext-brazil/iss/)** — município, alíquota, retenção e valor do ISS.
+- **[Impressão](https://dev-assessoria-tech.github.io/erpnext-brazil/invoice-print/)** — fatura de venda em português, com os dados fiscais e o valor por extenso.
+- **[Simples Nacional](https://dev-assessoria-tech.github.io/erpnext-brazil/simples-nacional/)** — receita acumulada, Fator R, alíquota efetiva, avisos de limite e a receita separada para o PGDAS-D.
 
-## Veja em uso
-
-Em um site de teste, abra uma **Company**, selecione **Brazil** no campo **Country** e preencha **Tax ID** com o CNPJ de exemplo `12abc34501de35`. Ao salvar, o app valida os dígitos verificadores e grava `12.ABC.345/01DE-35`. Os campos de inscrição municipal, CRT e regime tributário aparecem no mesmo cadastro.
-
-O [guia de primeiros passos](https://dev-assessoria-tech.github.io/erpnext-brazil/quick-start/) também mostra o cadastro de um cliente e de um serviço.
+O [roteiro de primeiros passos](https://dev-assessoria-tech.github.io/erpnext-brazil/quick-start/) vai da instalação à fatura impressa.
 
 ## Instalação
 
-Use um Bench com **Frappe v16**, **ERPNext v16**, **Python 3.14** e **MariaDB**. Para avaliar a versão de desenvolvimento, substitua `SEU_SITE` pelo nome de um site de teste com ERPNext instalado e execute na raiz do Bench:
+Use um Bench com **Frappe v16**, **ERPNext v16**, **Python 3.14** e **MariaDB**. Na raiz do Bench, troque `TAG` pela [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) mais recente e `SEU_SITE` pelo nome de um site com o ERPNext instalado:
 
 ```bash
-bench get-app --branch main https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
+bench get-app --branch TAG https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
 bench --site SEU_SITE install-app erpnext_brazil
 ```
 
-Para fixar uma versão, troque `main` pela tag de uma [release publicada](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases). As versões verificadas pelo CI estão na [matriz de compatibilidade](https://dev-assessoria-tech.github.io/erpnext-brazil/compatibility/).
+Para avaliar a versão de desenvolvimento num site de teste, use `main` no lugar da tag. As versões verificadas pelo CI estão na [matriz de compatibilidade](https://dev-assessoria-tech.github.io/erpnext-brazil/compatibility/).
 
 O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python. Os manifestos do app são aplicados na instalação e em cada `bench migrate`. [Provisionamento](https://dev-assessoria-tech.github.io/erpnext-brazil/provisioning/)
 
 ## Escopo
 
-O app cuida da localização cadastral e fornece campos para integrações fiscais. A emissão de documentos fiscais, o acesso a provedores e a gestão de certificados digitais ficam a cargo de integrações próprias. Para o ISS, a documentação descreve a [configuração manual](https://dev-assessoria-tech.github.io/erpnext-brazil/iss-taxes/) com os modelos de impostos nativos do ERPNext.
+O app não emite documentos fiscais: a emissão, o acesso a provedores e os certificados digitais ficam a cargo de integrações próprias. Os impostos usam os modelos nativos do ERPNext: uma empresa nova já recebe os do ISS, e a documentação mostra [quando usar cada um](https://dev-assessoria-tech.github.io/erpnext-brazil/iss-taxes/).
 
 ## Documentação e contribuição
 

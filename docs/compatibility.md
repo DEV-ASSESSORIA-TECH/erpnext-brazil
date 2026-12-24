@@ -1,6 +1,20 @@
 # Compatibilidade
 
-O app é desenvolvido para o Frappe e o ERPNext v16. Não há suporte a versões anteriores: o app é instalado junto com a implantação do ERPNext, não no meio da operação.
+O app é desenvolvido para o Frappe e o ERPNext v16. Não há suporte a versões anteriores.
+
+## Sites em operação
+
+O ideal é instalar o app junto com a implantação do ERPNext, antes dos primeiros lançamentos. É só essa situação que o CI verifica: um site novo.
+
+Num site que já opera na v16, o app pode ser instalado, mas não converte o que existe. Teste antes numa cópia do site.
+
+| O que já existe                                          | O que acontece na instalação                                                                                                                         |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lançamentos e documentos enviados                        | Não mudam                                                                                                                                            |
+| Contas e modelos de ISS das empresas                     | Não são criados nem trocados: [confira as contas](company-defaults.md#empresas-ja-cadastradas) e [os impostos](iss-taxes.md#empresas-ja-cadastradas) |
+| Imposto padrão das empresas sem lançamentos              | Os modelos `Brazil …` [deixam de ser padrão](iss-taxes.md#empresas-ja-cadastradas)                                                                   |
+| Arredondamento, modelo de endereço e impressão da fatura | Trocados uma vez, só se ainda estiverem como o ERPNext os deixou; veja [provisionamento](provisioning.md#quando-os-manifestos-sao-aplicados)         |
+| Clientes, fornecedores e endereços                       | Não mudam, mas são validados na próxima vez que forem salvos                                                                                         |
 
 ## Versões verificadas
 

@@ -4,7 +4,7 @@ Como a Company informa o regime tributário, a situação no Simples Nacional e 
 
 ## CRT e regime tributário
 
-O CRT (`br_crt`) define o regime. A validação roda ao salvar a Company quando **Country** é `Brazil`.
+O CRT (`br_crt`) define o regime. A validação roda ao salvar a Company quando **País** é `Brasil` (`Brazil` na API).
 
 | CRT                                         | Regime Tributário (`br_tax_regime`)                                   |
 | ------------------------------------------- | --------------------------------------------------------------------- |
@@ -40,7 +40,7 @@ O campo **Regime Especial de Tributação** (`br_special_tax_regime`) registra o
 
 ## Início de atividade
 
-A data de início de atividade é o campo nativo **Date of Establishment** (`date_of_establishment`) da Company. Ela define a RBT12 e os limites do primeiro ano no [Simples Nacional](simples-nacional-rules.md#rbt12). No mês de início de atividade e no seguinte, a retenção de ISS no Simples Nacional usa a alíquota de 2%; veja [retenção no Simples Nacional](iss-rules.md#retencao-no-simples-nacional).
+A data de início de atividade é o campo nativo **Data de Fundação** (`date_of_establishment`) da Company. Ela define a RBT12 e os limites do primeiro ano no [Simples Nacional](simples-nacional-rules.md#rbt12). No mês de início de atividade e, a partir de 2027, também no seguinte, a retenção de ISS no Simples Nacional usa a alíquota de 2%; veja [retenção no Simples Nacional](iss-rules.md#retencao-no-simples-nacional).
 
 ## Detalhes técnicos
 

@@ -77,7 +77,6 @@ bench --site <site> run-tests --app erpnext_brazil --test-category all
 
 ## Git
 
-- Os commits do mantenedor vão direto para a `main`.
 - Contribuições externas chegam por pull request contra a `main`.
 - Mensagens seguem [Conventional Commits](https://www.conventionalcommits.org/), em inglês: `type(scope): description`.
   - Tipos: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `chore`, `ci`.
@@ -129,6 +128,9 @@ A documentação descreve o projeto como ele é agora.
 - Cada informação fica em um lugar só. Nos outros, um link.
 - Texto curto: listas, tabelas e exemplos no lugar de parágrafos.
 - As páginas ficam em `docs/` e formam o [site de documentação](https://dev-assessoria-tech.github.io/erpnext-brazil/). Página nova entra no `nav` do `zensical.toml`, no grupo do seu assunto.
+- As páginas do grupo **Usar** têm o passo a passo, um print da tela e o que o usuário precisa decidir. Regras e casos raros ficam numa página de regras ou, quando são poucos, na seção **Regras**, no fim.
+- Um print substitui a descrição da tela, nunca uma regra: a busca não lê imagens. Use um ou dois por tarefa, cada um logo abaixo do passo que mostra, nunca dois seguidos, com texto alternativo e a classe `br-shot`, e refaça-os quando a tela mudar. Só dados fictícios ou de empresas públicas conhecidas, sem telefone, e-mail ou chave de API reais.
+- Nas páginas de uso, os rótulos são os da tela em português.
 - As páginas de uso começam pelo que o usuário faz e vê. Evento, algoritmo e caminho do código ficam em **Detalhes técnicos**, no fim. O que outros apps e modelos de impressão leem fica em [integrações](docs/integrations.md).
 - Links entre páginas de `docs/` usam caminhos relativos e âncoras sem acento, como o site gera (`troubleshooting.md#rotulos-e-mensagens-em-ingles`). Links para fora de `docs/` usam a URL completa do GitHub.
 - Os arquivos da raiz (`README.md`, `CONTRIBUTING.md`, ...) são lidos no GitHub: âncoras com acento, como o GitHub gera (`#verificações`), e links para o site no lugar de `docs/`.

@@ -20,8 +20,8 @@ Acompanhe o Simples Nacional: alíquota efetiva, ISS retido, limites de receita 
 ### 🐛 Correções
 
 - **Fatura sem ICMS indevido:** numa empresa nova, a fatura não começa mais com o ICMS de 19% que o ERPNext somava ao preço. [Entenda](iss-taxes.md#modelos-prontos)
-- **Totais com centavos:** uma fatura de R$ 965,70 não é mais arredondada para R$ 966,00, na cobrança e na impressão. [Entenda](company.md#arredondamento)
-- **Endereço completo:** número e bairro aparecem nos endereços também quando o setup wizard rodou antes da instalação do app. [Ver o modelo](address.md#modelo-de-endereco)
+- **Totais com centavos:** uma fatura de R$ 965,70 não é mais arredondada para R$ 966,00, na cobrança e na impressão. [Entenda](company-defaults.md#arredondamento)
+- **Endereço completo:** número e bairro aparecem nos endereços também quando o setup wizard rodou antes da instalação do app. [Ver o modelo](address-rules.md#modelo-de-endereco)
 - **Meses anteriores pelo teclado:** a tecla Tab não perde mais a folha digitada nem leva o próximo valor para a coluna errada. [Como preencher](simples-nacional.md#preencher-os-meses-anteriores)
 - **Impostos na instalação:** as empresas sem lançamentos deixam de ter o ICMS de 19% como padrão, que impedia salvar a fatura das outras empresas. [Entenda](iss-taxes.md#empresas-ja-cadastradas)
 - **Municípios:** a busca mostra primeiro o nome exato, e todos aparecem com a UF, como `Campinas/SP`. A tabela do IBGE agora é só leitura. [Ver a tabela](municipalities.md)
@@ -33,8 +33,8 @@ Acompanhe o Simples Nacional: alíquota efetiva, ISS retido, limites de receita 
 
 - Rode `bench build --app erpnext_brazil` e depois `bench --site <site> migrate`.
 - **Empresas do Simples Nacional:** escolha o anexo de cada serviço e preencha os meses anteriores. Sem eles, a alíquota do ISS retido continua sendo digitada. [Por onde começar](simples-nacional.md)
-- **Empresas já cadastradas:** ao atualizar, desmarque **Default** no `Brazil ICMS 19%`, nos modelos de vendas e de compras. [Como fazer](iss-taxes.md#empresas-ja-cadastradas)
-- **Totais em reais:** passam a ter centavos no site todo. Os documentos já enviados não mudam; os rascunhos são recalculados ao salvar. [Entenda](company.md#arredondamento)
+- **Empresas já cadastradas:** ao atualizar, desmarque **Padrão** no `Brazil ICMS 19%`, nos modelos de vendas e de compras. [Como fazer](iss-taxes.md#empresas-ja-cadastradas)
+- **Totais em reais:** passam a ter centavos no site todo. Os documentos já enviados não mudam; os rascunhos são recalculados ao salvar. [Entenda](company-defaults.md#arredondamento)
 
 ## 0.10.0 - 23/12/2026
 
@@ -42,7 +42,7 @@ Cadastre empresas, clientes, fornecedores e endereços em telas curtas, preenchi
 
 ### ✨ Novidades
 
-- **Criação de empresa:** só aparecem os dados necessários, em seções; contas, compras e estoque aparecem depois de salvar. [Ver os campos](company.md#o-que-aparece-em-cada-momento)
+- **Criação de empresa:** só aparecem os dados necessários, em seções; contas, compras e estoque aparecem depois de salvar. [Ver os campos](company.md)
 - **Preenchimento automático:** a empresa nova recebe BRL, o plano de contas brasileiro, as contas padrão certas e os feriados nacionais. [Ver o que é preenchido](company.md#o-que-o-app-preenche)
 - **Buscar CNPJ:** na Empresa, o botão fica ao lado do CNPJ e traz também a Inscrição Estadual, a data de fundação e o nome. [Como usar](lookups.md#buscar-os-dados-de-um-cnpj)
 - **Clientes e fornecedores:** são criados em um diálogo com CNPJ, nome e dados fiscais, sem os dados contábeis. [Ver os campos](customers-suppliers.md)
@@ -66,7 +66,7 @@ Cadastre empresas, clientes, fornecedores e endereços em telas curtas, preenchi
 - Rode `bench build --app erpnext_brazil`, para carregar os diálogos novos, e depois `bench --site <site> migrate`, para reorganizar os formulários e converter os dados.
 - O **Indicador de Contribuinte do ICMS** passa a gravar `Contribuinte`, `Contribuinte isento` ou `Não contribuinte` em Empresa, Cliente e Fornecedor. Ajuste relatórios, filtros e integrações que leem `1`, `2` ou `9`. [Obter o código](state-registration.md#indicador-de-contribuinte)
 - **Impressão da Sales Invoice:** passa a usar o modelo do app, se o site ainda usa o padrão do ERPNext. [Trocar o modelo](invoice-print.md#trocar-o-modelo)
-- Empresas já cadastradas não mudam. Confira as contas padrão delas: o ERPNext pode ter escolhido contas inadequadas. [O que conferir](company.md#empresas-ja-cadastradas)
+- Empresas já cadastradas não mudam. Confira as contas padrão delas: o ERPNext pode ter escolhido contas inadequadas. [O que conferir](company-defaults.md#empresas-ja-cadastradas)
 - A consulta de CNPJ da Empresa também envia o CNPJ ao CNPJ.ws. Para evitar, escolha `Disabled` em **BR Lookup Settings**. [Provedores](lookups.md#provedores)
 
 ## 0.9.0 - 23/12/2026
@@ -77,8 +77,8 @@ Calcule o ISS na fatura de venda com a alíquota do município e confira os impo
 
 - **Alíquotas de ISS:** importe o arquivo oficial do portal da NFS-e, só dos municípios que você usa, ou cadastre à mão. [Como importar](iss-rates.md#importar-do-portal-da-nfs-e)
 - **ISS na fatura de venda:** o app define o município em que o imposto é devido, a alíquota e o valor. [Ver os campos](iss.md#na-fatura-de-venda)
-- **Tributação, suspensão e retenção:** ficam registradas na fatura, e a retenção que a NFS-e não aceita é recusada. [Ver a regra](iss.md#retencao-recusada)
-- **Conferência dos impostos:** a fatura avisa quando o modelo de impostos não bate com o ISS calculado. [Como ativar](iss.md#conferencia-dos-impostos)
+- **Tributação, suspensão e retenção:** ficam registradas na fatura, e a retenção que a NFS-e não aceita é recusada. [Ver a regra](iss-calculation.md#retencao-recusada)
+- **Conferência dos impostos:** a fatura avisa quando o modelo de impostos não bate com o ISS calculado. [Como ativar](iss-calculation.md#conferencia-dos-impostos)
 
 ### 🐛 Correções
 
@@ -113,7 +113,7 @@ Classifique os serviços que você vende com os códigos oficiais da NFS-e.
 
 - **Código de tributação nacional:** escolha o serviço na lista oficial da NFS-e e o app preenche o item da LC 116. [Como preencher](services.md#no-item)
 - **NBS:** escolha o código na tabela oficial, com os relacionados ao serviço no topo da busca. [Como preencher](services.md#no-item)
-- **Local do ISS:** a tabela de serviços informa se o imposto é devido no município do prestador, da prestação ou do tomador. [Ver a regra](services.md#local-em-que-o-iss-e-devido)
+- **Local do ISS:** a tabela de serviços informa se o imposto é devido no município do prestador, da prestação ou do tomador. [Ver a regra](service-tables.md#local-em-que-o-iss-e-devido)
 
 ### ⚠️ Ao atualizar
 

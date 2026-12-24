@@ -20,7 +20,7 @@ As funções Python não verificam permissões: quem as chama verifica. As chama
 
 </div>
 
-As validações também rodam ao gravar pela API e pela importação de dados: o valor gravado pode voltar formatado, como em [CPF e CNPJ](tax-id.md#regras) e [endereços](address.md#quando-valida).
+As validações também rodam ao gravar pela API e pela importação de dados: o valor gravado pode voltar formatado, como em [CPF e CNPJ](tax-id.md#regras) e [endereços](address-rules.md#quando-valida).
 
 ## Razão social
 

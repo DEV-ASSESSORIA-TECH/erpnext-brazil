@@ -12,15 +12,15 @@ Dados do cartão CNPJ no Customer: matriz ou filial, data de abertura e situaç�
 | Situação Cadastral         | `br_registration_status`      | `Ativa`, `Suspensa`, `Inapta`, `Baixada` ou `Nula`              |
 | Data da Situação Cadastral | `br_registration_status_date` | Data em que a situação começou; se `Baixada`, é a data da baixa |
 
-Todos são opcionais e aparecem quando **Tax ID** tem 14 caracteres. [Buscar CNPJ](lookups.md#buscar-os-dados-de-um-cnpj) preenche todos menos a matriz; também dá para preencher à mão ou pela importação de dados.
+Todos são opcionais e aparecem quando **CPF/CNPJ** tem 14 caracteres. [Buscar CNPJ](lookups.md#buscar-os-dados-de-um-cnpj) preenche todos menos a matriz; também dá para preencher à mão ou pela importação de dados.
 
-A situação não é atualizada sozinha: vale a do último preenchimento. Ela só informa: não bloqueia vendas nem desativa o cliente. Para isso, use os campos nativos **Disabled** e **Is Frozen**.
+A situação não é atualizada sozinha: vale a do último preenchimento. Ela só informa: não bloqueia vendas nem desativa o cliente. Para isso, use os campos nativos **Desativado** e **Está Congelado**.
 
 ## Regras
 
 Valem ao salvar o Customer, também pela API e pela importação de dados.
 
-- Os campos exigem um CNPJ válido. Com CPF ou sem **Tax ID**, o valor é recusado.
+- Os campos exigem um CNPJ válido. Com CPF ou sem **CPF/CNPJ**, o valor é recusado.
 - As datas não podem ser futuras.
 - O tipo não é deduzido do número: uma filial pode se tornar matriz e manter o `0002`.
 - Trocar o CNPJ limpa os cinco campos, exceto os alterados no mesmo salvamento ou trazidos por uma consulta do CNPJ novo.

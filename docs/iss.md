@@ -1,56 +1,53 @@
 # ISS na fatura de venda
 
-O app define na Sales Invoice o município, a alíquota e o valor do ISS e confere os impostos da fatura. Ele não emite NFS-e.
+O app define o município, a alíquota e o valor do ISS da fatura e confere os impostos. Ele não emite NFS-e.
 
 <div class="admonition tip" markdown>
 <p class="admonition-title">Antes da primeira fatura</p>
 
-1. Informe o CRT da empresa; veja [regime tributário](tax-regime.md).
-1. Escolha o código de tributação nacional de cada serviço; veja [serviços](services.md).
-1. No regime normal ou com o CRT 2, tenha a [alíquota](iss-rates.md) dos serviços no município.
-1. Confira os modelos de impostos do regime, que uma empresa nova já tem; veja [configurar os impostos](iss-taxes.md).
+1. Informe o CRT da [empresa](company.md).
+1. Escolha o código de tributação nacional de cada [serviço](services.md).
+1. No regime normal ou com o CRT 2, tenha a [alíquota](iss-rates.md) do município.
 
 </div>
 
-## Campos { #na-fatura-de-venda }
+## Faturar um serviço { #na-fatura-de-venda }
 
-Quando a empresa é do Brasil e um item tem **Código de Tributação Nacional**, a Sales Invoice mostra a seção **ISS**, depois dos impostos. O app a preenche e confere ao salvar, também pela API e pela importação de dados.
+1. Crie a **Fatura de Venda** com o cliente e o serviço.
+1. Escolha o [modelo de impostos](iss-taxes.md#modelos-prontos) da situação. Sem retenção, o CRT 1 e o MEI não usam nenhum; o CRT 2 usa `ISS a Recolher`, como o regime normal.
+1. Se o município manda o cliente reter, marque **ISS Retido pelo Cliente** na seção **ISS**.
+1. Salve. O app preenche a seção e avisa se algo não bate.
 
-| Campo                   | Como é preenchido                                                                                                                                        |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tributação do ISS       | `Tributável`, `Imunidade`, `Exportação de Serviço` ou `Não Incidência`. Padrão: `Tributável`                                                             |
-| Município da Prestação  | Nos serviços em que o ISS é devido no local da prestação, o do endereço de entrega ou de cobrança do cliente; nos demais, o da empresa. Pode ser trocado |
-| ISS Devido em           | Calculado pelo [local em que o ISS é devido](services.md#local-em-que-o-iss-e-devido)                                                                    |
-| ISS Suspenso por        | Decisão judicial ou processo administrativo, com o número do processo                                                                                    |
-| ISS Retido pelo Cliente | Marcado por você, conforme a lei do município                                                                                                            |
-| Alíquota do ISS         | A da tabela de [alíquotas](iss-rates.md) na data da fatura; no Simples Nacional com retenção, o [ISS efetivo](simples-nacional.md#iss-retido-na-fatura)  |
-| Base e Valor do ISS     | Total líquido dos serviços e a alíquota sobre ele, na moeda da empresa                                                                                   |
+![Fatura com ISS retido: a linha de imposto acompanha a alíquota calculada](assets/screenshots/invoice-iss-withheld.png){ .br-shot width="700" }
 
-## Como é calculado
+A seção **ISS** aparece quando a empresa é do Brasil e um item tem código de tributação nacional.
 
-- O município da empresa é o do endereço da empresa na fatura, que pode ser de uma filial, ou o código IBGE da Company.
-- No Simples Nacional com CRT 1 ou 4 e sem retenção, a alíquota e o valor ficam zerados: o ISS é pago no DAS. Com CRT 1 e retenção, a alíquota é o ISS efetivo do [Simples Nacional](simples-nacional.md#iss-retido-na-fatura). Com CRT 2, o ISS está fora do DAS e usa a alíquota do município, como no regime normal.
-- Com regime especial de tributação, a alíquota e o valor ficam zerados: o cálculo segue a regra do município.
-- Serviços do grupo 99 são sempre `Não Incidência`.
-- Com a exigibilidade suspensa, o valor é calculado, e os impostos da fatura não são conferidos.
-- Uma devolução repete o ISS da fatura original: tributação, municípios, retenção, suspensão, alíquota e códigos dos serviços. Mudanças posteriores na empresa, no item ou nas alíquotas não a alteram, e os impostos dela não são conferidos.
-- Uma fatura duplicada calcula de novo o município e a alíquota.
-- Faturas de abertura não têm ISS.
+## O que você pode mudar
 
-## Avisos
+| Campo                   | O que o app faz                                                                                         | Quando mudar                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Tributação do ISS       | Começa como `Tributável`                                                                                | Imunidade, exportação de serviço ou não incidência                    |
+| Município da Prestação  | Usa o do endereço do cliente nos serviços devidos no local da prestação; nos demais, o da empresa       | O serviço foi prestado em outro lugar                                 |
+| ISS Suspenso por        | Fica vazio                                                                                              | Há decisão judicial ou processo administrativo                        |
+| ISS Retido pelo Cliente | Fica desmarcado                                                                                         | A lei do município manda o cliente reter                              |
+| Alíquota do ISS         | Usa a do município ou, no CRT 1 com retenção, o [ISS efetivo](simples-nacional.md#iss-retido-na-fatura) | A alíquota digitada vale enquanto o município e o serviço não mudarem |
 
-Estes casos avisam e não impedem o salvamento:
+**ISS Devido em**, a base e o valor são calculados. Veja [como o app calcula](iss-calculation.md).
 
-- Falta a alíquota do serviço no município. Uma alíquota digitada na fatura é mantida enquanto o município e o serviço não mudarem.
-- Não se sabe em que município o ISS é devido.
-- Falta a alíquota efetiva no Simples Nacional com retenção. O aviso diz por que ela não foi calculada.
-- A fatura tem serviços com códigos nacionais diferentes. Uma NFS-e tem só um código: separe as faturas. O ISS não é calculado.
-- Os impostos da fatura não batem com o ISS calculado.
+## Se aparecer um aviso
 
-## Conferência dos impostos
+Os avisos não impedem o salvamento.
 
-Preencha **Conta de ISS sobre Serviços** e **Conta de ISS a Recolher** na Company para o app comparar os impostos da fatura com o ISS calculado. Uma empresa nova com o plano de contas brasileiro já recebe as duas; veja [contas padrão](company.md#contas-padrao). Sem as contas, ou sem o CRT, nada é comparado. O app não cria linhas de imposto e só altera a taxa de uma: a do ISS retido no Simples Nacional. Veja como [configurar os impostos](iss-taxes.md).
+| Aviso                                   | O que fazer                                                                                                                                                |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Falta a alíquota do município           | [Importe ou cadastre](iss-rates.md), ou digite a alíquota na fatura                                                                                        |
+| Não se sabe onde o ISS é devido         | Preencha o **Município da Prestação** ou complete os endereços                                                                                             |
+| A alíquota do Simples não foi calculada | Preencha o que a mensagem pede, como a [receita de um mês](simples-nacional.md)                                                                            |
+| Serviços com códigos diferentes         | Separe as faturas: uma NFS-e tem um só código. O ISS não é calculado                                                                                       |
+| Os impostos não batem com o ISS         | Confira o [modelo de impostos](iss-taxes.md) e a taxa dele; veja a [conferência](iss-calculation.md#conferencia-dos-impostos){ #conferencia-dos-impostos } |
 
-## Retenção recusada
+A fatura é recusada quando:
 
-A fatura não é salva com **ISS Retido pelo Cliente** nos casos em que a NFS-e não aceita retenção: tributação diferente de `Tributável`, empresa MEI e empresa com regime especial de tributação.
+- a [retenção não é aceita](iss-calculation.md#retencao-recusada){ #retencao-recusada };
+- a suspensão do ISS está sem o número do processo;
+- a alíquota digitada passa de 5%.
