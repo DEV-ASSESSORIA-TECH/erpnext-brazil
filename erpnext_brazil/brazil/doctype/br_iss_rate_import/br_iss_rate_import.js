@@ -145,8 +145,8 @@ frappe.ui.form.on("BR ISS Rate Import", {
 			freeze_message: __("Reading the file"),
 		});
 		if (!message || frm.doc.file !== file) return;
-		message.municipalities.forEach(({ name, municipality_name }) =>
-			frappe.utils.add_link_title("BR Municipality", name, municipality_name)
+		message.municipalities.forEach(({ name, title }) =>
+			frappe.utils.add_link_title("BR Municipality", name, title)
 		);
 		await frm.set_value("state", message.state);
 		await frm.set_value(

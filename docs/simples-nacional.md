@@ -31,7 +31,9 @@ A alíquota de um mês depende da receita de até 13 meses antes. Para informar 
 
 1. Em **BR** > **Simples Nacional** > **Meses**, clique em **Preencher Meses Anteriores** e escolha a empresa.
 1. Digite a receita de cada mês e, se houver serviços sujeitos ao Fator R, a folha. Digite 0 quando não houve: uma receita vazia é recusada, e uma folha vazia conta como não informada. Exclua da lista os meses que não quer informar agora.
-1. Salve. Os meses já preenchidos não aparecem de novo.
+1. Salve. Os meses já preenchidos não aparecem de novo; os que ficaram sem folha voltam quando há serviços sujeitos ao Fator R.
+
+O mesmo botão no registro de um mês e no relatório **Receita e Alíquotas** mostra os meses que eles usam, mesmo os mais antigos.
 
 Nos meses com faturas de venda, a receita já vem preenchida e continua acompanhando as faturas; ela só passa a ser digitada se você mudar o valor.
 
@@ -47,7 +49,7 @@ Todo mês, clique em **Adicionar** e informe a **Folha Paga**: salários, pró-l
 
 O registro do mês mostra os avisos de limite, os meses que faltam preencher, a RBT12, o Fator R, a receita no ano, quanto falta para o sublimite e, para cada anexo, a faixa, a alíquota nominal, a alíquota efetiva e o ISS efetivo. **Receita mês a mês** abre os valores usados na conta.
 
-O relatório **Receita e Alíquotas** mostra os mesmos números para os 12 meses que terminam no mês escolhido, num anexo. A receita separada para a declaração está em [relatório para o PGDAS-D](pgdas-d.md).
+O relatório **Receita e Alíquotas** mostra os mesmos números para os 12 meses que terminam no mês escolhido, num anexo, e diz que receita e que folha faltam informar. As colunas de exportação aparecem quando há exportações. A receita separada para a declaração está em [relatório para o PGDAS-D](pgdas-d.md).
 
 ## ISS retido na fatura
 

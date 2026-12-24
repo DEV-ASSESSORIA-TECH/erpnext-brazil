@@ -33,6 +33,15 @@ def get_level(revenue: float, sublimit: float, limit: float) -> int:
 	)
 
 
+def get_title(level: int) -> str:
+	"""Why the alert was sent."""
+	if level == 1:
+		return _("revenue near the Simples Nacional sublimit")
+	if level < 4:
+		return _("revenue above the Simples Nacional sublimit")
+	return _("revenue above the Simples Nacional limit")
+
+
 def get_message(level: int, revenue: float, sublimit: float, limit: float, first_year: bool) -> str:
 	def money(value):
 		return fmt_money(value, currency="BRL")
@@ -117,7 +126,7 @@ def notify_level(establishments: list[str], month: datetime.date, alert: dict) -
 			"type": "Alert",
 			"document_type": "Company",
 			"document_name": company,
-			"title": _("{0}: Simples Nacional {1}").format(company, month.year),
+			"title": f"{company}: {get_title(alert['level'])}",
 			"description": alert["message"],
 			"link": "/desk/query-report/BR Simples Nacional Revenue?"
 			+ f"company={frappe.utils.quote(company)}&month={MONTHS[month.month - 1]}&year={month.year}",

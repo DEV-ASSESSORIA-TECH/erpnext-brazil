@@ -3,7 +3,7 @@ from frappe.tests import IntegrationTestCase
 
 from erpnext_brazil.tests.test_tax_id import VALID_CNPJ
 from erpnext_brazil.tests.test_validation import ensure_default_address_template
-from erpnext_brazil.validators.customer import get_customer_address
+from erpnext_brazil.validators.customer import ADDRESS_IS_NEXT, get_customer_address
 
 WARNING = "Add an address to validate"
 
@@ -82,6 +82,13 @@ class TestCustomer(IntegrationTestCase):
 				customer = new_customer(**values).insert()
 				self.assertTrue(customer.name)
 				self.assertTrue(warned())
+
+	def test_dialog_that_opens_the_address_warns_later(self):
+		values = {"tax_id": "123", "br_state_registration": "123", "country": "Brazil"}
+		new_customer(**{**values, "country": None}, **{ADDRESS_IS_NEXT: 1}).insert()
+		new_customer(**{**values, "tax_id": None}, **{ADDRESS_IS_NEXT: 1}).insert()
+		messages = [message.get("message", "") for message in frappe.get_message_log()]
+		self.assertFalse([message for message in messages if message.startswith("Add an address")])
 
 	def test_does_not_warn_without_values_or_with_address(self):
 		customer = new_customer().insert()

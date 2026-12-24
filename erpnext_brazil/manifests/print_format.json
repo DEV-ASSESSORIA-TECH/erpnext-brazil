@@ -1,0 +1,15 @@
+{
+	"$schema": "https://raw.githubusercontent.com/DEV-ASSESSORIA-TECH/frappe-provisioning/v0.6.0/frappe_provisioning/schemas/manifest-v1.schema.json",
+	"policy": "default",
+	"resources": [
+		{
+			"type": "property_setter",
+			"id": "print_format.translated_doctype",
+			"spec": {
+				"doc_type": "Print Format",
+				"property": "translated_doctype",
+				"value": "1"
+			}
+		}
+	]
+}

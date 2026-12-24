@@ -2,11 +2,13 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from erpnext_brazil.municipalities import get_title
 from erpnext_brazil.validators.address import UF_BY_IBGE_CODE, normalize_ibge_municipality_code
 
 
 class BRMunicipality(Document):
 	def validate(self):
+		self.title = get_title(self.municipality_name, self.state)
 		code = self.municipality_code
 		if not isinstance(code, str) or normalize_ibge_municipality_code(code) != code:
 			frappe.throw(

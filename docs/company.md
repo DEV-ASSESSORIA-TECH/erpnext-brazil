@@ -61,7 +61,7 @@ As contas de baixa e de variação cambial ficam vazias: o ERPNext exige uma con
 
 ### Empresas já cadastradas
 
-O app não altera empresas existentes. Na aba Accounts, confira as contas padrão: o ERPNext pode ter escolhido `Contas Bancárias – Doações`, `Clientes 1`, `Fornecedores 1` (longo prazo) e `Receita de Locação de Bens Móveis e Imóveis`. Troque-as pelas da tabela. `Arredondamentos`, `ISS a Recolher` e `ISS Retido de Terceiros a Recolher` precisam ser criadas no plano de contas. Confira também o [modelo de impostos padrão](iss-taxes.md#empresas-ja-cadastradas).
+O app não altera as contas das empresas existentes. Na aba Accounts, confira as contas padrão: o ERPNext pode ter escolhido `Contas Bancárias – Doações`, `Clientes 1`, `Fornecedores 1` (longo prazo) e `Receita de Locação de Bens Móveis e Imóveis`. Troque-as pelas da tabela. `Arredondamentos`, `ISS a Recolher` e `ISS Retido de Terceiros a Recolher` precisam ser criadas no plano de contas. Confira também o [modelo de impostos padrão](iss-taxes.md#empresas-ja-cadastradas).
 
 ## Arredondamento
 

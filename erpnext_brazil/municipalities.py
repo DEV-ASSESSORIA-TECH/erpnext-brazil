@@ -3,11 +3,19 @@
 import json
 from pathlib import Path
 
+import frappe
+from frappe.query_builder import Case
+
 from erpnext_brazil.catalog import sync_records
 from erpnext_brazil.validators.address import UF_BY_IBGE_CODE, normalize_ibge_municipality_code
 
 DOCTYPE = "BR Municipality"
 SNAPSHOT_PATH = Path(__file__).parent / "data" / "ibge_municipalities.json"
+
+
+def get_title(name: str, state: str) -> str:
+	"""`Santos/SP`: many municipalities of different states have the same name."""
+	return f"{name}/{state}"
 
 
 def read_snapshot() -> dict:
@@ -45,9 +53,32 @@ def sync_municipalities() -> dict[str, int]:
 			"municipality_code": municipality["code"],
 			"municipality_name": municipality["name"],
 			"state": municipality["state"],
+			"title": get_title(municipality["name"], municipality["state"]),
 			"snapshot_version": snapshot["snapshot_version"],
 			"reference_date": snapshot["reference_date"],
 		}
 		for municipality in snapshot["municipalities"]
 	}
 	return sync_records(DOCTYPE, expected)
+
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def search_municipalities(
+	doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict | list | None = None
+):
+	"""Link query of BR Municipality: the exact name first, then those that start with it."""
+	municipality = frappe.qb.DocType(DOCTYPE)
+	name = municipality.municipality_name
+	return (
+		frappe.qb.get_query(
+			DOCTYPE, fields=["name", "title"], filters=filters or None, ignore_permissions=False
+		)
+		.where(municipality.name.like(f"%{txt}%") | municipality.title.like(f"%{txt}%"))
+		.orderby(Case().when(name == txt, 0).when(name.like(f"{txt}%"), 1).else_(2))
+		.orderby(name)
+		.orderby(municipality.state)
+		.limit(page_len)
+		.offset(start)
+		.run()
+	)

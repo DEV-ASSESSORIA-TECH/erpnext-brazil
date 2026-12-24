@@ -19,6 +19,7 @@ for (const doctype of ["Company", "Customer", "Supplier"]) {
 		},
 		before_save(frm) {
 			frm.br_first_save = frm.is_new();
+			frm.doc.__br_address_is_next = frm.is_new() && frappe.model.can_create("Address") ? 1 : 0;
 		},
 		after_save(frm) {
 			// Also triggered by some failed saves; the address then waits for the next one.
@@ -34,7 +35,11 @@ for (const doctype of ["Company", "Customer", "Supplier"]) {
 			// The form is still loading what it shows for a saved record.
 			const open = () =>
 				erpnext_brazil.is_open(frm, name) &&
-				erpnext_brazil.new_address(frm.doc, { result: same ? found.result : null });
+				erpnext_brazil.new_address(frm.doc, {
+					result: same ? found.result : null,
+					country: frm.doctype === "Customer" ? null : frm.doc.country,
+					is_next: true,
+				});
 			setTimeout(() => frappe.after_ajax(open), 300);
 		},
 	});

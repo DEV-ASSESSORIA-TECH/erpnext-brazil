@@ -12,8 +12,12 @@ after_install = [
 	"erpnext_brazil.provisioning.apply",
 	"erpnext_brazil.printing.set_default_print_format",
 	"erpnext_brazil.site_defaults.set_site_defaults",
+	"erpnext_brazil.site_defaults.unset_default_tax_templates",
 ]
 after_migrate = "erpnext_brazil.provisioning.apply"
+
+# Search of the municipalities in every link field: the exact name comes first.
+standard_queries = {"BR Municipality": "erpnext_brazil.municipalities.search_municipalities"}
 
 provisioning_manifests = ["manifests"]
 

@@ -2,6 +2,10 @@
 
 O DocType `BR Municipality` mantém o catálogo oficial usado pelas validações de endereço e Company. O app inclui um snapshot de 5.571 municípios, com código IBGE, nome oficial e UF.
 
+- Nos campos e nas listas, o município aparece com a UF: `Bonito/MS` e `Bonito/PA`.
+- A busca aceita nome, com ou sem acentos, `nome/UF` e código. O nome exato vem primeiro, depois os que começam com o texto digitado.
+- A tabela é só leitura para todos os papéis, como as outras tabelas oficiais.
+
 ## Origem do snapshot
 
 | Metadado           | Valor                                                                                        |

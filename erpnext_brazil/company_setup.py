@@ -2,7 +2,8 @@
 
 ERPNext creates the accounts, warehouses and cost centers in the `on_update` of the Company, and
 picks as default any account of the right type. The Brazilian chart has several of each, so the
-defaults are chosen here by name, after ERPNext finishes. Existing companies are never changed.
+defaults are chosen here by name, after ERPNext finishes. Existing companies are not changed here;
+`site_defaults` has what the installation changes in them.
 """
 
 import frappe

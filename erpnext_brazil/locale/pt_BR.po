@@ -931,8 +931,16 @@ msgid "{0} found"
 msgstr "{0} encontrados"
 
 #. JS
-msgid "{0} found, replacing the current {1}"
-msgstr "{0} encontrados, substituem os {1} atuais"
+msgid "1 found"
+msgstr "1 encontrado"
+
+#. JS
+msgid "1 filled in"
+msgstr "1 preenchido"
+
+#. JS
+msgid "replacing the current {0}"
+msgstr "no lugar dos atuais ({0})"
 
 #. JS
 msgid "Change File"
@@ -1201,9 +1209,6 @@ msgstr "As colunas dos tributos são a parte de cada um na alíquota efetiva, qu
 msgid "The company leaves the Simples Nacional"
 msgstr "A empresa sai do Simples Nacional"
 
-msgid "The months marked as incomplete have revenue or payroll to enter in {0}."
-msgstr "Os meses marcados como incompletos têm receita ou folha a informar em {0}."
-
 msgid "The revenue of the invoices is already filled in. Enter the revenue of the months before ERPNext and the payroll, used only in factor R; 0 means that there was none. Delete the months you do not want to save."
 msgstr "A receita das faturas já está preenchida. Digite a receita dos meses anteriores ao ERPNext e a folha, usada só no Fator R; 0 significa que não houve. Exclua os meses que não quer salvar."
 
@@ -1279,9 +1284,6 @@ msgstr "{0} meses salvos"
 msgid "{0} of 6"
 msgstr "{0} de 6"
 
-msgid "{0}: Simples Nacional {1}"
-msgstr "{0}: Simples Nacional {1}"
-
 msgid "Simples Nacional Tables"
 msgstr "Tabelas do Simples"
 
@@ -1350,3 +1352,31 @@ msgstr "Há itens sem {0}, e não se sabe a situação do ISS deles. Preencha-o 
 
 msgid "Companies with the same CNPJ root have one record for each month in {0}. Delete the repeated ones before you change the CNPJ: {1}"
 msgstr "Empresas com a mesma raiz de CNPJ têm um só registro por mês em {0}. Exclua os repetidos antes de mudar o CNPJ: {1}"
+
+#. Missing in the translations of ERPNext
+msgid "Company"
+msgstr "Empresa"
+
+msgid "Rate Imports"
+msgstr "Importações"
+
+msgid "Lookups"
+msgstr "Consultas"
+
+msgid "{0} from {1} to {2}"
+msgstr "{0} de {1} a {2}"
+
+msgid "{0} since {1}"
+msgstr "{0} desde {1}"
+
+msgid "revenue near the Simples Nacional sublimit"
+msgstr "receita perto do sublimite do Simples Nacional"
+
+msgid "revenue above the Simples Nacional sublimit"
+msgstr "receita acima do sublimite do Simples Nacional"
+
+msgid "revenue above the Simples Nacional limit"
+msgstr "receita acima do limite do Simples Nacional"
+
+msgid "1 month saved"
+msgstr "1 mês salvo"

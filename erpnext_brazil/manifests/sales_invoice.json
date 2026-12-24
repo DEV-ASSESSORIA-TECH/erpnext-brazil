@@ -95,7 +95,7 @@
 				"label": "ISS Suspended By",
 				"insert_after": "br_iss_municipality",
 				"options": "\nDecisão Judicial\nProcesso Administrativo",
-				"depends_on": "eval:doc.br_iss_taxation == 'Tributável'",
+				"depends_on": "eval:!doc.br_iss_taxation || doc.br_iss_taxation == 'Tributável'",
 				"no_copy": 1
 			}
 		},

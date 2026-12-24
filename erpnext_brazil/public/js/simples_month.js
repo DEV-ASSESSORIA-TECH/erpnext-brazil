@@ -23,6 +23,9 @@ erpnext_brazil.simples.get_last_month = function () {
 	return month === 1 ? { month: MONTHS[11], year: year - 1 } : { month: MONTHS[month - 2], year };
 };
 
+erpnext_brazil.simples.get_first_day = (month, year) =>
+	`${year}-${String(MONTHS.indexOf(month) + 1).padStart(2, "0")}-01`;
+
 erpnext_brazil.simples.get_report_filters = () => {
 	const { month, year } = erpnext_brazil.simples.get_last_month();
 	return [
@@ -124,8 +127,9 @@ function keep_value_on_tab(event, grid) {
 	});
 }
 
-// Payroll and revenue of the months that the rates use and have no record yet.
-erpnext_brazil.simples.fill_previous_months = function (company, on_save) {
+// Payroll and revenue missing in the months that the rates use. `period` has the `month` whose previous
+// months are filled in, by default the current one, and their `count`.
+erpnext_brazil.simples.fill_previous_months = function (company, on_save, period = {}) {
 	const currency = (fieldname, label) => ({
 		fieldname,
 		label,
@@ -143,7 +147,7 @@ erpnext_brazil.simples.fill_previous_months = function (company, on_save) {
 		grid.df.data = [];
 		grid.refresh();
 		const { message = [] } = company
-			? await frappe.call({ method: `${METHOD}.get_missing_months`, args: { company } })
+			? await frappe.call({ method: `${METHOD}.get_missing_months`, args: { company, ...period } })
 			: {};
 		if (dialog.get_value("company") !== company) return;
 		dialog.br_loaded = company;
@@ -206,14 +210,16 @@ erpnext_brazil.simples.fill_previous_months = function (company, on_save) {
 			const saved = await frappe
 				.call({
 					method: `${METHOD}.save_months`,
-					args: { company, rows },
+					args: { company, rows, ...period },
 					freeze: true,
 				})
 				.catch(() => null);
 			// The framework already shows the error, and the dialog stays open to try again.
 			if (!saved || saved.exc) return;
 			dialog.hide();
-			frappe.show_alert({ message: __("{0} months saved", [saved.message]), indicator: "green" });
+			const message =
+				saved.message === 1 ? __("1 month saved") : __("{0} months saved", [saved.message]);
+			frappe.show_alert({ message, indicator: "green" });
 			on_save?.();
 		},
 	});

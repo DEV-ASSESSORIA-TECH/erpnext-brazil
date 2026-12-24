@@ -7,7 +7,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 ## Repository map
 
 - `erpnext_brazil/hooks.py`: app hooks.
-- `erpnext_brazil/manifests/`: custom fields, the layout of the Company form and the Brazilian Address Template, applied by frappe_provisioning. See `docs/custom-fields.md`.
+- `erpnext_brazil/manifests/`: custom fields, the layout of the Company form, translated names of print formats and the Brazilian Address Template, applied by frappe_provisioning. See `docs/custom-fields.md`.
 - `erpnext_brazil/validators/tax_id.py`: CPF and CNPJ validation, hooked to Company, Customer and Supplier. See `docs/tax-id.md`.
 - `erpnext_brazil/validators/state_registration.py`: Inscrição Estadual and taxpayer indicator validation, hooked to Company, Customer and Supplier. See `docs/state-registration.md`.
 - `erpnext_brazil/validators/customer.py`: address that decides the Customer's country and state, and the warning when there is none. See `docs/tax-id.md`.
@@ -16,7 +16,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
 - `erpnext_brazil/company_setup.py`: currency, chart of accounts, default accounts, tax templates and national holidays of a new Company in Brazil. See `docs/company.md` and `docs/iss-taxes.md`.
 - `erpnext_brazil/dock/`, `erpnext_brazil/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar.
-- `erpnext_brazil/site_defaults.py`: replaces native values once per site: rounding of totals in reais and the generic Address Template. See `docs/company.md` and `docs/address.md`.
+- `erpnext_brazil/site_defaults.py`: replaces native values once per site: rounding of totals in reais, the generic Address Template and, only on install, the default tax templates of companies without ledger entries. See `docs/company.md`, `docs/address.md` and `docs/iss-taxes.md`.
 - `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md` and `docs/integrations.md`.
 - `erpnext_brazil/printing.py`, `erpnext_brazil/brazil/print_format/`: print format of the Sales Invoice, set as default once per site, and amounts in words. See `docs/invoice-print.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.

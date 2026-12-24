@@ -103,7 +103,9 @@ frappe.ui.form.on("BR Simples Nacional Month", {
 				"Fill In Previous Months"
 			)}</button>`)
 				.on("click", () =>
-					erpnext_brazil.simples.fill_previous_months(company, () => frm.reload_doc())
+					erpnext_brazil.simples.fill_previous_months(company, () => frm.reload_doc(), {
+						month: frm.doc.period,
+					})
 				)
 				.insertAfter(field.$wrapper.find(".text-warning").last());
 		}

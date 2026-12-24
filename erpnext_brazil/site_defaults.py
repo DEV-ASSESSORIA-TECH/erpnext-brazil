@@ -1,6 +1,6 @@
 """Brazilian values for records that Frappe and ERPNext create before this app is installed.
 
-Runs once per site, as `after_install` hook and patch: only native values are replaced, and a later
+Runs once per site, as `after_install` hook and, except for the tax templates, patch: only native values are replaced, and a later
 choice of the site is kept.
 """
 
@@ -9,8 +9,23 @@ import json
 import frappe
 from frappe.contacts.doctype.address_template.address_template import get_default_address_template
 
+from erpnext_brazil.company_setup import ERPNEXT_TEMPLATES, PURCHASE_TEMPLATE, SALES_TEMPLATE
+
 CURRENCY = "BRL"
 SMALLEST_FRACTION = 0.01
+
+
+def unset_default_tax_templates() -> None:
+	"""`after_install` hook: ERPNext's Brazilian templates are no longer the default of companies that still
+	have no ledger entries. They add to the price taxes that are already in it, and those of the default
+	company are also copied to the invoices of the others, which cannot be saved with them."""
+	for company in frappe.get_all("Company", {"country": "Brazil"}, pluck="name"):
+		if frappe.db.exists("GL Entry", {"company": company}):
+			continue
+		for doctype in (SALES_TEMPLATE, PURCHASE_TEMPLATE):
+			filters = {"company": company, "title": ["like", f"{ERPNEXT_TEMPLATES}%"], "is_default": 1}
+			for name in frappe.get_all(doctype, filters, pluck="name"):
+				frappe.db.set_value(doctype, name, "is_default", 0)
 
 
 def set_site_defaults() -> None:

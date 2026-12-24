@@ -13,7 +13,7 @@ O relatório **Receita para o PGDAS-D** separa a receita de um mês do jeito que
 | Anexo                 | Anexo I para produtos; o do Item para serviços, com o Fator R já aplicado                                                |
 | Mercado               | Interno ou externo; as [duas receitas têm RBT12 separadas](simples-nacional-rules.md#rbt12)                              |
 | ISS                   | No DAS, retido pelo cliente, suspenso ou a tributação da fatura, como `Imunidade`                                        |
-| ISS Devido em         | Município do ISS                                                                                                         |
+| ISS Devido em         | Município do ISS, com a UF                                                                                               |
 | Administração Pública | Receita de clientes marcados como [administração pública](#administracao-publica)                                        |
 | Receita               | Valor líquido dos itens, com as devoluções descontadas; veja [o que conta](simples-nacional.md#o-que-conta-como-receita) |
 | Estabelecimento       | Company que emitiu a fatura                                                                                              |

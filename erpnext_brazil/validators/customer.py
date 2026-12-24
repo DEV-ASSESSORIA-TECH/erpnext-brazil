@@ -3,6 +3,9 @@
 import frappe
 from frappe import _
 
+# Sent by the forms and dialogs that open the address right after saving: they warn if it is not created.
+ADDRESS_IS_NEXT = "__br_address_is_next"
+
 
 def get_customer_address(doc):
 	"""Country and state of the address that decides the Customer's validations; None without an address.
@@ -41,6 +44,8 @@ def get_customer_address(doc):
 def warn_missing_address(doc, method=None):
 	"""`validate` hook for Customer. Without an address the country is unknown and nothing is validated."""
 	if not (doc.get("tax_id") or doc.get("br_state_registration")) or get_customer_address(doc):
+		return
+	if doc.get(ADDRESS_IS_NEXT):
 		return
 	frappe.msgprint(
 		_("Add an address to validate the Tax ID and the State Registration of this Customer"),

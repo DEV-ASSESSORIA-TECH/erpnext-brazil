@@ -22,7 +22,14 @@ O ERPNext criaria `Brazil ICMS 19%`, como padrão em vendas e compras, e outros 
 
 ### Empresas já cadastradas
 
-O app não altera empresas existentes. Em Sales Taxes and Charges Template e em Purchase Taxes and Charges Template, desmarque **Default** no `Brazil ICMS 19%`, e crie os modelos que o regime pedir, como descrito abaixo. Remova a linha de ICMS dos rascunhos já salvos.
+Ao ser instalado, o app desmarca **Default** nos modelos `Brazil …` das empresas brasileiras que ainda não têm lançamentos contábeis. Sem isso, o ICMS da empresa padrão entraria também nas faturas das outras, que não poderiam ser salvas.
+
+As empresas com lançamentos não mudam, e a atualização do app não desmarca nada. Nesses casos:
+
+1. Em Sales Taxes and Charges Template e em Purchase Taxes and Charges Template, desmarque **Default** no `Brazil ICMS 19%`.
+1. Remova a linha de ICMS dos rascunhos já salvos.
+
+Os modelos de ISS também não são criados nas empresas já cadastradas: crie os que o regime pedir, como descrito abaixo.
 
 ## Contas
 
