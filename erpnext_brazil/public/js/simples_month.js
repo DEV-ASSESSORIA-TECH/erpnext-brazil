@@ -99,6 +99,31 @@ frappe.ui.form.BRSimplesNacionalMonthQuickEntryForm = class extends frappe.ui.fo
 	}
 };
 
+// In a table without a form, Tab out of the first or last field of a row closes the row before the
+// typed value is stored. Store it, then move to the next or previous row; past the ends of the table,
+// Tab leaves it.
+function keep_value_on_tab(event, grid) {
+	if (event.key !== "Tab") return;
+	const get_inputs = (row) => row.wrapper.find("input:enabled:visible:not([type='checkbox'])").get();
+	const index = grid.grid_rows.findIndex((row) => row.wrapper[0].contains(event.target));
+	const row = grid.grid_rows[index];
+	const inputs = row ? get_inputs(row) : [];
+	if (event.target !== inputs.at(event.shiftKey ? 0 : -1)) return;
+
+	// The handler of the grid must not run.
+	event.stopPropagation();
+	const target = grid.grid_rows[index + (event.shiftKey ? -1 : 1)];
+	if (!target) return;
+	event.preventDefault();
+	const { field } = row.columns[event.target.dataset.fieldname];
+	field.parse_validate_and_set_in_model(field.get_input_value()).then(() => {
+		target.toggle_editable_row(true);
+		const input = get_inputs(target).at(event.shiftKey ? -1 : 0);
+		input?.focus();
+		input?.select();
+	});
+}
+
 // Payroll and revenue of the months that the rates use and have no record yet.
 erpnext_brazil.simples.fill_previous_months = function (company, on_save) {
 	const currency = (fieldname, label) => ({
@@ -196,6 +221,8 @@ erpnext_brazil.simples.fill_previous_months = function (company, on_save) {
 		dialog.br_company = dialog.get_value("company");
 		return load();
 	};
+	const months = dialog.get_field("months");
+	months.$wrapper[0].addEventListener("keydown", (event) => keep_value_on_tab(event, months.grid), true);
 	dialog.show();
 	refresh();
 };

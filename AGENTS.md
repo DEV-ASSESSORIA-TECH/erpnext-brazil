@@ -16,6 +16,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
 - `erpnext_brazil/company_setup.py`: currency, chart of accounts, default accounts, tax templates and national holidays of a new Company in Brazil. See `docs/company.md` and `docs/iss-taxes.md`.
 - `erpnext_brazil/dock/`, `erpnext_brazil/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar.
+- `erpnext_brazil/site_defaults.py`: replaces native values once per site: rounding of totals in reais and the generic Address Template. See `docs/company.md` and `docs/address.md`.
 - `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md` and `docs/integrations.md`.
 - `erpnext_brazil/printing.py`, `erpnext_brazil/brazil/print_format/`: print format of the Sales Invoice, set as default once per site, and amounts in words. See `docs/invoice-print.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
@@ -45,7 +46,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/custom-fields.md`: custom fields created by the manifests, by DocType.
 - `docs/integrations.md`: what print formats, integrations and other apps read, in Python and by the REST API.
 - `docs/provisioning.md`: when and how the manifests are applied, both provisioning modes and ownership adoption.
-- `docs/company.md`: Company form on creation and edition, default accounts and national holidays.
+- `docs/company.md`: Company form on creation and edition, default accounts, rounding and national holidays.
 - `docs/customers-suppliers.md`: creation dialogs of Customer and Supplier and where their fiscal data is.
 - `docs/names.md`: everyday, legal (razão social) and trade (nome fantasia) names.
 - `docs/tax-id.md`: CPF and CNPJ validation rules.

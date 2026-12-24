@@ -20,12 +20,16 @@ Acompanhe o Simples Nacional: alíquota efetiva, ISS retido, limites de receita 
 ### 🐛 Correções
 
 - **Fatura sem ICMS indevido:** numa empresa nova, a fatura não começa mais com o ICMS de 19% que o ERPNext somava ao preço. [Entenda](iss-taxes.md#modelos-prontos)
+- **Totais com centavos:** uma fatura de R$ 965,70 não é mais arredondada para R$ 966,00, na cobrança e na impressão. [Entenda](company.md#arredondamento)
+- **Endereço completo:** número e bairro aparecem nos endereços também quando o setup wizard rodou antes da instalação do app. [Ver o modelo](address.md#modelo-de-endereco)
+- **Meses anteriores pelo teclado:** a tecla Tab não perde mais a folha digitada nem leva o próximo valor para a coluna errada. [Como preencher](simples-nacional.md#preencher-os-meses-anteriores)
 
 ### ⚠️ Ao atualizar
 
 - Rode `bench build --app erpnext_brazil` e depois `bench --site <site> migrate`.
 - **Empresas do Simples Nacional:** escolha o anexo de cada serviço e preencha os meses anteriores. Sem eles, a alíquota do ISS retido continua sendo digitada. [Por onde começar](simples-nacional.md)
 - **Empresas já cadastradas:** desmarque **Default** no `Brazil ICMS 19%`, nos modelos de vendas e de compras. [Como fazer](iss-taxes.md#empresas-ja-cadastradas)
+- **Totais em reais:** passam a ter centavos no site todo. Os documentos já enviados não mudam; os rascunhos são recalculados ao salvar. [Entenda](company.md#arredondamento)
 
 ## 0.10.0 - 23/12/2026
 
