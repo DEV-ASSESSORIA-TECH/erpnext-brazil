@@ -149,4 +149,4 @@ Para ajustar um campo num site, como torná-lo obrigatório, use o Customize For
 
 ## Origem dos campos
 
-Os campos são declarados nos manifestos em `erpnext_brazil/manifests/`, que também criam o [modelo de endereço](address.md#modelo-de-endereco) `Brazil`. A instalação e todo `bench migrate` os aplicam com a política `managed`; veja [provisionamento](provisioning.md).
+Os campos são declarados nos manifestos em `erpnext_brazil/manifests/`, que também criam o [modelo de endereço](address-rules.md#modelo-de-endereco) `Brazil`. A instalação e todo `bench migrate` os aplicam com a política `managed`; veja [provisionamento](provisioning.md).

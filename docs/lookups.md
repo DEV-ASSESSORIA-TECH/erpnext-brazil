@@ -1,10 +1,10 @@
 # Consultas cadastrais
 
-Botões nos formulários buscam o endereço de um CEP e os dados cadastrais de um CNPJ em serviços públicos gratuitos. A consulta só acontece quando o usuário clica, e nada é gravado sem confirmação.
+Botões nos formulários buscam o endereço de um CEP e os dados cadastrais de um CNPJ em serviços públicos gratuitos. A consulta só acontece quando o usuário clica, e nada é gravado sem confirmação. O uso no dia a dia está em [empresa](company.md), [clientes e fornecedores](customers-suppliers.md) e [endereços](address.md).
 
 ## Buscar o endereço de um CEP
 
-1. No Address com **Country** `Brazil`, preencha **Postal Code** e clique em **Buscar CEP**.
+1. Num endereço do Brasil, preencha o **CEP** e clique em **Buscar CEP**.
 1. A janela mostra o valor atual e o encontrado de cada campo. Campos vazios vêm marcados; campos já preenchidos com outro valor vêm desmarcados.
 1. Marque o que deve ser aplicado, clique em **Aplicar Selecionados** e salve.
 

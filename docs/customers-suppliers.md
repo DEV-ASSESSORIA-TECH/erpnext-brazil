@@ -1,31 +1,45 @@
 # Clientes e fornecedores
 
-Customer e Supplier são criados em dois diálogos curtos: a identificação e, depois, o endereço. Os dados contábeis, como contas, condições de pagamento e retenções, ficam nas abas do cadastro.
+Com o CNPJ, o app busca e preenche o cadastro. Você confere, salva e confirma o endereço.
 
 ## Criar
 
-1. Escolha o tipo e o país. O país vem com o padrão do site.
-1. Digite o **CPF/CNPJ**, que recebe os separadores enquanto é digitado. Para um CNPJ, clique em **Buscar CNPJ**: os campos vazios são preenchidos, com o [nome sugerido](names.md#nome-comum). Veja [consultas cadastrais](lookups.md#buscar-os-dados-de-um-cnpj).
-1. Complete o que faltar e salve.
-1. Preencha o [endereço](address.md#cadastrar-um-endereco), que vem com o encontrado pelo CNPJ. **Cancelar** mantém o cadastro criado, sem o endereço, e avisa o que deixou de ser validado.
+1. Clique em **Adicionar Cliente** ou **Adicionar Fornecedor** e digite o **CPF/CNPJ**.
+1. Para uma empresa, clique em **Buscar CNPJ**. Só os campos vazios são preenchidos.
+1. Ajuste o nome, complete o que faltar e salve.
+1. Confira o [endereço](address.md) encontrado, informe o número, se faltar, e salve.
 
-| Cadastro                | O que o diálogo pede                                                                                                              |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Pessoa jurídica, Brasil | CNPJ, nome, razão social, nome fantasia, Inscrição Estadual, indicador de contribuinte, e-mail para documentos fiscais e telefone |
-| Pessoa física, Brasil   | CPF, nome, e-mail e telefone                                                                                                      |
-| Outros países           | Tax ID, nome, e-mail e telefone                                                                                                   |
+![Diálogo Novo Cliente preenchido pela busca do CNPJ](assets/screenshots/customer-creation.png){ .br-shot width="575" }
 
-- Os demais dados do CNPJ, como os CNAEs, são gravados sem aparecer no diálogo. Só um CNPJ que não está ativo mostra a situação cadastral.
-- O e-mail do CNPJ não é preenchido: costuma ser o do contador.
-- O telefone, e o e-mail de pessoa física ou de outros países, criam o contato principal.
-- A Inscrição Estadual depende da UF e só é validada quando o endereço é salvo. Veja [Inscrição Estadual](state-registration.md).
-- Campos que o site tornou obrigatórios ou incluiu no cadastro rápido aparecem no fim do diálogo.
-- Um cliente criado a partir de outro documento, como um pedido de venda, volta para ele depois da etapa do endereço, já com o endereço preenchido.
+Para uma pessoa física, escolha o tipo **Pessoa Física**: o diálogo pede só CPF, nome, e-mail e telefone.
 
-## Consultar e editar
+<div class="admonition warning" markdown>
+<p class="admonition-title">Não pule o endereço</p>
 
-Na aba **Tax**, CPF/CNPJ, Inscrição Estadual, indicador de contribuinte e e-mail para documentos fiscais ficam visíveis. A seção **Outros Dados Fiscais** vem recolhida, com Inscrição Municipal, [CNAEs](cnae.md) e origem da consulta; no Customer, os [dados do cartão CNPJ](cnpj-registration.md) e a marca de [administração pública](pgdas-d.md#administracao-publica); no Supplier, a opção pelo Simples Nacional.
+O país e a UF do endereço decidem se o CPF ou CNPJ e a Inscrição Estadual do cliente são validados. **Cancelar** mantém o cadastro, mas o app avisa o que ficou sem validação.
+
+</div>
+
+## Completar os dados fiscais
+
+Abra o cadastro e vá à aba **Imposto**. **Outros Dados Fiscais** vem recolhida.
+
+![Dados fiscais de um cliente na aba Imposto](assets/screenshots/customer-tax-data.png){ .br-shot width="700" }
+
+- **Cliente que é órgão público:** marque [Administração Pública](pgdas-d.md#administracao-publica).
+- **Cliente que é filial:** o app procura a matriz entre os clientes; veja [cartão CNPJ](cnpj-registration.md).
+- **Fornecedor:** informe a opção dele pelo Simples Nacional.
+
+## O que você precisa saber
+
+- O e-mail do CNPJ não é preenchido na criação: costuma ser o do contador.
+- A busca também grava os CNAEs e, no cliente, os dados do cartão CNPJ, que não aparecem no diálogo.
+- A situação cadastral só aparece no diálogo quando o CNPJ não está ativo. Ela informa e não bloqueia vendas.
+- O telefone cria o contato principal. O e-mail também, para pessoa física ou de outro país.
+- Um cliente criado a partir de um pedido ou de uma fatura volta para o documento com o endereço preenchido.
+
+Regras de cada dado: [nomes](names.md) · [CPF e CNPJ](tax-id.md) · [Inscrição Estadual](state-registration.md) · [cartão CNPJ](cnpj-registration.md) · [CNAE](cnae.md) · [telefones](phone.md)
 
 ## Detalhes técnicos
 
-Código em `erpnext_brazil/public/js/party_quick_entry.js`.
+Campos que o site tornou obrigatórios ou incluiu no cadastro rápido aparecem no fim do diálogo. Código em `erpnext_brazil/public/js/party_quick_entry.js`.

@@ -6,54 +6,55 @@ repo_url = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil"
 edit_uri = "edit/main/docs/"
 strict = true
 extra_css = ["assets/stylesheets/brand.css"]
+extra_javascript = ["assets/javascripts/zoom.js"]
 nav = [
   { "Início" = "index.md" },
-  { "Começar" = [
-    { "Primeiros passos" = "quick-start.md" },
-  ] },
-  { "Cadastros" = [
+  { "Primeiros passos" = "quick-start.md" },
+  { "Usar" = [
     { "Empresa" = "company.md" },
     { "Clientes e fornecedores" = "customers-suppliers.md" },
     { "Endereços" = "address.md" },
-    { "Nomes" = "names.md" },
+    { "Serviços" = "services.md" },
+    { "ISS na fatura" = "iss.md" },
+    { "Alíquotas de ISS" = "iss-rates.md" },
+    { "Impostos do ISS" = "iss-taxes.md" },
+    { "Impressão da fatura" = "invoice-print.md" },
+    { "Simples Nacional" = "simples-nacional.md" },
+    { "Relatório para o PGDAS-D" = "pgdas-d.md" },
+  ] },
+  { "Regras dos cadastros" = [
+    { "Consultas de CEP e CNPJ" = "lookups.md" },
     { "CPF e CNPJ" = "tax-id.md" },
+    { "Nomes" = "names.md" },
     { "Inscrição Estadual" = "state-registration.md" },
     { "Cartão CNPJ" = "cnpj-registration.md" },
-    { "Telefones" = "phone.md" },
     { "CNAE" = "cnae.md" },
-    { "Consultas de CEP e CNPJ" = "lookups.md" },
+    { "Telefones" = "phone.md" },
+    { "Endereços" = "address-rules.md" },
+    { "Padrões da empresa nova" = "company-defaults.md" },
   ] },
-  { "Serviços e ISS" = [
+  { "Regras dos impostos" = [
     { "Regime tributário" = "tax-regime.md" },
-    { "Serviços" = "services.md" },
-    { "Alíquotas de ISS" = "iss-rates.md" },
-    { "ISS na fatura" = "iss.md" },
-    { "Configurar os impostos" = "iss-taxes.md" },
-    { "Impressão da fatura" = "invoice-print.md" },
     { "Regras do ISS" = "iss-rules.md" },
+    { "Cálculo do ISS na fatura" = "iss-calculation.md" },
+    { "Regras do Simples Nacional" = "simples-nacional-rules.md" },
+    { "Tabelas de serviços" = "service-tables.md" },
   ] },
-  { "Simples Nacional" = [
-    { "Como usar" = "simples-nacional.md" },
-    { "Relatório para o PGDAS-D" = "pgdas-d.md" },
-    { "Regras" = "simples-nacional-rules.md" },
-  ] },
-  { "Administração" = [
+  { "Administrar" = [
     { "Provisionamento" = "provisioning.md" },
     { "Compatibilidade" = "compatibility.md" },
     { "Solução de problemas" = "troubleshooting.md" },
-  ] },
-  { "Referência" = [
     { "Integrações" = "integrations.md" },
     { "Campos customizados" = "custom-fields.md" },
     { "Municípios IBGE" = "municipalities.md" },
-    { "Glossário" = "glossary.md" },
-    { "Fontes externas" = "sources.md" },
   ] },
   { "Projeto" = [
     { "Roadmap" = "roadmap.md" },
     { "Changelog" = "changelog.md" },
     { "Arquitetura" = "architecture.md" },
     { "Automação" = "automation.md" },
+    { "Glossário" = "glossary.md" },
+    { "Fontes externas" = "sources.md" },
   ] },
 ]
 

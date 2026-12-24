@@ -11,12 +11,12 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/validators/tax_id.py`: CPF and CNPJ validation, hooked to Company, Customer and Supplier. See `docs/tax-id.md`.
 - `erpnext_brazil/validators/state_registration.py`: Inscrição Estadual and taxpayer indicator validation, hooked to Company, Customer and Supplier. See `docs/state-registration.md`.
 - `erpnext_brazil/validators/customer.py`: address that decides the Customer's country and state, and the warning when there is none. See `docs/tax-id.md`.
-- `erpnext_brazil/validators/address.py`: UF, CEP and IBGE municipality code validation, hooked to Address. See `docs/address.md`.
+- `erpnext_brazil/validators/address.py`: UF, CEP and IBGE municipality code validation, hooked to Address. See `docs/address-rules.md`.
 - `erpnext_brazil/validators/phone.py`: Brazilian phone numbers of Address, Company, Contact and Lead, and of the Customer and Supplier quick entry. See `docs/phone.md`.
 - `erpnext_brazil/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
-- `erpnext_brazil/company_setup.py`: currency, chart of accounts, default accounts, tax templates and national holidays of a new Company in Brazil. See `docs/company.md` and `docs/iss-taxes.md`.
+- `erpnext_brazil/company_setup.py`: currency, chart of accounts, default accounts, tax templates and national holidays of a new Company in Brazil. See `docs/company-defaults.md` and `docs/iss-taxes.md`.
 - `erpnext_brazil/dock/`, `erpnext_brazil/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar.
-- `erpnext_brazil/site_defaults.py`: replaces native values once per site: rounding of totals in reais, the generic Address Template and, only on install, the default tax templates of companies without ledger entries. See `docs/company.md`, `docs/address.md` and `docs/iss-taxes.md`.
+- `erpnext_brazil/site_defaults.py`: replaces native values once per site: rounding of totals in reais, the generic Address Template and, only on install, the default tax templates of companies without ledger entries. See `docs/company-defaults.md`, `docs/address-rules.md` and `docs/iss-taxes.md`.
 - `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md` and `docs/integrations.md`.
 - `erpnext_brazil/printing.py`, `erpnext_brazil/brazil/print_format/`: print format of the Sales Invoice, set as default once per site, and amounts in words. See `docs/invoice-print.md`.
 - `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
@@ -26,9 +26,9 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/brazil/report/`: Simples Nacional revenue and rates, and revenue for the PGDAS-D. See `docs/pgdas-d.md`.
 - `erpnext_brazil/municipalities.py`, `erpnext_brazil/cnae.py`: load the IBGE snapshots in `data/` into `BR Municipality` and `BR CNAE`, through `catalog.py`. See `docs/municipalities.md` and `docs/cnae.md`.
 - `erpnext_brazil/validators/cnpj_registration.py`: head office or branch, opening date and registration status of the Customer's CNPJ. See `docs/cnpj-registration.md`.
-- `erpnext_brazil/services.py`: loads the national service list of the NFS-e and the NBS into `BR National Service` and `BR NBS`, fills the LC 116 item of the Item and searches NBS. See `docs/services.md`.
+- `erpnext_brazil/services.py`: loads the national service list of the NFS-e and the NBS into `BR National Service` and `BR NBS`, fills the LC 116 item of the Item and searches NBS. See `docs/service-tables.md`.
 - `erpnext_brazil/iss_rates.py`: ISS rate in force and import of the official rates files of the NFS-e portal into `BR ISS Rate`; the screen is `BR ISS Rate Import`. No rates are bundled. See `docs/iss-rates.md`.
-- `erpnext_brazil/validators/iss.py`: municipality, rate, amount and withholding of the ISS, hooked to Sales Invoice; never creates tax rows, and only updates the rate of the withheld ISS row in Simples Nacional. See `docs/iss.md`.
+- `erpnext_brazil/validators/iss.py`: municipality, rate, amount and withholding of the ISS, hooked to Sales Invoice; never creates tax rows, and only updates the rate of the withheld ISS row in Simples Nacional. See `docs/iss-calculation.md`.
 - `erpnext_brazil/validators/cnae.py`: main and secondary CNAEs without repetition, hooked to Company, Customer and Supplier. See `docs/cnae.md`.
 - `erpnext_brazil/lookups/`: user-started lookups in public providers, chosen in `BR Lookup Settings`; `cep.py` finds the address of a CEP and `cnpj.py` the registration data of a CNPJ, with the State Registration for the Company. See `docs/lookups.md`.
 - `erpnext_brazil/public/js/`: `erpnext_brazil.bundle.js` is loaded in the whole desk and imports the lookups and the creation dialogs, which extend the native quick entry: `address_quick_entry.js`, `party_quick_entry.js` (Customer and Supplier), `iss_rate.js`, `iss_rate_import.js` and `simples_month.js`; `lookup.js` shows what a lookup found and applies what the user selects. The other files are form scripts, loaded by `doctype_js`; `cnpj_form.js` is shared by Company, Customer and Supplier.
@@ -43,25 +43,26 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `requirements/`: pinned tools for CI (`ci.txt`), the server job (`server.txt`) and the documentation (`docs.txt`).
 - `docs/`: documentation site in Portuguese, built with zensical (`zensical.toml`) and published to GitHub Pages. Start at `docs/index.md`.
 - `docs/glossary.md`: Brazilian terms and identifiers.
+- `docs/assets/screenshots/`: screenshots of the usage pages, enlarged on click by `docs/assets/javascripts/zoom.js`.
 - `docs/custom-fields.md`: custom fields created by the manifests, by DocType.
 - `docs/integrations.md`: what print formats, integrations and other apps read, in Python and by the REST API.
 - `docs/provisioning.md`: when and how the manifests are applied, both provisioning modes and ownership adoption.
-- `docs/company.md`: Company form on creation and edition, default accounts, rounding and national holidays.
+- `docs/company.md`: how to create a Company; `docs/company-defaults.md`: default accounts, rounding and national holidays.
 - `docs/customers-suppliers.md`: creation dialogs of Customer and Supplier and where their fiscal data is.
 - `docs/names.md`: everyday, legal (razão social) and trade (nome fantasia) names.
 - `docs/tax-id.md`: CPF and CNPJ validation rules.
-- `docs/address.md`: address validation and the Brazilian address template.
+- `docs/address.md`: how to register addresses; `docs/address-rules.md`: address validation and the Brazilian address template.
 - `docs/phone.md`: phone formats, rules and exceptions.
 - `docs/cnae.md`: CNAE fields, rules, table and how to update its version.
 - `docs/lookups.md`: CEP and CNPJ lookups, providers, settings and privacy.
 - `docs/tax-regime.md`: CRT, tax regime, Simples Nacional situation and special tax regime.
 - `docs/cnpj-registration.md`: CNPJ registration data of the Customer, and its rules.
-- `docs/services.md`: service codes of the Item, tables, sources and how to update them.
-- `docs/iss.md`: the ISS section of the Sales Invoice, its calculation, warnings and checks.
+- `docs/services.md`: how to classify a service in the Item; `docs/service-tables.md`: tables, sources and how to update them.
+- `docs/iss.md`: how to invoice a service with ISS, and its warnings; `docs/iss-calculation.md`: how the app calculates and checks it.
 - `docs/iss-taxes.md`: how to configure the ISS with native tax templates.
-- `docs/simples-nacional.md`: how to use the Simples Nacional months, rates and alerts, and what counts as revenue.
+- `docs/simples-nacional.md`: how to use the Simples Nacional months, rates and alerts.
 - `docs/pgdas-d.md`: the report with the revenue that the PGDAS-D asks for.
-- `docs/simples-nacional-rules.md`: RBT12, effective rate, factor R and limits, before and from 2027.
+- `docs/simples-nacional-rules.md`: what counts as revenue, permissions, RBT12, effective rate, factor R and limits, before and from 2027.
 - `docs/invoice-print.md`: what the printed Sales Invoice shows and how to change the format.
 - `docs/iss-rules.md`: what the law defines about the ISS, by tax regime.
 - `docs/iss-rates.md`: ISS rates table, import of the official file and which rate prevails.

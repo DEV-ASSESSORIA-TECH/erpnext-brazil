@@ -17,7 +17,7 @@ Usados pelo app:
 | [Minha Receita](https://github.com/cuducos/minha-receita)                                           | Provedor principal da [consulta de CNPJ](lookups.md#buscar-os-dados-de-um-cnpj)   |
 | [OpenCNPJ](https://github.com/Hitmasu/OpenCNPJ)                                                     | Provedor reserva da consulta de CNPJ                                              |
 | [CNPJ.ws](https://www.cnpj.ws)                                                                      | [Inscrição Estadual da Company](lookups.md#buscar-os-dados-de-um-cnpj)            |
-| [holidays](https://github.com/vacanza/holidays)                                                     | [Feriados nacionais](company.md#feriados-nacionais)                               |
+| [holidays](https://github.com/vacanza/holidays)                                                     | [Feriados nacionais](company-defaults.md#feriados-nacionais)                      |
 
 Os dois provedores de CNPJ publicam os [dados abertos do CNPJ](https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/consultas/dados-publicos-cnpj) da Receita Federal.
 

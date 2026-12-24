@@ -20,27 +20,39 @@
 </svg>
 </div>
 
-# Cadastre. Valide. Configure.
+# Cadastre. Fature. Confira.
 
-Campos, validações e parâmetros que fazem o ERPNext entender o contexto brasileiro. O app não emite documentos fiscais e funciona com qualquer provedor fiscal, ou sem nenhum.
+O ERPNext com CNPJ, endereço, serviços, ISS e Simples Nacional do jeito brasileiro. O app não emite documentos fiscais e funciona com qualquer provedor fiscal, ou sem nenhum.
 
-## Instalação
+<div class="br-tour" markdown>
 
-```bash
-bench get-app --branch <tag> https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
-bench --site <site> install-app erpnext_brazil
-```
+<div markdown>
 
-Use a tag de uma [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) (`v0.1.0`, ...). Requisitos em [compatibilidade](compatibility.md).
+![Diálogo Novo Cliente preenchido pela busca do CNPJ](assets/screenshots/customer-creation.png){ .br-shot }
 
-A instalação cria os campos customizados e carrega as tabelas oficiais de municípios, CNAE, serviços e NBS. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
-
-<div class="admonition tip" markdown>
-<p class="admonition-title">Continue daqui</p>
-
-O guia de [primeiros passos](quick-start.md) cadastra uma empresa, um cliente e um serviço com os campos e as validações do app.
+**Digite o CNPJ.** O cadastro e o endereço vêm preenchidos. [Clientes](customers-suppliers.md)
 
 </div>
+
+<div markdown>
+
+![Mês com o Fator R, a RBT12 e as alíquotas de cada anexo](assets/screenshots/simples-month.png){ .br-shot }
+
+**Acompanhe o Simples.** Fator R, alíquota efetiva e ISS de cada mês. [Simples Nacional](simples-nacional.md)
+
+</div>
+
+<div markdown>
+
+![Fatura impressa com ISS retido e valor por extenso](assets/screenshots/invoice-print.png){ .br-shot }
+
+**Fature o serviço.** O ISS calculado e a fatura pronta para imprimir. [ISS na fatura](iss.md)
+
+</div>
+
+</div>
+
+[Veja o roteiro completo, da instalação à fatura impressa](quick-start.md){ .md-button .md-button--primary }
 
 ## O que o app faz
 
@@ -108,7 +120,16 @@ Dados prontos para modelos de impressão, emissores de nota e outros apps, em Py
 
 </div>
 
-Os rótulos e as mensagens do app aparecem em português; veja [rótulos e mensagens em inglês](troubleshooting.md#rotulos-e-mensagens-em-ingles) se não for o caso.
+## Instalação
+
+```bash
+bench get-app --branch <tag> https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
+bench --site <site> install-app erpnext_brazil
+```
+
+Use a tag de uma [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) (`v0.1.0`, ...). Requisitos em [compatibilidade](compatibility.md).
+
+A instalação cria os campos customizados e carrega as tabelas oficiais de municípios, CNAE, serviços e NBS. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
 
 ## Escopo
 
