@@ -103,4 +103,5 @@ Elas são somente leitura. A instalação e todo `bench migrate` as igualam ao a
 - [Resolução CGSN 140/2018](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/92278)
 - [Resolução CGSN 190/2026](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/152832), RBT12 e Fator R a partir de 2027
 - [Resolução CGSN 196/2026](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694), tabelas a partir de 2027
+- [Resolução CGSN 198/2026](https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-198-de-16-de-novembro-de-2026-746245817), limite do MEI a partir de 2027
 - [Lei Complementar 123/2006](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm)

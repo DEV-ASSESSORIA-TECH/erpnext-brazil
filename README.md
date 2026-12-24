@@ -31,14 +31,14 @@ O [roteiro de primeiros passos](https://dev-assessoria-tech.github.io/erpnext-br
 
 ## Instalação
 
-Use um Bench com **Frappe v16**, **ERPNext v16**, **Python 3.14** e **MariaDB**. Para avaliar a versão de desenvolvimento, substitua `SEU_SITE` pelo nome de um site de teste com ERPNext instalado e execute na raiz do Bench:
+Use um Bench com **Frappe v16**, **ERPNext v16**, **Python 3.14** e **MariaDB**. Na raiz do Bench, troque `TAG` pela [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) mais recente e `SEU_SITE` pelo nome de um site com o ERPNext instalado:
 
 ```bash
-bench get-app --branch main https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
+bench get-app --branch TAG https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
 bench --site SEU_SITE install-app erpnext_brazil
 ```
 
-Para fixar uma versão, troque `main` pela tag de uma [release publicada](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases). As versões verificadas pelo CI estão na [matriz de compatibilidade](https://dev-assessoria-tech.github.io/erpnext-brazil/compatibility/).
+Para avaliar a versão de desenvolvimento num site de teste, use `main` no lugar da tag. As versões verificadas pelo CI estão na [matriz de compatibilidade](https://dev-assessoria-tech.github.io/erpnext-brazil/compatibility/).
 
 O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python. Os manifestos do app são aplicados na instalação e em cada `bench migrate`. [Provisionamento](https://dev-assessoria-tech.github.io/erpnext-brazil/provisioning/)
 

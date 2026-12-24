@@ -47,6 +47,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `docs/custom-fields.md`: custom fields created by the manifests, by DocType.
 - `docs/integrations.md`: what print formats, integrations and other apps read, in Python and by the REST API.
 - `docs/provisioning.md`: when and how the manifests are applied, both provisioning modes and ownership adoption.
+- `docs/quick-start.md`: from the installation to the first printed invoice.
 - `docs/company.md`: how to create a Company; `docs/company-defaults.md`: default accounts, rounding and national holidays.
 - `docs/customers-suppliers.md`: creation dialogs of Customer and Supplier and where their fiscal data is.
 - `docs/names.md`: everyday, legal (razão social) and trade (nome fantasia) names.
