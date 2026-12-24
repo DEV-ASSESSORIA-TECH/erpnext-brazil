@@ -2,7 +2,7 @@
 
 O que muda para quem usa o app em cada versão. A lista técnica, gerada a partir dos commits, fica no [CHANGELOG.md](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CHANGELOG.md).
 
-## 0.11.0 - em preparação
+## 0.11.0 - 24/12/2026
 
 Acompanhe o Simples Nacional: alíquota efetiva, ISS retido, limites de receita e os valores para o PGDAS-D.
 
