@@ -30,12 +30,13 @@ Com **Country** `Brazil`, a Company tem um formulário mais curto na criação, 
 
 Só na criação, e só o que ficou vazio, exceto as contas padrão, que o ERPNext escolheria sem critério entre as do mesmo tipo:
 
-| Dado              | Valor                                                      |
-| ----------------- | ---------------------------------------------------------- |
-| Moeda padrão      | `BRL`                                                      |
-| Plano de contas   | `Brasileira - Planilha de Contas`, que acompanha o ERPNext |
-| Contas padrão     | As da [tabela abaixo](#contas-padrao)                      |
-| Lista de feriados | [Feriados nacionais](#feriados-nacionais)                  |
+| Dado                | Valor                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Moeda padrão        | `BRL`                                                                                                         |
+| Plano de contas     | `Brasileira - Planilha de Contas`, que acompanha o ERPNext                                                    |
+| Contas padrão       | As da [tabela abaixo](#contas-padrao)                                                                         |
+| Modelos de impostos | [ISS retido, a recolher e retido de terceiros](iss-taxes.md#modelos-prontos), no lugar dos que o ERPNext cria |
+| Lista de feriados   | [Feriados nacionais](#feriados-nacionais)                                                                     |
 
 Uma empresa criada com base em outra, ou com empresa controladora, copia o plano dela. Um plano diferente do brasileiro mantém as contas escolhidas pelo ERPNext. As regras valem também para a API e a importação.
 
@@ -60,7 +61,7 @@ As contas de baixa e de variação cambial ficam vazias: o ERPNext exige uma con
 
 ### Empresas já cadastradas
 
-O app não altera empresas existentes. Na aba Accounts, confira as contas padrão: o ERPNext pode ter escolhido `Contas Bancárias – Doações`, `Clientes 1`, `Fornecedores 1` (longo prazo) e `Receita de Locação de Bens Móveis e Imóveis`. Troque-as pelas da tabela. `Arredondamentos` e `ISS a Recolher` precisam ser criadas no plano de contas.
+O app não altera empresas existentes. Na aba Accounts, confira as contas padrão: o ERPNext pode ter escolhido `Contas Bancárias – Doações`, `Clientes 1`, `Fornecedores 1` (longo prazo) e `Receita de Locação de Bens Móveis e Imóveis`. Troque-as pelas da tabela. `Arredondamentos`, `ISS a Recolher` e `ISS Retido de Terceiros a Recolher` precisam ser criadas no plano de contas. Confira também o [modelo de impostos padrão](iss-taxes.md#empresas-ja-cadastradas).
 
 ## Feriados nacionais
 

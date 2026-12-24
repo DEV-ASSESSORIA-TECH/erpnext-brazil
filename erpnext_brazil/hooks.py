@@ -69,6 +69,12 @@ doc_events = {
 	"Contact": {"before_validate": "erpnext_brazil.validators.phone.validate_contact_phones"},
 	"Item": {"validate": "erpnext_brazil.services.set_service_item"},
 	"Lead": {"before_validate": "erpnext_brazil.validators.phone.validate_phones"},
+	"Sales Taxes and Charges Template": {
+		"before_insert": "erpnext_brazil.company_setup.unset_default_template"
+	},
+	"Purchase Taxes and Charges Template": {
+		"before_insert": "erpnext_brazil.company_setup.unset_default_template"
+	},
 	"Sales Invoice": {
 		"before_validate": "erpnext_brazil.validators.iss.set_simples_withholding",
 		"validate": "erpnext_brazil.validators.iss.validate_iss",

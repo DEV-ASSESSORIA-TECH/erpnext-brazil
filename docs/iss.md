@@ -8,7 +8,7 @@ O app define na Sales Invoice o município, a alíquota e o valor do ISS e confe
 1. Informe o CRT da empresa; veja [regime tributário](tax-regime.md).
 1. Escolha o código de tributação nacional de cada serviço; veja [serviços](services.md).
 1. No regime normal ou com o CRT 2, tenha a [alíquota](iss-rates.md) dos serviços no município.
-1. Crie os modelos de impostos que o regime pedir; veja [configurar os impostos](iss-taxes.md).
+1. Confira os modelos de impostos do regime, que uma empresa nova já tem; veja [configurar os impostos](iss-taxes.md).
 
 </div>
 

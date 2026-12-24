@@ -14,7 +14,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `erpnext_brazil/validators/address.py`: UF, CEP and IBGE municipality code validation, hooked to Address. See `docs/address.md`.
 - `erpnext_brazil/validators/phone.py`: Brazilian phone numbers of Address, Company, Contact and Lead, and of the Customer and Supplier quick entry. See `docs/phone.md`.
 - `erpnext_brazil/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
-- `erpnext_brazil/company_setup.py`: currency, chart of accounts, default accounts and national holidays of a new Company in Brazil. See `docs/company.md`.
+- `erpnext_brazil/company_setup.py`: currency, chart of accounts, default accounts, tax templates and national holidays of a new Company in Brazil. See `docs/company.md` and `docs/iss-taxes.md`.
 - `erpnext_brazil/dock/`, `erpnext_brazil/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar.
 - `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md` and `docs/integrations.md`.
 - `erpnext_brazil/printing.py`, `erpnext_brazil/brazil/print_format/`: print format of the Sales Invoice, set as default once per site, and amounts in words. See `docs/invoice-print.md`.

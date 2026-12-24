@@ -15,11 +15,17 @@ Acompanhe o Simples Nacional: alíquota efetiva, ISS retido, limites de receita 
 - **Avisos de limite:** o app avisa quando a receita do ano se aproxima do sublimite e do limite, ou passa deles. [Quando avisa](simples-nacional.md#avisos-de-limite)
 - **Regras de 2027:** as tabelas até 2033 e a nova conta da RBT12 já estão no app e valem na data certa. [Ver as regras](simples-nacional-rules.md)
 - **Anexo no serviço e administração pública no cliente:** dois campos novos separam a receita. [Anexo](simples-nacional.md#anexo-do-servico) · [Administração pública](pgdas-d.md#administracao-publica)
+- **Modelos de impostos prontos:** a empresa nova já tem os modelos de ISS retido, a recolher e retido de terceiros. [Quando usar cada um](iss-taxes.md#modelos-prontos)
+
+### 🐛 Correções
+
+- **Fatura sem ICMS indevido:** numa empresa nova, a fatura não começa mais com o ICMS de 19% que o ERPNext somava ao preço. [Entenda](iss-taxes.md#modelos-prontos)
 
 ### ⚠️ Ao atualizar
 
 - Rode `bench build --app erpnext_brazil` e depois `bench --site <site> migrate`.
 - **Empresas do Simples Nacional:** escolha o anexo de cada serviço e preencha os meses anteriores. Sem eles, a alíquota do ISS retido continua sendo digitada. [Por onde começar](simples-nacional.md)
+- **Empresas já cadastradas:** desmarque **Default** no `Brazil ICMS 19%`, nos modelos de vendas e de compras. [Como fazer](iss-taxes.md#empresas-ja-cadastradas)
 
 ## 0.10.0 - 23/12/2026
 

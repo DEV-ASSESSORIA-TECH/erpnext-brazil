@@ -1,4 +1,4 @@
-"""Defaults of a new Company in Brazil: currency, chart of accounts, default accounts and holidays.
+"""Defaults of a new Company in Brazil: currency, chart, default accounts, tax templates and holidays.
 
 ERPNext creates the accounts, warehouses and cost centers in the `on_update` of the Company, and
 picks as default any account of the right type. The Brazilian chart has several of each, so the
@@ -29,6 +29,20 @@ ACCOUNT_TYPES = {"Caixa": "Cash", "(-) ISS 1": "Tax"}
 NEW_ACCOUNTS = {
 	"Arredondamentos": ("(-) Outras Despesas Financeiras 1", "Round Off"),
 	"ISS a Recolher": ("Tributos Municipais a Recolher", "Tax"),
+	"ISS Retido de Terceiros a Recolher": ("Tributos Municipais a Recolher", "Tax"),
+}
+
+SALES_TEMPLATE = "Sales Taxes and Charges Template"
+PURCHASE_TEMPLATE = "Purchase Taxes and Charges Template"
+# ERPNext creates "Brazil ICMS 19%" and others, which add to the price taxes that are already in it.
+ERPNEXT_TEMPLATES = "Brazil "
+# The maximum, which the customer withholds when the NFS-e has no rate. The municipality defines the rate.
+ISS_RATE = 5
+# DocType, title: rate by account. None is a default: the right one depends on each transaction.
+TAX_TEMPLATES = {
+	(SALES_TEMPLATE, "ISS Retido pelo Cliente"): {"(-) ISS 1": -ISS_RATE},
+	(SALES_TEMPLATE, "ISS a Recolher"): {"ISS a Recolher": ISS_RATE, "(-) ISS 1": -ISS_RATE},
+	(PURCHASE_TEMPLATE, "ISS Retido de Terceiros"): {"ISS Retido de Terceiros a Recolher": ISS_RATE},
 }
 
 HOLIDAY_LIST = "Feriados Nacionais do Brasil"
@@ -52,6 +66,8 @@ def set_up_company(doc, method=None):
 	if not doc.flags.in_insert or doc.get("country") != "Brazil":
 		return
 	set_default_accounts(doc)
+	remove_erpnext_templates(doc.name)
+	create_tax_templates(doc.name)
 	if not doc.default_holiday_list:
 		doc.db_set("default_holiday_list", get_holiday_list())
 
@@ -79,6 +95,61 @@ def set_default_accounts(doc) -> None:
 			doc.db_set(field, account)
 	if doc.default_cash_account:
 		doc.set_mode_of_payment_account()
+
+
+def remove_erpnext_templates(company: str) -> None:
+	"""Remove the tax templates that ERPNext created for the new company, and their accounts."""
+	filters = {"company": company, "title": ["like", f"{ERPNEXT_TEMPLATES}%"]}
+	accounts = set()
+	for doctype in (SALES_TEMPLATE, PURCHASE_TEMPLATE, "Item Tax Template"):
+		for name in frappe.get_all(doctype, filters, pluck="name"):
+			accounts.update(
+				row.get("account_head") or row.tax_type for row in frappe.get_doc(doctype, name).taxes
+			)
+			delete(doctype, name)
+
+	groups = {frappe.db.get_value("Account", account, "parent_account") for account in accounts}
+	for group in groups:
+		children = set(frappe.get_all("Account", {"parent_account": group}, pluck="name"))
+		# A group with other accounts came from the chart of accounts.
+		if children <= accounts:
+			for name in (*children, group):
+				delete("Account", name)
+
+
+def delete(doctype: str, name: str) -> None:
+	frappe.delete_doc(doctype, name, ignore_permissions=True, delete_permanently=True)
+
+
+def create_tax_templates(company: str) -> None:
+	"""Create the templates whose accounts are in the chart of the company."""
+	cost_center = frappe.db.get_value("Company", company, "cost_center")
+	for (doctype, title), rates in TAX_TEMPLATES.items():
+		accounts = {account_name: get_account(company, account_name) for account_name in rates}
+		if not all(accounts.values()):
+			continue
+		template = frappe.new_doc(doctype, title=title, company=company)
+		for account_name, rate in rates.items():
+			row = {
+				"charge_type": "On Net Total",
+				"account_head": accounts[account_name],
+				"description": account_name,
+				"rate": rate,
+				"cost_center": cost_center,
+			}
+			if doctype == PURCHASE_TEMPLATE:
+				row.update(category="Total", add_deduct_tax="Deduct")
+			template.append("taxes", row)
+		template.flags.ignore_permissions = True
+		template.insert()
+
+
+def unset_default_template(doc, method=None):
+	"""`before_insert` hook for the tax templates. ERPNext also creates its own, with ICMS as default, when
+	a chart of accounts is imported or the country of the Company changes."""
+	from_erpnext = doc.flags.ignore_validate and (doc.title or "").startswith(ERPNEXT_TEMPLATES)
+	if from_erpnext and frappe.db.get_value("Company", doc.company, "country") == "Brazil":
+		doc.is_default = 0
 
 
 def get_account(company: str, account_name: str) -> str | None:
