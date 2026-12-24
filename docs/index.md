@@ -1,68 +1,42 @@
-<div class="br-hero">
-<svg xmlns="http://www.w3.org/2000/svg" width="652" height="200" viewBox="25 0 652 200" role="img" aria-labelledby="title desc">
-  <title id="title">ERPNext Brazil</title>
-  <desc id="desc">A validation mark over a record line, in a green-to-blue transition. Localização brasileira para o ERPNext.</desc>
-  <defs>
-    <linearGradient id="local" x1="0" x2="1"><stop offset=".2" stop-color="#10B981"/><stop offset=".9" stop-color="#3B82F6"/></linearGradient>
-    <style>
-      .name { fill: #172033; }
-      .tagline { fill: #526176; }
-      @media (prefers-color-scheme: dark) { .name { fill: #F1F5F9; } .tagline { fill: #94A3B8; } }
-    </style>
-  </defs>
-  <g transform="translate(20 20) scale(1.25)" fill="none">
-    <path d="M20 58L48 86L108 26 M20 108H108" stroke="url(#local)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-  <g font-family="Inter, Arial, sans-serif">
-    <text class="name" x="218" y="97" font-size="54" font-weight="700" letter-spacing="-1.8">ERPNext Brazil</text>
-    <text class="tagline" x="220" y="140" font-size="24" font-weight="400">Localização brasileira para o ERPNext.</text>
-  </g>
-</svg>
-</div>
+<div class="br-hero" markdown>
 
-# Cadastre. Fature. Confira.
+![](assets/brand/symbol.svg){ .br-logo }
 
-O ERPNext com CNPJ, endereço, serviços, ISS e Simples Nacional do jeito brasileiro. O app não emite documentos fiscais e funciona com qualquer provedor fiscal, ou sem nenhum.
-
-<div class="br-tour" markdown>
-
-<div markdown>
-
-![Diálogo Novo Cliente preenchido pela busca do CNPJ](assets/screenshots/customer-creation.png){ .br-shot }
-
-**Digite o CNPJ.** O cadastro e o endereço vêm preenchidos. [Clientes](customers-suppliers.md)
+# ERPNext Brazil
 
 </div>
 
-<div markdown>
+Localização brasileira e de código aberto para o ERPNext: cadastros, validações, classificações oficiais e regras tributárias dentro dos recursos nativos, para empresas de serviços no Simples Nacional ou no regime normal.
+{ .br-lead }
 
-![Mês com o Fator R, a RBT12 e as alíquotas de cada anexo](assets/screenshots/simples-month.png){ .br-shot }
+Para o [ERPNext v16](compatibility.md). O app **não emite notas fiscais**: ele prepara os dados e funciona com qualquer emissor.
 
-**Acompanhe o Simples.** Fator R, alíquota efetiva e ISS de cada mês. [Simples Nacional](simples-nacional.md)
+[Começar](quick-start.md){ .md-button .md-button--primary } [GitHub](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil){ .md-button }
 
-</div>
+![Fatura com ISS retido: o app calcula a alíquota de 3,43% e corrige a linha de imposto](assets/screenshots/invoice-iss-withheld.png){ .br-shot .br-cover }
 
-<div markdown>
+Uma fatura de R$ 1.000,00 com ISS retido no Simples Nacional: o app calcula a alíquota e corrige o imposto. [Veja como](iss.md)
+{ .br-caption }
 
-![Fatura impressa com ISS retido e valor por extenso](assets/screenshots/invoice-print.png){ .br-shot }
+## Explore a documentação
 
-**Fature o serviço.** O ISS calculado e a fatura pronta para imprimir. [ISS na fatura](iss.md)
-
-</div>
-
-</div>
-
-[Veja o roteiro completo, da instalação à fatura impressa](quick-start.md){ .md-button .md-button--primary }
-
-## O que o app faz
-
-<div class="grid" markdown>
+<div class="grid br-paths" markdown>
 
 <div class="card" markdown>
 
-**Cadastros**
+**[Primeiros passos](quick-start.md)**
 
-Empresas, clientes, fornecedores e endereços criados em telas curtas, com CPF, CNPJ, Inscrição Estadual, CEP e telefones validados.
+Da instalação à primeira fatura impressa.
+
+[Instalação](#instalacao) · [Roteiro](quick-start.md)
+
+</div>
+
+<div class="card" markdown>
+
+**[Cadastros](customers-suppliers.md)**
+
+Dados e endereço preenchidos pelo CNPJ e pelo CEP.
 
 [Empresa](company.md) · [Clientes e fornecedores](customers-suppliers.md) · [Endereços](address.md)
 
@@ -70,51 +44,41 @@ Empresas, clientes, fornecedores e endereços criados em telas curtas, com CPF, 
 
 <div class="card" markdown>
 
-**Consultas de CEP e CNPJ**
+**[Serviços e ISS](iss.md)**
 
-Endereço e dados cadastrais buscados em serviços públicos por um botão, com confirmação antes de gravar.
+Códigos da NFS-e, alíquotas, retenção e impressão.
 
-[Usar as consultas](lookups.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Serviços e ISS**
-
-Códigos oficiais da NFS-e no Item e município, alíquota, retenção e valor do ISS na fatura de venda.
-
-[Serviços](services.md) · [ISS na fatura](iss.md) · [Configurar os impostos](iss-taxes.md) · [Impressão](invoice-print.md)
+[Serviços](services.md) · [ISS na fatura](iss.md) · [Alíquotas](iss-rates.md) · [Impostos](iss-taxes.md) · [Impressão](invoice-print.md)
 
 </div>
 
 <div class="card" markdown>
 
-**Simples Nacional**
+**[Simples Nacional](simples-nacional.md)**
 
-Receita acumulada, Fator R, alíquota efetiva e ISS de cada mês, avisos de limite e a receita separada para o PGDAS-D.
+Fator R, alíquota efetiva e avisos de limite.
 
-[Usar](simples-nacional.md) · [PGDAS-D](pgdas-d.md) · [Regras](simples-nacional-rules.md)
-
-</div>
-
-<div class="card" markdown>
-
-**Administração**
-
-Atualização dos campos e tabelas do app, versões verificadas e solução dos erros mais comuns.
-
-[Provisionamento](provisioning.md) · [Solução de problemas](troubleshooting.md)
+[Todo mês](simples-nacional.md#informar-a-folha-do-mes) · [PGDAS-D](pgdas-d.md) · [Regras](simples-nacional-rules.md)
 
 </div>
 
 <div class="card" markdown>
 
-**Integrações**
+**[Administração](provisioning.md)**
 
-Dados prontos para modelos de impressão, emissores de nota e outros apps, em Python e pela API REST.
+Atualização do app, versões e erros comuns.
 
-[Ler os dados](integrations.md) · [Campos](custom-fields.md)
+[Provisionamento](provisioning.md) · [Compatibilidade](compatibility.md) · [Solução de problemas](troubleshooting.md)
+
+</div>
+
+<div class="card" markdown>
+
+**[Desenvolvimento](integrations.md)**
+
+Dados para outros apps e como o projeto funciona.
+
+[Integrações](integrations.md) · [Campos](custom-fields.md) · [Arquitetura](architecture.md) · [Roadmap](roadmap.md)
 
 </div>
 

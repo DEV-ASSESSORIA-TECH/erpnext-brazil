@@ -26,8 +26,6 @@ Crie uma **Empresa** com os dados abaixo. Com uma empresa real, **Buscar CNPJ** 
 | Inscrição Municipal      | `1234567`                    |
 | CRT                      | `1 - Simples Nacional`       |
 
-![Formulário de criação da empresa preenchido](assets/screenshots/company-creation.png){ .br-shot width="700" }
-
 Salve. No diálogo de endereço, digite o CEP `01310100`, clique em **Buscar CEP**, informe o número `1000` e salve.
 
 O app já escolheu o plano de contas brasileiro, as contas padrão, os modelos de ISS e os feriados nacionais. Veja [empresa](company.md).
@@ -46,15 +44,11 @@ O CNPJ foi validado e formatado, e os CNAEs e a situação cadastral ficaram gra
 
 Crie o Item `Suporte`, com **Manter estoque** desmarcado. Na aba **Imposto**, busque o código nacional `01.07.01` e escolha o `Anexo III`.
 
-![Códigos de um serviço preenchidos no Item](assets/screenshots/item-service-codes.png){ .br-shot width="438" }
-
 Veja [serviços](services.md).
 
 ## 5. Informe os meses anteriores
 
 Em **BR** > **Simples Nacional** > **Meses**, clique em **Preencher Meses Anteriores**. Escolha a empresa, digite `50000` de receita e `15000` de folha em cada mês e salve.
-
-![Diálogo para preencher a receita e a folha dos meses anteriores](assets/screenshots/simples-previous-months.png){ .br-shot width="700" }
 
 Com essa receita, o app chega à alíquota efetiva e ao ISS do mês. Veja [Simples Nacional](simples-nacional.md).
 

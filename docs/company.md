@@ -4,14 +4,19 @@ Uma empresa com **País** `Brasil` tem um formulário mais curto e já nasce com
 
 ## Criar
 
-1. Digite o **CPF/CNPJ** e clique em **Buscar CNPJ**.
-1. Confira os dados encontrados e clique em **Aplicar Selecionados**.
-1. Ajuste o nome e a abreviação. Complete a **Data de Fundação**, o **CRT**, a **Inscrição Municipal** e o **Indicador de Contribuinte do ICMS**.
-1. Salve e confirme o [endereço](address.md).
+### 1. Busque os dados pelo CNPJ
+
+Digite o **CPF/CNPJ** e clique em **Buscar CNPJ**. Confira o que foi encontrado, desmarque o que não quiser e clique em **Aplicar Selecionados**.
 
 ![Dados encontrados para um CNPJ, com a seleção do que aplicar](assets/screenshots/company-cnpj-lookup.png){ .br-shot width="700" }
 
+### 2. Complete e salve
+
+Ajuste o nome e a abreviação. Complete o que a busca não traz: o **CRT**, a **Inscrição Municipal** e, se vazios, a **Data de Fundação** e o **Indicador de Contribuinte do ICMS**.
+
 ![Formulário de criação da empresa preenchido](assets/screenshots/company-creation.png){ .br-shot width="700" }
+
+Salve e confirme o [endereço](address.md).
 
 O **CRT** e a **Data de Fundação** decidem os cálculos do Simples Nacional: confirme os dois com o contador. Veja [regime tributário](tax-regime.md).
 
