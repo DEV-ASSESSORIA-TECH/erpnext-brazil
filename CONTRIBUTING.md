@@ -77,7 +77,6 @@ bench --site <site> run-tests --app erpnext_brazil --test-category all
 
 ## Git
 
-- Os commits do mantenedor vão direto para a `main`.
 - Contribuições externas chegam por pull request contra a `main`.
 - Mensagens seguem [Conventional Commits](https://www.conventionalcommits.org/), em inglês: `type(scope): description`.
   - Tipos: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `chore`, `ci`.
