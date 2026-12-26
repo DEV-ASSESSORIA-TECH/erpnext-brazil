@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.12.0](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/compare/v0.11.0...v0.12.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* the app is installed as brazil_compliance instead of erpnext_brazil. Imports, API paths and bench commands use the new name. There is no upgrade path from 0.11.0.
+
+### Features
+
+* rename the app to Brazil Compliance ([ceace1a](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/commit/ceace1a8c5b6d4bb829e771411e7cd49df5775ac))
+
+
+### Documentation
+
+* update docs/changelog.md ([822ca55](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/commit/822ca5572c9939bce97abbe4521a2bd3a7c473cc))
+
 ## [0.11.0](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/compare/v0.10.0...v0.11.0) (2026-12-24)
 
 
