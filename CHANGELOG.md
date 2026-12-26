@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.0](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/compare/v0.12.0...v0.13.0) (2026-12-26)
+
+
+### Features
+
+* list the fiscal documents of Brazil Compliance DF-e in the BR menu ([bd88fba](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/commit/bd88fba3000a7a0db2a9666dd41c3f621d8315d5))
+* list the fiscal documents of Brazil Compliance DF-e in the BR menu ([ea6dec6](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/commit/ea6dec64499a532356d5999322c23f0e9c4780b2))
+
 ## [0.12.0](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/compare/v0.11.0...v0.12.0) (2026-12-26)
 
 
