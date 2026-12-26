@@ -6,7 +6,7 @@ O que muda para quem usa o app em cada versão. A lista técnica, gerada a parti
 
 ### ✨ Novidades
 
-- **Documentos fiscais no menu BR:** com o [Brazil Compliance DF-e](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance-dfe) instalado, eles ficam no mesmo menu dos cadastros e impostos.
+- **Menu BR aberto a outros apps:** um app instalado no mesmo site pode colocar as suas telas no menu, ao lado dos cadastros e impostos. [Ver como](integrations.md#itens-no-menu-br)
 
 ## 0.12.0 - 26/12/2026
 
