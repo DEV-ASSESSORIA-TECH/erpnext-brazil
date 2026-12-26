@@ -230,7 +230,7 @@ jobs:
           if [ "$MODE" = app ]; then
             bench get-app --skip-assets --branch "$PROVISIONING_APP_REF" https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning
           fi
-          bench get-app --skip-assets erpnext_brazil "$GITHUB_WORKSPACE"
+          bench get-app --skip-assets brazil_compliance "$GITHUB_WORKSPACE"
           bench setup requirements --dev
           env/bin/pip check
           bench new-site --db-root-password root --admin-password admin test_site
@@ -238,7 +238,7 @@ jobs:
           if [ "$MODE" = app ]; then
             bench --site test_site install-app frappe_provisioning
           fi
-          bench --site test_site install-app erpnext_brazil
+          bench --site test_site install-app brazil_compliance
           bench --site test_site migrate
       - name: Check the provisioning mode
         working-directory: /home/runner/frappe-bench
@@ -257,8 +257,8 @@ jobs:
         working-directory: /home/runner/frappe-bench
         run: |
           bench --site test_site set-config allow_tests true
-          bench --site test_site run-tests --app erpnext_brazil --test-category all --junit-xml-output "$PWD/logs/erpnext-brazil-tests.xml"
-          python "$GITHUB_WORKSPACE/scripts/check_test_results.py" "$PWD/logs/erpnext-brazil-tests.xml"
+          bench --site test_site run-tests --app brazil_compliance --test-category all --junit-xml-output "$PWD/logs/brazil-compliance-tests.xml"
+          python "$GITHUB_WORKSPACE/scripts/check_test_results.py" "$PWD/logs/brazil-compliance-tests.xml"
       - name: Preserve failure logs
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

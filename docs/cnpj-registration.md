@@ -39,4 +39,4 @@ Para ler esses dados ou listar as filiais de uma matriz pela API, veja [integra�
 
 ## Detalhes técnicos
 
-Código em `erpnext_brazil/validators/cnpj_registration.py`.
+Código em `brazil_compliance/validators/cnpj_registration.py`.

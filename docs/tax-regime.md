@@ -44,4 +44,4 @@ A data de início de atividade é o campo nativo **Data de Fundação** (`date_o
 
 ## Detalhes técnicos
 
-A validação roda no evento `validate` da Company. Código em `erpnext_brazil/validators/company.py` e `erpnext_brazil/simples_nacional.py`.
+A validação roda no evento `validate` da Company. Código em `brazil_compliance/validators/company.py` e `brazil_compliance/simples_nacional.py`.

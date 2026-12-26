@@ -9,7 +9,7 @@ O conteúdo, as fontes e a atualização das tabelas usadas em [serviços](servi
 | `BR National Service` | Lista nacional da NFS-e: cada item da LC 116 e seu desdobramento, com o local em que o ISS é devido | 338       |
 | `BR NBS`              | NBS 2.0: os códigos completos, com os itens da LC 116 relacionados                                  | 917       |
 
-As tabelas são somente leitura na interface. A instalação e todo `bench migrate` as igualam aos arquivos em `erpnext_brazil/data/`. O app não consulta o portal em runtime.
+As tabelas são somente leitura na interface. A instalação e todo `bench migrate` as igualam aos arquivos em `brazil_compliance/data/`. O app não consulta o portal em runtime.
 
 O código `99.01.01` é da lista nacional, não da LC 116: serve para serviços sem incidência de ISS e de ICMS.
 
@@ -49,4 +49,4 @@ Um Item que usa um código removido da tabela só volta a ser salvo depois que o
 
 ## Detalhes técnicos
 
-Código em `erpnext_brazil/services.py`.
+Código em `brazil_compliance/services.py`.

@@ -5,7 +5,7 @@ from unittest import TestCase
 
 from scripts.ci_plan import ALL, GROUPS, RELEASE_BRANCH, check_results, groups_for, make_plan
 
-REPOSITORY = "owner/erpnext-brazil"
+REPOSITORY = "owner/brazil-compliance"
 
 
 class TestGroups(TestCase):
@@ -14,8 +14,8 @@ class TestGroups(TestCase):
 			"docs/roadmap.md": {"docs"},
 			"CONTRIBUTING.md": {"docs"},
 			"README.md": {"docs", "package"},
-			"erpnext_brazil/validators/address.py": {"linters", "package", "server"},
-			"erpnext_brazil/manifests/company.json": {"linters", "package", "server"},
+			"brazil_compliance/validators/address.py": {"linters", "package", "server"},
+			"brazil_compliance/manifests/company.json": {"linters", "package", "server"},
 			"tests/test_scripts.py": {"linters", "scripts"},
 			"tests/docs/test_links.py": {"linters", "docs"},
 			"scripts/release_notes.py": {"linters", "scripts"},
@@ -55,7 +55,7 @@ class TestPlan(TestCase):
 		self.repo = Repository(self.enterContext(TemporaryDirectory()))
 		self.base = self.repo.commit(
 			{
-				"erpnext_brazil/__init__.py": '__version__ = "0.1.0"\n',
+				"brazil_compliance/__init__.py": '__version__ = "0.1.0"\n',
 				".release-please-manifest.json": '{".": "0.1.0"}\n',
 				"CHANGELOG.md": "# Changelog\n",
 				"docs/index.md": "# Index\n",
@@ -73,14 +73,14 @@ class TestPlan(TestCase):
 		self.assertEqual(self.runs(self.plan()), {"docs"})
 
 	def test_code_change(self):
-		self.repo.commit({"erpnext_brazil/hooks.py": "app_name = 'x'\n"})
+		self.repo.commit({"brazil_compliance/hooks.py": "app_name = 'x'\n"})
 		self.assertEqual(self.runs(self.plan()), {"linters", "package", "server"})
 
 	def test_pull_request_compares_with_merge_base(self):
 		self.repo.git("checkout", "-q", "-b", "feature")
 		self.repo.commit({"docs/index.md": "# Feature\n"})
 		self.repo.git("checkout", "-q", "main")
-		main_tip = self.repo.commit({"erpnext_brazil/hooks.py": "app_name = 'x'\n"})
+		main_tip = self.repo.commit({"brazil_compliance/hooks.py": "app_name = 'x'\n"})
 		self.repo.git("checkout", "-q", "feature")
 		# The code change on main is not part of the pull request.
 		self.assertEqual(self.runs(self.plan("pull_request", main_tip)), {"docs"})
@@ -105,7 +105,7 @@ class TestPlan(TestCase):
 	def test_release_pull_request_runs_nothing(self):
 		plan = self.release(
 			{
-				"erpnext_brazil/__init__.py": '__version__ = "0.2.0"\n',
+				"brazil_compliance/__init__.py": '__version__ = "0.2.0"\n',
 				".release-please-manifest.json": '{".": "0.2.0"}\n',
 				"CHANGELOG.md": "# Changelog\n\n## 0.2.0\n",
 			}
@@ -113,16 +113,16 @@ class TestPlan(TestCase):
 		self.assertEqual(self.runs(plan), set())
 
 	def test_release_branch_with_code_runs_normally(self):
-		plan = self.release({"erpnext_brazil/__init__.py": '__version__ = "0.2.0"\nimport os\n'})
+		plan = self.release({"brazil_compliance/__init__.py": '__version__ = "0.2.0"\nimport os\n'})
 		self.assertEqual(self.runs(plan), {"linters", "package", "server"})
 
 	def test_release_files_from_another_branch_run_normally(self):
-		files = {"erpnext_brazil/__init__.py": '__version__ = "0.2.0"\n'}
+		files = {"brazil_compliance/__init__.py": '__version__ = "0.2.0"\n'}
 		self.assertEqual(self.runs(self.release(files, head_ref="feat/x")), {"linters", "package", "server"})
 
 	def test_release_files_from_a_fork_run_normally(self):
-		files = {"erpnext_brazil/__init__.py": '__version__ = "0.2.0"\n'}
-		plan = self.release(files, head_repository="someone/erpnext-brazil")
+		files = {"brazil_compliance/__init__.py": '__version__ = "0.2.0"\n'}
+		plan = self.release(files, head_repository="someone/brazil-compliance")
 		self.assertEqual(self.runs(plan), {"linters", "package", "server"})
 
 

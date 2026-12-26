@@ -36,7 +36,7 @@ Num modelo de impressão Jinja:
 Em Python:
 
 ```python
-from erpnext_brazil.legal_name import get_legal_name
+from brazil_compliance.legal_name import get_legal_name
 
 get_legal_name("Supplier", invoice.supplier)
 ```
@@ -48,7 +48,7 @@ get_legal_name("Supplier", invoice.supplier)
 Informa a opção e se os tributos federais e o ISS são pagos no DAS, conforme a [tabela por CRT](tax-regime.md#situacao-no-simples-nacional). Retorna `None` quando a Company não tem CRT.
 
 ```python
-from erpnext_brazil.simples_nacional import get_simples_nacional_situation
+from brazil_compliance.simples_nacional import get_simples_nacional_situation
 
 situation = get_simples_nacional_situation("Minha Empresa")
 # SimplesNacionalSituation(option='ME/EPP', federal_taxes_in_simples=True, iss_in_simples=True)
@@ -59,7 +59,7 @@ situation = get_simples_nacional_situation("Minha Empresa")
 Converte o valor gravado no [código dos documentos fiscais](state-registration.md#indicador-de-contribuinte).
 
 ```python
-from erpnext_brazil.validators.state_registration import get_taxpayer_indicator_code
+from brazil_compliance.validators.state_registration import get_taxpayer_indicator_code
 
 get_taxpayer_indicator_code(customer.br_taxpayer_indicator)  # "9"
 ```
@@ -69,7 +69,7 @@ get_taxpayer_indicator_code(customer.br_taxpayer_indicator)  # "9"
 Devolve a [alíquota que vale](iss-rates.md#qual-aliquota-vale) na data, ou `None` quando não há. O município é o código IBGE; o serviço, o código nacional sem pontos.
 
 ```python
-from erpnext_brazil.iss_rates import get_iss_rate
+from brazil_compliance.iss_rates import get_iss_rate
 
 get_iss_rate("3550308", "010101", "2026-12-23")
 ```
@@ -79,7 +79,7 @@ get_iss_rate("3550308", "010101", "2026-12-23")
 `get_calculation` devolve a RBT12 e o Fator R do mês da data, ou `None` antes do início de atividade. `get_rate` devolve as alíquotas efetivas de um anexo, em porcentagem.
 
 ```python
-from erpnext_brazil.simples_months import get_calculation
+from brazil_compliance.simples_months import get_calculation
 
 calculation = get_calculation("Minha Empresa", "2027-03-10")
 calculation.rbt12  # {'domestic': 600000.0, 'export': 0.0}
@@ -91,7 +91,7 @@ rate.taxes  # a parte de cada tributo
 
 Confira antes `calculation.missing_revenue` e `calculation.missing_payroll`, os meses sem receita ou folha informada: com eles, o Fator R é `None`, e sem a receita a RBT12 está incompleta.
 
-Para um anexo, uma RBT12 e uma data quaisquer, use `get_effective_rate("III", 600000, "2027-03-10")`, de `erpnext_brazil.simples_tables`.
+Para um anexo, uma RBT12 e uma data quaisquer, use `get_effective_rate("III", 600000, "2027-03-10")`, de `brazil_compliance.simples_tables`.
 
 ## Dados do cartão CNPJ
 
@@ -109,6 +109,6 @@ Para listar as filiais de uma matriz, acrescente `filters=[["br_head_office","="
 
 As duas chamadas devolvem o que os [provedores](lookups.md#provedores) informam e seguem os mesmos limites de uso dos botões.
 
-`POST /api/method/erpnext_brazil.lookups.cep.lookup_cep` com `cep` devolve `values` (os campos encontrados), `source` e `date`, sem gravar nada. Exige permissão de criar ou alterar Address.
+`POST /api/method/brazil_compliance.lookups.cep.lookup_cep` com `cep` devolve `values` (os campos encontrados), `source` e `date`, sem gravar nada. Exige permissão de criar ou alterar Address.
 
-`POST /api/method/erpnext_brazil.lookups.cnpj.lookup_cnpj` com `cnpj` e `doctype` (`Company`, `Customer` ou `Supplier`) devolve também `status`, `active`, `simples` e `mei` (`null` quando não informados) e `address`, com os campos de um Address. Exige permissão de criar ou alterar o DocType.
+`POST /api/method/brazil_compliance.lookups.cnpj.lookup_cnpj` com `cnpj` e `doctype` (`Company`, `Customer` ou `Supplier`) devolve também `status`, `active`, `simples` e `mei` (`null` quando não informados) e `address`, com os campos de um Address. Exige permissão de criar ou alterar o DocType.

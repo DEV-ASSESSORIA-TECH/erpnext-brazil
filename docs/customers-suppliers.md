@@ -42,4 +42,4 @@ Regras de cada dado: [nomes](names.md) · [CPF e CNPJ](tax-id.md) · [Inscriçã
 
 ## Detalhes técnicos
 
-Campos que o site tornou obrigatórios ou incluiu no cadastro rápido aparecem no fim do diálogo. Código em `erpnext_brazil/public/js/party_quick_entry.js`.
+Campos que o site tornou obrigatórios ou incluiu no cadastro rápido aparecem no fim do diálogo. Código em `brazil_compliance/public/js/party_quick_entry.js`.

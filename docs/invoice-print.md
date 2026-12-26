@@ -28,4 +28,4 @@ Para alterar textos ou a disposição, duplique o modelo: as mudanças no origin
 
 ## Detalhes técnicos
 
-Modelo em `erpnext_brazil/brazil/print_format/br_sales_invoice/`; modelo padrão e valor por extenso em `erpnext_brazil/printing.py`.
+Modelo em `brazil_compliance/brazil/print_format/br_sales_invoice/`; modelo padrão e valor por extenso em `brazil_compliance/printing.py`.

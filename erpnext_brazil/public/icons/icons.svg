@@ -1,6 +1,0 @@
-<svg id="erpnext-brazil-symbols" aria-hidden="true" style="display: none;" class="icon" xmlns="http://www.w3.org/2000/svg">
-	<symbol viewBox="0 0 24 24" id="icon-br" fill="none" stroke="var(--icon-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-		<path d="M3 5V19H6.5A3.75 3.75 0 0 0 6.5 11.5A3.25 3.25 0 0 0 6.5 5ZM3 11.5H6.5" />
-		<path d="M14 19V5H17.25A3.75 3.75 0 0 1 17.25 12.5H14M17.25 12.5L21 19" />
-	</symbol>
-</svg>

@@ -17,7 +17,7 @@ ALL = frozenset(GROUPS)
 
 RELEASE_BRANCH = "release-please--branches--main"
 RELEASE_MANIFEST = ".release-please-manifest.json"
-VERSION_MODULE = "erpnext_brazil/__init__.py"
+VERSION_MODULE = "brazil_compliance/__init__.py"
 RELEASE_FILES = frozenset({"CHANGELOG.md", RELEASE_MANIFEST, VERSION_MODULE})
 VERSION_LINE = re.compile(r'__version__ = "[^"\\]+"')
 
@@ -47,7 +47,7 @@ FILES = {
 PREFIXES = (
 	(".github/workflows/", ALL),
 	(".github/", {"linters"}),
-	("erpnext_brazil/", {"linters", "package", "server"}),
+	("brazil_compliance/", {"linters", "package", "server"}),
 	("docs/", {"docs"}),
 	("tests/docs/", {"linters", "docs"}),
 	("tests/", {"linters", "scripts"}),

@@ -44,4 +44,4 @@ O app não troca as contas nem cria os modelos de ISS. Confira as [contas padrã
 
 - Domínio, Detalhes de registro, Descrição da Empresa, Data de Constituição e Fax ficam ocultos enquanto estão vazios. **Moeda de relatório** aparece só quando difere da moeda padrão.
 - A ordem e a visibilidade dos campos nativos podem ser mudadas em **Personalizar Formulário**: o app mantém a mudança do site.
-- Código em `erpnext_brazil/company_setup.py` e `erpnext_brazil/public/js/company.js`.
+- Código em `brazil_compliance/company_setup.py` e `brazil_compliance/public/js/company.js`.

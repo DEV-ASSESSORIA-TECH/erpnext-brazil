@@ -5,15 +5,15 @@ body:
   - type: markdown
     attributes:
       value: |
-        Procure antes na [documentação](https://dev-assessoria-tech.github.io/erpnext-brazil/) e nas issues existentes.
+        Procure antes na [documentação](https://dev-assessoria-tech.github.io/brazil-compliance/) e nas issues existentes.
         Remova credenciais, dados pessoais (CPF, CNPJ, endereços reais) e informações privadas do site dos exemplos e logs.
-        Relate vulnerabilidades pelo [relato privado de segurança](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/security/advisories/new), não por uma issue pública.
+        Relate vulnerabilidades pelo [relato privado de segurança](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/security/advisories/new), não por uma issue pública.
   - type: input
     id: versions
     attributes:
       label: Versões
-      description: Versões ou commits do ERPNext Brazil, do ERPNext, do Frappe e do frappe-provisioning.
-      placeholder: 'ERPNext Brazil: ...; ERPNext: ...; Frappe: ...; frappe-provisioning: ...'
+      description: Versões ou commits do Brazil Compliance, do ERPNext, do Frappe e do frappe-provisioning.
+      placeholder: 'Brazil Compliance: ...; ERPNext: ...; Frappe: ...; frappe-provisioning: ...'
     validations:
       required: true
   - type: dropdown

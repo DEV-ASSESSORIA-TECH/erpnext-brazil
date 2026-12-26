@@ -15,13 +15,13 @@ A coluna Dependências cita outras funcionalidades deste roadmap ou de outro pro
 
 Ordem prevista das entregas. O release-please define o número da versão pelos commits; veja [automação](automation.md). As versões publicadas estão no [changelog](changelog.md).
 
-| Versão  | Funcionalidades                                                                                                                 |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| v0.11.0 | Simples Nacional: tabelas, receita acumulada, alíquota efetiva, percentual de ISS, alertas de limite e relatório para o PGDAS-D |
-| v0.12.0 | IBS e CBS: tabela de classificação tributária, campos no Item e na fatura. Total aproximado de tributos                         |
-| v0.13.0 | Retenções federais em serviços e contas dos tributos retidos                                                                    |
-| v0.14.0 | Contas do Simples Nacional, contas e lançamentos do IBS e da CBS                                                                |
-| v0.15.0 | Tomador estrangeiro e tabela de países                                                                                          |
+| Versão  | Funcionalidades                                                                                         |
+| ------- | ------------------------------------------------------------------------------------------------------- |
+| v0.12.0 | Nome novo do projeto e do app: Brazil Compliance                                                        |
+| v0.13.0 | IBS e CBS: tabela de classificação tributária, campos no Item e na fatura. Total aproximado de tributos |
+| v0.14.0 | Retenções federais em serviços e contas dos tributos retidos                                            |
+| v0.15.0 | Contas do Simples Nacional, contas e lançamentos do IBS e da CBS                                        |
+| v0.16.0 | Tomador estrangeiro e tabela de países                                                                  |
 
 ## Cadastro
 

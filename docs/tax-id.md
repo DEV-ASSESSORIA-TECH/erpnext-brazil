@@ -40,4 +40,4 @@ Sem nenhum deles, o Customer é salvo sem validação. Se tiver **CPF/CNPJ** ou 
 
 - A validação roda no evento `validate`.
 - Os dígitos verificadores usam o módulo 11. No CNPJ, cada caractere vale seu código ASCII menos 48: algarismos valem 0 a 9, letras valem 17 a 42.
-- Código em `erpnext_brazil/validators/tax_id.py` e, para o endereço do Customer, `erpnext_brazil/validators/customer.py`.
+- Código em `brazil_compliance/validators/tax_id.py` e, para o endereço do Customer, `brazil_compliance/validators/customer.py`.

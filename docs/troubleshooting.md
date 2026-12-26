@@ -1,6 +1,6 @@
 # Solução de problemas
 
-Comece por `bench --site <site> execute erpnext_brazil.provisioning.plan`: ele mostra as diferenças entre os manifestos e o site sem escrever nada. Remova CPF, CNPJ, endereços reais e outros dados pessoais dos logs antes de compartilhá-los.
+Comece por `bench --site <site> execute brazil_compliance.provisioning.plan`: ele mostra as diferenças entre os manifestos e o site sem escrever nada. Remova CPF, CNPJ, endereços reais e outros dados pessoais dos logs antes de compartilhá-los.
 
 <div class="admonition tip" markdown>
 <p class="admonition-title">Encontre o sintoma</p>
@@ -10,7 +10,7 @@ Comece por `bench --site <site> execute erpnext_brazil.provisioning.plan`: ele m
 - [CPF ou CNPJ recusado](#cpf-ou-cnpj-recusado)
 - [CPF ou CNPJ não validado](#cpf-ou-cnpj-nao-validado)
 - [Cadastro recusado](#cadastro-recusado)
-- [`bench migrate` falha no `erpnext_brazil`](#bench-migrate-falha-no-erpnext_brazil)
+- [`bench migrate` falha no `brazil_compliance`](#bench-migrate-falha-no-brazil_compliance)
 - [Versão do frappe-provisioning](#versao-do-frappe-provisioning)
 
 </div>
@@ -21,16 +21,16 @@ Comece por `bench --site <site> execute erpnext_brazil.provisioning.plan`: ele m
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Campos ausentes em Company ou Address                                | **País** é `Brasil`. Os campos só aparecem para o Brasil.                                                                                                    |
 | Seção Brasil ausente no Item                                         | A seção fica na aba **Imposto**, após a tabela de impostos.                                                                                                  |
-| Campo ausente em qualquer DocType                                    | `bench --site <site> execute erpnext_brazil.provisioning.plan`. Um `create` indica que o campo não foi aplicado: rode `bench --site <site> migrate`.         |
+| Campo ausente em qualquer DocType                                    | `bench --site <site> execute brazil_compliance.provisioning.plan`. Um `create` indica que o campo não foi aplicado: rode `bench --site <site> migrate`.      |
 | Campo com rótulo, posição ou obrigatoriedade diferentes do manifesto | Um Property Setter do **Personalizar Formulário** prevalece sobre o manifesto. Veja [alterações pela interface](custom-fields.md#alteracoes-pela-interface). |
 
 ## Rótulos e mensagens em inglês
 
 - O idioma do usuário (ou o padrão do sistema) precisa ser `pt-BR`.
-- As traduções do app ficam em `erpnext_brazil/locale/pt_BR.po` e são compiladas no `bench build`. Uma instalação com `--skip-assets` não as compila. Para compilar só as do app:
+- As traduções do app ficam em `brazil_compliance/locale/pt_BR.po` e são compiladas no `bench build`. Uma instalação com `--skip-assets` não as compila. Para compilar só as do app:
 
 ```bash
-bench compile-po-to-mo --app erpnext_brazil
+bench compile-po-to-mo --app brazil_compliance
 bench --site <site> clear-cache
 ```
 
@@ -69,18 +69,18 @@ As regras completas estão em [CPF e CNPJ](tax-id.md#regras).
 | "Este não é um arquivo de alíquotas do portal da NFS-e..."                  | Extraia o ZIP e envie o CSV de um estado, sem abri-lo nem salvá-lo numa planilha. Veja [importar](iss-rates.md#importar-do-portal-da-nfs-e).          |
 | Regime Tributário só leitura                                                | Com CRT do Simples Nacional, o regime vem do CRT e é gravado ao salvar.                                                                               |
 
-## `bench migrate` falha no `erpnext_brazil`
+## `bench migrate` falha no `brazil_compliance`
 
-A aplicação dos manifestos roda no `after_migrate`. A mensagem identifica o recurso pelo `id` (`erpnext_brazil:company.br_crt`) e pela origem (`erpnext_brazil:manifests/company.json#1`).
+A aplicação dos manifestos roda no `after_migrate`. A mensagem identifica o recurso pelo `id` (`brazil_compliance:company.br_crt`) e pela origem (`brazil_compliance:manifests/company.json#1`).
 
-| Mensagem                                                          | Causa e solução                                                                                                                                                                                       |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `plan has violations; nothing was applied`                        | Com o [registro de dono](provisioning.md#registro-de-dono) ativo, campos existentes ainda não adotados. Adote-os com `bench --site <site> provisioning adopt --app erpnext_brazil --pending --apply`. |
-| `provisioning execution lock could not be acquired`               | Outra execução do frappe-provisioning no mesmo site segurou o lock por mais de 60 segundos. Espere ela terminar e rode o `migrate` de novo.                                                           |
-| `execution locks require MariaDB`                                 | O site não usa MariaDB, o único banco de dados suportado. Veja [compatibilidade](compatibility.md).                                                                                                   |
-| `erpnext_brazil: provisioning did not converge`                   | Um campo ficou diferente do manifesto depois de salvo, por exemplo por um hook de outro app. Compare com `bench --site <site> execute erpnext_brazil.provisioning.plan`.                              |
-| `erpnext_brazil: provisioning state was not settled after commit` | Os campos foram gravados, mas o registro de dono não. Adote os campos pendentes como na primeira linha.                                                                                               |
-| `ModuleNotFoundError: No module named 'frappe_provisioning'`      | As dependências Python do app não foram instaladas. Rode `bench setup requirements`.                                                                                                                  |
+| Mensagem                                                             | Causa e solução                                                                                                                                                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `plan has violations; nothing was applied`                           | Com o [registro de dono](provisioning.md#registro-de-dono) ativo, campos existentes ainda não adotados. Adote-os com `bench --site <site> provisioning adopt --app brazil_compliance --pending --apply`. |
+| `provisioning execution lock could not be acquired`                  | Outra execução do frappe-provisioning no mesmo site segurou o lock por mais de 60 segundos. Espere ela terminar e rode o `migrate` de novo.                                                              |
+| `execution locks require MariaDB`                                    | O site não usa MariaDB, o único banco de dados suportado. Veja [compatibilidade](compatibility.md).                                                                                                      |
+| `brazil_compliance: provisioning did not converge`                   | Um campo ficou diferente do manifesto depois de salvo, por exemplo por um hook de outro app. Compare com `bench --site <site> execute brazil_compliance.provisioning.plan`.                              |
+| `brazil_compliance: provisioning state was not settled after commit` | Os campos foram gravados, mas o registro de dono não. Adote os campos pendentes como na primeira linha.                                                                                                  |
+| `ModuleNotFoundError: No module named 'frappe_provisioning'`         | As dependências Python do app não foram instaladas. Rode `bench setup requirements`.                                                                                                                     |
 
 <div class="admonition warning" markdown>
 <p class="admonition-title">Não assuma que o rollback desfez tudo</p>
@@ -100,4 +100,4 @@ A versão instalada precisa estar na faixa de [compatibilidade](compatibility.md
 
 ## Relatar um problema
 
-Se nada acima resolver, abra um [relato de erro](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/issues/new/choose) com as versões, o modo do frappe-provisioning, os passos e a mensagem completa, sem dados pessoais.
+Se nada acima resolver, abra um [relato de erro](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/issues/new/choose) com as versões, o modo do frappe-provisioning, os passos e a mensagem completa, sem dados pessoais.

@@ -13,7 +13,7 @@ O DocType `BR Municipality` mantém o catálogo oficial usado pelas validações
 | Fonte              | [API de Localidades do IBGE](https://servicodados.ibge.gov.br/api/v1/localidades/municipios) |
 | Versão do snapshot | `2026-12-21`                                                                                 |
 | Data de referência | `2026-12-21`                                                                                 |
-| Arquivo            | `erpnext_brazil/data/ibge_municipalities.json`                                               |
+| Arquivo            | `brazil_compliance/data/ibge_municipalities.json`                                            |
 
 A API não publica um identificador formal de versão. `snapshot_version` identifica a versão dos dados mantida pelo app; a data de referência registra quando o snapshot foi obtido. O app não consulta a API em runtime.
 

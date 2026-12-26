@@ -96,7 +96,7 @@ A partir de 2027, o art. 25-A manda separar no PGDAS-D a receita de vendas à ad
 
 `BR Simples Nacional Table` tem, para cada anexo e vigência, as seis faixas com a alíquota nominal, a parcela a deduzir e a parte de cada tributo. São 35 tabelas: os cinco anexos em 2018–2026, 2027–2028, 2029, 2030, 2031, 2032 e 2033.
 
-Elas são somente leitura. A instalação e todo `bench migrate` as igualam ao arquivo `erpnext_brazil/data/simples_nacional_tables.json`. Uma mudança na lei exige uma versão nova do app.
+Elas são somente leitura. A instalação e todo `bench migrate` as igualam ao arquivo `brazil_compliance/data/simples_nacional_tables.json`. Uma mudança na lei exige uma versão nova do app.
 
 ## Fontes
 

@@ -16,8 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHANGELOG = "docs/changelog.md"
 MANIFEST = ".release-please-manifest.json"
-SITE = "https://dev-assessoria-tech.github.io/erpnext-brazil"
-REPOSITORY = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil"
+SITE = "https://dev-assessoria-tech.github.io/brazil-compliance"
+REPOSITORY = "https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance"
 
 UNRELEASED = "em preparação"
 HEADING = re.compile(r"^## (?P<version>\S+) - (?P<date>.+)$")

@@ -1,0 +1,1382 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. DocType label
+msgid "BR Municipality"
+msgstr "Município IBGE"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "Legal Name"
+msgstr "Razão Social"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "Trade Name"
+msgstr "Nome Fantasia"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "Municipal Registration"
+msgstr "Inscrição Municipal"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "State Registration"
+msgstr "Inscrição Estadual"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "Taxpayer Indicator"
+msgstr "Indicador de Contribuinte do ICMS"
+
+#. Label of a custom field in Company
+msgid "CRT"
+msgstr "CRT"
+
+#. Label of a custom field in Company
+msgid "Tax Regime"
+msgstr "Regime Tributário"
+
+#. Label of a custom field in Company and Address
+msgid "IBGE Municipality Code"
+msgstr "Código IBGE do Município"
+
+#. Label of a field in BR Municipality
+msgid "Municipality Name"
+msgstr "Nome do Município"
+
+#. Label of a field in BR Municipality
+msgid "State (UF)"
+msgstr "Unidade da Federação (UF)"
+
+#. Label of a field in BR Municipality
+msgid "Snapshot Version"
+msgstr "Versão do Snapshot"
+
+#. Label of a field in BR Municipality
+msgid "Snapshot Reference Date"
+msgstr "Data de Referência do Snapshot"
+
+#. Label of a custom field in Address
+msgid "Number"
+msgstr "Número"
+
+#. Label of a custom field in Address
+msgid "Neighborhood"
+msgstr "Bairro"
+
+#. Label of a custom field in Item
+msgid "Brazil"
+msgstr "Brasil"
+
+#. Label of a custom field in Item
+msgid "Service Code (LC 116)"
+msgstr "Código de Serviço (LC 116)"
+
+#. Label of a custom field in Item
+msgid "Municipal Tax Code"
+msgstr "Código de Tributação Municipal"
+
+#: brazil_compliance/validators/tax_id.py
+msgid "{0} is not a valid CPF or CNPJ"
+msgstr "{0} não é um CPF ou CNPJ válido"
+
+#: brazil_compliance/validators/tax_id.py
+msgid "Invalid Tax ID"
+msgstr "CPF ou CNPJ inválido"
+
+#: brazil_compliance/validators/legal_name.py
+msgid "Fill in the Legal Name: this record has a CNPJ, and {0} is used in its place while it is empty"
+msgstr "Preencha a Razão Social: este cadastro tem CNPJ, e {0} é usado no lugar dela enquanto estiver vazia"
+
+#: brazil_compliance/validators/legal_name.py
+msgid "Missing Legal Name"
+msgstr "Razão social não preenchida"
+
+#: brazil_compliance/validators/customer.py
+msgid "Add an address to validate the Tax ID and the State Registration of this Customer"
+msgstr "Cadastre um endereço para validar o CPF ou CNPJ e a Inscrição Estadual deste cliente"
+
+#: brazil_compliance/validators/customer.py
+msgid "Customer Not Validated"
+msgstr "Cliente não validado"
+
+#: brazil_compliance/validators/state_registration.py
+msgid "Taxpayer indicator {0} is invalid; choose one of: {1}"
+msgstr "O indicador de contribuinte {0} é inválido; escolha um destes: {1}"
+
+#: brazil_compliance/validators/state_registration.py
+msgid "Invalid Taxpayer Indicator"
+msgstr "Indicador de contribuinte inválido"
+
+#: brazil_compliance/validators/state_registration.py
+msgid "A valid Brazilian state (UF) is required to validate the State Registration"
+msgstr "É necessária uma UF brasileira válida para validar a Inscrição Estadual"
+
+#: brazil_compliance/validators/state_registration.py
+msgid "{0} is not a valid State Registration for {1}"
+msgstr "{0} não é uma Inscrição Estadual válida para {1}"
+
+#: brazil_compliance/validators/state_registration.py
+msgid "Invalid State Registration"
+msgstr "Inscrição Estadual inválida"
+
+#. DocType label
+msgid "BR CNAE"
+msgstr "CNAE"
+
+#. DocType label
+msgid "BR Secondary CNAE"
+msgstr "CNAE Secundário"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "Main CNAE"
+msgstr "CNAE Principal"
+
+#. Label of a custom field in Company, Customer and Supplier
+msgid "Secondary CNAEs"
+msgstr "CNAEs Secundários"
+
+#. Label of a field in BR Secondary CNAE
+msgid "CNAE"
+msgstr "CNAE"
+
+#. Label of a field in BR CNAE
+msgid "CNAE Code"
+msgstr "Código CNAE"
+
+#. Label of a field in BR CNAE
+msgid "CNAE Version"
+msgstr "Versão da CNAE"
+
+#: brazil_compliance/brazil/doctype/br_cnae/br_cnae.py
+msgid "{0} is not a valid CNAE code: it must have 7 digits"
+msgstr "{0} não é um código CNAE válido: o código tem 7 dígitos"
+
+#: brazil_compliance/brazil/doctype/br_cnae/br_cnae.py
+msgid "Invalid CNAE"
+msgstr "CNAE inválido"
+
+#: brazil_compliance/validators/cnae.py
+msgid "CNAE {0} is repeated: inform it once, as main or secondary"
+msgstr "O CNAE {0} está repetido: informe-o uma vez, como principal ou secundário"
+
+#: brazil_compliance/validators/cnae.py
+msgid "Repeated CNAE"
+msgstr "CNAE repetido"
+
+#. Label of a custom field in Company
+msgid "Special Tax Regime"
+msgstr "Regime Especial de Tributação"
+
+#. Label of a custom field in Customer and Supplier
+msgid "Fiscal Documents Email"
+msgstr "E-mail para Documentos Fiscais"
+
+#. Label of a custom field in Supplier
+msgid "Simples Nacional Option"
+msgstr "Opção pelo Simples Nacional"
+
+#: brazil_compliance/validators/company.py
+msgid "With CRT {0}, the tax regime must be Lucro Presumido or Lucro Real"
+msgstr "Com o CRT {0}, o regime tributário deve ser Lucro Presumido ou Lucro Real"
+
+#: brazil_compliance/validators/company.py
+msgid "Invalid Tax Regime"
+msgstr "Regime tributário inválido"
+
+#: brazil_compliance/validators/address.py
+msgid "{0} is not a valid IBGE municipality code"
+msgstr "{0} não é um código IBGE de município válido"
+
+#: brazil_compliance/validators/address.py
+msgid "IBGE municipality code {0} belongs to {1}, not to {2}"
+msgstr "O código IBGE de município {0} pertence a {1}, não a {2}"
+
+#: brazil_compliance/validators/address.py
+msgid "IBGE municipality code {0} does not exist in the municipality catalog"
+msgstr "O código IBGE de município {0} não existe no catálogo de municípios"
+
+#: brazil_compliance/validators/address.py
+msgid "City {0} does not match IBGE municipality {1}"
+msgstr "A cidade {0} não corresponde ao município IBGE {1}"
+
+#: brazil_compliance/brazil/doctype/br_municipality/br_municipality.py
+msgid "IBGE municipality code {0} does not belong to state {1}"
+msgstr "O código IBGE de município {0} não pertence à UF {1}"
+
+#: brazil_compliance/validators/address.py
+msgid "Invalid IBGE Municipality Code"
+msgstr "Código IBGE de município inválido"
+
+#: brazil_compliance/validators/address.py
+msgid "{0} is not a Brazilian state"
+msgstr "{0} não é uma UF brasileira"
+
+#: brazil_compliance/validators/address.py
+msgid "Invalid State"
+msgstr "UF inválida"
+
+#: brazil_compliance/validators/address.py
+msgid "{0} is not a valid CEP: it must have 8 digits"
+msgstr "{0} não é um CEP válido: o CEP tem 8 dígitos"
+
+#: brazil_compliance/validators/address.py
+msgid "Invalid CEP"
+msgstr "CEP inválido"
+
+#. DocType label
+msgid "BR Lookup Settings"
+msgstr "Configurações de Consultas"
+
+#. In BR Lookup Settings
+msgid "Enable Lookups"
+msgstr "Ativar Consultas"
+
+#. In BR Lookup Settings
+msgid "Users look up data by clicking a button in the form. Only the number being looked up is sent to the provider."
+msgstr "O usuário consulta os dados por um botão no formulário. Só o número consultado é enviado ao provedor."
+
+#. In BR Lookup Settings
+msgid "CEP Provider"
+msgstr "Provedor de CEP"
+
+#. In BR Lookup Settings
+msgid "CEP Fallback Provider"
+msgstr "Provedor Reserva de CEP"
+
+#. In BR Lookup Settings
+msgid "Used when the first provider fails or does not have the CEP."
+msgstr "Usado quando o primeiro provedor falha ou não tem o CEP."
+
+#: brazil_compliance/brazil/doctype/br_lookup_settings/br_lookup_settings.py
+msgid "The fallback provider must be different from the main provider"
+msgstr "O provedor reserva deve ser diferente do principal"
+
+#. In Address
+msgid "Lookup Source"
+msgstr "Origem da Consulta"
+
+#. In Address
+msgid "Lookup Date"
+msgstr "Data da Consulta"
+
+#: brazil_compliance/lookups/__init__.py
+msgid "Lookups are disabled in {0}"
+msgstr "As consultas estão desativadas em {0}"
+
+#: brazil_compliance/lookups/__init__.py
+msgid "Lookup Disabled"
+msgstr "Consulta desativada"
+
+#: brazil_compliance/lookups/__init__.py
+msgid "The lookup services are unavailable. Fill in the fields manually or try again later."
+msgstr "Os serviços de consulta estão indisponíveis. Preencha os campos manualmente ou tente mais tarde."
+
+#: brazil_compliance/lookups/__init__.py
+msgid "Lookup Unavailable"
+msgstr "Consulta indisponível"
+
+#: brazil_compliance/lookups/__init__.py
+msgid "{0} was not found. Check the number or fill in the fields manually."
+msgstr "{0} não foi encontrado. Confira o número ou preencha os campos manualmente."
+
+#: brazil_compliance/lookups/__init__.py
+msgid "Not Found"
+msgstr "Não encontrado"
+
+#: brazil_compliance/public/js/lookup.js
+msgid "The form already has the data found"
+msgstr "O formulário já tem os dados encontrados"
+
+#: brazil_compliance/public/js/lookup.js
+msgid "Source: {0}, {1}"
+msgstr "Origem: {0}, {1}"
+
+#: brazil_compliance/public/js/lookup.js
+msgid "Field"
+msgstr "Campo"
+
+#: brazil_compliance/public/js/lookup.js
+msgid "Current Value"
+msgstr "Valor Atual"
+
+#: brazil_compliance/public/js/lookup.js
+msgid "Value Found"
+msgstr "Valor Encontrado"
+
+#: brazil_compliance/public/js/lookup.js
+msgid "Apply Selected"
+msgstr "Aplicar Selecionados"
+
+#: brazil_compliance/public/js/address.js
+msgid "Look Up CEP"
+msgstr "Buscar CEP"
+
+#: brazil_compliance/public/js/address.js
+msgid "Fill in the CEP in {0} first"
+msgstr "Preencha antes o CEP em {0}"
+
+#: brazil_compliance/public/js/address.js
+msgid "Looking up CEP..."
+msgstr "Buscando CEP..."
+
+#: brazil_compliance/public/js/address.js
+msgid "Address of CEP {0}"
+msgstr "Endereço do CEP {0}"
+
+#: brazil_compliance/public/js/address.js
+msgid "Municipality"
+msgstr "Município"
+
+#. In BR Lookup Settings
+msgid "CNPJ Provider"
+msgstr "Provedor de CNPJ"
+
+#. In BR Lookup Settings
+msgid "CNPJ Fallback Provider"
+msgstr "Provedor Reserva de CNPJ"
+
+#. In BR Lookup Settings
+msgid "Used when the first provider fails or does not have the CNPJ."
+msgstr "Usado quando o primeiro provedor falha ou não tem o CNPJ."
+
+#: brazil_compliance/lookups/cnpj.py
+msgid "CNPJ lookup is not available for {0}"
+msgstr "A consulta de CNPJ não está disponível para {0}"
+
+#: brazil_compliance/lookups/cnpj.py
+msgid "{0} is not a valid CNPJ"
+msgstr "{0} não é um CNPJ válido"
+
+#: brazil_compliance/lookups/cnpj.py
+msgid "Invalid CNPJ"
+msgstr "CNPJ inválido"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Look Up CNPJ"
+msgstr "Buscar CNPJ"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Fill in the CNPJ in {0} first"
+msgstr "Preencha antes o CNPJ em {0}"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Looking up CNPJ..."
+msgstr "Buscando CNPJ..."
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Not informed"
+msgstr "Não informado"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Yes"
+msgstr "Sim"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "No"
+msgstr "Não"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Registration status: {0}"
+msgstr "Situação cadastral: {0}"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Simples Nacional: {0}. MEI: {1}."
+msgstr "Simples Nacional: {0}. MEI: {1}."
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Save the form to create the address found."
+msgstr "Salve o formulário para criar o endereço encontrado."
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Registration of CNPJ {0}"
+msgstr "Cadastro do CNPJ {0}"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Email"
+msgstr "E-mail"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Create Address"
+msgstr "Criar Endereço"
+
+#: brazil_compliance/lookups/cnpj.py
+msgid "None"
+msgstr "Nenhum"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "CNAE {0} would be both main and secondary. Change the selected CNAE rows."
+msgstr "O CNAE {0} ficaria como principal e secundário. Altere as linhas de CNAE selecionadas."
+
+#: brazil_compliance/validators/phone.py
+msgid "Ninth digit added: {0}"
+msgstr "Nono dígito adicionado: {0}"
+
+#: brazil_compliance/validators/phone.py
+msgid "Check the phone {0}: it was kept as registered in the CNPJ"
+msgstr "Confira o telefone {0}: foi mantido como consta no CNPJ"
+
+#: brazil_compliance/validators/phone.py
+msgid "{0} is not a valid Brazilian phone number. Enter a single number with its area code (DDD), without extension. For another country, start with + and the country code."
+msgstr "{0} não é um telefone brasileiro válido. Informe um único número com DDD, sem ramal. Para outro país, comece com + e o código do país."
+
+#: brazil_compliance/validators/phone.py
+msgid "Invalid Phone Number"
+msgstr "Número de telefone inválido"
+
+#: brazil_compliance/public/js/cnpj.js
+msgid "Phone"
+msgstr "Telefone"
+
+#: brazil_compliance/manifests/item.json
+msgid "National Tax Code"
+msgstr "Código de Tributação Nacional"
+
+#: brazil_compliance/manifests/item.json
+msgid "NBS"
+msgstr "NBS"
+
+#: brazil_compliance/brazil/doctype/br_nbs/br_nbs.json
+msgid "NBS Code"
+msgstr "Código NBS"
+
+#: brazil_compliance/brazil/doctype/br_nbs/br_nbs.json
+msgid "Related LC 116 Items"
+msgstr "Itens da LC 116 Relacionados"
+
+#: brazil_compliance/brazil/doctype/br_nbs/br_nbs.json
+msgid "BR NBS"
+msgstr "NBS"
+
+#: brazil_compliance/brazil/doctype/br_national_service/br_national_service.json
+msgid "BR National Service"
+msgstr "Serviço da Lista Nacional"
+
+#: brazil_compliance/brazil/doctype/br_national_service/br_national_service.json
+msgid "LC 116 Item Description"
+msgstr "Descrição do Item da LC 116"
+
+#: brazil_compliance/brazil/doctype/br_national_service/br_national_service.json
+msgid "ISS Due At"
+msgstr "ISS Devido no"
+
+#: brazil_compliance/brazil/doctype/br_national_service/br_national_service.json
+msgid "Provider Establishment"
+msgstr "Estabelecimento do prestador"
+
+#: brazil_compliance/brazil/doctype/br_national_service/br_national_service.json
+msgid "Place of Service"
+msgstr "Local da prestação"
+
+#: brazil_compliance/brazil/doctype/br_national_service/br_national_service.json
+msgid "Customer Establishment"
+msgstr "Estabelecimento do tomador"
+
+#: brazil_compliance/brazil/doctype/br_national_service/br_national_service.json
+msgid "No ISS"
+msgstr "Sem ISS"
+
+#: brazil_compliance/public/js/item.js
+msgid "Codes related to the service come first. Type to search all of them."
+msgstr "Os códigos relacionados ao serviço aparecem primeiro. Digite para buscar em todos."
+
+#: brazil_compliance/manifests/customer.json
+msgid "Establishment Type"
+msgstr "Tipo de Estabelecimento"
+
+#: brazil_compliance/manifests/customer.json
+msgid "Head Office"
+msgstr "Matriz"
+
+#: brazil_compliance/manifests/customer.json
+msgid "Opening Date"
+msgstr "Data de Abertura"
+
+#: brazil_compliance/manifests/customer.json
+msgid "Registration Status"
+msgstr "Situação Cadastral"
+
+#: brazil_compliance/manifests/customer.json
+msgid "Registration Status Date"
+msgstr "Data da Situação Cadastral"
+
+#: brazil_compliance/validators/cnpj_registration.py
+msgid "Establishment type, opening date and registration status require a valid CNPJ in {0}"
+msgstr "Tipo de estabelecimento, data de abertura e situação cadastral exigem um CNPJ válido em {0}"
+
+#: brazil_compliance/validators/cnpj_registration.py
+msgid "{0} cannot be in the future"
+msgstr "{0} não pode ser uma data futura"
+
+#: brazil_compliance/validators/cnpj_registration.py
+msgid "{0} is not the head office of this branch: it must be a head office with the same CNPJ root"
+msgstr "{0} não é a matriz desta filial: precisa ser uma matriz com a mesma raiz de CNPJ"
+
+#: brazil_compliance/validators/cnpj_registration.py
+msgid "Invalid Head Office"
+msgstr "Matriz Inválida"
+
+#: brazil_compliance/validators/cnpj_registration.py
+msgid "Head Office in Use"
+msgstr "Matriz em Uso"
+
+#: brazil_compliance/validators/cnpj_registration.py
+msgid "This customer is the head office of the branches below. Change their head office first."
+msgstr "Este cliente é a matriz das filiais abaixo. Altere a matriz delas primeiro."
+
+#: brazil_compliance/manifests/company.json
+msgid "ISS on Services Account"
+msgstr "Conta de ISS sobre Serviços"
+
+#: brazil_compliance/manifests/company.json
+msgid "ISS Payable Account"
+msgstr "Conta de ISS a Recolher"
+
+#: brazil_compliance/manifests/company.json
+msgid "Used only to check the ISS of sales invoices."
+msgstr "Usada só para conferir o ISS das faturas de venda."
+
+#: brazil_compliance/validators/company.py
+msgid "{0} must be an account of {1} that is not a group"
+msgstr "{0} deve ser uma conta de {1} que não seja um grupo"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "ISS"
+msgstr "ISS"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "ISS Taxation"
+msgstr "Tributação do ISS"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "Municipality of Service"
+msgstr "Município da Prestação"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "ISS Due In"
+msgstr "ISS Devido em"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "Filled when saving, if empty."
+msgstr "Preenchido ao salvar, se estiver vazio."
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "ISS Suspended By"
+msgstr "ISS Suspenso por"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "Suspension Process Number"
+msgstr "Número do Processo de Suspensão"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "ISS Withheld by the Customer"
+msgstr "ISS Retido pelo Cliente"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "ISS Rate"
+msgstr "Alíquota do ISS"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "Comes from the ISS rates table. In Simples Nacional, it is calculated when the ISS is withheld, and a typed rate is kept."
+msgstr "Vem da tabela de alíquotas de ISS. No Simples Nacional, é calculada quando o ISS é retido, e a alíquota digitada é mantida."
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "ISS Base (Company Currency)"
+msgstr "Base do ISS (Moeda da Empresa)"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "ISS Amount (Company Currency)"
+msgstr "Valor do ISS (Moeda da Empresa)"
+
+#: brazil_compliance/validators/iss.py
+msgid "Check the ISS"
+msgstr "Confira o ISS"
+
+#: brazil_compliance/validators/iss.py
+msgid "The invoice has services with different national tax codes, and an NFS-e has only one. The ISS was not calculated."
+msgstr "A fatura tem serviços com códigos de tributação nacional diferentes, e uma NFS-e tem só um. O ISS não foi calculado."
+
+#: brazil_compliance/validators/iss.py
+msgid "Enter the number of the process that suspended the ISS"
+msgstr "Informe o número do processo que suspendeu o ISS"
+
+#: brazil_compliance/validators/iss.py
+msgid "Missing Process"
+msgstr "Processo Não Informado"
+
+#: brazil_compliance/validators/iss.py
+msgid "the taxation of the ISS is {0}"
+msgstr "a tributação do ISS é {0}"
+
+#: brazil_compliance/validators/iss.py
+msgid "{0} is a MEI"
+msgstr "{0} é MEI"
+
+#: brazil_compliance/validators/iss.py
+msgid "{0} has the special tax regime {1}"
+msgstr "{0} tem o regime especial de tributação {1}"
+
+#: brazil_compliance/validators/iss.py
+msgid "The ISS cannot be withheld: {0}"
+msgstr "O ISS não pode ser retido: {0}"
+
+#: brazil_compliance/validators/iss.py
+msgid "Invalid ISS Withholding"
+msgstr "Retenção de ISS Inválida"
+
+#: brazil_compliance/validators/iss.py
+msgid "Enter the ISS rate: without it in the NFS-e, the customer withholds {0}%"
+msgstr "Informe a alíquota do ISS: sem ela na NFS-e, o cliente retém {0}%"
+
+#: brazil_compliance/validators/iss.py
+msgid "The municipality where the ISS is due is unknown. Fill in the IBGE code in the address or the municipality of service."
+msgstr "Não se sabe em que município o ISS é devido. Preencha o código IBGE no endereço ou o município da prestação."
+
+#: brazil_compliance/validators/iss.py
+msgid "There is no ISS rate for service {0} in {1} on this date. Import it or add it in {2}."
+msgstr "Não há alíquota de ISS do serviço {0} em {1} nesta data. Importe-a ou cadastre-a em {2}."
+
+#: brazil_compliance/validators/iss.py
+msgid "The ISS rate must be between 0% and {0}%"
+msgstr "A alíquota do ISS deve ficar entre 0% e {0}%"
+
+#: brazil_compliance/validators/iss.py
+msgid "Account {0} has {1} in the taxes, but the ISS of this invoice requires {2}. Check the taxes template."
+msgstr "A conta {0} tem {1} nos impostos, mas o ISS desta fatura pede {2}. Confira o modelo de impostos."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.json
+msgid "BR ISS Rate"
+msgstr "Alíquota de ISS"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.json
+msgid "Valid To"
+msgstr "Válido Até"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.json
+msgid "Manual"
+msgstr "Manual"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.json
+msgid "Imported"
+msgstr "Importada"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.json
+msgid "A manual rate prevails over an imported one and is never replaced by an import. Editing an imported rate makes it manual."
+msgstr "Uma alíquota manual prevalece sobre a importada e nunca é substituída por uma importação. Editar uma alíquota importada a torna manual."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "Invalid ISS Rate"
+msgstr "Alíquota de ISS Inválida"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "Invalid Period"
+msgstr "Período Inválido"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "Overlapping Period"
+msgstr "Períodos Sobrepostos"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "The ISS rate must be between {0}% and {1}%. Only items 07.02, 07.05 and 16.01 of LC 116 can be below the minimum."
+msgstr "A alíquota do ISS deve ficar entre {0}% e {1}%. Só os itens 07.02, 07.05 e 16.01 da LC 116 podem ficar abaixo do mínimo."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "The period ends before it starts"
+msgstr "O período termina antes de começar"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate.py
+msgid "The period overlaps the one of {0}. End that rate before this one starts."
+msgstr "O período se sobrepõe ao de {0}. Encerre aquela alíquota antes do início desta."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate/br_iss_rate_list.js
+msgid "Import from the NFS-e Portal"
+msgstr "Importar do Portal da NFS-e"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_municipality/br_iss_rate_municipality.json
+msgid "BR ISS Rate Municipality"
+msgstr "Município da Importação de Alíquotas"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "BR ISS Rate Import"
+msgstr "Importação de Alíquotas de ISS"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "State CSV File"
+msgstr "Arquivo CSV do Estado"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "All Municipalities in the File"
+msgstr "Todos os Municípios do Arquivo"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "Municipalities"
+msgstr "Municípios"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "A whole state can have more than 200 thousand rows and is imported in the background."
+msgstr "Um estado inteiro pode ter mais de 200 mil linhas e é importado em segundo plano."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "Suggested: the municipalities of your companies and of your customers in this state."
+msgstr "Sugeridos: os municípios das suas empresas e dos seus clientes neste estado."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "Imported Rows"
+msgstr "Linhas Importadas"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "Rejected Rows"
+msgstr "Linhas Recusadas"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.json
+msgid "Result Details"
+msgstr "Detalhes do Resultado"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "Choose at least one municipality"
+msgstr "Escolha pelo menos um município"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "Choose only municipalities of {0}, the state of the file"
+msgstr "Escolha só municípios de {0}, o estado do arquivo"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "File not found: {0}"
+msgstr "Arquivo não encontrado: {0}"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "Invalid File"
+msgstr "Arquivo Inválido"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "This import has already started. Create another one."
+msgstr "Esta importação já começou. Crie outra."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Download the ZIP file from the {0}, extract it and upload the CSV of the state."
+msgstr "Baixe o arquivo ZIP na {0}, extraia e envie o CSV do estado."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "ISS rates page of the NFS-e portal"
+msgstr "página de alíquotas de ISS do portal da NFS-e"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Importing"
+msgstr "Importando"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Reading the file"
+msgstr "Lendo o arquivo"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Municipalities that are not in the file"
+msgstr "Municípios que não estão no arquivo"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Their rates were not changed. Add the rates of the services you use by hand."
+msgstr "As alíquotas deles não foram alteradas. Cadastre à mão as dos serviços que você usa."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Only the first {0} rows are shown."
+msgstr "Só as primeiras {0} linhas são mostradas."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "The import failed and no rate was changed. Try again; the cause is in the Error Log."
+msgstr "A importação falhou e nenhuma alíquota foi alterada. Tente de novo; a causa está no Error Log."
+
+#: brazil_compliance/iss_rates.py
+msgid "This is not a rates file of the NFS-e portal. Extract the ZIP file and upload the CSV of a state."
+msgstr "Este não é um arquivo de alíquotas do portal da NFS-e. Extraia o arquivo ZIP e envie o CSV de um estado."
+
+#: brazil_compliance/iss_rates.py
+msgid "The file must have the rates of a single state. Upload the CSV of a state, not the TXT file."
+msgstr "O arquivo deve ter as alíquotas de um só estado. Envie o CSV de um estado, não o arquivo TXT."
+
+#: brazil_compliance/iss_rates.py
+msgid "Wrong number of columns"
+msgstr "Número de colunas errado"
+
+#: brazil_compliance/iss_rates.py
+msgid "Service code is not in the national list"
+msgstr "Código de serviço fora da lista nacional"
+
+#: brazil_compliance/iss_rates.py
+msgid "No rate"
+msgstr "Sem alíquota"
+
+#: brazil_compliance/iss_rates.py
+msgid "Invalid rate"
+msgstr "Alíquota inválida"
+
+#: brazil_compliance/iss_rates.py
+msgid "Rate outside the limits of LC 116"
+msgstr "Alíquota fora dos limites da LC 116"
+
+#: brazil_compliance/iss_rates.py
+msgid "Invalid date"
+msgstr "Data inválida"
+
+#: brazil_compliance/iss_rates.py
+msgid "Municipality is not in the IBGE table"
+msgstr "Município fora da tabela do IBGE"
+
+#: brazil_compliance/iss_rates.py
+msgid "Repeated start date for the same service"
+msgstr "Data de início repetida para o mesmo serviço"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "Default Municipality of Service"
+msgstr "Município Padrão da Prestação"
+
+#: brazil_compliance/manifests/sales_invoice.json
+msgid "ISS Rate Comes from the Table"
+msgstr "Alíquota do ISS Vem da Tabela"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.py
+msgid "This import is still running. Wait for it to end."
+msgstr "Esta importação ainda está em andamento. Espere ela terminar."
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Try Again"
+msgstr "Tentar de Novo"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "Municipalities with every row rejected"
+msgstr "Municípios com todas as linhas recusadas"
+
+#: brazil_compliance/brazil/doctype/br_iss_rate_import/br_iss_rate_import.js
+msgid "The rates they had were kept."
+msgstr "As alíquotas que eles tinham foram mantidas."
+
+#. Label of a native field in Company, Customer and Supplier
+msgid "Tax ID"
+msgstr "CPF/CNPJ"
+
+#. Label of a custom section in Company
+msgid "General"
+msgstr "Geral"
+
+#. Label of a custom section in Company
+msgid "Fiscal Registration"
+msgstr "Cadastro Fiscal"
+
+#. Label of a custom section in Company
+msgid "Taxation"
+msgstr "Tributação"
+
+#. Label of a custom section in Company
+msgid "Economic Activities"
+msgstr "Atividades Econômicas"
+
+#. Label of a custom section in Company
+msgid "ISS Accounts"
+msgstr "Contas de ISS"
+
+#. Label of a section in the Brazil sidebar
+msgid "Brazilian Tables"
+msgstr "Cadastros"
+
+#. Label of a field in BR Lookup Settings
+msgid "State Registration Provider"
+msgstr "Provedor da Inscrição Estadual"
+
+#. Option of a field in BR Lookup Settings
+msgid "Disabled"
+msgstr "Desativado"
+
+#. Description of a field in BR Lookup Settings
+msgid "Used only for the Company, together with the CNPJ lookup. CNPJ.ws accepts 3 lookups per minute."
+msgstr "Usado só na Empresa, junto com a consulta de CNPJ. O CNPJ.ws aceita 3 consultas por minuto."
+
+#. JS
+msgid "Company Name"
+msgstr "Nome da Empresa"
+
+#. JS
+msgid "The address found opens for review after you save."
+msgstr "O endereço encontrado abre para revisão depois que você salvar."
+
+#. Label of a section in Customer and Supplier
+msgid "Other Fiscal Data"
+msgstr "Outros Dados Fiscais"
+
+#. JS
+msgid "Street"
+msgstr "Logradouro"
+
+#. JS
+msgid "Address Complement"
+msgstr "Complemento"
+
+#. JS
+msgid "Edit Address"
+msgstr "Editar Endereço"
+
+#. JS
+msgid "Address of {0}"
+msgstr "Endereço de {0}"
+
+#. JS
+msgid "Address filled in from the CEP"
+msgstr "Endereço preenchido a partir do CEP"
+
+#. JS
+msgid "{0} filled in"
+msgstr "{0} preenchidos"
+
+#. JS
+msgid "{0} found"
+msgstr "{0} encontrados"
+
+#. JS
+msgid "1 found"
+msgstr "1 encontrado"
+
+#. JS
+msgid "1 filled in"
+msgstr "1 preenchido"
+
+#. JS
+msgid "replacing the current {0}"
+msgstr "no lugar dos atuais ({0})"
+
+#. JS
+msgid "Change File"
+msgstr "Trocar arquivo"
+
+#. JS
+msgid "Import ISS Rates"
+msgstr "Importar Alíquotas de ISS"
+
+#. Python
+msgid "Primary address is not available for {0}"
+msgstr "O endereço principal não está disponível para {0}"
+
+#. Python
+msgid "Address {0} is not linked to {1}"
+msgstr "O endereço {0} não está vinculado a {1}"
+
+#. Python
+msgid "Add an address with the state to validate the State Registration"
+msgstr "Cadastre um endereço com a UF para validar a Inscrição Estadual"
+
+#. Python
+msgid "State Registration Not Validated"
+msgstr "Inscrição Estadual Não Validada"
+
+msgid "Importing in the background. This page is updated when it ends."
+msgstr "A importação continua em segundo plano. Esta página é atualizada quando ela terminar."
+
+msgid "Upload File"
+msgstr "Enviar Arquivo"
+
+msgid "1 CNAE"
+msgstr "1 CNAE"
+
+msgid "{0} CNAEs"
+msgstr "{0} CNAEs"
+
+msgid "View"
+msgstr "Ver"
+
+msgid "Hide"
+msgstr "Ocultar"
+
+msgid "Add ISS Rate"
+msgstr "Adicionar Alíquota de ISS"
+
+msgid "{0} to {1} of {2}"
+msgstr "{0} a {1} de {2}"
+
+msgid "{0} municipalities"
+msgstr "{0} municípios"
+
+msgid "BR Sales Invoice"
+msgstr "Fatura de Venda (Brasil)"
+
+msgid "ISS Amount"
+msgstr "Valor do ISS"
+
+msgid "Commercial document. It does not replace the tax invoice (NF-e or NFS-e)."
+msgstr "Documento comercial. Não substitui a nota fiscal (NF-e ou NFS-e)."
+
+msgid "{0} (included in the price)"
+msgstr "{0} (incluído no preço)"
+
+msgid "Add Simples Nacional Month"
+msgstr "Adicionar Mês do Simples Nacional"
+
+msgid "Amount to Deduct"
+msgstr "Parcela a Deduzir"
+
+msgid "Annex"
+msgstr "Anexo"
+
+msgid "BR PGDAS-D Revenue"
+msgstr "Receita para o PGDAS-D"
+
+msgid "BR Simples Nacional Bracket"
+msgstr "Faixa do Simples Nacional"
+
+msgid "BR Simples Nacional Month"
+msgstr "Mês do Simples Nacional"
+
+msgid "BR Simples Nacional Revenue"
+msgstr "Receita e Alíquotas do Simples Nacional"
+
+msgid "BR Simples Nacional Table"
+msgstr "Tabela do Simples Nacional"
+
+msgid "Bracket"
+msgstr "Faixa"
+
+msgid "Brackets"
+msgstr "Faixas"
+
+msgid "CBS"
+msgstr "CBS"
+
+msgid "COFINS"
+msgstr "COFINS"
+
+msgid "CPP"
+msgstr "CPP"
+
+msgid "CSLL"
+msgstr "CSLL"
+
+msgid "IBS"
+msgstr "IBS"
+
+msgid "ICMS"
+msgstr "ICMS"
+
+msgid "IPI"
+msgstr "IPI"
+
+msgid "IRPJ"
+msgstr "IRPJ"
+
+msgid "PIS"
+msgstr "PIS"
+
+msgid "RBT12"
+msgstr "RBT12"
+
+msgid "Simples Nacional"
+msgstr "Simples Nacional"
+
+msgid "Confirm with the accountant. Goods are always Anexo I."
+msgstr "Confirme com o contador. Produtos são sempre do Anexo I."
+
+msgid "Domestic Market"
+msgstr "Mercado interno"
+
+msgid "Foreign Market"
+msgstr "Mercado externo"
+
+msgid "Domestic Revenue"
+msgstr "Receita no Mercado Interno"
+
+msgid "Export Revenue"
+msgstr "Receita de Exportação"
+
+msgid "Exports"
+msgstr "Exportação"
+
+msgid "Duplicate Month"
+msgstr "Mês Repetido"
+
+msgid "Effective Rate"
+msgstr "Alíquota Efetiva"
+
+msgid "Effective ISS"
+msgstr "ISS Efetivo"
+
+msgid "Effective Rate ({0})"
+msgstr "Alíquota Efetiva ({0})"
+
+msgid "Effective ISS ({0})"
+msgstr "ISS Efetivo ({0})"
+
+msgid "Enter the Revenue by Hand"
+msgstr "Digitar a Receita"
+
+msgid "Enter the month and the year with 4 digits"
+msgstr "Informe o mês e o ano com 4 dígitos"
+
+msgid "Establishment"
+msgstr "Estabelecimento"
+
+msgid "Every month that the rates use is filled in."
+msgstr "Todos os meses usados nas alíquotas já estão preenchidos."
+
+msgid "Exports of the Year"
+msgstr "Exportação no Ano"
+
+msgid "Exports: {0}"
+msgstr "Exportação: {0}"
+
+msgid "Factor R"
+msgstr "Fator R"
+
+msgid "Factor R was not calculated: enter the payroll of {0}."
+msgstr "O Fator R não foi calculado: informe a folha de {0}."
+
+msgid "Fill In Previous Months"
+msgstr "Preencher Meses Anteriores"
+
+msgid "For months before ERPNext. The typed revenue replaces the one of the invoices."
+msgstr "Para meses anteriores ao ERPNext. A receita digitada substitui a das faturas."
+
+msgid "Government bodies and public agencies and foundations. Not for state-owned companies."
+msgstr "Órgãos públicos, autarquias e fundações públicas. Não marque para empresas estatais."
+
+msgid "In the DAS"
+msgstr "No DAS"
+
+msgid "Incomplete"
+msgstr "Incompleto"
+
+msgid "Invalid Month"
+msgstr "Mês Inválido"
+
+msgid "Market"
+msgstr "Mercado"
+
+msgid "Maximum ISS Rate"
+msgstr "Alíquota Máxima do ISS"
+
+msgid "No annex"
+msgstr "Sem anexo"
+
+msgid "Nominal Rate"
+msgstr "Alíquota Nominal"
+
+msgid "Payroll Paid"
+msgstr "Folha Paga"
+
+msgid "Public Administration"
+msgstr "Administração Pública"
+
+msgid "RBT12 of Exports"
+msgstr "RBT12 da Exportação"
+
+msgid "Reload the page: {0} was already filled in"
+msgstr "Recarregue a página: {0} já foi preenchido"
+
+msgid "Remaining to the Sublimit"
+msgstr "Falta para o Sublimite"
+
+msgid "Revenue Up To"
+msgstr "Receita Até"
+
+msgid "Revenue month by month"
+msgstr "Receita mês a mês"
+
+msgid "Revenue of the Year"
+msgstr "Receita no Ano"
+
+msgid "Salaries, owners' withdrawals, employer's social security and FGTS paid in the month. Used only in factor R."
+msgstr "Salários, pró-labore, contribuição previdenciária patronal e FGTS pagos no mês. Usada só no Fator R."
+
+msgid "Share of Each Tax"
+msgstr "Repartição dos Tributos"
+
+msgid "Simples Nacional Annex"
+msgstr "Anexo do Simples Nacional"
+
+msgid "Source URL"
+msgstr "Endereço da Fonte"
+
+msgid "The CRT of the company is not of Simples Nacional."
+msgstr "O CRT da empresa não é do Simples Nacional."
+
+msgid "The ISS and ICMS leave the Simples Nacional"
+msgstr "O ISS e o ICMS saem do Simples Nacional"
+
+msgid "The ISS rate was not calculated: {0}."
+msgstr "A alíquota do ISS não foi calculada: {0}."
+
+msgid "The RBT12 is incomplete: enter the revenue of {0}."
+msgstr "A RBT12 está incompleta: informe a receita de {0}."
+
+msgid "The columns of the taxes are their share of the effective rate, which is (RBT12 x nominal rate - amount to deduct) / RBT12."
+msgstr "As colunas dos tributos são a parte de cada um na alíquota efetiva, que é (RBT12 x alíquota nominal - parcela a deduzir) / RBT12."
+
+msgid "The company leaves the Simples Nacional"
+msgstr "A empresa sai do Simples Nacional"
+
+msgid "The revenue of the invoices is already filled in. Enter the revenue of the months before ERPNext and the payroll, used only in factor R; 0 means that there was none. Delete the months you do not want to save."
+msgstr "A receita das faturas já está preenchida. Digite a receita dos meses anteriores ao ERPNext e a folha, usada só no Fator R; 0 significa que não houve. Exclua os meses que não quer salvar."
+
+msgid "The revenue of the year, {0}, passed 80% of the sublimit of {1}."
+msgstr "A receita do ano, {0}, passou de 80% do sublimite de {1}."
+
+msgid "The revenue of the year, {0}, passed the {1} of {2}. {3} {4}: confirm with the accountant."
+msgstr "A receita do ano, {0}, passou do {1} de {2}. {3} {4}: confirme com o contador."
+
+msgid "The revenue of this month was typed: {0}. This report shows only the {1} of the invoices."
+msgstr "A receita deste mês foi digitada: {0}. Este relatório mostra só a das faturas, {1}."
+
+msgid "There are services without annex. Fill in {0} in the item."
+msgstr "Há serviços sem anexo. Preencha {0} no item."
+
+msgid "This month is before the Date of Establishment of the company."
+msgstr "Este mês é anterior à data de fundação da empresa."
+
+msgid "Typed"
+msgstr "Digitada"
+
+msgid "With the returns that exceed the revenue of a month, which reduce the next ones, the revenue of this month is {0}."
+msgstr "Com as devoluções que passam da receita de um mês e reduzem os seguintes, a receita deste mês é {0}."
+
+msgid "Withheld by the customer"
+msgstr "Retido pelo cliente"
+
+msgid "a service has no Simples Nacional annex in its item"
+msgstr "um serviço está sem o anexo do Simples Nacional no item"
+
+msgid "from January of next year"
+msgstr "a partir de janeiro do próximo ano"
+
+msgid "from the next month"
+msgstr "a partir do próximo mês"
+
+msgid "from the start of activity"
+msgstr "desde o início de atividade"
+
+msgid "limit"
+msgstr "limite"
+
+msgid "sublimit"
+msgstr "sublimite"
+
+msgid "services subject to factor R are in {0}"
+msgstr "serviços sujeitos ao Fator R ficam no {0}"
+
+msgid "the invoice is before the Date of Establishment of the company"
+msgstr "a fatura é anterior à data de fundação da empresa"
+
+msgid "the payroll of {0} is not informed"
+msgstr "a folha de {0} não foi informada"
+
+msgid "the revenue of {0} is not informed"
+msgstr "a receita de {0} não foi informada"
+
+msgid "the services have different Simples Nacional annexes"
+msgstr "os serviços têm anexos diferentes do Simples Nacional"
+
+msgid "there is no Simples Nacional table for this date"
+msgstr "não há tabela do Simples Nacional para esta data"
+
+msgid "{0} already has {1}, also for the other establishments of the same CNPJ root"
+msgstr "{0} já tem {1}, que vale também para os outros estabelecimentos da mesma raiz de CNPJ"
+
+msgid "{0} has not started yet"
+msgstr "{0} ainda não começou"
+
+msgid "{0} months saved"
+msgstr "{0} meses salvos"
+
+msgid "{0} of 6"
+msgstr "{0} de 6"
+
+msgid "Simples Nacional Tables"
+msgstr "Tabelas do Simples"
+
+msgid "Simples Nacional Months"
+msgstr "Meses"
+
+msgid "Revenue and Rates"
+msgstr "Receita e Alíquotas"
+
+msgid "January"
+msgstr "Janeiro"
+
+msgid "February"
+msgstr "Fevereiro"
+
+msgid "March"
+msgstr "Março"
+
+msgid "April"
+msgstr "Abril"
+
+msgid "May"
+msgstr "Maio"
+
+msgid "June"
+msgstr "Junho"
+
+msgid "July"
+msgstr "Julho"
+
+msgid "August"
+msgstr "Agosto"
+
+msgid "September"
+msgstr "Setembro"
+
+msgid "October"
+msgstr "Outubro"
+
+msgid "November"
+msgstr "Novembro"
+
+msgid "December"
+msgstr "Dezembro"
+
+msgid "Enter the revenue of {0}. Enter 0 when there was none."
+msgstr "Informe a receita de {0}. Digite 0 quando não houve."
+
+msgid "No Payroll in the Month"
+msgstr "Sem Folha no Mês"
+
+msgid "Without this mark, an empty payroll is one that was not informed."
+msgstr "Sem esta marca, a folha vazia conta como não informada."
+
+msgid "the currency of {0} is not BRL"
+msgstr "a moeda de {0} não é BRL"
+
+msgid "Invalid Currency"
+msgstr "Moeda Inválida"
+
+msgid "No national tax code"
+msgstr "Sem código nacional"
+
+msgid "There are items without {0}, and their ISS is unknown. Fill it in for the next invoices."
+msgstr "Há itens sem {0}, e não se sabe a situação do ISS deles. Preencha-o para as próximas faturas."
+
+msgid "Companies with the same CNPJ root have one record for each month in {0}. Delete the repeated ones before you change the CNPJ: {1}"
+msgstr "Empresas com a mesma raiz de CNPJ têm um só registro por mês em {0}. Exclua os repetidos antes de mudar o CNPJ: {1}"
+
+#. Missing in the translations of ERPNext
+msgid "Company"
+msgstr "Empresa"
+
+msgid "Rate Imports"
+msgstr "Importações"
+
+msgid "Lookups"
+msgstr "Consultas"
+
+msgid "{0} from {1} to {2}"
+msgstr "{0} de {1} a {2}"
+
+msgid "{0} since {1}"
+msgstr "{0} desde {1}"
+
+msgid "revenue near the Simples Nacional sublimit"
+msgstr "receita perto do sublimite do Simples Nacional"
+
+msgid "revenue above the Simples Nacional sublimit"
+msgstr "receita acima do sublimite do Simples Nacional"
+
+msgid "revenue above the Simples Nacional limit"
+msgstr "receita acima do limite do Simples Nacional"
+
+msgid "1 month saved"
+msgstr "1 mês salvo"

@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Documentação
-    url: https://dev-assessoria-tech.github.io/erpnext-brazil/
+    url: https://dev-assessoria-tech.github.io/brazil-compliance/
     about: Leia a documentação antes de abrir uma dúvida ou relato.
   - name: Relatar uma vulnerabilidade de forma privada
-    url: https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/security/advisories/new
+    url: https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/security/advisories/new
     about: Use o relato privado para vulnerabilidades. Não inclua detalhes de segurança em uma issue pública.

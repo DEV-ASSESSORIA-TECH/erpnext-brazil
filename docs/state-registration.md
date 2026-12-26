@@ -28,4 +28,4 @@ O indicador não exige nem proíbe o preenchimento da Inscrição Estadual. A In
 
 ## Detalhes técnicos
 
-A validação roda no evento `validate`. A conferência e o formato usam `ie.validar(uf, valor)` e `ie.formata(uf, valor)` da biblioteca `erpbrasil.base`, na faixa de versões de [compatibilidade](compatibility.md). Código em `erpnext_brazil/validators/state_registration.py`.
+A validação roda no evento `validate`. A conferência e o formato usam `ie.validar(uf, valor)` e `ie.formata(uf, valor)` da biblioteca `erpbrasil.base`, na faixa de versões de [compatibilidade](compatibility.md). Código em `brazil_compliance/validators/state_registration.py`.

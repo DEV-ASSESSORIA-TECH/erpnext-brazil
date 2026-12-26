@@ -1,8 +1,8 @@
 [project]
-site_name = "ERPNext Brazil"
+site_name = "Brazil Compliance"
 site_description = "Localização brasileira para o ERPNext"
-site_url = "https://dev-assessoria-tech.github.io/erpnext-brazil/"
-repo_url = "https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil"
+site_url = "https://dev-assessoria-tech.github.io/brazil-compliance/"
+repo_url = "https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance"
 edit_uri = "edit/main/docs/"
 strict = true
 extra_css = ["assets/stylesheets/brand.css"]

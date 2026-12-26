@@ -10,6 +10,6 @@
 
 <!-- Descreva mudanças em campos, manifestos ou comportamento. Indique passos de migração e as atualizações de documentação; escreva "Não se aplica" quando for o caso. -->
 
-- [ ] A mudança segue as [diretrizes de contribuição](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/blob/main/CONTRIBUTING.md).
+- [ ] A mudança segue as [diretrizes de contribuição](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/blob/main/CONTRIBUTING.md).
 - [ ] Os resultados da validação estão registrados acima.
 - [ ] A documentação, o roadmap, o changelog e as traduções pt-BR estão atualizados quando aplicável.

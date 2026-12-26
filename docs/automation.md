@@ -11,7 +11,7 @@ O job Validation plan (`scripts/ci_plan.py`) compara o commit com a base e liga 
 | Arquivos alterados                                                                                   | Jobs                                                    |
 | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | `docs/`, Markdown na raiz, `zensical.toml`, `requirements/docs.txt`                                  | Documentation (o `README.md` também: Package)           |
-| `erpnext_brazil/`, `pyproject.toml`                                                                  | Linters, Package e os dois jobs de servidor             |
+| `brazil_compliance/`, `pyproject.toml`                                                               | Linters, Package e os dois jobs de servidor             |
 | `requirements/server.txt`                                                                            | Os dois jobs de servidor                                |
 | `scripts/` e `tests/`                                                                                | Linters, Repository scripts e o job que o script atende |
 | `.github/workflows/`, `scripts/ci_plan.py`, `.pre-commit-config.yaml` ou um arquivo não classificado | Todos                                                   |
@@ -50,4 +50,4 @@ O GitHub Pages do repositório precisa usar **GitHub Actions** como origem (Sett
 
 ## Acompanhar
 
-Resultados e logs em [GitHub Actions](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/actions); versões em [Releases](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases).
+Resultados e logs em [GitHub Actions](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/actions); versões em [Releases](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/releases).
