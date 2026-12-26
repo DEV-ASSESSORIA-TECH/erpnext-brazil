@@ -26,4 +26,4 @@ A fatura não é salva com **ISS Retido pelo Cliente** nos casos em que a NFS-e 
 
 ## Detalhes técnicos
 
-Código em `erpnext_brazil/validators/iss.py`.
+Código em `brazil_compliance/validators/iss.py`.

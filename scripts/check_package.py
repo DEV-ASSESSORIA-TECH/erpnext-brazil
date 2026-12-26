@@ -10,7 +10,7 @@ from email.message import Message
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = "erpnext_brazil"
+PACKAGE = "brazil_compliance"
 
 
 def source_version(source: str) -> str:

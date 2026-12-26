@@ -66,4 +66,4 @@ System Manager e Accounts Manager importam e editam. Accounts User e Auditor con
 
 ## Detalhes técnicos
 
-A tabela é o DocType `BR ISS Rate`. Integrações obtêm a alíquota vigente por uma [função Python](integrations.md#aliquota-de-iss). Código em `erpnext_brazil/iss_rates.py`.
+A tabela é o DocType `BR ISS Rate`. Integrações obtêm a alíquota vigente por uma [função Python](integrations.md#aliquota-de-iss). Código em `brazil_compliance/iss_rates.py`.

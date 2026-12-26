@@ -52,4 +52,4 @@ Um número acrescentado a um Contact que já o tem, mesmo em outro formato, não
 
 ## Detalhes técnicos
 
-A validação roda no evento `before_validate` e usa o plano de numeração da biblioteca `phonenumbers`, que acompanha o Frappe. Código em `erpnext_brazil/validators/phone.py`.
+A validação roda no evento `before_validate` e usa o plano de numeração da biblioteca `phonenumbers`, que acompanha o Frappe. Código em `brazil_compliance/validators/phone.py`.

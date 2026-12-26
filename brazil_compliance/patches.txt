@@ -1,0 +1,9 @@
+[pre_model_sync]
+# Patches added in this section will be executed before doctypes are migrated
+
+[post_model_sync]
+# Patches added in this section will be executed after doctypes are migrated
+brazil_compliance.patches.v0_10.name_taxpayer_indicators
+brazil_compliance.patches.v0_10.remove_secondary_cnaes_section
+brazil_compliance.patches.v0_10.set_default_print_format
+brazil_compliance.patches.v0_11.set_site_defaults

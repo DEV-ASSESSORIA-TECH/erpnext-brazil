@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -44,7 +45,26 @@ jobs:
           repositories: ${{ github.event.repository.name }}
           permission-contents: write
           permission-pull-requests: write
-      # Runs only after CI passed on main; the tag goes on the merge commit of the release PR.
+      # The tag goes on the merge commit of the release PR, so that exact commit must have passed CI. Without
+      # it, release-please only updates the release PR.
+      - name: Require CI on the commit to release
+        id: candidate
+        env:
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "validated=false" >> "$GITHUB_OUTPUT"
+          sha=$(GH_TOKEN=$APP_TOKEN gh api \
+            "repos/$GITHUB_REPOSITORY/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=100" \
+            --jq '[.[] | select(.merged_at and any(.labels[]; .name == "autorelease: pending"))][0].merge_commit_sha // ""')
+          if [ -z "$sha" ]; then echo "No release to publish"; exit 0; fi
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$sha&status=success&per_page=100" \
+            --jq '[.workflow_runs[] | select(.head_branch == "main" and (.event == "push" or .event == "workflow_dispatch"))] | length')
+          if [ "$runs" -gt 0 ]; then
+            echo "validated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::CI has not passed on $sha: the release waits for its run"
+          fi
       - id: release
         uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
@@ -52,26 +72,42 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
           target-branch: main
+          skip-github-release: ${{ steps.candidate.outputs.validated != 'true' }}
+      # The latest release when none was created now: a run that stopped halfway is completed by the next one.
+      - name: Find the release to complete
+        id: tag
+        env:
+          CREATED: ${{ steps.release.outputs.tag_name }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          tag=$CREATED
+          if [ -z "$tag" ]; then
+            tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" --jq '[.[] | select(.draft | not)][0].tag_name // ""')
+          fi
+          echo "name=$tag" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.release.outputs.release_created == 'true'
+        if: steps.tag.outputs.name != ''
         with:
-          ref: ${{ steps.release.outputs.tag_name }}
+          ref: ${{ steps.tag.outputs.name }}
           persist-credentials: false
       - name: Use the changelog section as the release text
-        if: steps.release.outputs.release_created == 'true'
+        if: steps.tag.outputs.name != ''
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-          TAG: ${{ steps.release.outputs.tag_name }}
+          TAG: ${{ steps.tag.outputs.name }}
         run: |
+          # The last line of the notes: a text already in place, even if edited by hand, is kept.
+          body=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.body // ""')
+          if grep -qF '[Lista técnica de mudanças]' <<< "$body"; then exit 0; fi
           python3 -m scripts.release_notes "$TAG" > "$RUNNER_TEMP/notes.md"
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/notes.md"
       # The tag stays on the merge commit; this commit on main only dates the section and republishes the site.
       # It is a "chore" because release-please opens a new release for "docs" commits.
       - name: Date the changelog section with the day of the merge
-        if: steps.release.outputs.release_created == 'true'
+        if: steps.tag.outputs.name != ''
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-          TAG: ${{ steps.release.outputs.tag_name }}
+          TAG: ${{ steps.tag.outputs.name }}
           TZ: America/Sao_Paulo
         run: |
           date=$(git log -1 --format=%cd --date=format-local:%d/%m/%Y)

@@ -43,4 +43,4 @@ O setup wizard do ERPNext cria um Address Template `Brazil` genérico, sem núme
 
 ## Detalhes técnicos
 
-A validação roda no evento `validate`. Código em `erpnext_brazil/validators/address.py`, `erpnext_brazil/addresses.py` e, para o diálogo, `erpnext_brazil/public/js/address_quick_entry.js`. O modelo está em `erpnext_brazil/manifests/address_template.json`; a substituição do genérico, em `erpnext_brazil/site_defaults.py`.
+A validação roda no evento `validate`. Código em `brazil_compliance/validators/address.py`, `brazil_compliance/addresses.py` e, para o diálogo, `brazil_compliance/public/js/address_quick_entry.js`. O modelo está em `brazil_compliance/manifests/address_template.json`; a substituição do genérico, em `brazil_compliance/site_defaults.py`.

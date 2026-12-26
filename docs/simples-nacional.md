@@ -65,4 +65,4 @@ Nenhuma venda é bloqueada, e o CRT não muda sozinho: com a receita acima do su
 
 ## Detalhes técnicos
 
-O que conta como receita e quem vê cada dado está nas [regras do Simples Nacional](simples-nacional-rules.md). O cálculo está em `erpnext_brazil/simples_months.py`, as tabelas em `erpnext_brazil/simples_tables.py` e os avisos, num job diário, em `erpnext_brazil/simples_alerts.py`. Para usar os valores em outro app, veja [integrações](integrations.md#aliquotas-do-simples-nacional).
+O que conta como receita e quem vê cada dado está nas [regras do Simples Nacional](simples-nacional-rules.md). O cálculo está em `brazil_compliance/simples_months.py`, as tabelas em `brazil_compliance/simples_tables.py` e os avisos, num job diário, em `brazil_compliance/simples_alerts.py`. Para usar os valores em outro app, veja [integrações](integrations.md#aliquotas-do-simples-nacional).

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
-  <title id="title">ERPNext Brazil</title>
+  <title id="title">Brazil Compliance</title>
   <desc id="description">Localização brasileira para o ERPNext</desc>
   <defs>
     <linearGradient id="background" x2="1" y2="1">
@@ -26,7 +26,7 @@
 
   <g font-family="Inter, Arial, sans-serif">
     <text x="110" y="176" fill="#85dfc7" font-size="20" font-weight="600" letter-spacing="3">ASSESSORIA TECH</text>
-    <text x="103" y="307" fill="#f2fafb" font-size="94" font-weight="700" letter-spacing="-4">ERPNext Brazil</text>
+    <text x="103" y="307" fill="#f2fafb" font-size="74" font-weight="700" letter-spacing="-3">Brazil Compliance</text>
     <text x="109" y="373" fill="#c6d8de" font-size="34">Localização brasileira para o ERPNext</text>
     <path d="M110 443h617" stroke="#83d4c3" stroke-opacity=".32"/>
     <text x="110" y="497" fill="#b6cbd4" font-size="23" font-weight="500">CPF e CNPJ · Cadastros municipais · Apache 2.0</text>

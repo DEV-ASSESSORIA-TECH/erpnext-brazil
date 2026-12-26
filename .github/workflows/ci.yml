@@ -13,7 +13,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # A new commit replaces the run of a pull request. Every run on main has its own group: GitHub would
+  # cancel a run that waits in a shared group, and its commit would never be validated.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -21,6 +23,9 @@ jobs:
     name: Validation plan
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
     outputs:
       linters: ${{ steps.plan.outputs.linters }}
       scripts: ${{ steps.plan.outputs.scripts }}
@@ -35,10 +40,20 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
+      # Not the previous commit: a failed or cancelled run would leave its changes without validation.
+      - name: Find the last commit validated on main
+        id: validated
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=100" \
+            --jq '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")][0].head_sha // ""')
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Select the jobs affected by the change
         id: plan
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || steps.validated.outputs.sha }}
           HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
         run: python -m scripts.ci_plan
       # Here because it is the only job that runs on the release pull request.
@@ -136,21 +151,23 @@ jobs:
       pages: write
       id-token: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - name: Skip superseded documentation
         id: current
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
-          if [ "$head" = "$GITHUB_SHA" ]; then
+          git -c "http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
+            fetch --quiet origin main
+          # Commits that do not change the site do not build it: this run still has to publish.
+          if git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- docs zensical.toml requirements/docs.txt; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::main moved to $head; its own run publishes newer documentation"
+            echo "::notice::main has newer documentation; its own run publishes it"
           fi
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.current.outputs.publish == 'true'
-        with:
-          persist-credentials: false
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         if: steps.current.outputs.publish == 'true'
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
@@ -230,7 +247,7 @@ jobs:
           if [ "$MODE" = app ]; then
             bench get-app --skip-assets --branch "$PROVISIONING_APP_REF" https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning
           fi
-          bench get-app --skip-assets erpnext_brazil "$GITHUB_WORKSPACE"
+          bench get-app --skip-assets brazil_compliance "$GITHUB_WORKSPACE"
           bench setup requirements --dev
           env/bin/pip check
           bench new-site --db-root-password root --admin-password admin test_site
@@ -238,7 +255,7 @@ jobs:
           if [ "$MODE" = app ]; then
             bench --site test_site install-app frappe_provisioning
           fi
-          bench --site test_site install-app erpnext_brazil
+          bench --site test_site install-app brazil_compliance
           bench --site test_site migrate
       - name: Check the provisioning mode
         working-directory: /home/runner/frappe-bench
@@ -257,8 +274,8 @@ jobs:
         working-directory: /home/runner/frappe-bench
         run: |
           bench --site test_site set-config allow_tests true
-          bench --site test_site run-tests --app erpnext_brazil --test-category all --junit-xml-output "$PWD/logs/erpnext-brazil-tests.xml"
-          python "$GITHUB_WORKSPACE/scripts/check_test_results.py" "$PWD/logs/erpnext-brazil-tests.xml"
+          bench --site test_site run-tests --app brazil_compliance --test-category all --junit-xml-output "$PWD/logs/brazil-compliance-tests.xml"
+          python "$GITHUB_WORKSPACE/scripts/check_test_results.py" "$PWD/logs/brazil-compliance-tests.xml"
       - name: Preserve failure logs
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

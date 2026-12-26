@@ -49,7 +49,7 @@ class TestReleaseNotes(TestCase):
 
 	def test_notes_link_to_the_site_and_the_commits(self):
 		notes = get_notes(SAMPLE, "v0.2.0")
-		site = "https://dev-assessoria-tech.github.io/erpnext-brazil/"
+		site = "https://dev-assessoria-tech.github.io/brazil-compliance/"
 		self.assertIn(f"[link]({site}lookups/#provedores)", notes)
 		self.assertIn(f"[início]({site})", notes)
 		self.assertIn("[externo](https://exemplo.com.br/a.md)", notes)

@@ -1,44 +1,44 @@
-# ERPNext Brazil Agent Guide
+# Brazil Compliance Agent Guide
 
-ERPNext Brazil is a Frappe app that localizes ERPNext for Brazil: master data, validations and tax parameters. It does not issue fiscal documents. See the status in [README.md](README.md).
+Brazil Compliance is a Frappe app that localizes ERPNext for Brazil: master data, validations and tax parameters. It does not issue fiscal documents. See the status in [README.md](README.md).
 
 Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian terms and their code identifiers are in [docs/glossary.md](docs/glossary.md). Follow both.
 
 ## Repository map
 
-- `erpnext_brazil/hooks.py`: app hooks.
-- `erpnext_brazil/manifests/`: custom fields, the layout of the Company form, translated names of print formats and the Brazilian Address Template, applied by frappe_provisioning. See `docs/custom-fields.md`.
-- `erpnext_brazil/validators/tax_id.py`: CPF and CNPJ validation, hooked to Company, Customer and Supplier. See `docs/tax-id.md`.
-- `erpnext_brazil/validators/state_registration.py`: Inscrição Estadual and taxpayer indicator validation, hooked to Company, Customer and Supplier. See `docs/state-registration.md`.
-- `erpnext_brazil/validators/customer.py`: address that decides the Customer's country and state, and the warning when there is none. See `docs/tax-id.md`.
-- `erpnext_brazil/validators/address.py`: UF, CEP and IBGE municipality code validation, hooked to Address. See `docs/address-rules.md`.
-- `erpnext_brazil/validators/phone.py`: Brazilian phone numbers of Address, Company, Contact and Lead, and of the Customer and Supplier quick entry. See `docs/phone.md`.
-- `erpnext_brazil/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
-- `erpnext_brazil/company_setup.py`: currency, chart of accounts, default accounts, tax templates and national holidays of a new Company in Brazil. See `docs/company-defaults.md` and `docs/iss-taxes.md`.
-- `erpnext_brazil/dock/`, `erpnext_brazil/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar.
-- `erpnext_brazil/site_defaults.py`: replaces native values once per site: rounding of totals in reais, the generic Address Template and, only on install, the default tax templates of companies without ledger entries. See `docs/company-defaults.md`, `docs/address-rules.md` and `docs/iss-taxes.md`.
-- `erpnext_brazil/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md` and `docs/integrations.md`.
-- `erpnext_brazil/printing.py`, `erpnext_brazil/brazil/print_format/`: print format of the Sales Invoice, set as default once per site, and amounts in words. See `docs/invoice-print.md`.
-- `erpnext_brazil/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
-- `erpnext_brazil/simples_tables.py`: Simples Nacional tables by annex and validity, loaded from `data/` into `BR Simples Nacional Table`, and effective rates. See `docs/simples-nacional-rules.md`.
-- `erpnext_brazil/simples_months.py`: revenue by month and CNPJ root, RBT12, factor R and the ISS rate withheld in Simples Nacional; `BR Simples Nacional Month` has the payroll and the typed revenue. See `docs/simples-nacional.md`.
-- `erpnext_brazil/simples_alerts.py`: daily alerts of the Simples Nacional sublimit and limit.
-- `erpnext_brazil/brazil/report/`: Simples Nacional revenue and rates, and revenue for the PGDAS-D. See `docs/pgdas-d.md`.
-- `erpnext_brazil/municipalities.py`, `erpnext_brazil/cnae.py`: load the IBGE snapshots in `data/` into `BR Municipality` and `BR CNAE`, through `catalog.py`. See `docs/municipalities.md` and `docs/cnae.md`.
-- `erpnext_brazil/validators/cnpj_registration.py`: head office or branch, opening date and registration status of the Customer's CNPJ. See `docs/cnpj-registration.md`.
-- `erpnext_brazil/services.py`: loads the national service list of the NFS-e and the NBS into `BR National Service` and `BR NBS`, fills the LC 116 item of the Item and searches NBS. See `docs/service-tables.md`.
-- `erpnext_brazil/iss_rates.py`: ISS rate in force and import of the official rates files of the NFS-e portal into `BR ISS Rate`; the screen is `BR ISS Rate Import`. No rates are bundled. See `docs/iss-rates.md`.
-- `erpnext_brazil/validators/iss.py`: municipality, rate, amount and withholding of the ISS, hooked to Sales Invoice; never creates tax rows, and only updates the rate of the withheld ISS row in Simples Nacional. See `docs/iss-calculation.md`.
-- `erpnext_brazil/validators/cnae.py`: main and secondary CNAEs without repetition, hooked to Company, Customer and Supplier. See `docs/cnae.md`.
-- `erpnext_brazil/lookups/`: user-started lookups in public providers, chosen in `BR Lookup Settings`; `cep.py` finds the address of a CEP and `cnpj.py` the registration data of a CNPJ, with the State Registration for the Company. See `docs/lookups.md`.
-- `erpnext_brazil/public/js/`: `erpnext_brazil.bundle.js` is loaded in the whole desk and imports the lookups and the creation dialogs, which extend the native quick entry: `address_quick_entry.js`, `party_quick_entry.js` (Customer and Supplier), `iss_rate.js`, `iss_rate_import.js` and `simples_month.js`; `lookup.js` shows what a lookup found and applies what the user selects. The other files are form scripts, loaded by `doctype_js`; `cnpj_form.js` is shared by Company, Customer and Supplier.
-- `erpnext_brazil/public/css/erpnext_brazil.bundle.css`: styles of the dialogs and of the secondary CNAEs.
-- `erpnext_brazil/addresses.py`: makes an address the primary one of a Company, Customer or Supplier, for the address dialog. See `docs/address.md`.
-- `erpnext_brazil/provisioning.py`: applies this app's manifests on install and migrate. frappe_provisioning is an embedded Python dependency, not a required app; the coordinating app reads the same manifests. See `docs/provisioning.md`.
-- `erpnext_brazil/locale/pt_BR.po`: pt-BR translations of the app's strings and field labels.
-- `erpnext_brazil/tests/`: tests.
-- `erpnext_brazil/brazil/`: the app's single Frappe module.
-- `erpnext_brazil/patches.txt`: data migrations, run on `bench migrate`.
+- `brazil_compliance/hooks.py`: app hooks.
+- `brazil_compliance/manifests/`: custom fields, the layout of the Company form, translated names of print formats and the Brazilian Address Template, applied by frappe_provisioning. See `docs/custom-fields.md`.
+- `brazil_compliance/validators/tax_id.py`: CPF and CNPJ validation, hooked to Company, Customer and Supplier. See `docs/tax-id.md`.
+- `brazil_compliance/validators/state_registration.py`: Inscrição Estadual and taxpayer indicator validation, hooked to Company, Customer and Supplier. See `docs/state-registration.md`.
+- `brazil_compliance/validators/customer.py`: address that decides the Customer's country and state, and the warning when there is none. See `docs/tax-id.md`.
+- `brazil_compliance/validators/address.py`: UF, CEP and IBGE municipality code validation, hooked to Address. See `docs/address-rules.md`.
+- `brazil_compliance/validators/phone.py`: Brazilian phone numbers of Address, Company, Contact and Lead, and of the Customer and Supplier quick entry. See `docs/phone.md`.
+- `brazil_compliance/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
+- `brazil_compliance/company_setup.py`: currency, chart of accounts, default accounts, tax templates and national holidays of a new Company in Brazil. See `docs/company-defaults.md` and `docs/iss-taxes.md`.
+- `brazil_compliance/dock/`, `brazil_compliance/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar.
+- `brazil_compliance/site_defaults.py`: replaces native values once per site: rounding of totals in reais, the generic Address Template and, only on install, the default tax templates of companies without ledger entries. See `docs/company-defaults.md`, `docs/address-rules.md` and `docs/iss-taxes.md`.
+- `brazil_compliance/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md` and `docs/integrations.md`.
+- `brazil_compliance/printing.py`, `brazil_compliance/brazil/print_format/`: print format of the Sales Invoice, set as default once per site, and amounts in words. See `docs/invoice-print.md`.
+- `brazil_compliance/simples_nacional.py`: Simples Nacional situation derived from the CRT, for integrations.
+- `brazil_compliance/simples_tables.py`: Simples Nacional tables by annex and validity, loaded from `data/` into `BR Simples Nacional Table`, and effective rates. See `docs/simples-nacional-rules.md`.
+- `brazil_compliance/simples_months.py`: revenue by month and CNPJ root, RBT12, factor R and the ISS rate withheld in Simples Nacional; `BR Simples Nacional Month` has the payroll and the typed revenue. See `docs/simples-nacional.md`.
+- `brazil_compliance/simples_alerts.py`: daily alerts of the Simples Nacional sublimit and limit.
+- `brazil_compliance/brazil/report/`: Simples Nacional revenue and rates, and revenue for the PGDAS-D. See `docs/pgdas-d.md`.
+- `brazil_compliance/municipalities.py`, `brazil_compliance/cnae.py`: load the IBGE snapshots in `data/` into `BR Municipality` and `BR CNAE`, through `catalog.py`. See `docs/municipalities.md` and `docs/cnae.md`.
+- `brazil_compliance/validators/cnpj_registration.py`: head office or branch, opening date and registration status of the Customer's CNPJ. See `docs/cnpj-registration.md`.
+- `brazil_compliance/services.py`: loads the national service list of the NFS-e and the NBS into `BR National Service` and `BR NBS`, fills the LC 116 item of the Item and searches NBS. See `docs/service-tables.md`.
+- `brazil_compliance/iss_rates.py`: ISS rate in force and import of the official rates files of the NFS-e portal into `BR ISS Rate`; the screen is `BR ISS Rate Import`. No rates are bundled. See `docs/iss-rates.md`.
+- `brazil_compliance/validators/iss.py`: municipality, rate, amount and withholding of the ISS, hooked to Sales Invoice; never creates tax rows, and only updates the rate of the withheld ISS row in Simples Nacional. See `docs/iss-calculation.md`.
+- `brazil_compliance/validators/cnae.py`: main and secondary CNAEs without repetition, hooked to Company, Customer and Supplier. See `docs/cnae.md`.
+- `brazil_compliance/lookups/`: user-started lookups in public providers, chosen in `BR Lookup Settings`; `cep.py` finds the address of a CEP and `cnpj.py` the registration data of a CNPJ, with the State Registration for the Company. See `docs/lookups.md`.
+- `brazil_compliance/public/js/`: `brazil_compliance.bundle.js` is loaded in the whole desk and imports the lookups and the creation dialogs, which extend the native quick entry: `address_quick_entry.js`, `party_quick_entry.js` (Customer and Supplier), `iss_rate.js`, `iss_rate_import.js` and `simples_month.js`; `lookup.js` shows what a lookup found and applies what the user selects. The other files are form scripts, loaded by `doctype_js`; `cnpj_form.js` is shared by Company, Customer and Supplier.
+- `brazil_compliance/public/css/brazil_compliance.bundle.css`: styles of the dialogs and of the secondary CNAEs.
+- `brazil_compliance/addresses.py`: makes an address the primary one of a Company, Customer or Supplier, for the address dialog. See `docs/address.md`.
+- `brazil_compliance/provisioning.py`: applies this app's manifests on install and migrate. frappe_provisioning is an embedded Python dependency, not a required app; the coordinating app reads the same manifests. See `docs/provisioning.md`.
+- `brazil_compliance/locale/pt_BR.po`: pt-BR translations of the app's strings and field labels.
+- `brazil_compliance/tests/`: tests.
+- `brazil_compliance/brazil/`: the app's single Frappe module.
+- `brazil_compliance/patches.txt`: data migrations, run on `bench migrate`.
 - `scripts/`: the CI validation plan and checks for the built package, the native test report, the documentation and the published site, and the GitHub Release text (`release_notes.py`); their tests are in `tests/` and `tests/docs/` and need no Frappe.
 - `requirements/`: pinned tools for CI (`ci.txt`), the server job (`server.txt`) and the documentation (`docs.txt`).
 - `docs/`: documentation site in Portuguese, built with zensical (`zensical.toml`) and published to GitHub Pages. Start at `docs/index.md`.

@@ -30,4 +30,4 @@ A [impressão da fatura de venda](invoice-print.md) do app usa a razão social. 
 
 ## Detalhes técnicos
 
-Código em `erpnext_brazil/legal_name.py` e `erpnext_brazil/validators/legal_name.py`.
+Código em `brazil_compliance/legal_name.py` e `brazil_compliance/validators/legal_name.py`.

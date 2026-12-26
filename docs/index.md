@@ -1,6 +1,6 @@
 <h1 class="br-hero">
-<svg xmlns="http://www.w3.org/2000/svg" width="652" height="200" viewBox="25 0 652 200" role="img" aria-labelledby="title desc">
-  <title id="title">ERPNext Brazil</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="200" viewBox="25 0 700 200" role="img" aria-labelledby="title desc">
+  <title id="title">Brazil Compliance</title>
   <desc id="desc">A validation mark over a record line, in a green-to-blue transition. Localização brasileira para o ERPNext.</desc>
   <defs>
     <linearGradient id="local" x1="0" x2="1"><stop offset=".2" stop-color="#10B981"/><stop offset=".9" stop-color="#3B82F6"/></linearGradient>
@@ -14,7 +14,7 @@
     <path d="M20 58L48 86L108 26 M20 108H108" stroke="url(#local)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g font-family="Inter, Arial, sans-serif">
-    <text class="name" x="218" y="97" font-size="54" font-weight="700" letter-spacing="-1.8">ERPNext Brazil</text>
+    <text class="name" x="218" y="97" font-size="54" font-weight="700" letter-spacing="-1.8">Brazil Compliance</text>
     <text class="tagline" x="220" y="140" font-size="24" font-weight="400">Localização brasileira para o ERPNext.</text>
   </g>
 </svg>
@@ -22,9 +22,9 @@
 
 Cadastros, validações, classificações oficiais e regras tributárias dentro dos recursos nativos do ERPNext, para empresas de serviços no Simples Nacional ou no regime normal.
 
-Para o [ERPNext v16](compatibility.md). O app **não emite notas fiscais**: ele prepara os dados e funciona com qualquer emissor.
+Para o [ERPNext v16](compatibility.md). O app **não emite notas fiscais**: ele prepara os dados e funciona com qualquer emissor. A emissão fica em outro app, o [Brazil Compliance DF-e](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance-dfe), em desenvolvimento.
 
-[Começar](quick-start.md){ .md-button .md-button--primary } [GitHub](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil){ .md-button }
+[Começar](quick-start.md){ .md-button .md-button--primary } [GitHub](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance){ .md-button }
 
 ![Fatura com ISS retido: o app calcula a alíquota de 3,43% e corrige a linha de imposto](assets/screenshots/invoice-iss-withheld.png){ .br-shot .br-cover }
 
@@ -100,11 +100,11 @@ Dados para outros apps e como o projeto funciona.
 ## Instalação
 
 ```bash
-bench get-app --branch <tag> https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
-bench --site <site> install-app erpnext_brazil
+bench get-app --branch <tag> https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance
+bench --site <site> install-app brazil_compliance
 ```
 
-Troque `<tag>` pela [release](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/releases) mais recente. Requisitos em [compatibilidade](compatibility.md).
+Troque `<tag>` pela [release](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/releases) mais recente. Requisitos em [compatibilidade](compatibility.md).
 
 A instalação cria os campos customizados e carrega as tabelas oficiais de municípios, CNAE, serviços, NBS e Simples Nacional. O [frappe-provisioning](https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning) vem como dependência Python e não precisa ser instalado como app; veja [provisionamento](provisioning.md).
 

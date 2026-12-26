@@ -80,4 +80,4 @@ O servidor do site faz a consulta e envia ao provedor só o CEP ou o CNPJ. Os de
 
 ## Detalhes técnicos
 
-Outros sistemas fazem as mesmas consultas pela [API](integrations.md#consultas-de-cep-e-cnpj). Código em `erpnext_brazil/lookups/`.
+Outros sistemas fazem as mesmas consultas pela [API](integrations.md#consultas-de-cep-e-cnpj). Código em `brazil_compliance/lookups/`.

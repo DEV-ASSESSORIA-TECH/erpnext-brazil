@@ -4,7 +4,7 @@ Este arquivo é a fonte única das convenções do projeto.
 
 ## Relatar um problema ou sugerir uma melhoria
 
-Use o [seletor de issues](https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil/issues/new/choose) para relatos de erro e sugestões. Procure antes na documentação e nas issues existentes. Dúvidas gerais podem usar uma issue em branco.
+Use o [seletor de issues](https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance/issues/new/choose) para relatos de erro e sugestões. Procure antes na documentação e nas issues existentes. Dúvidas gerais podem usar uma issue em branco.
 
 Num relato de erro, inclua as versões e uma reprodução mínima. Remova credenciais, dados pessoais (CPF, CNPJ, endereços reais) e informações privadas do site dos logs e exemplos. Vulnerabilidades seguem o [SECURITY.md](SECURITY.md), nunca uma issue pública.
 
@@ -21,19 +21,19 @@ Correções pequenas podem ir direto para um PR. Para mudanças maiores de compo
 
 ```bash
 bench get-app --branch version-16 https://github.com/frappe/erpnext
-bench get-app https://github.com/DEV-ASSESSORIA-TECH/erpnext-brazil
-bench --site <site> install-app erpnext_brazil
-cd apps/erpnext_brazil
+bench get-app https://github.com/DEV-ASSESSORIA-TECH/brazil-compliance
+bench --site <site> install-app brazil_compliance
+cd apps/brazil_compliance
 pre-commit install
 ```
 
 ## Escopo
 
-- Localização brasileira do ERPNext, independente de emissão fiscal. O que pertence e o que não pertence ao app está no [escopo](https://dev-assessoria-tech.github.io/erpnext-brazil/#escopo).
+- Localização brasileira do ERPNext, independente de emissão fiscal. O que pertence e o que não pertence ao app está no [escopo](https://dev-assessoria-tech.github.io/brazil-compliance/#escopo).
 - Antes de criar algo, procure no Frappe e no ERPNext. Use e estenda o nativo; não reimplemente.
 - Antes de criar um campo, procure um campo nativo equivalente (`tax_id`, `pincode`, ...).
-- Campos customizados são declarados em `erpnext_brazil/manifests/` e aplicados pelo frappe-provisioning. Nunca por fixtures, patches ou `create_custom_fields`.
-- Todo texto de interface e rótulo de campo novo ganha tradução em `erpnext_brazil/locale/pt_BR.po`.
+- Campos customizados são declarados em `brazil_compliance/manifests/` e aplicados pelo frappe-provisioning. Nunca por fixtures, patches ou `create_custom_fields`.
+- Todo texto de interface e rótulo de campo novo ganha tradução em `brazil_compliance/locale/pt_BR.po`.
 
 ## Idioma
 
@@ -72,7 +72,7 @@ Garantido pelo pre-commit:
 
 ```bash
 bench --site <site> set-config allow_tests true
-bench --site <site> run-tests --app erpnext_brazil --test-category all
+bench --site <site> run-tests --app brazil_compliance --test-category all
 ```
 
 ## Git
@@ -103,7 +103,7 @@ A convenção vale para branches de trabalho. A `main` e as branches de release 
 
 ### Releases
 
-O release-please mantém um PR de release com a próxima versão e o `CHANGELOG.md`, a partir das mensagens de commit. Ao fazer o merge desse PR, e depois do CI passar na `main`, o workflow de release cria a tag e a release no GitHub, com o texto da versão no [changelog](https://dev-assessoria-tech.github.io/erpnext-brazil/changelog/). O app não é publicado no PyPI: a instalação usa a tag (`bench get-app --branch <tag>`).
+O release-please mantém um PR de release com a próxima versão e o `CHANGELOG.md`, a partir das mensagens de commit. Ao fazer o merge desse PR, e depois do CI passar na `main`, o workflow de release cria a tag e a release no GitHub, com o texto da versão no [changelog](https://dev-assessoria-tech.github.io/brazil-compliance/changelog/). O app não é publicado no PyPI: a instalação usa a tag (`bench get-app --branch <tag>`).
 
 O workflow usa um GitHub App configurado em `RELEASE_APP_ID` (variável) e `RELEASE_APP_PRIVATE_KEY` (secret), para que o PR de release dispare o CI.
 
@@ -127,7 +127,7 @@ A documentação descreve o projeto como ele é agora.
 - A documentação muda no mesmo commit que o comportamento que ela descreve. O que deixou de ser verdade é apagado, não marcado como obsoleto.
 - Cada informação fica em um lugar só. Nos outros, um link.
 - Texto curto: listas, tabelas e exemplos no lugar de parágrafos.
-- As páginas ficam em `docs/` e formam o [site de documentação](https://dev-assessoria-tech.github.io/erpnext-brazil/). Página nova entra no `nav` do `zensical.toml`, no grupo do seu assunto.
+- As páginas ficam em `docs/` e formam o [site de documentação](https://dev-assessoria-tech.github.io/brazil-compliance/). Página nova entra no `nav` do `zensical.toml`, no grupo do seu assunto.
 - As páginas do grupo **Usar** têm o passo a passo, um print da tela e o que o usuário precisa decidir. Regras e casos raros ficam numa página de regras ou, quando são poucos, na seção **Regras**, no fim.
 - Um print substitui a descrição da tela, nunca uma regra: a busca não lê imagens. Use um ou dois por tarefa, cada um logo abaixo do passo que mostra, nunca dois seguidos, com texto alternativo e a classe `br-shot`, e refaça-os quando a tela mudar. Só dados fictícios ou de empresas públicas conhecidas, sem telefone, e-mail ou chave de API reais.
 - Nas páginas de uso, os rótulos são os da tela em português.

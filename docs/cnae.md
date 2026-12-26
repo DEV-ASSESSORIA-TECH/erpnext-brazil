@@ -27,7 +27,7 @@ A busca aceita o código, com ou sem separadores a partir do início (`62015`, `
 | Subclasses         | 1.332                                                                       |
 | Versão do snapshot | `2026-12-22`                                                                |
 | Data de referência | `2026-12-22`                                                                |
-| Arquivo            | `erpnext_brazil/data/cnae_subclasses.json`                                  |
+| Arquivo            | `brazil_compliance/data/cnae_subclasses.json`                               |
 
 A tabela é somente leitura na interface. A instalação e todo `bench migrate` a igualam ao arquivo: inserem, atualizam e removem registros. O app não consulta a API em runtime. A hierarquia (seção, divisão, grupo e classe) não é carregada.
 
@@ -41,4 +41,4 @@ Um cadastro que usa um código removido da tabela só volta a ser salvo depois q
 
 ## Detalhes técnicos
 
-Código em `erpnext_brazil/validators/cnae.py`; a carga da tabela, em `erpnext_brazil/cnae.py`.
+Código em `brazil_compliance/validators/cnae.py`; a carga da tabela, em `brazil_compliance/cnae.py`.

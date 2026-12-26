@@ -1,6 +1,6 @@
 """Select the CI jobs affected by a change.
 
-A pull request is compared with its merge base and a push with the previous tip of the branch.
+A pull request is compared with its merge base and a push with the last commit that passed CI on main.
 Scheduled and manual runs, an unknown base and any file this script does not classify run every job.
 A release-please pull request that only changes the version and the changelog runs none of them:
 the push to main after its merge runs every affected job before the release is published.
@@ -17,7 +17,7 @@ ALL = frozenset(GROUPS)
 
 RELEASE_BRANCH = "release-please--branches--main"
 RELEASE_MANIFEST = ".release-please-manifest.json"
-VERSION_MODULE = "erpnext_brazil/__init__.py"
+VERSION_MODULE = "brazil_compliance/__init__.py"
 RELEASE_FILES = frozenset({"CHANGELOG.md", RELEASE_MANIFEST, VERSION_MODULE})
 VERSION_LINE = re.compile(r'__version__ = "[^"\\]+"')
 
@@ -47,7 +47,7 @@ FILES = {
 PREFIXES = (
 	(".github/workflows/", ALL),
 	(".github/", {"linters"}),
-	("erpnext_brazil/", {"linters", "package", "server"}),
+	("brazil_compliance/", {"linters", "package", "server"}),
 	("docs/", {"docs"}),
 	("tests/docs/", {"linters", "docs"}),
 	("tests/", {"linters", "scripts"}),

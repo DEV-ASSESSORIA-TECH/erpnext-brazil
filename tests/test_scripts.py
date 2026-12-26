@@ -52,7 +52,7 @@ class TestCheckPackage(TestCase):
 	def metadata(self, **changes):
 		project = self.project()
 		values = {
-			"Name": "erpnext_brazil",
+			"Name": "brazil_compliance",
 			"Version": "1.2.3",
 			"License-Expression": project["license"],
 			"Requires-Dist": list(project["dependencies"]),
@@ -78,20 +78,20 @@ class TestCheckPackage(TestCase):
 
 	def test_required_files_include_every_manifest(self):
 		required = check_package.required_files(ROOT)
-		for manifest in (ROOT / "erpnext_brazil/manifests").glob("*.json"):
-			self.assertIn(f"erpnext_brazil/manifests/{manifest.name}", required)
-		self.assertIn("erpnext_brazil/locale/pt_BR.po", required)
-		self.assertIn("erpnext_brazil/data/ibge_municipalities.json", required)
-		self.assertIn("erpnext_brazil/data/cnae_subclasses.json", required)
-		self.assertIn("erpnext_brazil/data/national_services.json", required)
-		self.assertIn("erpnext_brazil/data/nbs.json", required)
-		self.assertIn("erpnext_brazil/public/js/address.js", required)
-		self.assertIn("erpnext_brazil/brazil/doctype/br_municipality/br_municipality.json", required)
-		self.assertIn("erpnext_brazil/brazil/sidebar/brazil/brazil.json", required)
-		self.assertIn("erpnext_brazil/dock/erpnext_brazil/erpnext_brazil.json", required)
-		self.assertIn("erpnext_brazil/patches/v0_10/__init__.py", required)
-		self.assertIn("erpnext_brazil/patches/v0_10/name_taxpayer_indicators.py", required)
-		self.assertIn("erpnext_brazil/public/icons/icons.svg", required)
+		for manifest in (ROOT / "brazil_compliance/manifests").glob("*.json"):
+			self.assertIn(f"brazil_compliance/manifests/{manifest.name}", required)
+		self.assertIn("brazil_compliance/locale/pt_BR.po", required)
+		self.assertIn("brazil_compliance/data/ibge_municipalities.json", required)
+		self.assertIn("brazil_compliance/data/cnae_subclasses.json", required)
+		self.assertIn("brazil_compliance/data/national_services.json", required)
+		self.assertIn("brazil_compliance/data/nbs.json", required)
+		self.assertIn("brazil_compliance/public/js/address.js", required)
+		self.assertIn("brazil_compliance/brazil/doctype/br_municipality/br_municipality.json", required)
+		self.assertIn("brazil_compliance/brazil/sidebar/brazil/brazil.json", required)
+		self.assertIn("brazil_compliance/dock/brazil_compliance/brazil_compliance.json", required)
+		self.assertIn("brazil_compliance/patches/v0_10/__init__.py", required)
+		self.assertIn("brazil_compliance/patches/v0_10/name_taxpayer_indicators.py", required)
+		self.assertIn("brazil_compliance/public/icons/icons.svg", required)
 
 	def test_built_distributions(self):
 		if importlib.util.find_spec("build") is None:
@@ -103,7 +103,7 @@ class TestCheckPackage(TestCase):
 				capture_output=True,
 			)
 			check_package.check(Path(directory))
-			version = check_package.source_version((ROOT / "erpnext_brazil/__init__.py").read_text())
+			version = check_package.source_version((ROOT / "brazil_compliance/__init__.py").read_text())
 			check_package.check(Path(directory), tag=f"v{version}")
 			with self.assertRaises(ValueError):
 				check_package.check(Path(directory), tag="v0.0.0-wrong")
