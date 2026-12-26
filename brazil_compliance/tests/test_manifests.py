@@ -121,6 +121,28 @@ class TestManifests(IntegrationTestCase):
 		entry = get_app_entry_set("erpnext")[-1]
 		self.assertEqual((entry["link_type"], entry["link_to"]), ("Sidebar", "Brazil"))
 
+	def test_fiscal_document_is_in_the_sidebar_only_with_its_app(self):
+		from frappe.boot import get_module_sidebars
+
+		# Administrator sees every item, even one whose DocType does not exist.
+		user = frappe.get_doc(
+			{
+				"doctype": "User",
+				"email": "sidebar@example.com",
+				"first_name": "Sidebar",
+				"send_welcome_email": 0,
+				"roles": [{"role": "System Manager"}],
+			}
+		).insert()
+		self.addCleanup(frappe.db.rollback)
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(user.name)
+		labels = [item["label"] for item in get_module_sidebars()["Brazil"]["items"]]
+		self.assertIn("BR Municipality", labels)
+		installed = bool(frappe.db.exists("DocType", "BR Fiscal Document"))
+		# The desk does not draw a section without items.
+		self.assertEqual("BR Fiscal Document" in labels, installed)
+
 	def test_brazilian_address_template_exists(self):
 		template = frappe.db.get_value("Address Template", "Brazil", "template")
 		self.assertIn("br_neighborhood", template)

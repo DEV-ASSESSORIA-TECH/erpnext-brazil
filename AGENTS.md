@@ -15,7 +15,7 @@ Conventions are in [CONTRIBUTING.md](CONTRIBUTING.md) (Portuguese). Brazilian te
 - `brazil_compliance/validators/phone.py`: Brazilian phone numbers of Address, Company, Contact and Lead, and of the Customer and Supplier quick entry. See `docs/phone.md`.
 - `brazil_compliance/validators/company.py`: tax regime consistent with the CRT, hooked to Company. See `docs/tax-regime.md`.
 - `brazil_compliance/company_setup.py`: currency, chart of accounts, default accounts, tax templates and national holidays of a new Company in Brazil. See `docs/company-defaults.md` and `docs/iss-taxes.md`.
-- `brazil_compliance/dock/`, `brazil_compliance/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar.
+- `brazil_compliance/dock/`, `brazil_compliance/brazil/sidebar/`: the BR entry at the end of the ERPNext rail and its sidebar, which also lists the DocTypes of Brazil Compliance DF-e, hidden when it is not installed.
 - `brazil_compliance/site_defaults.py`: replaces native values once per site: rounding of totals in reais, the generic Address Template and, only on install, the default tax templates of companies without ledger entries. See `docs/company-defaults.md`, `docs/address-rules.md` and `docs/iss-taxes.md`.
 - `brazil_compliance/legal_name.py`: legal name with the native name as fallback, for print formats and integrations; `validators/legal_name.py` warns when it is missing. See `docs/names.md` and `docs/integrations.md`.
 - `brazil_compliance/printing.py`, `brazil_compliance/brazil/print_format/`: print format of the Sales Invoice, set as default once per site, and amounts in words. See `docs/invoice-print.md`.

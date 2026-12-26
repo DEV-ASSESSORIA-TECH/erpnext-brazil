@@ -875,6 +875,14 @@ msgid "ISS Accounts"
 msgstr "Contas de ISS"
 
 #. Label of a section in the Brazil sidebar
+msgid "Fiscal Documents"
+msgstr "Documentos Fiscais"
+
+#. Label of a link in the Brazil sidebar, to a DocType of Brazil Compliance DF-e
+msgid "BR Fiscal Document"
+msgstr "Documento Fiscal"
+
+#. Label of a section in the Brazil sidebar
 msgid "Brazilian Tables"
 msgstr "Cadastros"
 
