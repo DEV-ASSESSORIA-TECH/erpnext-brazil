@@ -1,6 +1,6 @@
 """Select the CI jobs affected by a change.
 
-A pull request is compared with its merge base and a push with the previous tip of the branch.
+A pull request is compared with its merge base and a push with the last commit that passed CI on main.
 Scheduled and manual runs, an unknown base and any file this script does not classify run every job.
 A release-please pull request that only changes the version and the changelog runs none of them:
 the push to main after its merge runs every affected job before the release is published.
