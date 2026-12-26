@@ -6,7 +6,7 @@ O que muda para quem usa o app em cada versão. A lista técnica, gerada a parti
 
 O ERPNext Brazil agora se chama **Brazil Compliance**. As funcionalidades são as mesmas da 0.11.0.
 
-### ⚠️ Mudança de nome
+### ⚠️ Ao atualizar
 
 - **Instalação:** o app passa de `erpnext_brazil` para `brazil_compliance`. Para o Frappe é outro app: instale-o num site novo. Não há atualização a partir da 0.11.0. [Instalar](index.md#instalacao)
 - **Código e integrações:** troque `erpnext_brazil` por `brazil_compliance` nos imports, nos caminhos da API (`/api/method/...`) e nos comandos do `bench`. Campos, DocTypes e relatórios mantêm os nomes. [Ver as integrações](integrations.md)
