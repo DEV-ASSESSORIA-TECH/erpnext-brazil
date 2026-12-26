@@ -14,7 +14,11 @@ after_install = [
 	"brazil_compliance.site_defaults.set_site_defaults",
 	"brazil_compliance.site_defaults.unset_default_tax_templates",
 ]
-after_migrate = "brazil_compliance.provisioning.apply"
+after_migrate = ["brazil_compliance.provisioning.apply", "brazil_compliance.menu.sync_menu"]
+
+# Other apps add items to the BR menu with the `brazil_menu_items` hook. These also run for this app.
+after_app_install = "brazil_compliance.menu.sync_menu"
+after_app_uninstall = "brazil_compliance.menu.sync_menu_after_uninstall"
 
 # Search of the municipalities in every link field: the exact name comes first.
 standard_queries = {"BR Municipality": "brazil_compliance.municipalities.search_municipalities"}

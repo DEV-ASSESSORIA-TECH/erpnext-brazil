@@ -1,6 +1,6 @@
 # Integrações
 
-Como modelos de impressão, integrações fiscais e outros apps leem os dados do app.
+Como modelos de impressão, integrações fiscais e outros apps leem os dados do app, e como outro app entra no menu **BR**.
 
 | Dado                                                                        | Forma de leitura                                                           |
 | --------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -12,6 +12,7 @@ Como modelos de impressão, integrações fiscais e outros apps leem os dados do
 | [Alíquotas do Simples Nacional](#aliquotas-do-simples-nacional)             | Python                                                                     |
 | [Dados do cartão CNPJ](#dados-do-cartao-cnpj)                               | API REST do Frappe                                                         |
 | [Consultas de CEP e CNPJ](#consultas-de-cep-e-cnpj)                         | API REST do app                                                            |
+| [Itens no menu BR](#itens-no-menu-br)                                       | Hook do Frappe                                                             |
 
 <div class="admonition warning" markdown>
 <p class="admonition-title">Permissões</p>
@@ -112,3 +113,27 @@ As duas chamadas devolvem o que os [provedores](lookups.md#provedores) informam 
 `POST /api/method/brazil_compliance.lookups.cep.lookup_cep` com `cep` devolve `values` (os campos encontrados), `source` e `date`, sem gravar nada. Exige permissão de criar ou alterar Address.
 
 `POST /api/method/brazil_compliance.lookups.cnpj.lookup_cnpj` com `cnpj` e `doctype` (`Company`, `Customer` ou `Supplier`) devolve também `status`, `active`, `simples` e `mei` (`null` quando não informados) e `address`, com os campos de um Address. Exige permissão de criar ou alterar o DocType.
+
+## Itens no menu BR
+
+Um app instalado no mesmo site coloca as suas telas no menu **BR** pelo `hooks.py`:
+
+```python
+brazil_menu_items = [
+    {
+        "label": "My Section",
+        "icon": "file-text",
+        "items": [
+            {"label": "My DocType", "link_to": "My DocType", "icon": "receipt-text"},
+            {"label": "My Report", "link_type": "Report", "link_to": "My Report"},
+        ],
+    }
+]
+```
+
+- Cada seção tem `label`, `icon` e `items`. Seções com o mesmo `label`, de um ou mais apps, viram uma só. Elas ficam antes das seções deste app, na ordem de instalação.
+- Cada item aceita os campos de `Sidebar Item`, do Frappe. Sem `link_type`, ele abre um DocType. O ícone é um nome do [Lucide](https://lucide.dev/icons/).
+- Só aparece o que o usuário tem permissão de abrir. Os textos são traduzidos pelo app que os declara.
+- O menu é atualizado quando um app é instalado ou desinstalado e no `bench migrate`. Rode o `bench migrate` depois de mudar o hook.
+
+Se todas as telas de um módulo ficam no menu BR, declare também `code_only_modules = {"My Module": ["Brazil"]}`: sem isso, o Frappe cria um menu separado para o módulo.
